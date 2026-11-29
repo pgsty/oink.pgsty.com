@@ -248,7 +248,7 @@ components:
       meta: 9 个组件 · 工程图示、数据图表、文件树、公式与地图
       items:
         - { title: Mermaid,   icon: fa-solid fa-diagram-project,      desc: '本地图示运行时',                url: docs/components/mermaid/ }
-        - { title: PlantUML,  icon: fa-solid fa-project-diagram,      desc: 'UML 图，支持本地渲染',          url: docs/components/plantuml/ }
+        - { title: PlantUML,  icon: fa-solid fa-shapes,               desc: 'UML 图，支持本地渲染',          url: docs/components/plantuml/ }
         - { title: Draw.io,   icon: fa-solid fa-pen-ruler,            desc: '可回编辑的图',                  url: docs/components/drawio/ }
         - { title: ECharts,   icon: fa-solid fa-chart-line,           desc: '`echarts` 数据围栏',            url: docs/components/echarts/ }
         - { title: 信息图,    icon: fa-solid fa-chart-pie,            desc: '声明式数据围栏',                url: docs/components/infographic/ }

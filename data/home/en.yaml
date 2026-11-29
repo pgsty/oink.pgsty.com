@@ -253,7 +253,7 @@ components:
       meta: 9 components · diagrams, charts, trees, math & maps
       items:
         - { title: Mermaid,     icon: fa-solid fa-diagram-project,      desc: 'local diagram runtime',            url: docs/components/mermaid/ }
-        - { title: PlantUML,    icon: fa-solid fa-project-diagram,      desc: 'local or server UML',              url: docs/components/plantuml/ }
+        - { title: PlantUML,    icon: fa-solid fa-shapes,               desc: 'local or server UML',              url: docs/components/plantuml/ }
         - { title: Draw.io,     icon: fa-solid fa-pen-ruler,            desc: 'diagrams that stay editable',      url: docs/components/drawio/ }
         - { title: ECharts,     icon: fa-solid fa-chart-line,           desc: '`echarts` data fence',             url: docs/components/echarts/ }
         - { title: Infographic, icon: fa-solid fa-chart-pie,            desc: 'declarative data fence',           url: docs/components/infographic/ }
