@@ -87,6 +87,19 @@ file or modify `go.mod`. `dev` keeps Hugo's fast-render defaults and renders to 
 renders after changes, and does not inject live reload. Node and npm are needed
 for the regression tests, not to build the OINK theme or site.
 
+The component and case cards in the theme's GitHub README are images served
+from `static/readme/`. They are drawn from `data/home/en.yaml` and the featured
+cases under `content/case/`, so regenerate them after changing either, with the
+sibling theme checkout supplying fonts and icons (needs PyYAML, Pillow, and
+fontTools):
+
+```sh
+python3 scripts/readme-cards.py --readme ../oink/README.md
+```
+
+The README cards load from the deployed site, so deploy before pushing a README
+that references new cards.
+
 ## Contributing and acknowledgements
 
 Read [CONTRIBUTING.md](CONTRIBUTING.md) for repository ownership, bilingual
