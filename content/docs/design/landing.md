@@ -88,6 +88,11 @@ lines and scroll them with arrow keys without relying on a browser's implicit
 scroll-container focus behavior. Static Print output adds no focus target to
 these line-based renderers.
 
+A `capabilities` code visual takes exactly one of `lines` or `code`. With
+`code` it is highlighted by `transform.Highlight` with `lang` (default
+`text`), the same path as `code-plate`; with both or neither it warns and
+drops the visual while the item keeps its text.
+
 Marquee duplication uses only CSS. The duplicate is `aria-hidden` and `inert`.
 A localized checkbox preserves pause state without JS.
 Reduced motion disables animation. Forced colors preserve controls. Theme images follow the shared theme event.

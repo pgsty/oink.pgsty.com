@@ -86,6 +86,10 @@ i18n。
 浏览器自动把滚动容器加入焦点顺序。这两种逐行渲染器不为静态 Print 输出添加
 焦点入口。
 
+`capabilities` 的代码视图只接受 `lines` 与 `code` 之一。写 `code` 时按 `lang`
+（默认 `text`）经 `transform.Highlight` 高亮，与 `code-plate` 走同一路径；两者都写
+或都不写时给出警告并丢弃该视图，条目文字照常保留。
+
 跑马灯只用 CSS 复制；副本带 `aria-hidden` 与 `inert`，本地化复选框无需
 JavaScript 也能持久保存暂停状态。减少动画会停用动画，强制颜色保留控件，主题
 图片响应共享主题事件。顶部导航栏的 mega 面板与其 `columns` 参数已退役：仍然配置 `columns` 的菜单会告警并保持单列。紧凑菜单使用真实链接

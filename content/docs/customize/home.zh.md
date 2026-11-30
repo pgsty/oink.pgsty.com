@@ -211,6 +211,19 @@ capabilities:
           - { class: ok, prefix: '✓ ', text: 正在监听 :5433 }
 ```
 
+`code` 面板二选一：`lines` 逐行书写，`class` 只给该行的 `prefix` 上色；或者写
+`code` 加 `lang`，像 `code-plate` 一样交给 Chroma 高亮：
+
+```yaml {title="data/home/zh.yaml"}
+      visual:
+        type: code
+        title: Python
+        lang: python
+        code: |
+          import acme
+          db = acme.connect("localhost:5433")
+```
+
 > [!DETAILS] 另外十一种分区的最小 YAML
 >
 > ```yaml

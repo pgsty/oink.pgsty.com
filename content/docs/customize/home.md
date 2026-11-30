@@ -244,6 +244,20 @@ capabilities:
           - { class: ok, prefix: '✓ ', text: listening on :5433 }
 ```
 
+A `code` visual shows either `lines`, where `class` colours only each line's
+`prefix`, or `code` with `lang`, which Chroma highlights as in `code-plate`.
+Give one of the two:
+
+```yaml {title="data/home/en.yaml"}
+      visual:
+        type: code
+        title: Python
+        lang: python
+        code: |
+          import acme
+          db = acme.connect("localhost:5433")
+```
+
 > [!DETAILS] Minimal YAML for eleven more sections
 >
 > ```yaml
