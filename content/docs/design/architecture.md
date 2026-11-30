@@ -419,6 +419,12 @@ The PDF runner serves Print output at a temporary loopback address. It invokes a
 It produces A4 pages with CSS page numbers.
 The PDF server also applies a CSP sandbox, rejects meta-refresh navigation, and refuses symlinks outside the build tree.
 Without network opt-in, image and media requests allow only the loopback origin and data URLs. This includes requests from CSS or SVG.
+On the development branch, run the two packagers from the theme checkout with
+`bin/book_publication.py` beside them. Both resolve percent-encoded deployment
+prefixes. A manifest requires an HTTP(S) base URL with a host and a nonempty
+list of page objects. EPUB requires a nonempty string `path` and `aggregateId`
+on each page. Its packager and checker validate the same page fields.
+
 Both tools refuse missing resources and resources outside the build tree.
 Network resources and output replacement each need a separate explicit flag.
 Network opt-in permits only passive HTTP(S) media. Remote scripts and local-file schemes remain invalid.
