@@ -376,8 +376,12 @@ They emit no separate runtime and may be removed only in a future breaking relea
 
 On the development branch, a non-boolean `keyboard_nav` enables both shortcut hints and the keyboard runtime. The warning identifies the invalid value and, for a page override, its page and language.
 
+The development keyboard, Command Palette and lazy comparison chunks each include
+`shortcut-input.js`. All three yield to text input in open shadow roots and allow
+single-key shortcuts on non-text controls such as radios and range sliders.
+
 `params.ui.keyboard_nav` (default `true`; site, page or cascade) adds the stable
-`js/chunks/keyboard.js` chunk, `history.js` followed by `keyboard-nav.js`, to
+`js/chunks/keyboard.js` chunk with `history.js` followed by `keyboard-nav.js` to
 interactive HTML pages. A page with `false` ships neither file, so it binds no
 key, records no history and restores no reading width. The map is twenty-nine
 shortcuts in three groups (Navigation, Actions, View), and the shortcut help lists them in this order:

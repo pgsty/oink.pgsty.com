@@ -329,6 +329,8 @@ Windows 映射应匹配 `/` 而不是 `\`；归一化不会改变文件名大小
 
 在开发分支中，`keyboard_nav` 为非布尔值时，快捷键提示和键盘脚本均启用。警告会列出无效值；若来自页面覆盖，还会列出页面路径与语言。
 
+开发分支的键盘导航、命令面板和按需加载的对照阅读脚本包各自包含 `shortcut-input.js`。三者都允许在开放 Shadow DOM 的文本输入框中正常打字，焦点位于单选框、滑杆等非文本控件时仍可使用单键快捷键。
+
 `params.ui.keyboard_nav`（默认 `true`，可在站点、页面或 cascade 中设置）为交互式
 HTML 页面加入稳定的 `js/chunks/keyboard.js`，依次包含 `history.js` 与
 `keyboard-nav.js`。设为 `false` 的页面两个文件都不加载，因此不绑定任何键、不记录
