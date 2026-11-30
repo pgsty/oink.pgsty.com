@@ -29,6 +29,10 @@ python3 bin/migrations/oink06.py migrate --site <dir> --write
 python3 bin/migrations/oink06.py check --site <dir>
 ```
 
+The development commands select Markdown inputs once per site. Explicit file selections require a `.md` or `.markdown` suffix. Overlapping selections process each path once. A file resolving outside the site produces a target error before writing.
+
+In the development toolkit, Gallery and FileTree markers on ambiguous list blocks produce a finding and leave the Markdown intact. This covers adjacent lists with different root bullets, a loose or continued list where only its tail could be converted, and rows indented as code. A marker attached to an identifiable nested list converts only that list. Its parent and siblings retain their Markdown.
+
 Code-fence contents are not rewritten, including fences starting on the same line as ordered or unordered list markers, with optional blockquotes.
 An extra literal quote prefix within a code example does not close the fence.
 `book_figures.py` keeps narrow TPME, DDIA v1/v2, and pg-internal profiles. It is not a generic parser.

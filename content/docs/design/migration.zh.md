@@ -30,6 +30,10 @@ python3 bin/migrations/oink06.py migrate --site <dir> --write
 python3 bin/migrations/oink06.py check --site <dir>
 ```
 
+开发分支的命令为每个站点选择一次 Markdown 输入。显式指定的文件须以 `.md` 或 `.markdown` 结尾，交叠的选择范围按路径去重。若文件实际指向站点之外，工具会在写入前报告目标错误。
+
+开发分支的迁移工具遇到归属不明确的 Gallery 或 FileTree 列表标记时，会保留 Markdown 并报告所在行。例如，相邻列表使用不同的顶层项目符号，松散列表或续行导致只能识别末尾几项，或列表行的缩进足以构成代码块。若能确定标记属于嵌套子列表，工具只转换该子列表，保留父项及兄弟项的 Markdown。
+
 代码围栏的内容不会改写，包括与有序或无序列表标记处于同一行、可带引用前缀的围栏。
 代码示例里额外的字面引用前缀不会结束该围栏。
 `book_figures.py` 保留范围明确的 TPME、DDIA v1/v2 与
