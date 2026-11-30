@@ -327,6 +327,8 @@ Windows 映射应匹配 `/` 而不是 `\`；归一化不会改变文件名大小
 
 ### 键盘快捷键 {#keyboard-shortcuts}
 
+在开发分支中，`keyboard_nav` 为非布尔值时，快捷键提示和键盘脚本均启用。警告会列出无效值；若来自页面覆盖，还会列出页面路径与语言。
+
 `params.ui.keyboard_nav`（默认 `true`，可在站点、页面或 cascade 中设置）为交互式
 HTML 页面加入稳定的 `js/chunks/keyboard.js`，依次包含 `history.js` 与
 `keyboard-nav.js`。设为 `false` 的页面两个文件都不加载，因此不绑定任何键、不记录
@@ -697,6 +699,8 @@ golden 与消费站点浏览器套件覆盖导航、语言与子路径链接、�
 键盘行为、无障碍与响应式布局。
 
 ## 外观控件 {#appearance-control}
+
+在开发分支中，`dark_mode.enable` 类型无效时会给出警告，并采用校验后的 `show_menu` 值。
 
 顶栏与底栏共用点击或键盘展开的外观控件，Landing 手机抽屉另有带标签的入口。
 `preset_menu` 允许选择时显示原生风格单选组；`dark_mode.show_menu` 开启时显示

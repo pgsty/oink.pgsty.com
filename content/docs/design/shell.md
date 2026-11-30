@@ -374,6 +374,8 @@ They emit no separate runtime and may be removed only in a future breaking relea
 
 ### Keyboard shortcuts {#keyboard-shortcuts}
 
+On the development branch, a non-boolean `keyboard_nav` enables both shortcut hints and the keyboard runtime. The warning identifies the invalid value and, for a page override, its page and language.
+
 `params.ui.keyboard_nav` (default `true`; site, page or cascade) adds the stable
 `js/chunks/keyboard.js` chunk, `history.js` followed by `keyboard-nav.js`, to
 interactive HTML pages. A page with `false` ships neither file, so it binds no
@@ -835,6 +837,8 @@ adoption claim.
 They cover navigation, language/subpath links, blog variants, page-end order, keyboard behavior, accessibility, and responsive layout.
 
 ## Appearance control {#appearance-control}
+
+On the development branch, an invalid `dark_mode.enable` warns and inherits the validated `show_menu` value.
 
 The navbar and footer dock share one click/keyboard disclosure. The Landing
 mobile drawer also provides a labeled Appearance row. The panel offers native
