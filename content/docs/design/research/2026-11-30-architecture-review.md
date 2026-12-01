@@ -138,7 +138,6 @@ writes into Print HTML and would require a separate end-to-end change.
 | Base-template lookup and Print overrides | A consumer can override one content type, one output format or a type-specific Print partial. | A proposed lookup change includes consumer override fixtures and migration scope. |
 | CSS layer boundaries and locale files | Cascade order and 32 native catalogs are part of the rendering and authoring contract. | A measured styling defect or missing translation identifies an owning layer or catalog. |
 | Runtime retry and storage interfaces | Search indexes, comparison frames, color preferences and session layout state have different lifetimes and recovery behavior. | Two callers need the same state transitions, invalidation and fallback. |
-| Multi-site migration report identity | JSON reports key sites by directory basename. Distinct checkouts with the same name collide. | Agree on a durable site identifier or an explicit rejection before changing this output contract. |
 | Dynamic template edges | Landing accepts a site-owned section partial. Print discovers overrides by type. Sidebar dispatch chooses a tree according to data. | A new built-in dispatch family needs a dedicated fixture. Site-specific code needs a consumer checkout. |
 
 The dependency map can be regenerated after any change. The ledger describes

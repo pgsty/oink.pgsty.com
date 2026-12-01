@@ -31,6 +31,8 @@ python3 bin/migrations/oink06.py check --site <dir>
 
 The development commands select Markdown inputs once per site. Explicit file selections require a `.md` or `.markdown` suffix. Overlapping selections process each path once. A file resolving outside the site produces a target error before writing.
 
+`report --sites` uses each site's directory name as its JSON key. Two different sites with the same directory name must be reported separately. The command identifies both paths and exits with status 2 before writing JSON or Markdown. Repeating a path to the same site counts it once.
+
 In the development toolkit, a Gallery or FileTree marker converts only its list.
 A blank line between a parent and its marked child list keeps the parent intact.
 When adjacent lists at the same level use different bullet characters, the marker belongs to the
