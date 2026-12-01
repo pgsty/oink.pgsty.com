@@ -40,6 +40,7 @@ of research records.
 | [Review repairs, 2026-11-06](/docs/design/research/2026-11-06-review-repairs/) | Reproduced v1.5.0 defects, bounded development repairs, validation and remaining work |
 | [OINK 1.5.1 readiness, 2026-11-06](/docs/design/research/2026-11-06-v1-5-1-release-review/) | Three repaired candidate regressions, owning checks, browser acceptance, publication evidence and release gates |
 | [Dependency acceptance, 2026-11-11](/docs/design/research/2026-11-11-dependency-acceptance/) | Dependency migration, interaction and failure-path repairs, three-engine acceptance and publication boundaries |
+| [Map basemaps, 2026-12-01](/docs/design/research/2026-12-01-map-basemaps/) | Two published reading pages, regional raster delivery, and vector rendering and failure behavior in PR #61 |
 
 ## Publication rules {#publication-rules}
 

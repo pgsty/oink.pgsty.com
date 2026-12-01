@@ -38,6 +38,7 @@ design_status: active
 | [审查修复，2026-11-06](/zh/docs/design/research/2026-11-06-review-repairs/) | v1.5.0 缺陷复现、本轮开发修复、验证及剩余工作 |
 | [OINK 1.5.1 发布就绪审查，2026-11-06](/zh/docs/design/research/2026-11-06-v1-5-1-release-review/) | 三个已修复的候选版本回归、归属检查、浏览器验收、出版证据与发布关卡 |
 | [依赖升级验收，2026-11-11](/zh/docs/design/research/2026-11-11-dependency-acceptance/) | 依赖迁移、交互与故障回退修复、三个引擎验收及发布边界 |
+| [地图底图选型，2026-12-01](/zh/docs/design/research/2026-12-01-map-basemaps/) | 两篇上线阅读页的用图需求、区域栅格交付，以及 PR #61 的矢量绘制与故障表现 |
 
 ## 发布规则 {#publication-rules}
 
