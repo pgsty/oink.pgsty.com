@@ -72,6 +72,8 @@ maintenance workflows. Theme builds run with Hugo alone.
 
 ## Refactoring ledger {#ledger}
 
+These entries describe the 30 November candidate. The [patch review](#patch-review) revised the script boundaries.
+
 | Candidate | Finding and disposition |
 | --- | --- |
 | Keyboard and dark-mode configuration | Two invalid values warned and then stopped Hugo at a bare `nil` assignment. Ten keyboard readers now use one policy. Tests require a successful build, diagnostics and the actual script, hint, history and color-mode output. |
@@ -114,10 +116,25 @@ research, architecture, shell and migration pages. The ordinary sibling build
 and development preview passed. A separate production build used the published
 pin with workspaces and replacements disabled.
 
+## Patch review, 1 December {#patch-review}
+
+The `pgsty.com` portal assembles its own Command Palette bundle, and its corporate
+pages publish keyboard navigation separately. These entries keep their focus
+handling when loaded independently. A site can also defer optional chunks and
+still call `OinkSidebar.ready` from its body-end hook.
+
+The migration fixtures check which list Goldmark marked and which source lines
+the CLI replaces. The EPUB fixture puts two images with different contents at
+`literal%20code.png` and `literal code.png` and checks the bytes included for
+each link. The deployment checks cover ordinary subpaths, spaces and Unicode
+text. A literal `#` or `%20` in a deployment prefix also affects the links Hugo
+writes into Print HTML and would require a separate end-to-end change.
+
 ## Remaining decisions {#remaining}
 
 | Candidate | Reason to retain the current boundary | Reopen when |
 | --- | --- | --- |
+| Book artifact and manifest pairing | The publication job builds the manifest and book together. The artifact checkers can accept an older book after chapters are reordered. | A workflow needs to verify independently delivered artifacts against a manifest. |
 | Base-template lookup and Print overrides | A consumer can override one content type, one output format or a type-specific Print partial. | A proposed lookup change includes consumer override fixtures and migration scope. |
 | CSS layer boundaries and locale files | Cascade order and 32 native catalogs are part of the rendering and authoring contract. | A measured styling defect or missing translation identifies an owning layer or catalog. |
 | Runtime retry and storage interfaces | Search indexes, comparison frames, color preferences and session layout state have different lifetimes and recovery behavior. | Two callers need the same state transitions, invalidation and fallback. |
