@@ -376,12 +376,10 @@ They emit no separate runtime and may be removed only in a future breaking relea
 
 On the development branch, a non-boolean `keyboard_nav` enables both shortcut hints and the keyboard runtime. The warning identifies the invalid value and, for a page override, its page and language.
 
-The development keyboard, Command Palette and lazy comparison chunks each include
-`shortcut-input.js`. All three yield to text input in open shadow roots and allow
-single-key shortcuts on non-text controls such as radios and range sliders.
-A site-owned bundle that concatenates `keyboard-nav.js` or `command-palette.js`
-places `shortcut-input.js` before them. Without it, each file still loads, logs one
-console warning and binds no single-key shortcut; `Cmd/Ctrl+K` still opens the palette.
+On the development branch, single-key shortcuts yield to text fields inside open
+shadow roots. Radios and range sliders keep the comparison reader's close
+shortcut. Site-owned bundles can continue to load `keyboard-nav.js` or
+`command-palette.js` on their own with the same shortcut behavior.
 
 `params.ui.keyboard_nav` (default `true`; site, page or cascade) adds the stable
 `js/chunks/keyboard.js` chunk with `history.js` followed by `keyboard-nav.js` to

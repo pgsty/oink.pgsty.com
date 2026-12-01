@@ -329,7 +329,7 @@ Windows 映射应匹配 `/` 而不是 `\`；归一化不会改变文件名大小
 
 在开发分支中，`keyboard_nav` 为非布尔值时，快捷键提示和键盘脚本均启用。警告会列出无效值；若来自页面覆盖，还会列出页面路径与语言。
 
-开发分支的键盘导航、命令面板和按需加载的对照阅读脚本包各自包含 `shortcut-input.js`。三者都允许在开放 Shadow DOM 的文本输入框中正常打字，焦点位于单选框、滑杆等非文本控件时仍可使用单键快捷键。站点自建的脚本包若拼接 `keyboard-nav.js` 或 `command-palette.js`，应把 `shortcut-input.js` 放在它们之前。缺少该文件时，两个脚本仍能加载，各在控制台警告一次，并且不绑定任何单键快捷键；`Cmd/Ctrl+K` 仍可打开命令面板。
+在开发分支中，焦点位于开放 Shadow DOM 的文本框时，读者可以正常打字。焦点位于单选框或滑杆时，仍可按快捷键关闭对照阅读。站点自建的脚本包可以继续独立加载 `keyboard-nav.js` 或 `command-palette.js`，快捷键行为与主题一致。
 
 `params.ui.keyboard_nav`（默认 `true`，可在站点、页面或 cascade 中设置）为交互式
 HTML 页面加入稳定的 `js/chunks/keyboard.js`，依次包含 `history.js` 与
