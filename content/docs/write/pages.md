@@ -188,7 +188,7 @@ Choose the form by what the link points at:
 | Form | Example | When to use it |
 | --- | --- | --- |
 | Absolute site path | `[Configuration](/docs/customize/config/)` | The default. It names the published route, survives moving the source file, and is easy to find and replace across the site |
-| Relative path | `[another page](../organize/)`, `![diagram](shell.webp)` | Resources in the same page bundle, or a neighboring page that should move with its source directory |
+| Relative path | `[another page](install.md)`, `![diagram](shell.webp)` | Resources in the same page bundle, or a neighboring page that should move with its source directory |
 | The `ref` / `relref` shortcode | `[Configuration]({{</* ref "/docs/customize/config" */>}})` | A target that must exist: a missing one fails the build instead of leaving a broken link |
 
 All three point at directory-style routes with a trailing slash
@@ -196,18 +196,9 @@ All three point at directory-style routes with a trailing slash
 bilingual site, link to the logical page rather than to a `.zh.md` file, and
 use the same fragment IDs in both languages.
 
-Plain Markdown links are not checked when the site builds, so:
+In the unreleased theme, write a logical page path such as `/docs/install/` in both translations. The link hook resolves it in the current version and language, preserves the query and fragment, and warns about missing pages. A sibling filename such as `install.md` resolves relative to the source page. Use a logical absolute path for a link that must survive a directory move. Add the former URL to `aliases` when moving a page and update internal links to the new path.
 
-- Write internal links as absolute paths; after a restructure, one site-wide
-  search and replace finds them all.
-- When you move a page, add its old path to `aliases` so outside links keep
-  working, and point your own links at the new route instead of leaning on the
-  alias.
-- When you are not sure a target exists, use `ref` and let the build check it.
-
-The theme passes links to Goldmark unchanged; it has no link render hook.
-External links therefore open in the same tab. For new tabs, write the link as
-HTML or add your own `layouts/_markup/render-link.html`.
+External links open in the same tab. Raw HTML uses the address you supply. A site-owned `layouts/_markup/render-link.html` overrides the theme hook. Call `partial "content/site-link.html" (dict "page" .PageInner "value" .Destination)` in that hook and use the returned `href`. For a link between languages in a native versioned site, write an explicit language prefix. Hugo's `ref` with a language argument can lose the source version. See [Versions](/docs/customize/versions/#native-versions).
 
 ## Where images go {#images}
 

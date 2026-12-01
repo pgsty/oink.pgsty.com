@@ -748,6 +748,10 @@ OINK 1.4.0 统一搜索／命令行、侧栏圆角与外观控件的尺寸规则
 > 归档版本横幅早于 1.7.0 就已存在。OINK v1.7.0 为它加上样式，并在缺少
 > `params.version` 时告警并省略横幅。
 
+在开发版的原生版本矩阵中，外壳使用当前站点的版本名。顶栏、页脚和命令面板共享逐页版本目标，独立部署的旧站追加在后面。缺少对应页时链接到目标版本的首页，并标记 `data-td-version-home`。语言菜单和 hreflang 保持在当前版本。每个版本的每种语言独立发布搜索数据，默认版本保留原文件名。
+
+通过级联设置 `version_status: archived` 会显示归档横幅。其余非默认版本的提示会同时标出当前版本和最新版。两种横幅都链接到默认版本的对应页，缺页时链接到该语言的默认版本首页。配置 `params.version_home` 可让旧版 HTML 首页跳转到本站的指定页面。独立构建的站点沿用下面的横幅规则。
+
 `params.archived_version: true` 时，每个 HTML 外壳与 Landing 页面都以
 `version-banner.html` 开头：一个带 `role="note"` 的
 `td-page-notice td-page-notice--primary` 元素，装饰性的 `fa-box-archive` 图标

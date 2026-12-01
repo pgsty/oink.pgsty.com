@@ -101,6 +101,10 @@ hugo --gc --minify
 
 重新发布上一个部署本身，见[发布上线](/zh/docs/admin/deploy/#rollback)。
 
+## 开发版 {#native-version-upgrade}
+
+如果站点覆盖了 `layouts/_markup/render-link.html`，在采用原生版本时，将钩子的 `.PageInner` 和 `.Destination` 传给 `content/site-link.html`。使用返回的 `href`，遇到 `latest`、`version` 或 `missing` 时将状态写入 `data-td-link`。站点自己的钩子优先于主题钩子。参见[链接写法](/zh/docs/write/pages/#links)和[多版本](/zh/docs/customize/versions/#native-versions)。
+
 ## 升级到 1.8.0 {#preparing-1-8-0}
 
 固定 `v1.8.0` 之前，先阅读 [1.8.0 发布说明](/zh/release/1.8.0/)并核对以下更新：

@@ -1,0 +1,15 @@
+defaultContentVersion: v4.2
+versions:
+  v4.2: {weight: 1}
+  v4.1: {weight: 2}
+module:
+  mounts:
+    - {source: content, target: content, sites: {matrix: {versions: [v4.2]}}}
+    - source: content
+      target: content
+      files: ['docs/_index*', 'docs/customize/_index*', 'docs/customize/config*', 'docs/customize/versions*', 'book/**']
+      sites: {matrix: {versions: [v4.1]}}
+params:
+  version_home: /docs
+  version_menu: Versions
+  versions: []

@@ -403,6 +403,14 @@ CSS 或 SVG 发起的请求也受此限制。
 传递到聚合根，因此目录页本身没有公式时，仍会按子页需要加载本地 KaTeX 样式。
 完全没有公式的打印文档不加载这些样式。
 
+## 原生多版本链接（开发版） {#version-links}
+
+页面地址取自 Hugo 页面的永久链接或 `content/site-link.html`。解析器接受 `page`、`value` 和可选的 `quiet`。第一次查找直接调用源页面的 `GetPage`，落空后才读取按语言、版本和角色缓存的查找表。显式版本和语言段用于选择同一角色下的目标站点。省略版本且当前版本缺页时，可回退到所选语言的默认版本。随后查找页面资源和全局资源，带文件扩展名的路径按共享静态文件处理。地址保留查询参数和片段，跨域语言链接带上目标站点的域名。
+
+解析器返回 `page`、`self`、`language`、`latest`、`version`、`resource`、`file`、`missing` 或 `external`。在原生版本矩阵中，`latest`、`version` 和 `missing` 会写入链接的 `data-td-link` 属性。缺页保留原地址，站点可以用 `params.links.missing` 选择 `warn`（默认）、`error` 或 `ignore`。单版本站点仍可为菜单和组件配置由 Hugo 页面树以外的服务提供的地址。HTML 钩子使用 `.PageInner`。语义 Markdown 静默改写行内链接目标，保留代码示例和本页片段。裸 HTML 由作者维护。
+
+`content/site-peers.html` 每次沿一个维度枚举站点。LLMS 分别列出语言与版本，NAVJSON v1 沿用封闭模式。版本检查器以差异层和基线构建三版本、双语言夹具，验证域名根路径、部署子路径和各语言独立域名，并检查旧版本中未经标记的跨版本链接。
+
 ## 信任边界、CSS 与无障碍 {#trust-css-and-accessibility}
 
 作者可以启用 Goldmark `unsafe`，但配置与组件参数不能视作原始 HTML。共享属性
