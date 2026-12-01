@@ -378,7 +378,7 @@ Chrome/Chromium 二进制，输出带 CSS 页码的 A4 页面。两种工具都�
 调用者的工作目录。普通 Hugo 构建不会执行出版工作；PDF 仍从 Print 派生，而不是另一种
 模板输出。
 
-在开发分支中，从主题工作树运行两种打包器，保留同目录的 `bin/book_publication.py`。两者均可解析百分号编码的部署前缀。清单需要带主机名的 HTTP(S) 基准 URL 和非空的页面对象列表。EPUB 要求每页的 `path` 和 `aggregateId` 都是非空字符串，打包器和产物检查器校验相同的页面字段。
+在开发分支中，从主题工作树运行两种打包器，保留同目录的 `bin/book_publication.py`。两者均支持含空格或 Unicode 文字的部署前缀，例如 `/my%20book/` 和 `/%E4%B9%A6/`。EPUB 中，以 `literal%2520code.png` 结尾的本地图片链接会嵌入名为 `literal%20code.png` 的文件。清单需要带主机名的 HTTP(S) 基准 URL 和非空的页面对象列表。EPUB 要求每页的 `path` 和 `aggregateId` 都是非空字符串，打包器和产物检查器校验相同的页面字段。
 
 PDF 服务还会应用 CSP sandbox、拒绝 meta refresh 导航，并拒绝指向构建树以外的
 符号链接。没有网络 opt-in 时，图片与媒体请求仅限回环同源地址和 data URL，

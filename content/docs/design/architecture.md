@@ -421,8 +421,10 @@ It produces A4 pages with CSS page numbers.
 The PDF server also applies a CSP sandbox, rejects meta-refresh navigation, and refuses symlinks outside the build tree.
 Without network opt-in, image and media requests allow only the loopback origin and data URLs. This includes requests from CSS or SVG.
 On the development branch, run the two packagers from the theme checkout with
-`bin/book_publication.py` beside them. Both resolve percent-encoded deployment
-prefixes. A manifest requires an HTTP(S) base URL with a host and a nonempty
+`bin/book_publication.py` beside them. Both accept deployment prefixes containing
+spaces or Unicode text, such as `/my%20book/` or `/%E4%B9%A6/`.
+In EPUB, a local image link ending in `literal%2520code.png` embeds the file
+named `literal%20code.png`. A manifest requires an HTTP(S) base URL with a host and a nonempty
 list of page objects. EPUB requires a nonempty string `path` and `aggregateId`
 on each page. Its packager and checker validate the same page fields.
 
