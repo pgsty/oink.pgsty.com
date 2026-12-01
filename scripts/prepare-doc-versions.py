@@ -201,6 +201,7 @@ def main():
     config = {
         "defaultContentVersion": default,
         "versions": {v: {"weight": i} for i, v in enumerate(versions, 1)},
+        "segments": {"current": {"includes": [{"sites": {"matrix": {"versions": [default]}}}]}},
         "module": {"mounts": mounts},
         "params": {
             "versions": [],

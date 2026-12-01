@@ -111,7 +111,13 @@ supplies the retired `social` shortcode used in the v1.7 examples. The release
 commit list lives in `scripts/prepare-doc-versions.py`. Extracted sources and
 rendered files go under the ignored `tmp/versions/` directory.
 
-`make versions-build` produces the static site in `tmp/versions/public/`.
+`make versions-build` produces the complete nine-edition site in `tmp/versions/public/`.
+For a current-manual edit, `make versions-build-current` renders the current
+English and Chinese pages into `tmp/versions/public-current/`. Hugo still loads
+all nine editions, so version links match the full build. A complete deployment
+also needs the archived pages and their root-level search indexes and assets
+from the matching full build. Rebuild all editions after changing the shared
+theme, the version list, or a menu or page path used by the archives.
 `make versions-check` also checks every archived page and search index against
 Git, scans for links that leave a version, and follows internal links and fragments.
 The published-pin build continues to use `make build`.
