@@ -138,6 +138,7 @@
   - [1.5.1 readiness review](http://localhost/docs/design/research/2026-11-06-v1-5-1-release-review/index.md): Three reproduced candidate regressions, complete browser acceptance, and remaining publication gates.
   - [Keyboard map](http://localhost/docs/design/decisions/keyboard-map/index.md): Record why OINK binds twenty-nine single-key shortcuts in three groups, dims what a page cannot run, and adds local history, fold-all, and a reader width.
   - [Dependency acceptance](http://localhost/docs/design/research/2026-11-11-dependency-acceptance/index.md): Functional, failure-path and browser acceptance of the local dependency migration after OINK 1.5.1.
+  - [Map basemaps](http://localhost/docs/design/research/2026-12-01-map-basemaps/index.md): What two published OINK reading pages use and what small raster and vector tile experiments showed for PR 61.
   - [Theme architecture review](http://localhost/docs/design/research/2026-11-30-architecture-review/index.md): Dependency and state ownership in the Hugo module, with reproducible checks and the disposition of each refactoring candidate.
   - [2026-10-13 theme review](http://localhost/docs/design/research/2026-10-13-theme-review/index.md): Reproduced image escaping and interaction defects, their repairs, and local theme and consumer validation.
   - [Large-table reading research](http://localhost/docs/design/research/2026-10-26-large-table-reading/index.md): Framework and component evidence, measured reading concepts, and a bounded direction for OINK technical tables.
