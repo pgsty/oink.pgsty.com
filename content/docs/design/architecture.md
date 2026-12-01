@@ -424,7 +424,8 @@ On the development branch, run the two packagers from the theme checkout with
 `bin/book_publication.py` beside them. Both accept deployment prefixes containing
 spaces or Unicode text, such as `/my%20book/` or `/%E4%B9%A6/`.
 In EPUB, a local image link ending in `literal%2520code.png` embeds the file
-named `literal%20code.png`. A manifest requires an HTTP(S) base URL with a host and a nonempty
+named `literal%20code.png`. Both packagers and artifact checkers require BookManifest
+`schemaVersion: 1`. A manifest requires an HTTP(S) base URL with a host and a nonempty
 list of page objects. EPUB requires a nonempty string `path` and `aggregateId`
 on each page. Its packager and checker validate the same page fields.
 
