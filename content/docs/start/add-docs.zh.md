@@ -363,6 +363,7 @@ jobs:
 | Include watch paths（监听路径） | `docs/*` | 仅改动主项目代码时跳过文档构建 |
 | `HUGO_VERSION` | `0.170.1`（或当前版本） | 覆盖 Cloudflare 较旧的默认 Hugo（OINK 已在 `0.170+` 上测试） |
 | `GOWORK` / `HUGO_MODULE_WORKSPACE` | `off` | 防止工作区覆盖 `docs/go.mod` 中的锁定版本 |
+{.wide .expand}
 
 配置分支预览时，把预览环境的构建命令改为附带 `--environment staging --baseURL "$CF_PAGES_URL"`，这样预览地址会输出 `noindex`，不会与生产域名争抢搜索引擎收录。
 

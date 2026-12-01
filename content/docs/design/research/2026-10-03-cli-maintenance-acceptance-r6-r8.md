@@ -91,6 +91,7 @@ correction. `workspace list` returns `0`; four direct full checks return
 | Documentation | 421 | `0`/`0` | 144/34 | Translation review information only |
 | PIG | 858 | `0`/`0` | 120/41 | Translation review information only |
 | Repository | 2,294 | `1`/`1` | 11,250/29 | Existing 10,462 duplicate-ID findings and 788 translation review information items |
+{.wide .expand}
 
 Direct and aggregate child identities, order, every diagnostic and coverage
 record match. After every operation and overall, all four consumer sources retain full
@@ -373,6 +374,7 @@ full modes/types, logical/mutable Git, ignored copied inputs and directories.
 | docs | `0` | 144 review-info records | `0` | 343 |
 | PIG | `0` | 120 review-info records | `0` | 248 |
 | repo | `1` | 10,462 existing duplicate-ID findings plus 788 review-info records | `2` | 1,576 |
+{.wide .expand}
 
 Nested native headers, typed diagnostics, coverage and exit match direct CLI
 checks exactly for all four sites. All issues were paginated. Other views
@@ -589,6 +591,7 @@ trial retained their exact bytes/full modes/types.
 | Documentation | `0` / `0` | `0` | `144` / `34` | `200`, 61,738 bytes, `/blog/oink/immersive-reading/` |
 | PIG | `0` / `0` | `0` | `120` / `41` | `200`, 55,641 bytes, `/404/` |
 | Repository | `1` / `1` | `2` | `11,250` / `29` | `200`, 92,352 bytes, `/blog/infra/2020-12/` |
+{.wide .expand}
 
 These are actual selected Hugo HTML routes in the separate, visibly
 nonpublishable draft/future/expired candidate view. Each expected candidate

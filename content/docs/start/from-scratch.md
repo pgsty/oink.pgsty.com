@@ -268,6 +268,7 @@ version tracking and integrity checks your responsibility.
 | Git submodule | No | Repository records the commit | By reference | Theme must be referenced inside Git without Go |
 | Offline archive | No | Checksums verified by hand | Yes | Air-gapped or offline build environments |
 | Pinned source copy | No | Record the tag and checksum | Yes | Host requires a complete committed tree |
+{.wide .expand}
 
 ### Hugo Module (recommended) {#hugo-module}
 

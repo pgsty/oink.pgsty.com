@@ -31,6 +31,7 @@ proposal_date: 2026-11-27
 | Video | `![name](demo.mp4)` 与平台 URL | 图片钩子上的媒体属性；`params.video_embeds` | 文件播放器和已启用的嵌入共享 `media.js` | [Video 组件](/zh/docs/design/proposals/component-video/) |
 | Audio | `![name](episode.mp3)` | 图片钩子上的媒体属性 | 文件播放器共享 `media.js` | [Audio 组件](/zh/docs/design/proposals/component-audio/) |
 | Map | `map` 数据围栏 | 一个围栏；`params.map` | 随主题内置（vendored）的 Leaflet，仅在启用时加载 | [Map 组件](/zh/docs/design/proposals/component-map/) |
+{.wide .expand}
 
 文档中的组件目录从 21 个增加到 27 个。v1.7.0 中短代码从 29 个增加到 30 个（新增 `social`），之后改为提示块形态又回到 29 个。图片与标题渲染钩子各增加分支，另新增一个围栏钩子（`map`）。
 
@@ -66,6 +67,7 @@ proposal_date: 2026-11-27
 | 对带 GPS EXIF 的 JPEG 调用 `Image.Meta` | 只有在 `imaging.meta.fields` 中启用 GPS 字段后才返回坐标 | Map |
 | npm 上的 Leaflet，2026-11-27 | `latest` 为 1.9.4；2.0 处于 beta 阶段（beta.5，2026-11-19） | Map |
 | `~/www` 与 `~/pgsty` 下消费站点的 Markdown | 没有使用 Hugo 的 `x`、`tweet`、`youtube` 或 `vimeo` 短代码；两个博客中有原始 Bilibili `<iframe>` 嵌入；有原始 `<video>`；用 `autoplay loop muted` 视频代替 GIF，却指向会过期的签名 URL | 社交帖子、Video |
+{.wide .expand}
 
 这些探针运行在一个采用 OINK 必需 Goldmark 设置的最小 Hugo 站点上，证实的是 Hugo 的行为，而不是 OINK 的输出。每个实现阶段都会把它们重新做成夹具。
 
@@ -99,6 +101,7 @@ proposal_date: 2026-11-27
 | --- | --- | --- | --- |
 | 视频平台播放器 | 静态链接卡片；不发出第三方请求 | `params.video_embeds: [youtube, bilibili, vimeo]`（任意子集） | 未知名称告警并被忽略 |
 | 地图瓦片 | 带坐标链接的地点列表 | `params.map.enable` 加 `tiles` 与 `attribution` | 告警并保持关闭，与 Draw.io 未配置服务器时一样 |
+{.wide .expand}
 
 两项功能都没有由主题选定的默认服务商。Timeline、Update、社交帖子以及本地或对象存储中的媒体都无需配置。
 

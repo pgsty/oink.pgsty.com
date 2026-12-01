@@ -25,6 +25,7 @@ research_date: 2026-10-29
 | Sefaria 与 ContentTranslation | Sefaria [`af96a1a1695a6307a3d616493455a6802455be1b`](https://github.com/Sefaria/Sefaria-Project/commit/af96a1a1695a6307a3d616493455a6802455be1b)、ContentTranslation [`8d5dde493528330efcb373dc448f352e81815115`](https://github.com/wikimedia/mediawiki-extensions-ContentTranslation/commit/8d5dde493528330efcb373dc448f352e81815115) | 独立窗格和严格段落行是两种产品。 |
 | Joplin、OmegaT、Weblate、CodeMirror | Joplin [`b48e75856d81152c32e71f21075e1c043d9ea922`](https://github.com/laurent22/joplin/commit/b48e75856d81152c32e71f21075e1c043d9ea922)、OmegaT Standard Manual 6.1.0、Weblate [`503129cadb056e2ea0db629fe8e37907b41ff054`](https://github.com/WeblateOrg/weblate/commit/503129cadb056e2ea0db629fe8e37907b41ff054)、CodeMirror [`53c8f7b213332743a1f4f7d26bf40cfe2b512b53`](https://code.haverbeke.berlin/codemirror/merge/src/commit/53c8f7b213332743a1f4f7d26bf40cfe2b512b53) | 逻辑滚动映射、人工对齐、稳定消息上下文和几何留白。 |
 | DDIA 消费站样本 | `Vonng/ddia` [`a6b2e6f85e1249720c8a349273455190d2fc9515`](https://github.com/Vonng/ddia/commit/a6b2e6f85e1249720c8a349273455190d2fc9515) | 四个 Hugo 成员拥有重复中文 locale 和不同版次。 |
+{.wide .expand}
 
 ## 身份与关系建模结论 {#identity-and-relationship-lessons}
 

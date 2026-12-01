@@ -123,6 +123,7 @@ searchable, and absent from LLMS output.
 | `date` | Plain text. `YYYY-MM`, or `YYYY-MM-DD` optionally followed by `T` or a space, `HH:MM`, optional `:SS`, and an optional `Z` or `±HH:MM`, on a real calendar day, becomes `<time datetime>` (the space written as `T`); anything else renders as `<span class="td-social__date">` | — |
 | `url` | Original post, through the shared URL policy (HTTP/HTTPS with `rel="external"`, or site-internal path without `rel="external"`). Optional, so a deleted post can still be quoted | Invalid: warns and is dropped |
 | `platform` | `x`, `bluesky`, `mastodon`, `threads`, `weibo`, `zhihu`, `telegram`, `linkedin`, `none` (default at every depth) | Unknown or empty: warns, uses `none` |
+{.wide .expand}
 
 `content/attributes.html` validates the attribute line: `class`, `data-*` and
 `aria-*` pass to the figure, and any other name warns. Attribute values are
@@ -242,6 +243,7 @@ optional so the author can drop a link that no longer resolves.
 | An avatar written as a Markdown image in the title | Rejected | A probe on Hugo 0.170.1 shows that an image ends the alert title: text after it moves into the body, and a trailing image leaves an empty paragraph |
 | The date link written in the title | Rejected | It would hide the date and URL in a presentation string and lose `<time>`, `cite`, and the RSS absolute URL |
 | Reusing `[!QUOTE]` with social attributes | Rejected | Attributes would decide whether one type renders as a callout box or a card |
+{.wide .expand}
 
 ## Companion helper {#helper}
 

@@ -56,6 +56,7 @@ last_verified: 2026-09-20
 | 右栏焦点 | `assets/js/docs-shell.js` | 站点 `tests/browser/community-feedback.spec.mjs` 覆盖 EN/ZH 折叠、Tab 遍历、恢复、重载和桌面/平板/手机搬迁 |
 | 分组按键 | `assets/js/keyboard-nav.js` | `tests/js/keyboard-nav.test.js` 覆盖 LTR/RTL、方向键/WASD 与仅链接翻页；站点社区回归覆盖真实 EN/ZH 分组 |
 | 抽屉循环 | `assets/js/docs-shell.js` | 站点社区回归折叠已搬迁分组，执行 Shift+Tab 与 Tab 循环，并断言焦点不进入 inert 或 hidden 子树 |
+{.wide .expand}
 
 修复前，就绪时序与待完成选择的新增单测在旧实现上失败；右栏隔离的浏览器断言也在中英文
 两种页面上失败。修复保持局部：调整就绪通知时序、提前一项 pending 检查、明确右栏隔离、

@@ -37,6 +37,7 @@ last_verified: 2026-08-16
 | callout 加 `{icon= tab=}`                                     | blockquote 钩子同时收到 callout 元数据与属性        | 折叠、标题行内标记、图标和 tab 元数据可以共存  |
 | 属性行与目标块之间隔一个空行                                  | 属性会静默消失                                      | 源码检查必须拒绝孤立属性行                     |
 | 两张相邻表分别带 `tab=`                                       | 每个 table 钩子收到自己的 tab 标签                  | 相邻块 tab 机制可以扩展到代码围栏之外          |
+{.wide .expand}
 
 ## 容器边界 {#container-boundary}
 

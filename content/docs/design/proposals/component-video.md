@@ -162,6 +162,7 @@ reader sees the poster or first frame and plays it by hand.
 | YouTube | `youtube.com/watch?v=<id>`, `youtu.be/<id>`, `youtube.com/shorts/<id>` with an 11-character ID; `t` or `start` | `https://www.youtube-nocookie.com/embed/<id>?start=…&autoplay=1` |
 | Bilibili | `bilibili.com/video/BV<id>` or `/video/av<number>`; `p` and `t` | `https://player.bilibili.com/player.html?bvid=…&p=…&t=…&autoplay=1&danmaku=0` |
 | Vimeo | `vimeo.com/<number>`, optionally `/<hash>` for unlisted videos | `https://player.vimeo.com/video/<number>?h=…&dnt=1&autoplay=1` |
+{.wide .expand}
 
 IDs are validated against these patterns before any URL is built; author text
 never enters a player URL. A `b23.tv/BV…` short link resolves to the player;

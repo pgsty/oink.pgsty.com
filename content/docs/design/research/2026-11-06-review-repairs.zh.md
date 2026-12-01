@@ -41,6 +41,7 @@ Extended 0.168.0 与内置 LibSass；本机环境为 macOS ARM64、Go 1.27.3、N
 | 布局 | Book 目录重复编号，正文间距污染组件列表，Landing 内边距被覆盖，全局链接规则压掉打印下划线。现在收窄各自规则的作用范围。 | 浏览器审查回归及 SCSS 检查 |
 | 语言与 schema | 分页及面包屑缺少翻译，部分语言文案与外观分组标题有误，schema 拒绝语言代码形式的译文提示。现在全部 32 种语言包含相应标签，生成的 schema 与解析器一致。 | `check-i18n.py`、`generate-config-schema.py --check` |
 | 预设及替代呈现 | Terminal 当前行箭头选择器错误，焦点环半透明或被裁切，强制颜色丢失当前项标记，RTL 样式覆盖字体角色。定向规则现在保留这些状态；Marquee 重复行对辅助技术隐藏。 | 预设／SCSS 检查及浏览器无障碍覆盖 |
+{.wide .expand}
 
 ## 原审查需要限定的判断 {#qualifications}
 

@@ -88,6 +88,7 @@ v1.7.0 的 `social` 短代码解决了这些问题，但它的源码离开 Hugo 
 | `date` | 纯文本。`YYYY-MM`，或 `YYYY-MM-DD` 后接可选的 `T`／空格、`HH:MM`、可选 `:SS` 与可选 `Z`／`±HH:MM`，且是真实日历日期时，输出 `<time datetime>`（空格写成 `T`）；其他写法输出 `<span class="td-social__date">` | — |
 | `url` | 原帖地址，经共享 URL 策略处理（HTTP/HTTPS 附带 `rel="external"`，站内路径不附带）。可选，以便仍能引用已删除的帖子 | 无效：告警并丢弃 |
 | `platform` | `x`、`bluesky`、`mastodon`、`threads`、`weibo`、`zhihu`、`telegram`、`linkedin`、`none`（任何层级的默认值） | 未知或为空：告警，使用 `none` |
+{.wide .expand}
 
 `content/attributes.html` 校验属性行：`class`、`data-*` 与 `aria-*` 传给 figure，其他名称告警。属性值都是字符串，所以短代码时代的类型告警不再需要。`+` 或 `-` 折叠标记告警并被忽略。
 
@@ -176,6 +177,7 @@ Hugo 内置的 `x` 短代码保持可用且不变：它在构建期获取 oEmbed
 | 把头像写成标题里的 Markdown 图片 | 否决 | 在 Hugo 0.170.1 上的探针表明，图片会截断提示块标题：其后的文字移入正文，放在末尾也会留下一个空段落 |
 | 把日期链接写进标题 | 否决 | 日期和 URL 会藏进呈现字符串，丢掉 `<time>`、`cite` 与 RSS 中的绝对 URL |
 | 复用 `[!QUOTE]` 并加社交属性 | 否决 | 同一种类型会由属性决定渲染成提示框还是卡片 |
+{.wide .expand}
 
 ## 配套辅助命令 {#helper}
 

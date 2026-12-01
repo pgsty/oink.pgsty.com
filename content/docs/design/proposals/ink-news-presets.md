@@ -73,6 +73,7 @@ language is Chinese, though Apple does not document it.
 | Palatino | Palatino Linotype | Palatino Linotype | Palatino | Palatino | none | URW P052 |
 | Calligraphic | Gabriola, Segoe Script | same | Apple Chancery, Zapfino, Snell Roundhand | Zapfino, Snell Roundhand (Apple Chancery on demand) | Dancing Script, only as `cursive` | URW Z003 |
 | Newspaper serif | Times New Roman, Georgia | same | Times New Roman, Georgia, Charter, Didot | Times New Roman, Georgia, Charter, Didot | Noto Serif | Liberation Serif |
+{.wide .expand}
 
 Three conclusions follow:
 
@@ -139,6 +140,7 @@ flat grey newsprint; Ink has no rules while News has them everywhere.
 | Quotation | `OINK Kai` | Palatino Italic | The shared quotation role |
 | Interface (navigation, search, menus) | Platform Hei | Platform sans | Song and Kai thin out at control sizes |
 | Code | Shared mono | Shared mono | Unchanged |
+{.wide .expand}
 
 - **Add an `OINK Fangsong` alias.** It follows `OINK Kai`: `local()` names STFangsong, then
   Windows FangSong; `unicode-range` covers only Han and full-width punctuation; and
@@ -225,6 +227,7 @@ palette is close to a generic dark theme and hard to tell from Paper's warm grey
 | Text | Song | Charter → Iowan Old Style → Georgia → Cambria | The current stack |
 | Kicker, byline, table heads, interface | Platform Hei | Platform sans, uppercase and spaced | Papers set section labels and datelines in a sans |
 | Quotation | `OINK Kai` | Serif italic | As today |
+{.wide .expand}
 
 The deck (the page description) is italic in Latin. Han has no true italic, so a Chinese deck
 stays upright.

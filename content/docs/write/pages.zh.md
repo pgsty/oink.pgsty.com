@@ -190,6 +190,7 @@ draft: true
 | 最后修改：时间加最近一次提交的标题，链到 GitHub | 有 Git 信息时开 | `annotation: false` | [仓库与页面信息](/zh/docs/customize/repository/#lastmod) |
 | 翻页器：上一页 / 下一页，顺序与侧栏一致 | docs、book、blog 中开 | `pager: false` | [导航与菜单](/zh/docs/customize/navigation/#pager) |
 | 评论：Giscus | 配置完整且开启时 | `comments: false` | [启用评论](/zh/docs/admin/comments/) |
+{.wide .expand}
 
 标题旁的操作菜单（复制 Markdown、编辑当前页面、查看历史、提 issue、打印）同样是自动生成的，在[仓库与页面信息](/zh/docs/customize/repository/)中配置。这些区块为什么按这个顺序排列，见[页尾由什么构成](/zh/docs/customize/repository/#page-end)。
 

@@ -34,6 +34,7 @@ proposal_date: 2026-11-27
 | Video | `![name](demo.mp4)` and platform URLs | Media attributes on the image hook; `params.video_embeds` | Shared `media.js` for file players and enabled embeds | [Video component](/docs/design/proposals/component-video/) |
 | Audio | `![name](episode.mp3)` | Media attributes on the image hook | Shared `media.js` for file players | [Audio component](/docs/design/proposals/component-audio/) |
 | Map | `map` data fence | One fence; `params.map` | Vendored Leaflet, only when enabled | [Map component](/docs/design/proposals/component-map/) |
+{.wide .expand}
 
 The documented component catalog grows from 21 to 27. In v1.7.0 the shortcode count
 grew from 29 to 30 (`social`); the later callout form returns it to 29. The image and
@@ -87,6 +88,7 @@ The review also found two facts the draft could not have known without probes:
 | `Image.Meta` on a JPEG with GPS EXIF | Coordinates only after enabling GPS fields in `imaging.meta.fields` | Map |
 | Leaflet on npm, 2026-11-27 | `latest` 1.9.4; 2.0 in beta (beta.5, 2026-11-19) | Map |
 | Consumer Markdown under `~/www` and `~/pgsty` | No use of Hugo's `x`, `tweet`, `youtube`, or `vimeo` shortcodes; raw Bilibili `<iframe>` embeds on two blogs; raw `<video>`; `autoplay loop muted` GIF replacements pointing at expiring signed URLs | Social posts, Video |
+{.wide .expand}
 
 The probes ran against a minimal Hugo site with OINK's required Goldmark
 settings. They confirm Hugo behavior, not OINK output. Each implementation stage
@@ -132,6 +134,7 @@ Two of the six components have such features:
 | --- | --- | --- | --- |
 | Video platform players | Static link card; no third-party request | `params.video_embeds: [youtube, bilibili, vimeo]` (any subset) | Unknown names warn and are ignored |
 | Map tiles | Place list with coordinate links | `params.map.enable` plus `tiles` and `attribution` | Warns and stays off, as Draw.io does without a server |
+{.wide .expand}
 
 Neither feature has a theme-chosen default provider. Timeline, Update, Social posts, and
 local or object-storage media need no configuration.

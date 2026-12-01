@@ -391,6 +391,7 @@ and UI work.
 | R6 | 16–17 | Explicit workspaces and optional check adapters | Per-site parity. Required unavailable tools are incomplete. No implicit installs |
 | R7 | 18–20 | Read-only Studio and its security boundary | Five useful views. CLI/UI findings agree. Accessibility and preview isolation pass |
 | R8 | 21–24 | Safe Markdown/forms/attachments with conflict review | No-op save has zero diff. Comments/unknown fields survive. Concurrent saves fail safely |
+{.wide .expand}
 
 Allow another 4–6 weeks for integration, false-positive review, cross-platform
 execution, and repairs, distributed across the gates. The total planning range is
@@ -409,6 +410,7 @@ candidate around weeks 28–30 cumulatively.
 | E2 Executable examples | Explicit owners identify runnable examples and disposable test environments | Reviewed execution profiles, time/resource limits, offline default. Never execute discovered prose automatically | 3–5 weeks after R5 |
 | E3 MCP | An existing Agent integration needs capabilities beyond invoking JSON CLI results | Thin adapter over inspect/check/impact/context/plans. Same permissions and diagnostics | 1–2 weeks after R5 |
 | E4 AI review and translation | Deterministic translation maintenance works and a reviewed evaluation corpus exists | User-selected provider, explicit network/cost settings, proposals bound to source hashes. No automatic source writes | 3–6 weeks for a limited experiment after R5 |
+{.wide .expand}
 
 The R1–R8 total excludes these estimates. Activate an extension only for its
 stated use case. A future need is not an unfinished core milestone. Remote

@@ -552,6 +552,7 @@ shell 表达式。
 | `markdownlint` | `style` | markdownlint-cli `0.49.1` | 可选声明式 JSON/YAML/TOML；不支持 JS、JSONC、自定义规则或 `extends` |
 | `vale` | `style` | Vale `3.24.0` | 显式 INI 与已捕获的受支持声明式风格子集 |
 | `lychee` | `links` | lychee `0.24.2` | 可选有界请求设置；显式联网授权 |
+{.wide .expand}
 
 未配置的工具不会自动发现。工具不属于选定检查组时，明确显示 `not_checked`。
 已配置的可选工具若缺失、不受支持或无法完成，会保留遗漏；必需工作未完成返回
