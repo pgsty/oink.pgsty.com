@@ -138,7 +138,7 @@ Bootstrap 组件拆分：其中带有主题的调色板，与某条 Bootstrap �
 | `main` | 所有主题页面，共 123 层。`head-css.html` 把它发布为 `css/main.css`；生产构建中压缩、加指纹并带完整性属性 |
 | `redoc.css` | 登记了 ReDoc 的页面。它是单独的一个文件 `assets/css/td/redoc.css`，不在各层清单之内，按同样方式发布为 `css/redoc.css` |
 | `chrome` | 不加载 `main` 的站点自有外壳：令牌、排版、六套配色、站点导航栏，以及语言、明暗与外观控件 |
-| `landing` | 站点自有外壳使用的 Landing 区块，在 `chrome` 之后加载。它重复了配色规则，因为配色以同等优先级改写 Landing 区块，必须排在其后 |
+| `landing` | 站点自有外壳使用的 Landing 区块，在 `chrome` 之后加载。开发版为源码面板附带 Chroma 深色语法配色。视觉预设排在区块规则之后，以便同等优先级的覆盖生效 |
 | `search`、`compare` | 站点自有外壳使用的命令面板与本地搜索，以及双列视图 |
 
 四份较小的样式表没有自己的源码：它们列出的每一层 `main` 也都加载。站点布局

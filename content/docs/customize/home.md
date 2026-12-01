@@ -244,6 +244,20 @@ capabilities:
           - { class: ok, prefix: '✓ ', text: listening on :5433 }
 ```
 
+For a terminal session, use `lines` to colour the prompt or status prefix of
+each line. With the development theme, paste a source snippet into a YAML
+block string and set `lang` to its language. Omit `lang` for plain text.
+
+```yaml {title="data/home/en.yaml"}
+      visual:
+        type: code
+        title: Python
+        lang: python
+        code: |
+          import acme
+          db = acme.connect("localhost:5433")
+```
+
 > [!DETAILS] Minimal YAML for eleven more sections
 >
 > ```yaml
