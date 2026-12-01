@@ -1,0 +1,12 @@
+{{- /* The v1.0–1.5 guide opens its demo at depth two in the old runtime.
+       Translate that live fence's options for Markmap 1. The source listing
+       beside it and the Markdown edition retain the historical syntax. */ -}}
+{{- $page := .PageInner | default .Page -}}
+{{- $body := .Inner -}}
+{{- if and (not $page.Site.Version.IsDefault) (eq $page.Path "/docs/components/markmap") -}}
+  {{- $old := "---\nmarkmap:\n  initialExpandLevel: 2\n  colorFreezeLevel: 2\n---" -}}
+  {{- if hasPrefix $body $old -}}
+    {{- $body = print "---\nmarkmap:\n  foldLevel: 1\n  colorDepth: 2\n---" (strings.TrimPrefix $old $body) -}}
+  {{- end -}}
+{{- end -}}
+{{- partial "versions/theme-markmap.html" (dict "PageInner" $page "Attributes" .Attributes "Position" .Position "Inner" $body) -}}

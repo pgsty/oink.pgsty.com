@@ -1,0 +1,4 @@
+{{- if .Site.Version.IsDefault -}}
+  {{- return partial "versions/theme-home-data.html" . -}}
+{{- end -}}
+{{- return index hugo.Data.editionhomes .Site.Version.Name .Language.Lang -}}

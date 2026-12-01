@@ -124,6 +124,12 @@ scope explicitly. When `PLAYWRIGHT_BASE_URL` points to an existing server,
 identify its module source and configuration instead of assuming the test
 started the current checkout. CLI command checks remain owned by the CLI's Make targets.
 
+The versioned-manual experiment uses `make versions` for a local preview and
+`make versions-check` for the static site. Its sources are the release commits
+in `scripts/prepare-doc-versions.py`. The catalog and site-specific historical
+link and image handling live in `versions/`. See the README for the scope of
+the archives and the sibling theme requirements.
+
 Keep generated `public/`, `resources/`, `tmp/`, caches, and workspace files out
 of Git. Preserve unrelated source edits. Local validation, commits, theme/CLI
 publication, consumer adoption, and hosted deployment are separate states.

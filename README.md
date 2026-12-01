@@ -87,6 +87,35 @@ file or modify `go.mod`. `dev` keeps Hugo's fast-render defaults and renders to 
 renders after changes, and does not inject live reload. Node and npm are needed
 for the regression tests, not to build the OINK theme or site.
 
+### Preview the versioned manuals
+
+From the `codex/versioned-docs` worktree, run `make versions` and open
+<http://127.0.0.1:1418/> (English) or <http://127.0.0.1:1418/zh/> (Chinese).
+The [English catalog](http://127.0.0.1:1418/docs/editions/) and
+[中文版本目录](http://127.0.0.1:1418/zh/docs/editions/) link to each homepage,
+manual and release commit. Set `VERSIONS_PORT` to use another port. Restart
+this preview after editing the sources.
+
+The working copy supplies v1.8 at `/docs/` and `/zh/docs/`. Each older
+series mounts the bilingual homepage and `content/docs/` from the documentation
+commit for its last patch release. For example, `/v1.3/zh/` opens the Chinese
+v1.3 homepage and `/v1.3/zh/docs/` opens the v1.3.2 manual. Switching versions
+keeps the page and language when available and falls back to the chosen
+version's homepage. Each historical homepage uses its release's copy, hero
+artwork and featured cases. All editions use the current theme. Full books,
+case studies, blog posts and release notes are shared on the current site.
+
+The preview needs Python with PyYAML, this site's Git history and the sibling
+theme checkout with native version support and its `v1.7.0` tag. That tag
+supplies the retired `social` shortcode used in the v1.7 examples. The release
+commit list lives in `scripts/prepare-doc-versions.py`. Extracted sources and
+rendered files go under the ignored `tmp/versions/` directory.
+
+`make versions-build` produces the static site in `tmp/versions/public/`.
+`make versions-check` also checks every archived page and search index against
+Git, scans for links that leave a version, and follows internal links and fragments.
+The published-pin build continues to use `make build`.
+
 The component and case cards in the theme's GitHub README are images served
 from `static/readme/`. They are drawn from `data/home/en.yaml` and the featured
 cases under `content/case/`, so regenerate them after changing either, with the

@@ -1,0 +1,31 @@
+{{- /* The card data and images come from the homepage's release commit. */ -}}
+{{- $page := .page -}}
+{{- $data := .data -}}
+<section id="{{ .id }}" class="td-landing-section td-case-mini" aria-labelledby="{{ .id }}-title">
+  <div class="td-site-container">
+    {{ partial "landing/heading.html" . }}
+    {{ range $data.groups }}
+    <div class="td-case-mini__group">
+      {{ with .title }}<h3 class="td-case-mini__group-title">{{ . }}</h3>{{ end }}
+      <div class="td-case-mini__grid" style="--td-columns: {{ $data.columns | default 3 }}">
+        {{ range .items }}
+        {{ $link := partial "landing/url.html" (dict "page" $page "value" .url "details" true) }}
+        <a class="td-case-mini__card" href="{{ $link.href }}"{{ with $link.linkAttr }}{{ . }}{{ end }}{{ if $link.external }} target="_blank" rel="noopener noreferrer"{{ end }}>
+          <span class="td-case-mini__media"><img src="{{ .image | relURL }}" alt="" loading="lazy" decoding="async"></span>
+          <span class="td-case-mini__body"><span class="td-case-mini__title">{{ .title }}</span>
+            {{ with .text }}<span class="td-case-mini__desc">{{ . }}</span>{{ end }}</span>
+        </a>
+        {{ end }}
+      </div>
+    </div>
+    {{ end }}
+    {{ if or $data.footer_cta $data.footer_guide }}
+    <div class="td-case-mini__footer">
+      {{ range slice $data.footer_cta $data.footer_guide }}{{ with . }}
+        {{ $link := partial "landing/url.html" (dict "page" $page "value" .url "details" true) }}
+        <a href="{{ $link.href }}"{{ with $link.linkAttr }}{{ . }}{{ end }}>{{ with .icon }}<i class="{{ . }}" aria-hidden="true"></i> {{ end }}{{ .label }}</a>
+      {{ end }}{{ end }}
+    </div>
+    {{ end }}
+  </div>
+</section>

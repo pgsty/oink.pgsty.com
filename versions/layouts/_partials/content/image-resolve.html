@@ -1,0 +1,6 @@
+{{- $image := partial "versions/theme-image-resolve.html" . -}}
+{{- if and (not .page.Site.Version.IsDefault) (eq $image.kind "static") (hasPrefix $image.source "/images/") -}}
+  {{- $url := print .page.Site.Version.Name $image.source | relURL -}}
+  {{- return merge $image (dict "src" $url "fullSrc" $url "markdownSrc" (partial "content/markdown-url.html" $url)) -}}
+{{- end -}}
+{{- return $image -}}

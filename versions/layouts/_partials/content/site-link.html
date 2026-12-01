@@ -1,0 +1,26 @@
+{{- /* The archived manuals link to this site's machine outputs, historical
+       aliases and downloadable skill. These are outside Hugo's page lookup. */ -}}
+{{- $page := .page -}}
+{{- $value := .value -}}
+{{- $project := "https://oink.pgsty.com" -}}
+{{- if in (slice $project (print $project "/")) $value -}}
+  {{- return (dict "href" $page.Site.Home.RelPermalink "state" "page") -}}
+{{- end -}}
+{{- $path := strings.TrimPrefix "/" (strings.TrimPrefix (print $project "/") $value) -}}
+{{- if in (slice "llms.txt" "zh/llms.txt" "navigation.json" "zh/navigation.json"
+                 "docs/llms-full.txt" "zh/docs/llms-full.txt" "skill.md" "skill.zh.md"
+                 "_print/docs/customize/" "zh/_print/docs/customize/") $path -}}
+  {{- $home := index (where $page.Site.Home.AllTranslations "Language.Lang" "en") 0 -}}
+  {{- return (dict "href" (print $home.RelPermalink $path) "state" "file") -}}
+{{- end -}}
+{{- if not $page.Site.Version.IsDefault -}}
+  {{- if and $page.IsHome (findRE `^[A-Za-z0-9][A-Za-z0-9_-]*/` $value) -}}
+    {{- $value = print "/" $value -}}
+  {{- end -}}
+  {{- $value = replaceRE `^/(zh/)?blog/release/` `/${1}release/` $value -}}
+  {{- $value = replaceRE `^/(zh/)?blog/oink/blog-gallery/` `/${1}blog/blog-gallery/` $value -}}
+  {{- if and (in (slice "/docs/start/anatomy/" "/zh/docs/start/anatomy/") $value) (not ($page.Site.GetPage "/docs/start/anatomy")) -}}
+    {{- $value = replace $value "/start/anatomy/" "/start/from-scratch/" -}}
+  {{- end -}}
+{{- end -}}
+{{- return partial "versions/theme-site-link.html" (merge . (dict "value" $value)) -}}
