@@ -29,17 +29,13 @@ python3 bin/migrations/oink06.py migrate --site <dir> --write
 python3 bin/migrations/oink06.py check --site <dir>
 ```
 
-The development commands select Markdown inputs once per site. Pass site-relative paths such as `--paths content/docs`. To select sources outside the default scan directory, pass the project’s content mount or language-specific content path. The toolkit uses the installed Hugo to verify those additional selections, with theme imports disabled. Ordinary scans use Python alone. Explicit files require a `.md` or `.markdown` suffix. Overlapping selections process each path once. A selection that resolves outside the site or its selected content directories stops the whole command before writing.
+Each command selects Markdown inputs once per site and accepts site-relative filters such as `--paths content/docs`. Ordinary scans rely on Python alone; when `--paths` targets a project content mount or per-language content directory outside `contentDir`, the toolkit invokes the installed Hugo (with theme and module imports disabled across both root config files and `config/_default/` directories) to verify those source paths. Explicit file targets must end in `.md` or `.markdown`, overlapping selections process each entry once, and any path or symlink that resolves outside the site or its allowed content directories aborts the command before writing.
 
-`report --sites` uses each site's directory name as its JSON key. Two different sites with the same directory name must be reported separately. The command identifies both paths and exits with status 2 before writing JSON or Markdown. Repeating a path to the same site counts it once.
+`report --sites` keys its JSON output by each site's directory name. When two distinct sites share a directory name, the command prints both paths and exits with status `2` without overwriting existing JSON or Markdown reports; passing the same site twice counts it once.
 
-In the development toolkit, a Gallery or FileTree marker converts only its list.
-A blank line between a parent and its marked child list keeps the parent intact.
-When adjacent lists at the same level use different bullet characters, the marker belongs to the
-last list. If a loose list, continuation or code block makes the extent unclear,
-the tool preserves the Markdown and reports the marker's line.
+A `{.gallery}` or `{.filetree}` marker converts only the list it belongs to: a blank line between a parent item and its marked child list leaves the parent and sibling items intact, and when adjacent lists at the same indent use different bullet characters, the marker applies only to the latter list. Where a loose list, paragraph continuation, or code block makes the list extent ambiguous, the toolkit leaves the Markdown untouched and reports the marker line.
 
-List markers inside HTML comments or verbatim blocks such as `<pre>` remain literal, even across blank lines. In an ordinary HTML block such as `<div>`, a blank line allows Markdown lists to resume. A list marker inside a Markdown blockquote is reported for manual migration.
+Literal list markers inside HTML comments or verbatim blocks such as `<pre>` stay untouched even across blank lines, whereas an ordinary HTML block such as `<div>` ends at a blank line so subsequent Markdown lists still convert. A list marker inside a blockquote is left in place and reported for manual migration.
 
 Code-fence contents are not rewritten, including fences starting on the same line as ordered or unordered list markers, with optional blockquotes.
 An extra literal quote prefix within a code example does not close the fence.

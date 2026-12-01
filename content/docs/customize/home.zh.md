@@ -211,8 +211,8 @@ capabilities:
           - { class: ok, prefix: '✓ ', text: 正在监听 :5433 }
 ```
 
-展示终端会话时，用 `lines` 为每行的提示符或状态前缀上色。使用开发版主题时，可以把整段源码贴进
-`code` 的 YAML 文本块，填写语言 `lang` 即可高亮。省略 `lang` 时按纯文本展示。
+展示终端会话时，用 `lines` 为每行的提示符或状态前缀上色；若要展示语法高亮的源码片段，改在
+`code` 中写入多行 YAML 文本块并填写语言 `lang`（省略 `lang` 时按纯文本显示）：
 
 ```yaml {title="data/home/zh.yaml"}
       visual:

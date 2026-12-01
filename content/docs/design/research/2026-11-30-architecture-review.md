@@ -118,17 +118,24 @@ pin with workspaces and replacements disabled.
 
 ## Patch review, 1 December {#patch-review}
 
-The `pgsty.com` portal assembles its own Command Palette bundle, and its corporate
-pages publish keyboard navigation separately. These entries keep their focus
-handling when loaded independently. A site can also defer optional chunks and
-still call `OinkSidebar.ready` from its body-end hook.
+Because the `pgsty.com` portal assembles its own Command Palette bundle and its
+corporate pages publish keyboard navigation separately, both entries inline
+their input-target guard so they keep full focus handling when loaded on their
+own. Core and action scripts also remain direct synchronous tags rather than
+passing through `script-resource.html`, so sites that defer optional chunks can
+still call `OinkSidebar.ready` from `hooks/body-end.html`. Explicit `null` page
+overrides on `keyboard_nav` now emit the same non-boolean warning instead of
+silently overriding a site-level `false`.
 
-The migration fixtures check which list Goldmark marked and which source lines
-the CLI replaces. The EPUB fixture puts two images with different contents at
-`literal%20code.png` and `literal code.png` and checks the bytes included for
-each link. The deployment checks cover ordinary subpaths, spaces and Unicode
-text. A literal `#` or `%20` in a deployment prefix also affects the links Hugo
-writes into Print HTML and would require a separate end-to-end change.
+The migration fixtures verify which list Goldmark binds a marker to, which
+source lines the CLI replaces, and how `--paths` resolves project content mounts
+and language directories across both root config files and `config/_default/`
+directories while keeping theme imports disabled. The EPUB fixture places two
+distinct images at `literal%20code.png` and `literal code.png` and verifies the
+embedded bytes for each link. Deployment checks cover ordinary subpaths, spaces,
+and Unicode text; a literal `#` or `%20` inside a deployment prefix also affects
+the links Hugo writes into Print HTML and would require a separate end-to-end
+change.
 
 ## Remaining decisions {#remaining}
 
