@@ -39,6 +39,8 @@ When adjacent lists at the same level use different bullet characters, the marke
 last list. If a loose list, continuation or code block makes the extent unclear,
 the tool preserves the Markdown and reports the marker's line.
 
+List markers inside HTML comments or verbatim blocks such as `<pre>` remain literal, even across blank lines. In an ordinary HTML block such as `<div>`, a blank line allows Markdown lists to resume. A list marker inside a Markdown blockquote is reported for manual migration.
+
 Code-fence contents are not rewritten, including fences starting on the same line as ordered or unordered list markers, with optional blockquotes.
 An extra literal quote prefix within a code example does not close the fence.
 `book_figures.py` keeps narrow TPME, DDIA v1/v2, and pg-internal profiles. It is not a generic parser.
