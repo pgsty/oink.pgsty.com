@@ -29,7 +29,7 @@ python3 bin/migrations/oink06.py migrate --site <dir> --write
 python3 bin/migrations/oink06.py check --site <dir>
 ```
 
-The development commands select Markdown inputs once per site. Explicit file selections require a `.md` or `.markdown` suffix. Overlapping selections process each path once. A file resolving outside the site produces a target error before writing.
+The development commands select Markdown inputs once per site. `--paths` narrows the directory the toolkit scans by default (`content` or the site's `contentDir`). Pass site-relative paths such as `--paths content/docs`. Explicit files require a `.md` or `.markdown` suffix. Overlapping selections process each path once. A selection outside the content directory, including a file that links outside it, stops the whole command before writing.
 
 `report --sites` uses each site's directory name as its JSON key. Two different sites with the same directory name must be reported separately. The command identifies both paths and exits with status 2 before writing JSON or Markdown. Repeating a path to the same site counts it once.
 

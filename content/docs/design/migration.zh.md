@@ -30,7 +30,7 @@ python3 bin/migrations/oink06.py migrate --site <dir> --write
 python3 bin/migrations/oink06.py check --site <dir>
 ```
 
-开发分支的命令为每个站点选择一次 Markdown 输入。显式指定的文件须以 `.md` 或 `.markdown` 结尾，交叠的选择范围按路径去重。若文件实际指向站点之外，工具会在写入前报告目标错误。
+开发分支的命令为每个站点选择一次 Markdown 输入。`--paths` 可以缩小默认扫描目录（`content` 或站点的 `contentDir`）的范围，路径相对于站点根目录，例如 `--paths content/docs`。显式指定的文件须以 `.md` 或 `.markdown` 结尾，交叠的选择范围按路径去重。选择超出内容目录或文件实际链接到该目录之外时，整个命令会在写入前停止。
 
 `report --sites` 用每个站点的末级目录名作为 JSON 键。两个不同的同名站点需要分别生成报告。命令会列出冲突的两个路径，以状态码 2 退出，已有的 JSON 和 Markdown 报告会保留。重复传入同一站点只统计一次。
 
