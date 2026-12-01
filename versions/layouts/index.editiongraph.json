@@ -1,0 +1,18 @@
+{{- /* Read the same published page graph that drives cross-edition links.
+       The build planner alone requests this output format. */ -}}
+{{- $sites := slice -}}
+{{- $paths := .Site.Params.edition_graph_paths -}}
+{{- range hugo.Sites -}}
+  {{- $site := . -}}
+  {{- $all := collections.NewScratch -}}
+  {{- range .Pages }}{{ $all.SetInMap "pages" .Path . }}{{ end -}}
+  {{- range $paths }}{{ with $site.GetPage . }}{{ $all.SetInMap "pages" .Path . }}{{ end }}{{ end -}}
+  {{- $pages := slice -}}
+  {{- range $all.Get "pages" -}}
+    {{- $html := "" -}}
+    {{- with .OutputFormats.Get "html" }}{{ $html = .RelPermalink }}{{ end -}}
+    {{- $pages = $pages | append (dict "path" .Path "key" .TranslationKey "html" $html "aliases" .Aliases) -}}
+  {{- end -}}
+  {{- $sites = $sites | append (dict "version" .Version.Name "language" .Language.Lang "pages" $pages) -}}
+{{- end -}}
+{{- $sites | jsonify -}}

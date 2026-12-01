@@ -89,6 +89,9 @@ for the regression tests, not to build the OINK theme or site.
 
 ### Preview the versioned manuals
 
+Use `make dev` or `make serve` for everyday editing. Both serve the current
+English and Chinese site using the root Hugo config. Open the address Hugo
+prints in the terminal (usually <http://localhost:1313/>).
 From the `codex/versioned-docs` worktree, run `make versions` and open
 <http://127.0.0.1:1418/> (English) or <http://127.0.0.1:1418/zh/> (Chinese).
 The [English catalog](http://127.0.0.1:1418/docs/editions/) and
@@ -111,16 +114,40 @@ supplies the retired `social` shortcode used in the v1.7 examples. The release
 commit list lives in `scripts/prepare-doc-versions.py`. Extracted sources and
 rendered files go under the ignored `tmp/versions/` directory.
 
-`make versions-build` produces the complete nine-edition site in `tmp/versions/public/`.
-For a current-manual edit, `make versions-build-current` renders the current
-English and Chinese pages into `tmp/versions/public-current/`. Hugo still loads
-all nine editions, so version links match the full build. A complete deployment
-also needs the archived pages and their root-level search indexes and assets
-from the matching full build. Rebuild all editions after changing the shared
-theme, the version list, or a menu or page path used by the archives.
-`make versions-check` also checks every archived page and search index against
-Git, scans for links that leave a version, and follows internal links and fragments.
-The published-pin build continues to use `make build`.
+### Build and deploy all nine editions
+
+```sh
+make versions-build
+python3 -m http.server 1420 --bind 127.0.0.1 --directory tmp/versions/public
+```
+
+Open <http://127.0.0.1:1420/> to inspect the exact files for deployment. Upload
+the contents of `tmp/versions/public/`, including the root-level search indexes
+and assets. The first run renders every edition. On subsequent runs the builder
+compares the inputs and Hugo's published routes, and reports the editions it
+renders. A body edit normally rebuilds one edition. Shared templates, styles,
+site configuration, or a change to the cross-version page links rebuild all nine.
+With identical inputs and a verified output directory, the command reuses it.
+
+Edit the current manual in `content/docs/`. To correct an archived page, copy
+its Markdown from the release commit into the same path beneath `versions/v1.N/`.
+For example, a correction to the Chinese v1.7 Tabs page goes in
+`versions/v1.7/content/docs/components/tabs.zh.md`. The remaining pages still
+come from the release commit, and `tmp/versions/sources/` can be recreated.
+
+Each build stages the complete directory and drops obsolete files before
+replacing the previous output. A failed render keeps the previous site available.
+To reuse a build across CI jobs, restore `tmp/versions/public/` together with
+`tmp/versions/build-state.json`. The builder verifies their checksums and
+rebuilds if either is missing or damaged. Caching Hugo's `resources/` separately
+also saves image-processing time on fresh runners.
+
+`make versions-check` verifies archive coverage, homepages, search indexes,
+cross-version links, internal links and fragments in the complete site.
+`make versions-build-current` writes a current-edition segment to
+`tmp/versions/public-current/` for inspecting the current pages with the
+full version menu. `make build` continues to build the single current site
+using the published theme pin.
 
 The component and case cards in the theme's GitHub README are images served
 from `static/readme/`. They are drawn from `data/home/en.yaml` and the featured

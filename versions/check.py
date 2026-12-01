@@ -62,9 +62,11 @@ def check_home(version, lang, commit=None):
 
 
 def check_manual(version, commit, patch):
-    listing = subprocess.check_output(
+    listing = set(subprocess.check_output(
         ["git", "ls-tree", "-r", "--name-only", commit, "content/docs"], text=True
-    ).splitlines()
+    ).splitlines())
+    corrections = Path("versions") / version
+    listing.update(p.relative_to(corrections).as_posix() for p in (corrections / "content/docs").rglob("*.md"))
     pages = {"en": set(), "zh": set()}
     for name in listing:
         if not name.endswith(".md"):

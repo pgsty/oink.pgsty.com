@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tarfile
 import tempfile
 
@@ -89,17 +90,31 @@ ARTIFACT_LINK = re.compile(
 )
 
 
-def archive_pages(tree, version):
+def archive_pages(tree, version, branch):
     content = tree / "content"
+    corrections = Path("versions") / version / "content"
     adapted = WORK / version / "content"
+    pages = {page.relative_to(root): page for root in (content, corrections)
+             for page in (root / "docs").rglob("*.md")}
     files = []
-    for page in sorted((content / "docs").rglob("*.md")):
+    for name, page in sorted(pages.items()):
         source = page.read_text()
         # The escaped shortcode examples remain verbatim.
         body = source.replace('{{< include file="parts/', '{{< include file="archive/' + version + '/parts/')
         body = ARTIFACT_LINK.sub(r"[\1](\1)", body)
+        if page.is_relative_to(corrections):
+            # The page actions should open the maintained correction in Git.
+            if body.startswith("---\n"):
+                _, front, text = re.split(r"(?m)^---[ \t]*$", body, maxsplit=2)
+                meta = yaml.safe_load(front) or {}
+            else:
+                meta, text = {}, "\n" + body
+            meta["github_branch"] = branch
+            meta["path_base_for_github_subdir"] = {
+                "from": "^" + re.escape(adapted.as_posix()) + "/", "to": corrections.as_posix() + "/",
+            }
+            body = "---\n" + yaml.safe_dump(meta, allow_unicode=True, sort_keys=False) + "---" + text
         if body != source:
-            name = page.relative_to(content)
             write(adapted / name, body)
             files.append(name.as_posix())
     return {**mount(adapted, "content", version), "files": files}
@@ -153,13 +168,15 @@ def home_mounts(commit, version):
     ]
 
 
-def main():
+def prepare():
     os.chdir(SITE)
     WORK.mkdir(parents=True, exist_ok=True)
-    latest = yaml.safe_load(Path("hugo.yml").read_text())["params"]["tdVersion"]["latest"]
+    site_params = yaml.safe_load(Path("hugo.yml").read_text())["params"]
+    latest = site_params["tdVersion"]["latest"]
     default = latest.rsplit(".", 1)[0]
     versions = [default]
     mounts = [mount("content", "content", default), mount(WORK / "current/content", "content", default)]
+    edition_mounts = {default: mounts.copy()}
     cascades = []
     for patch, commit in RELEASES.items():
         version = patch.rsplit(".", 1)[0]
@@ -169,13 +186,14 @@ def main():
         requirements = (tree / "go.mod").read_text().splitlines()
         if params["tdVersion"]["latest"] != patch or f"require github.com/pgsty/oink {patch}" not in requirements:
             raise ValueError(f"{commit} does not document {patch}")
-        mounts.extend([
-            archive_pages(tree, version),
+        edition_mounts[version] = [
+            archive_pages(tree, version, site_params.get("github_branch", "main")),
             mount(tree / "content", "content", version),
             *home_mounts(commit, version),
             mount(tree / "assets/parts", f"assets/archive/{version}/parts"),
             {**mount(tree / "static", f"static/{version}"), "files": ["skill*.md", "images/**"]},
-        ])
+        ]
+        mounts.extend(edition_mounts[version])
         sites = {"matrix": {"versions": [version]}}
         cascades.append({"target": {"sites": sites}, "params": {
             "version_status": "archived", "version": params["version"],
@@ -188,20 +206,24 @@ def main():
     legacy = WORK / "social-v1.7"
     for template in ("layouts/_shortcodes/social.html", "layouts/_partials/content/markdown-escape-inline.html"):
         write(legacy / template, git("show", "v1.7.0:" + template, repo=SITE.parent / "oink").decode())
-    mounts.extend([
-        mount(legacy / "layouts", "layouts", "v1.7"),
+    social = mount(legacy / "layouts", "layouts", "v1.7")
+    edition_mounts["v1.7"].append(social)
+    shared_mounts = [
         mount("versions/layouts", "layouts"),
         mount("../oink/layouts/_partials/landing/home-data.html", "layouts/_partials/versions/theme-home-data.html"),
         mount("../oink/layouts/_partials/content/site-link.html", "layouts/_partials/versions/theme-site-link.html"),
         mount("../oink/layouts/_partials/content/image-resolve.html", "layouts/_partials/versions/theme-image-resolve.html"),
         mount("../oink/layouts/_markup/render-codeblock-markmap.html", "layouts/_partials/versions/theme-markmap.html"),
         mount("layouts", "layouts"), mount("data", "data"), mount("assets", "assets"), mount("static", "static"),
-    ])
+    ]
+    mounts.extend([social, *shared_mounts])
     edition_index(latest)
+    segments = {v: {"includes": [{"sites": {"matrix": {"versions": [v]}}}]} for v in versions}
+    segments["current"] = segments[default]
     config = {
         "defaultContentVersion": default,
         "versions": {v: {"weight": i} for i, v in enumerate(versions, 1)},
-        "segments": {"current": {"includes": [{"sites": {"matrix": {"versions": [default]}}}]}},
+        "segments": segments,
         "module": {"mounts": mounts},
         "params": {
             "versions": [],
@@ -212,7 +234,14 @@ def main():
         "cascade": cascades,
     }
     write(WORK / "hugo.json", json.dumps(config, ensure_ascii=False, indent=2) + "\n")
+    return config, edition_mounts, shared_mounts
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["--build"]:
+        from version_build import build
+        build(SITE, WORK, prepare)
+    elif not sys.argv[1:]:
+        prepare()
+    else:
+        sys.exit("usage: prepare-doc-versions.py [--build]")
