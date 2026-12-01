@@ -391,6 +391,7 @@ requires no table runtime; RSS tables remain non-focusable static content.
 
 Consumers opt into custom outputs. OINK does not force expensive Book aggregates.
 HTML loads shared action and core layers, plus stable first-party capability chunks selected by page flags.
+Actions and core execute before `hooks/body-end.html`, including on sites that defer optional chunks with a `script-resource.html` override.
 Templated capabilities publish at most one chunk per language. Flags select script tags and never create bundles for feature combinations.
 Print keeps the action layer and only runtimes needed by rendered print features.
 Large third-party UMD files stay separate. Unused feature runtimes remain absent.
