@@ -31,7 +31,11 @@ python3 bin/migrations/oink06.py check --site <dir>
 
 The development commands select Markdown inputs once per site. Explicit file selections require a `.md` or `.markdown` suffix. Overlapping selections process each path once. A file resolving outside the site produces a target error before writing.
 
-In the development toolkit, Gallery and FileTree markers on ambiguous list blocks produce a finding and leave the Markdown intact. This covers adjacent lists with different root bullets, a loose or continued list where only its tail could be converted, and rows indented as code. A marker attached to an identifiable nested list converts only that list. Its parent and siblings retain their Markdown.
+In the development toolkit, a Gallery or FileTree marker converts only its list.
+A blank line between a parent and its marked child list keeps the parent intact.
+When adjacent lists at the same level use different bullet characters, the marker belongs to the
+last list. If a loose list, continuation or code block makes the extent unclear,
+the tool preserves the Markdown and reports the marker's line.
 
 Code-fence contents are not rewritten, including fences starting on the same line as ordered or unordered list markers, with optional blockquotes.
 An extra literal quote prefix within a code example does not close the fence.
