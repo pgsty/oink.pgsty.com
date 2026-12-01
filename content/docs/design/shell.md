@@ -379,6 +379,9 @@ On the development branch, a non-boolean `keyboard_nav` enables both shortcut hi
 The development keyboard, Command Palette and lazy comparison chunks each include
 `shortcut-input.js`. All three yield to text input in open shadow roots and allow
 single-key shortcuts on non-text controls such as radios and range sliders.
+A site-owned bundle that concatenates `keyboard-nav.js` or `command-palette.js`
+places `shortcut-input.js` before them. Without it, each file still loads, logs one
+console warning and binds no single-key shortcut; `Cmd/Ctrl+K` still opens the palette.
 
 `params.ui.keyboard_nav` (default `true`; site, page or cascade) adds the stable
 `js/chunks/keyboard.js` chunk with `history.js` followed by `keyboard-nav.js` to
