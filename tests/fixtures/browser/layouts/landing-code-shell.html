@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="{{ .Language.Lang }}" data-td-preset="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }}</title>
+  {{ range slice "chrome" "landing" }}{{ with partial "css/bundle.html" . }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}{{ end }}
+</head>
+<body>
+  <main>
+    {{ with site.GetPage "/tests/landing-code-focus" }}{{ partial "landing/render.html"
+      (dict "page" $ "data" (partial "landing/data.html" .)) }}{{ end }}
+  </main>
+</body>
+</html>

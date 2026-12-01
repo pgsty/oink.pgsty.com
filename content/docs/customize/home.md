@@ -244,9 +244,9 @@ capabilities:
           - { class: ok, prefix: '✓ ', text: listening on :5433 }
 ```
 
-A `code` visual shows either `lines`, where `class` colours only each line's
-`prefix`, or `code` with `lang`, which Chroma highlights as in `code-plate`.
-Give one of the two:
+For a terminal session, use `lines` to colour the prompt or status prefix of
+each line. With the development theme, paste a source snippet into a YAML
+block string and set `lang` to its language. Omit `lang` for plain text.
 
 ```yaml {title="data/home/en.yaml"}
       visual:

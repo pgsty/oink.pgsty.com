@@ -164,7 +164,7 @@ as `css/<name>.css`. An unknown name warns.
 | `main` | Every theme page; 123 layers. `head-css.html` publishes it as `css/main.css`, or minified, fingerprinted and with an integrity attribute in production |
 | `redoc.css` | Pages that register ReDoc. It is the single file `assets/css/td/redoc.css`, outside the layer lists, published the same way as `css/redoc.css` |
 | `chrome` | A site-owned shell that does not load `main`: tokens, typography, the six palettes, the site navbar, and the language, theme and appearance controls |
-| `landing` | Landing sections for a site-owned shell, loaded after `chrome`. It repeats the palettes, because they restyle Landing sections at equal specificity and must follow them |
+| `landing` | Landing sections for a site-owned shell, loaded after `chrome`. The development version includes the dark Chroma palette for source panels. The visual presets follow the sections so their equal-specificity overrides take effect |
 | `search`, `compare` | The command palette with local search, and Duo View, for a site-owned shell |
 
 The four smaller stylesheets have no source of their own: each lists layers

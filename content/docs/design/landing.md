@@ -82,16 +82,18 @@ Server output stays complete without JavaScript or if the Landing script fails t
 Reveal candidates are initially visible; only an installed observer may mark one as pending entrance animation.
 The server renders metrics with configured number formatting, prefixes, and suffixes, and the count-up's final frame uses the same display.
 
-Landing code plates accept keyboard focus in interactive HTML, including
-`capabilities` code visuals and `code-plate` line lists. Readers can tab to long
-lines and scroll them with arrow keys without relying on a browser's implicit
-scroll-container focus behavior. Static Print output adds no focus target to
-these line-based renderers.
+In interactive HTML, readers can tab to a `capabilities` or `code-plate` code
+panel and use the arrow keys to scroll long lines. In the static Print output
+both panels show the source as plain text and stay out of the tab order.
 
-A `capabilities` code visual takes exactly one of `lines` or `code`. With
-`code` it is highlighted by `transform.Highlight` with `lang` (default
-`text`), the same path as `code-plate`; with both or neither it warns and
-drops the visual while the item keeps its text.
+The development version adds `code` to the `capabilities` code visual alongside
+the `lines` form available in 1.8.0. Choose exactly one. Use
+`lines` for per-line prefixes or a nonblank `code` string for source highlighted
+by Hugo at build time. Both the full theme and the `chrome` plus `landing`
+stylesheets provide the dark syntax palette. The optional `lang` defaults to
+`text`. A non-string language warns and uses plain text. Missing or conflicting
+inputs and blank or non-string source warn and drop the visual. The item keeps
+its title, text and links.
 
 Marquee duplication uses only CSS. The duplicate is `aria-hidden` and `inert`.
 A localized checkbox preserves pause state without JS.

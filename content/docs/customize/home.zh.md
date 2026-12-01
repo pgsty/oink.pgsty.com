@@ -211,8 +211,8 @@ capabilities:
           - { class: ok, prefix: '✓ ', text: 正在监听 :5433 }
 ```
 
-`code` 面板二选一：`lines` 逐行书写，`class` 只给该行的 `prefix` 上色；或者写
-`code` 加 `lang`，像 `code-plate` 一样交给 Chroma 高亮：
+展示终端会话时，用 `lines` 为每行的提示符或状态前缀上色。使用开发版主题时，可以把整段源码贴进
+`code` 的 YAML 文本块，填写语言 `lang` 即可高亮。省略 `lang` 时按纯文本展示。
 
 ```yaml {title="data/home/zh.yaml"}
       visual:
