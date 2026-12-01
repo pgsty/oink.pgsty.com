@@ -564,6 +564,8 @@ Version keys:
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
 | `params.version` | string | | Identifier of this site variant; it need not be a Git ref. See [Versions](/docs/customize/versions/) |
+| `params.version_home` | logical path | `""` | Development version. Redirect older homes to this page in the same language and version |
+| `params.links.missing` | `warn`, `error`, `ignore` | `warn` | Development version. Build diagnostic for an unresolved page link |
 | `params.version_menu` | string | Version | Title of the version menu |
 | `params.version_menu_pagelinks` | boolean | | When switching version, try the same path on the target site first |
 | `params.versions` | list | | Version entries with `version`, `url` and `kind`; `name: '---'` is a divider |

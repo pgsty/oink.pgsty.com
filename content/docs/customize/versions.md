@@ -15,14 +15,47 @@ latest release, or old releases differ only in fixed bugs, keep one site and
 mark the exceptions in the text; a single site is easier to maintain and to
 search.
 
-OINK treats each version as a separate site: its own Hugo build, usually from
-its own Git branch or tag, published at its own address. The theme connects
-those sites with a version menu in the navbar and an archive banner on the
-versions you no longer maintain.
+OINK v1.8.0 connects independently built sites with a version menu. The unreleased theme also supports publishing several versions in one Hugo build. Choose a native build when releases share source files and readers need to switch versions on the page they are reading.
 
-## The version switcher {#version-menu}
+## Publish several versions in one build {#native-versions}
 
-List the versions under `params.versions`. When the list is not empty, a
+The following configuration publishes two manuals. Put shared English and Chinese pages in `manual/v4/docs/`, for example `install.md` and `install.zh.md`. Put files introduced or changed in v4.2 at the same paths beneath `manual/v4.2/`. Hugo picks the first matching mount. Keep the blog in `content/blog/` so only the default version publishes it.
+
+```yaml {title="hugo.yml"}
+defaultContentLanguage: en
+defaultContentVersion: v4.2
+languages:
+  en: {weight: 1}
+  zh: {weight: 2}
+versions:
+  v4.2: {weight: 1}
+  v4.1: {weight: 2}
+module:
+  imports:
+    - path: github.com/pgsty/oink
+  mounts:
+    - {source: manual/v4.2, target: content, sites: {matrix: {versions: [v4.2]}}}
+    - {source: manual/v4, target: content, sites: {matrix: {versions: ['v4.*']}}}
+    - {source: content, target: content, sites: {matrix: {versions: [v4.2]}}}
+params:
+  version_home: /docs
+  links: {missing: warn}
+cascade:
+  - target: {sites: {matrix: {versions: [v4.1]}}}
+    params: {version_status: archived}
+```
+
+Write `[Install](/docs/install/)` in both languages. On the older Chinese site it opens `/v4.1/zh/docs/install/`. An explicit language such as `/en/docs/install/` keeps the version. An explicit version such as `/v4.2/docs/install/` keeps the language. You can specify both prefixes in either order. With separate domains for each language, a language switch points to the corresponding host.
+
+A link to `/blog/` in the older manual opens the default version's blog in the same language. An explicit version binds the link to that release. If the target is missing, the build reports it and keeps the authored address. Set `params.links.missing` to `error` for a failing build or `ignore` for silent output. The check looks up Hugo content paths. An alias or a generated Print URL such as `/_print/book/` can trigger a warning even when the published file exists. Markdown exports use the same destinations and preserve local fragments and code examples.
+
+The navbar, footer and command palette switch to the matching page, or to the target version's home when that page is absent. Each version searches its own pages. With `version_home: /docs`, opening an older home takes the reader to its local documentation root. Omit the setting to keep the Landing page. Older pages show a link to the latest version. Mark a release or a section with `version_status: archived` to show the archive notice.
+
+You can append a separately hosted archive under `params.versions`. The `version_menu_pagelinks` setting controls those external entries. To omit taxonomy pages from an old release, add a cascade entry with `target: {kind: '{taxonomy,term}', sites: {matrix: {versions: ['v3.*']}}}` and `build: {render: never, list: never}`.
+
+## Add independently built versions to the menu {#version-menu}
+
+List the independently hosted versions under `params.versions`. When the list is not empty, a
 branch icon in the navbar opens the version menu, and an icon-only menu in the
 footer's bottom bar opens upward with the same entries.
 
@@ -67,7 +100,7 @@ agree.
 
 ## The trade-off in page-for-page links {#pagelinks}
 
-By default a menu entry opens the target version's home page.
+By default an external archive entry opens the target version's home page.
 `version_menu_pagelinks: true` appends the current page's path to the target
 URL instead, so switching version keeps the reader on the same document. The
 risk is a 404: documentation structure changes between versions, and a page
@@ -94,7 +127,7 @@ a version's home page costs the reader less than a 404.
 
 ## The archive banner {#archived-banner}
 
-When you stop maintaining a version, mark its site as a snapshot so that
+When you stop maintaining an independently built version, mark its site as a snapshot so that
 readers arriving from a search engine know to look for something newer:
 
 ```yaml {title="hugo.yml"}
@@ -115,7 +148,7 @@ link.
 
 ## `params.version` versus `params.versions` {#site-version}
 
-The two keys look alike but describe different things:
+An independently built site uses these two settings. A native matrix gets the current version from Hugo for its menu, banner and download records.
 
 - `params.versions` is a list of sites: the versions in the menu and where
   each one lives.
@@ -130,7 +163,7 @@ command, declare a separate parameter for it instead of reusing
 `params.version`. Both keys are defined in
 [Configuration](/docs/customize/config/#languages-versions).
 
-## Deployment layouts for multiple versions {#deployment}
+## Deploy independently built versions {#deployment}
 
 {{< cards >}}
 {{< card title="Subdomain" icon="fa-solid fa-globe" >}}
@@ -160,7 +193,13 @@ keeps its old menu. Archived sites carry the same list plus
 
 ## Verify {#verify}
 
-Run these from your site's root after a production build. Replace
+For a native build, scan its published HTML for links that leave an older version. With the theme checked out in `../oink`, run the following from the site root. Supply your deployment base URL and repeat `--version` for each older version. For separate language domains, use each domain’s own publish directory and URL.
+
+```bash
+python3 ../oink/bin/check-version-links.py --public public --version v4.1 --base-url https://docs.example.com/
+```
+
+For independently built sites, check the menu after a production build. Replace
 `public/docs/getting-started/index.html` with a documentation page your site
 actually generates, including the language prefix if it has one.
 
@@ -172,7 +211,7 @@ actually generates, including the language prefix if it has one.
    test -f "$PAGE" && grep -c 'nav-version-menu' "$PAGE"
    ```
 
-   With `params.versions` empty or unset there is no menu at all.
+   A single-version build shows this menu when `params.versions` contains entries.
 
 2. Check that the current version is marked:
 

@@ -72,6 +72,8 @@ Hugo's ordinary front-matter and cascade model resolves page values. OINK does
 not ask authors to build a nested `ui:` tree in front matter or promise to merge
 arbitrary nested page maps.
 
+In the unreleased native version model, Hugo owns the site's version identity. The 2026-12-02 decision puts archive status in page front matter so a maintainer can retire a single section or apply the same status to a whole release with a cascade. Search follows the reader's version because commands and configuration can change between releases. An ordinary link can still reach shared material such as the default version's blog. An explicit version in the link makes that choice binding.
+
 ## Consequences {#consequences}
 
 - Adding a public setting requires a declared default or an explicitly derived

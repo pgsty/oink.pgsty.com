@@ -63,6 +63,8 @@ Editing and publication share the warning and fallback behavior:
 | `hugo server` or an ordinary local build | Warn, fall back or omit, keep other pages available                |
 | CI, release validation, deployment       | Warn and fall back; review diagnostics and verify the output |
 
+In the unreleased native link resolver, a site may explicitly select `params.links.missing: error`. This fails the build for an unresolved page destination. The default is `warn`. The version checker covers both modes and the explicit `ignore` policy.
+
 ## Consequences {#consequences}
 
 - Every fallback is part of the public contract and must match the default

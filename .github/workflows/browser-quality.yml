@@ -77,6 +77,9 @@ jobs:
           - name: Duo View
             target: test:compare
             artifact: compare
+          - name: Native versions
+            target: test:versions
+            artifact: native-versions
     steps:
       - uses: actions/checkout@v7
         with:

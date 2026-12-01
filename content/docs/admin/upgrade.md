@@ -138,6 +138,10 @@ hugo --gc --minify
 Republishing the previous deployment itself is covered in
 [Deploy](/docs/admin/deploy/#rollback).
 
+## Development version {#native-version-upgrade}
+
+If your site overrides `layouts/_markup/render-link.html`, pass its `.PageInner` and `.Destination` to `content/site-link.html` when adopting native versions. Render the returned `href` and preserve its `latest`, `version` or `missing` state in `data-td-link`. A site override takes precedence over the module hook. See [Writing links](/docs/write/pages/#links) and [Versions](/docs/customize/versions/#native-versions).
+
 ## Upgrade to 1.8.0 {#preparing-1-8-0}
 
 Review the [1.8.0 release notes](/release/1.8.0/) and check these items before

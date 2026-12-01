@@ -454,6 +454,14 @@ mathematics capability from every included descendant to the aggregate root,
 so a formula-free index still loads local KaTeX styles when a child needs them.
 Formula-free Print documents do not load those styles.
 
+## Native version links (unreleased) {#version-links}
+
+A page URL comes from a Hugo page permalink or `content/site-link.html`. The resolver accepts `page`, `value` and optional `quiet`. The first page lookup uses the source page's `GetPage`. Only a miss reads the index keyed by language, version and role. Explicit version and language segments select a peer in the same role. Without an explicit version, a missing page may fall back to the default version in the requested language. Then the resolver tries page and global resources, and treats file extensions as shared static destinations. Query strings and fragments survive resolution. Cross-host language links carry the destination origin.
+
+The resolver reports the states `page`, `self`, `language`, `latest`, `version`, `resource`, `file`, `missing` and `external`. In a native matrix, `latest`, `version` and `missing` appear as `data-td-link` on rendered links. A missing target keeps its authored URL. A site can choose `warn` (default), `error` or `ignore` through `params.links.missing`. Single-version sites can still configure menu and component URLs for routes served outside Hugo's page tree. The HTML hook uses `.PageInner`. Semantic Markdown rewrites inline link destinations quietly and keeps code examples and fragment-only references. Raw HTML remains the author's responsibility.
+
+`content/site-peers.html` enumerates one dimension at a time. Version and language peers appear separately in LLMS. The NAVJSON v1 schema stays closed. The version checker builds layered content in three versions and two languages. It checks domain-root, subpath and language-specific host deployments and detects unmarked escapes from old versions.
+
 ## Trust, CSS, and accessibility {#trust-css-and-accessibility}
 
 Authors may enable Goldmark `unsafe`. Configuration and component parameters are not raw HTML.

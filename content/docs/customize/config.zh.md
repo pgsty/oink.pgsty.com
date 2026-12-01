@@ -475,6 +475,8 @@ outputs:
 | 参数 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
 | `params.version` | string | | 当前站点变体的版本标识，不必是 Git ref，见[多版本](/zh/docs/customize/versions/) |
+| `params.version_home` | 逻辑路径 | `""` | 开发版。将旧版首页跳转到同版本、同语言的指定页面 |
+| `params.links.missing` | `warn`、`error`、`ignore` | `warn` | 开发版。控制缺页链接的构建诊断 |
 | `params.version_menu` | string | Version | 版本菜单的标题 |
 | `params.version_menu_pagelinks` | boolean | | 切换版本时先尝试目标站点上的同一路径 |
 | `params.versions` | list | | 版本条目，含 `version`、`url`、`kind`；`name: '---'` 是分隔线 |
