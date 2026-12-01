@@ -391,6 +391,7 @@ requires no table runtime; RSS tables remain non-focusable static content.
 
 Consumers opt into custom outputs. OINK does not force expensive Book aggregates.
 HTML loads shared action and core layers, plus stable first-party capability chunks selected by page flags.
+Actions and core execute before `hooks/body-end.html`, including on sites that defer optional chunks with a `script-resource.html` override.
 Templated capabilities publish at most one chunk per language. Flags select script tags and never create bundles for feature combinations.
 Print keeps the action layer and only runtimes needed by rendered print features.
 Large third-party UMD files stay separate. Unused feature runtimes remain absent.
@@ -419,6 +420,15 @@ The PDF runner serves Print output at a temporary loopback address. It invokes a
 It produces A4 pages with CSS page numbers.
 The PDF server also applies a CSP sandbox, rejects meta-refresh navigation, and refuses symlinks outside the build tree.
 Without network opt-in, image and media requests allow only the loopback origin and data URLs. This includes requests from CSS or SVG.
+On the development branch, run the two packagers from the theme checkout with
+`bin/book_publication.py` beside them. Both accept deployment prefixes containing
+spaces or Unicode text, such as `/my%20book/` or `/%E4%B9%A6/`.
+In EPUB, a local image link ending in `literal%2520code.png` embeds the file
+named `literal%20code.png`. Both packagers and artifact checkers require BookManifest
+`schemaVersion: 1`. A manifest requires an HTTP(S) base URL with a host and a nonempty
+list of page objects. EPUB requires a nonempty string `path` and `aggregateId`
+on each page. Its packager and checker validate the same page fields.
+
 Both tools refuse missing resources and resources outside the build tree.
 Network resources and output replacement each need a separate explicit flag.
 Network opt-in permits only passive HTTP(S) media. Remote scripts and local-file schemes remain invalid.

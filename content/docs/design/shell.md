@@ -374,8 +374,15 @@ They emit no separate runtime and may be removed only in a future breaking relea
 
 ### Keyboard shortcuts {#keyboard-shortcuts}
 
+On the development branch, a non-boolean `keyboard_nav` enables both shortcut hints and the keyboard runtime. The warning identifies the invalid value and, for a page override, its page and language.
+
+On the development branch, single-key shortcuts yield to text fields inside open
+shadow roots. Radios and range sliders keep the comparison reader's close
+shortcut. Site-owned bundles can continue to load `keyboard-nav.js` or
+`command-palette.js` on their own with the same shortcut behavior.
+
 `params.ui.keyboard_nav` (default `true`; site, page or cascade) adds the stable
-`js/chunks/keyboard.js` chunk, `history.js` followed by `keyboard-nav.js`, to
+`js/chunks/keyboard.js` chunk with `history.js` followed by `keyboard-nav.js` to
 interactive HTML pages. A page with `false` ships neither file, so it binds no
 key, records no history and restores no reading width. The map is twenty-nine
 shortcuts in three groups (Navigation, Actions, View), and the shortcut help lists them in this order:
@@ -835,6 +842,8 @@ adoption claim.
 They cover navigation, language/subpath links, blog variants, page-end order, keyboard behavior, accessibility, and responsive layout.
 
 ## Appearance control {#appearance-control}
+
+On the development branch, an invalid `dark_mode.enable` warns and inherits the validated `show_menu` value.
 
 The navbar and footer dock share one click/keyboard disclosure. The Landing
 mobile drawer also provides a labeled Appearance row. The panel offers native

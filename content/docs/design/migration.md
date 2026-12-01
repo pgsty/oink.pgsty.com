@@ -29,6 +29,18 @@ python3 bin/migrations/oink06.py migrate --site <dir> --write
 python3 bin/migrations/oink06.py check --site <dir>
 ```
 
+The development commands select Markdown inputs once per site. Pass site-relative paths such as `--paths content/docs`. To select sources outside the default scan directory, pass the project’s content mount or language-specific content path. The toolkit uses the installed Hugo to verify those additional selections, with theme imports disabled. Ordinary scans use Python alone. Explicit files require a `.md` or `.markdown` suffix. Overlapping selections process each path once. A selection that resolves outside the site or its selected content directories stops the whole command before writing.
+
+`report --sites` uses each site's directory name as its JSON key. Two different sites with the same directory name must be reported separately. The command identifies both paths and exits with status 2 before writing JSON or Markdown. Repeating a path to the same site counts it once.
+
+In the development toolkit, a Gallery or FileTree marker converts only its list.
+A blank line between a parent and its marked child list keeps the parent intact.
+When adjacent lists at the same level use different bullet characters, the marker belongs to the
+last list. If a loose list, continuation or code block makes the extent unclear,
+the tool preserves the Markdown and reports the marker's line.
+
+List markers inside HTML comments or verbatim blocks such as `<pre>` remain literal, even across blank lines. In an ordinary HTML block such as `<div>`, a blank line allows Markdown lists to resume. A list marker inside a Markdown blockquote is reported for manual migration.
+
 Code-fence contents are not rewritten, including fences starting on the same line as ordered or unordered list markers, with optional blockquotes.
 An extra literal quote prefix within a code example does not close the fence.
 `book_figures.py` keeps narrow TPME, DDIA v1/v2, and pg-internal profiles. It is not a generic parser.

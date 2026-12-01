@@ -83,6 +83,12 @@ arbitrary nested page maps.
 - Invalid scalar values follow the
   [warning and fallback decision](/docs/design/decisions/diagnostics/).
 
+The November 2026 review found that the runtime and nine UI templates interpreted
+the keyboard switch independently. The development branch resolves its value and
+warning in one page-aware partial. Each caller still decides whether its output
+can carry an interactive control. This keeps a Print decision out of the page
+configuration resolver. [Review record](/docs/design/research/2026-11-30-architecture-review/)
+
 ## Verification {#verification}
 
 `bin/check-params.py` checks declared defaults, page aliases, warning behavior,

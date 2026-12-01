@@ -64,6 +64,8 @@ snake_case。
 - 只有有序或重复事实才值得新增数据结构，不能只因为不想增加参数就造一个 data 文件。
 - 无效标量值遵循[警告与回退决策](/zh/docs/design/decisions/diagnostics/)。
 
+2026 年 11 月的复审发现，运行时和九个界面模板分别解释键盘开关。开发分支将取值和告警收回到同一个页面级 partial，各调用方继续决定当前输出格式能否承载交互控件。这样，页面配置解析器无须了解 Print 的渲染规则。[复审记录](/zh/docs/design/research/2026-11-30-architecture-review/)
+
 ## 验证 {#verification}
 
 `bin/check-params.py` 审计声明默认值、页面别名、警告行为与禁止 `errorf` 的不变量。公开参考及其
