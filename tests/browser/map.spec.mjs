@@ -277,6 +277,14 @@ test.describe('Map component', () => {
     await firstMap.scrollIntoViewIfNeeded();
     await expect(canvas).toHaveClass(/leaflet-container/);
 
+    const zoom = canvas.locator('.leaflet-control-zoom');
+    await expect(zoom).toHaveCSS('opacity', '1');
+    await expect(canvas.locator('.leaflet-top.leaflet-right .leaflet-control-zoom')).toBeVisible();
+    for (const button of await zoom.getByRole('button').all()) {
+      const bounds = await button.boundingBox();
+      expect(Math.min(bounds.width, bounds.height)).toBeGreaterThanOrEqual(44);
+    }
+
     const touchProps = await canvas.evaluate((el) => ({
       classes: el.className,
       touchAction: getComputedStyle(el).touchAction,

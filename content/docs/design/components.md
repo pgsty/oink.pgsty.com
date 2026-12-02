@@ -242,6 +242,27 @@ Before browser printing, restoration is synchronous. Dedicated Print, RSS, Markd
 and LLMS keep their existing content boundaries without reader UI/runtime. The
 [accepted decision](/docs/design/decisions/large-table-reading/) records the rationale.
 
+### Diagram controls {#diagram-controls}
+
+Mermaid and local PlantUML share an Enlarge button. Markmap groups Fit and
+Download together. Draw.io offers Edit on editable images. Map zoom uses the
+same corner and button sizing. Article controls sit at the top right in LTR
+and the top left in RTL. Hover or keyboard focus reveals them. They stay
+visible on touch devices and in forced colors. Each touch target is at least
+44 × 44 CSS pixels. The control surface, border, radius and accent follow the
+reader’s preset and color mode. Mermaid, local PlantUML and Draw.io reserve
+space beside the picture for the action. Markmap and map controls sit inside
+their pannable canvases. Print omits the controls.
+
+When a Mermaid or local PlantUML diagram renders successfully, its viewer
+provides **Diagram**, **Source**, **Copy source** and **Download SVG**.
+Switching back to the diagram restores its pan and zoom. The inline source
+stays readable during the first render, before the Enlarge button appears.
+After a failure, the source stays open. A reader already using
+the source can finish before closing it. An unavailable viewer leaves an
+inline source disclosure. ECharts and Infographic render the author’s chart
+without adding a theme toolbar.
+
 ### Images, Gallery, FileTree, and fences {#images-gallery-filetree-and-fences}
 
 The Markdown image hook is the ordinary image API. Inline images stay inline. Block images become figures with `caption` or `num`.
@@ -257,7 +278,10 @@ Zoom triggers keep image alt text and the localized preview action in their ARIA
 They insert no helper text into articles.
 Plain-text or rich-HTML copying must not add preview instructions, even if the editor removes theme styles.
 Authored images and captions remain intact.
-When Draw.io and Image Zoom share an image, Edit and Zoom remain separate sibling buttons.
+Editable Draw.io images keep their original link or Image Zoom button. Edit
+sits beside it. A link containing several diagrams gets one Edit action per
+image, identified by its alternative text. If the editor dialog is unavailable,
+the reader can still use the original image or link.
 The editor control supports keyboards and stays visible on touch devices and in forced-colors mode.
 The Draw.io editor opens in a modal dialog with a localized host Close button. The button, backdrop, editor exit message, and Escape while focus is in the host dialog dismiss it, release its message listener, and restore focus to Edit. Cross-origin iframe keystrokes belong to the editor and cannot bubble to the host; users can leave the editor's Tab sequence to reach the host Close button. Opening another editor starts a fresh session.
 
@@ -309,8 +333,8 @@ overridden by site CSS of equal specificity or SVG inline tokens. (Added in OINK
 
 In OINK 1.4.0, Markmap fits on first measurable display and container
 resize, including hidden panels when revealed. Reader pan/zoom suspends automatic
-fitting so layout changes preserve their view. Quiet, borderless bottom-right
-icon controls provide keyboard-accessible **Fit to window** (restoring the
+fitting so layout changes preserve their view. The [diagram controls](#diagram-controls)
+provide keyboard-accessible **Fit to window** (restoring the
 whole map and resuming automatic fitting) and **Download SVG** (exporting a
 self-contained SVG with resolved theme tokens and canvas background). Layout
 fits do not animate; reduced motion also disables node transitions. The

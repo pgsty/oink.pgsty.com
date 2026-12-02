@@ -32,11 +32,11 @@ helps you find the editable files; the theme does not look at the name.
 ![The Hugo build pipeline: content goes through Hugo and out as public](pipeline.drawio.svg)
 {width="620" height="140"}
 
-A pencil button appears at the bottom right of the diagram when the pointer is
+A pencil button appears at the top right of the diagram when the pointer is
 over it or keyboard focus reaches it; on touch screens and in forced-colors
-mode it is always visible. The button opens the configured editor over the
-whole page. When [image zoom](/docs/components/image/#zoom) is also on, Edit
-and Zoom are two separate buttons, and Edit never opens the zoom dialog.
+mode it is always visible. The pencil opens the configured editor over the
+whole page. Clicking the picture itself still follows its link or opens its
+[image preview](/docs/components/image/#zoom).
 
 ## How the copy is detected {#detection}
 

@@ -9,3 +9,7 @@ image_zoom: true
 flowchart LR
   source[Content] --> output[Site]
 ```
+
+## Linked diagrams {#linked-diagrams}
+
+[![Vector pipeline](/docs/components/drawio/pipeline.drawio.svg) ![Raster pipeline](/docs/components/drawio/pipeline.drawio.png)](#linked-diagrams)

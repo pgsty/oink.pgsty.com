@@ -165,18 +165,18 @@ that are no longer current, and an open viewer keeps its zoom and position.
 
 ## Enlarge, source and download {#zoom}
 
-In local mode each diagram has a corner button that opens
+After a local diagram renders, its corner button opens
 [the same viewer as Mermaid](/docs/components/mermaid/#zoom): drag or use the
 arrow keys to pan; use the wheel, a pinch, `+` or `-` to zoom; choose **Fit to
 window** or press `0` to see it all; and press `Esc` to close it and return
 focus to the button. The viewer reuses the image already on the page instead
 of rendering again.
 
-**Source** and **Copy code** keep arrows, quotes, ampersands and non-Latin
+**Source** and **Copy source** keep arrows, quotes, ampersands and non-Latin
 text intact. **Download SVG** saves a styled, self-contained file; a diagram
 that depends on external resources cannot be exported, and a failure shows a
-message in the toolbar. The source disclosure under each diagram can be opened
-and copied too. Server mode shows the image your server returns, without the
+message in the viewer. Choose **Diagram** to return to the same part of the image.
+If the viewer is unavailable, open the source below the diagram. Server mode shows the image your server returns, without the
 viewer.
 
 ## Optional rendering service {#server}

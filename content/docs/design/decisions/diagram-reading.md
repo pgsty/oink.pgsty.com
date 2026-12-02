@@ -64,3 +64,8 @@ Compare requests before/after.
   are retained. Immediate browser printing uses source for unrendered figures.
   Local implementation and focused browser acceptance are complete; broader site
   validation is recorded with the delivery evidence. This behavior ships in OINK 1.4.0.
+- 2026-12-02 (Unreleased) — Consecutive diagrams each showed a Source row between
+  the figures. Once a diagram renders, readers can open the existing viewer to
+  read or copy its source. Inline source remains available during loading, after
+  a rendering failure and when the viewer is unavailable.
+  [Diagram controls](/docs/design/components/#diagram-controls)

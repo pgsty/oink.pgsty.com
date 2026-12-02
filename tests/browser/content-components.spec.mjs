@@ -609,6 +609,46 @@ for (const zoom of ['image', 'diagram']) {
   });
 }
 
+test('a link containing editable images keeps its own destination and separate editors', async ({ page }) => {
+  await page.route('https://embed.diagrams.net/**', route => route.fulfill({ contentType: 'text/html', body: '<title>Editor</title>' }));
+  await page.goto(mediaInteractionPath);
+  const link = page.getByRole('link', { name: /Vector pipeline.*Raster pipeline/ });
+  const group = link.locator('..');
+  await expect(link.getByRole('button')).toHaveCount(0);
+  for (const alt of ['Vector pipeline', 'Raster pipeline']) {
+    const edit = group.getByRole('button', { name: `Edit in Draw.io · ${alt}` });
+    await edit.click();
+    await expect(page.locator('dialog.drawioframe:modal')).toBeVisible();
+    expect(new URL(page.url()).hash).toBe('');
+    await page.keyboard.press('Escape');
+    await expect(edit).toBeFocused();
+  }
+  await link.press('Enter');
+  await expect(page).toHaveURL(/#linked-diagrams$/);
+});
+
+for (const failure of ['unsupported', 'throws']) {
+  test(`Draw.io keeps the author's image usable when the editor dialog is ${failure}`, async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
+    await page.addInitScript(mode => {
+      HTMLDialogElement.prototype.showModal = mode === 'throws' ? () => { throw new Error('Unavailable'); } : undefined;
+    }, failure);
+    await page.goto('/docs/components/drawio/');
+    const selector = 'img[src*="pipeline.drawio.svg"]';
+    const image = page.locator('main').locator(selector).first();
+    if (failure === 'throws') {
+      await page.locator('.drawio').filter({ has: page.locator(selector) }).first().getByRole('button', { name: /Edit in Draw.io/ }).click();
+      expect(await image.evaluate(el => el.closest('.drawio') === null)).toBe(true);
+    } else {
+      await expect(page.locator('.drawiobtn')).toHaveCount(0);
+    }
+    await expect(image).toBeVisible();
+    await expect(page.locator('dialog.drawioframe')).toHaveCount(0);
+    expect(errors).toEqual([]);
+  });
+}
+
 for (const zoomEnabled of [false, true]) {
   test(`Draw.io is keyboard reachable and independent of Image Zoom (${zoomEnabled})`, async ({ page }) => {
     const errors = [];

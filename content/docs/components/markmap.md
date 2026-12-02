@@ -58,7 +58,7 @@ The first heading is the root, and the other headings and list items hang
 below it by level. Click the dot on a node to fold or unfold its branch, scroll
 to zoom, and drag to pan. The map refits itself whenever the column changes
 width until you drag or zoom; after that it keeps your position, and the
-bottom-right icon controls let you **Fit to window** (showing the whole outline
+top-right controls appear on hover or keyboard focus and stay visible on touchscreens. They let you **Fit to window** (showing the whole outline
 again and resuming automatic refitting) or **Download SVG**. Both controls work
 from the keyboard and are hidden in print.
 

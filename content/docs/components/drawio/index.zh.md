@@ -22,7 +22,7 @@ search_keywords: [drawio-server, Draw.io, diagrams.net, drawio, mxfile, 可编�
 ![Hugo 构建流水线：content 目录经 Hugo 产出 public 目录](pipeline.drawio.svg)
 {width="620" height="140"}
 
-鼠标悬停在图上或键盘焦点移到图上时，右下角会出现一个铅笔按钮；在触屏设备与强制颜色模式下，按钮始终可见。点击按钮，站点配置的编辑器会铺满整个页面打开。同时开启了[图片缩放](/zh/docs/components/image/#zoom)时，编辑与缩放是两个独立的按钮，点编辑不会打开缩放对话框。
+鼠标移到图上或键盘焦点进入时，图的右上角会出现一个铅笔按钮。在触屏设备与强制颜色模式下，按钮常显。点铅笔可打开全屏编辑器。图片本身仍可点击，按原设置进入链接或打开[图片预览](/zh/docs/components/image/#zoom)。
 
 ## 副本检测 {#detection}
 

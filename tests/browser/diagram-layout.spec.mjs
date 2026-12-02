@@ -129,16 +129,17 @@ for (const language of ['', '/zh']) {
       const barRect = bar.getBoundingClientRect();
       return {
         count: buttons.length,
-        atBottomRight:
+        atTopRight:
           barRect.right <= box.right + 1 &&
-          barRect.bottom <= box.bottom + 1 &&
+          barRect.top >= box.top && barRect.top <= box.top + 8 &&
           barRect.left >= box.left + box.width / 2,
-        borderless: buttons.every(
+        sharedSurface: getComputedStyle(bar).borderTopWidth === '1px' &&
+          getComputedStyle(bar).backgroundColor !== 'rgba(0, 0, 0, 0)' && buttons.every(
           (btn) => getComputedStyle(btn).borderTopWidth === '0px' && getComputedStyle(btn).backgroundColor === 'rgba(0, 0, 0, 0)',
         ),
       };
     });
-    expect(controlStyles).toEqual({ count: 2, atBottomRight: true, borderless: true });
+    expect(controlStyles).toEqual({ count: 2, atTopRight: true, sharedSurface: true });
 
     await reset.focus();
     await page.keyboard.press('Enter');

@@ -13,6 +13,7 @@ async function ready(block) {
 }
 async function enlarge(page, block) {
   await ready(block);
+  await expect(block.locator(':scope > details')).toBeHidden();
   await block.locator('[data-td-diagram-expand]').click();
   await expect(page.locator(`${dialog} img`)).toBeVisible();
 }
@@ -73,8 +74,17 @@ for (const kind of kinds) {
     const transform = await page.locator('[data-td-diagram-zoom-canvas]').getAttribute('style');
     await page.keyboard.press('ArrowRight');
     await expect(page.locator('[data-td-diagram-zoom-canvas]')).not.toHaveAttribute('style', transform);
+    const panned = await page.locator('[data-td-diagram-zoom-canvas]').getAttribute('style');
+    const sourceMode = page.getByRole('button', { name: 'Source', exact: true });
+    const pictureMode = page.getByRole('button', { name: 'Diagram', exact: true });
+    await sourceMode.click();
+    await expect(sourceMode).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-td-diagram-zoom-in]')).toBeHidden();
+    await pictureMode.click();
+    await expect(pictureMode).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-td-diagram-zoom-canvas]')).toHaveAttribute('style', panned);
     await page.keyboard.press('0');
-    await page.locator('[data-td-diagram-source-toggle]').click();
+    await sourceMode.click();
     await expect(page.locator('[data-td-diagram-zoom-source] code')).toHaveText(expected);
     await page.locator('[data-td-diagram-copy]').click();
     await expect(page.locator('[data-td-diagram-status]')).toHaveText('Copied');
@@ -118,6 +128,115 @@ for (const kind of kinds) {
   });
 }
 
+for (const touch of [false, true]) {
+  test(`diagram corner controls follow focus, writing direction and touch (${touch})`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({
+      baseURL, viewport: { width: touch ? 390 : 1280, height: 840 }, hasTouch: touch, isMobile: touch,
+      reducedMotion: 'reduce',
+    });
+    const page = await context.newPage();
+    for (const [route, selector] of [
+      ['mermaid', '.td-diagram--mermaid'], ['plantuml', '.td-diagram--plantuml'],
+      ['markmap', 'div.markmap'], ['drawio', '.drawio'],
+    ]) {
+      await page.goto(`/docs/components/${route}/`);
+      if (route === 'markmap') await page.locator('div.markmap, pre:has(> code.language-markmap)').first().scrollIntoViewIfNeeded();
+      const block = page.locator(selector).first();
+      await block.scrollIntoViewIfNeeded();
+      if (kinds.includes(route)) await ready(block);
+      const tools = block.locator(':scope > .td-diagram-corner');
+      const first = block.locator('button.td-diagram-tool').first();
+      await page.mouse.move(0, 0);
+      await expect(tools).toHaveCSS('opacity', touch ? '1' : '0');
+      if (touch) {
+        const box = await first.boundingBox();
+        expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+      } else {
+        await block.hover();
+        await expect(tools).toHaveCSS('opacity', '1');
+        await page.mouse.move(0, 0);
+      }
+      await first.focus();
+      await expect(tools).toHaveCSS('opacity', '1');
+      for (const dir of ['ltr', 'rtl']) {
+        await block.evaluate((el, dir) => { el.dir = dir; }, dir);
+        const host = await block.boundingBox(), bar = await tools.boundingBox();
+        const end = dir === 'rtl' ? bar.x - host.x : host.x + host.width - bar.x - bar.width;
+        expect(Math.abs(end - 6)).toBeLessThan(2);
+        expect(Math.abs(bar.y - host.y - 6)).toBeLessThan(2);
+        if (route !== 'markmap') {
+          const image = await block.locator(route === 'drawio' ? 'img' : '.td-diagram__stage > :is(svg, img)').first().boundingBox();
+          const space = dir === 'rtl' ? image.x - bar.x - bar.width : bar.x - image.x - image.width;
+          expect(space, 'the corner action leaves the entire static picture readable').toBeGreaterThanOrEqual(0);
+        }
+      }
+      await first.blur();
+      await page.emulateMedia({ forcedColors: 'active' });
+      await expect(tools).toHaveCSS('opacity', '1');
+      await page.emulateMedia({ media: 'print' });
+      await expect(tools).toBeHidden();
+      await page.emulateMedia({ media: 'screen', forcedColors: 'none' });
+    }
+    await context.close();
+  });
+}
+
+test('a slow first render offers inline source until the picture can open', async ({ page }) => {
+  let release;
+  const gate = new Promise(resolve => { release = resolve; });
+  await page.route('**/third_party/mermaid/**', async route => { await gate; await route.continue(); });
+  try {
+    await page.goto(path);
+    const block = figure(page, 'mermaid');
+    await block.scrollIntoViewIfNeeded();
+    await expect(block).toHaveAttribute('data-td-diagram-state', 'pending');
+    await expect(block.locator('pre')).toBeVisible();
+    await expect(block.locator('[data-td-diagram-expand]')).toBeHidden();
+    release();
+    await ready(block);
+    await block.getByRole('button', { name: 'Enlarge diagram and view source' }).click();
+    await expect(page.locator(`${dialog} img`)).toBeVisible();
+    await expect(page.locator('[data-td-diagram-picture]')).toHaveAttribute('aria-pressed', 'true');
+  } finally { release(); }
+});
+
+for (const failure of ['unsupported', 'throws']) {
+  test(`source stays reachable when the viewer is ${failure}`, async ({ page }) => {
+    await page.addInitScript(mode => {
+      HTMLDialogElement.prototype.showModal = mode === 'unsupported' ? undefined : () => { throw new Error('Cannot open'); };
+    }, failure);
+    await page.goto(path);
+    for (const kind of kinds) {
+      const block = figure(page, kind);
+      await ready(block);
+      const entry = block.locator('[data-td-diagram-expand]');
+      if (failure === 'throws') await entry.click();
+      await expect(entry).toHaveCount(0);
+      const summary = block.locator(':scope > details > summary');
+      await expect(summary).toBeVisible();
+      if (failure === 'unsupported') await summary.click();
+      else await expect(summary).toBeFocused();
+      await expect(block.locator('pre')).toBeVisible();
+      await expect(block.getByRole('button', { name: 'Copy source' })).toBeVisible();
+    }
+  });
+}
+
+test('closing returns focus to the diagram after an activation that did not focus the button', async ({ page }) => {
+  await page.goto(path);
+  const block = figure(page, 'mermaid');
+  await ready(block);
+  const entry = block.locator('[data-td-diagram-expand]');
+  const main = page.locator('main').first();
+  await main.focus();
+  await expect(main).toBeFocused();
+  // WebKit touch activation can dispatch a click with focus still in the article.
+  await entry.evaluate(button => button.click());
+  await expect(page.locator(dialog)).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(entry).toBeFocused();
+});
+
 test('rapid themes preserve the open view, discard stale work and revoke Blob URLs', async ({ page }) => {
   await page.goto(path);
   for (const kind of kinds) {
@@ -154,10 +273,9 @@ test('blocked engines, no JavaScript, and early browser printing keep readable s
     const block = figure(page, kind);
     await block.scrollIntoViewIfNeeded();
     await expect(block).toHaveAttribute('data-td-diagram-state', 'error');
-    await block.locator('[data-td-diagram-expand]').click();
-    await expect(page.locator('[data-td-diagram-zoom-source]')).toBeVisible();
-    await expect(page.locator('[data-td-diagram-download]')).toBeDisabled();
-    await page.keyboard.press('Escape');
+    await expect(block.locator('[data-td-diagram-expand]')).toBeHidden();
+    await expect(block.locator('pre')).toBeVisible();
+    await expect(block.getByRole('button', { name: 'Copy source' })).toBeVisible();
   }
   const noJS = await browser.newContext({ javaScriptEnabled: false });
   const staticPage = await noJS.newPage();
@@ -186,7 +304,13 @@ for (const locale of ['', '/zh']) {
         await enlarge(page, figure(page, kind));
         expect((await new AxeBuilder({ page }).include(dialog).withTags(['wcag2a', 'wcag2aa', 'wcag21aa', 'wcag22aa']).analyze()).violations).toEqual([]);
         const controls = page.locator('.td-diagram-zoom__control');
-        for (const control of await controls.all()) expect((await control.boundingBox()).height).toBeGreaterThanOrEqual(44);
+        for (const control of await controls.all()) {
+          const box = await control.boundingBox();
+          expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+        }
+        const picture = await page.locator('[data-td-diagram-picture]').boundingBox();
+        const close = await page.locator('[data-td-diagram-zoom-close]').boundingBox();
+        expect(Math.abs(picture.y + picture.height / 2 - close.y - close.height / 2)).toBeLessThan(2);
         await page.keyboard.press('Escape');
         expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       }
@@ -261,6 +385,9 @@ test('shared queue serializes mixed renderers and discards an in-flight result a
   for (const kind of kinds) await expect(page.locator('#race-' + kind)).toHaveAttribute('data-td-diagram-theme', 'dark');
   await expect(page.locator('#race-mermaid .td-diagram__source')).toHaveAttribute('open', '');
   await expect(page.locator('#race-mermaid pre')).toBeFocused();
+  await page.locator('#race-mermaid summary').click();
+  await expect(page.locator('#race-mermaid details')).toBeHidden();
+  await expect(page.locator('#race-mermaid [data-td-diagram-expand]')).toBeFocused();
   expect(await page.evaluate(() => ({ max: diagramRace.max, disposed: diagramRace.disposed }))).toEqual({ max: 1, disposed: [['mermaid', false]] });
 });
 
@@ -296,7 +423,7 @@ for (const language of ['', '/zh']) {
       expect(await page.evaluate(() => window.printRenders)).toBe(0);
       await page.emulateMedia({ media: 'screen' });
       await page.evaluate(() => dispatchEvent(new Event('afterprint')));
-      await expect(source).toBeHidden();
+      await expect(block.locator('details')).toBeHidden();
       await expect(block.locator('svg')).toBeVisible();
       expect(await block.locator('svg').evaluate(el => el.outerHTML)).toBe(drawing);
       expect(await page.evaluate(() => localStorage.getItem('td-color-theme'))).toBe(colorScheme);

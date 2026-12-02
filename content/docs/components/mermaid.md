@@ -338,8 +338,8 @@ hold a `mermaid` fence too; see [Steps](/docs/components/steps/).
 
 ## Enlarging a diagram {#zoom}
 
-Each diagram has a corner button that opens it in a viewer, the same one local
-[PlantUML](/docs/components/plantuml/) diagrams use. The viewer reuses the
+Once the diagram appears, its corner button opens the viewer shared with local
+[PlantUML](/docs/components/plantuml/) diagrams. The viewer reuses the
 drawing already on the page instead of rendering it again. Drag or use the
 arrow keys to pan; use the wheel, a pinch, `+` or `-` to zoom; choose **Fit to
 window** or press `0` to see the whole diagram; press `Esc` to close it and
@@ -348,11 +348,12 @@ its labels stay readable, controls keep a touch-friendly size on phones, a
 color-scheme change keeps your place, and nothing animates when the reader
 prefers reduced motion.
 
-**Source** shows the original text and **Copy code** copies it with arrows,
+Choose **Source** to read the original text or **Diagram** to return to the same position.
+**Copy source** copies the text with arrows,
 quotes, ampersands and non-Latin text intact. **Download SVG** saves a styled,
 self-contained image; a diagram that depends on external images or styles
-cannot be exported, and a failed copy or export says so. The source disclosure
-under each diagram can be opened and copied as well.
+cannot be exported, and a failed copy or export says so. If the viewer is
+unavailable, open the source below the diagram.
 
 ## Loading and output {#outputs}
 

@@ -275,7 +275,7 @@ else, warn and keep the default.
   reader clicks the load button under `loading: click`).
 - Scroll-wheel zoom is off, and on touchscreens single-finger swipes keep
   scrolling the page instead of trapping the reader inside the map. Readers
-  pan and zoom with two-finger pinch, the zoom buttons, a mouse or pen drag, or the
+  pan and zoom with two-finger pinch, the zoom buttons in the upper corner, a mouse or pen drag, or the
   keyboard (focus the map, then use the arrow keys and <kbd>+</kbd> / <kbd>-</kbd>;
   site-wide single-key shortcuts yield while focus is inside the map).
 - Selecting a marker by pointer or with <kbd>Enter</kbd>, or clicking a place
