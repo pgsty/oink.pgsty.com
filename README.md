@@ -8,7 +8,7 @@ The bilingual maintainer contracts under `content/docs/design/` are the
 canonical prose source for OINK architecture, components, reading shells,
 Landing pages, and migration boundaries.
 
-The site documents OINK `v1.8.0`. The bilingual release notes cover the six
+The current manual documents the upcoming OINK v1.9. The published theme pin is `v1.8.0`. The bilingual release notes cover the six
 visual presets with distinct dark modes, Appearance trigger and menu layout
 updates, unified single-bar audio and video controls, `> [!SOCIAL]` quoted-post
 callouts, and upgrade steps. Local theme development uses a sibling `../oink`
@@ -75,9 +75,9 @@ Run the following targets from the site checkout:
 make build    # Build production output with the version pinned in go.mod
 make check    # Test the sibling theme with the non-browser regression suite
 make browser  # Run the browser regression suite with the sibling theme
-make dev      # Preview all 17 manual editions with the sibling theme
-make dev EDITION=v1.4 # Edit the English and Chinese v1.4 manual at /v1.4/docs/ and /v1.4/zh/docs/
-make dev EDITION=v1.8 # Edit the current site at /docs/ and /zh/docs/
+make dev      # Preview all 18 manual editions with the sibling theme
+make dev EDITION=v1.4 # Preview the English and Chinese v1.4 manual at /v1.4/docs/ and /v1.4/zh/docs/
+make dev EDITION=v1.9 # Edit the current site at /docs/ and /zh/docs/
 make serve    # Preview the pinned theme in the production environment
 make manuals-build    # Build all editions into tmp/manuals/public/ with the sibling theme
 make manuals-build EDITION=v1.4 # Build only v1.4 into tmp/manuals/edition/
@@ -96,17 +96,17 @@ for the regression tests, not to build the OINK theme or site.
 
 ### Versioned manuals
 
-Open `/docs/editions/` or `/zh/docs/editions/` in the full preview. The v1.8
+Open `/docs/editions/` or `/zh/docs/editions/` in the full preview. The v1.9 development
 manual lives at `/docs/` and `/zh/docs/`. Each older minor series has one
-bilingual manual. Its menu label and URL use the same name, for example
+bilingual homepage and manual. Its menu label and URL use the same name, for example
 `v1.3` and `/v1.3/zh/docs/`. The version menu keeps the page and language when
-possible and falls back to the archive’s manual index or the current site homepage. Case studies,
-release notes and Design records live in the current site. Each archived page
-links to its contemporary source at the original Git revision.
+possible and falls back to the selected homepage. Blog posts, cases, books,
+release notes and Design records live on the current site. Each archived guide
+links to its source at the original Git revision.
 
 `make dev EDITION=v1.4` renders one edition in both languages. To compare two
 editions, use `make dev EDITION=v1.3,v1.4`. The same selector works with
-`make manuals-build`. Use `make dev` to browse all 17 editions.
+`make manuals-build`. Use `make dev` to browse all 18 editions.
 For a live review of all full-text exports,
 use `make dev HUGO_SERVER_FLAGS=--disableFastRender` to rebuild them after edits.
 `make manuals-build EDITION=v1.4` writes a separate static preview to
@@ -135,13 +135,12 @@ The import used the reviewed `OINK-manuals-v0.1-to-v1.7.tar.gz` handoff
 (SHA-256 `8f12a814df9c7583c8fec3e67106fde83fa0abf96e66ffcb1d45dfa1869c26b7`).
 The archive and its verification evidence are stored separately from the site.
 All inputs needed to build the site are in this checkout and the theme.
-Edit the active v1.8 manual in `content/docs/`. The v1.7 and earlier manuals
+Edit the active v1.9 manual in `content/docs/`. The v1.8 and earlier manuals
 are preserved under `manuals/editions/`.
-`manuals/sources.tsv` records the 16 source revisions, install references,
+`manuals/sources.tsv` records the 17 source revisions, install references,
 page-pair counts and digests of the original route-to-source mappings.
-When correcting an archived page, edit its English and Chinese files in the
-mount that owns it. Split a shared mount if the correction applies to fewer
-editions. Run `make manuals-check` and `make manuals-browser` after changes.
+The v1.8 user guides and page assets come byte-for-byte from the last documentation commit on release day, `b1d2cb9`. The archived homepages use the original bilingual home data and hero artwork. Their case cards use the current case library.
+Run `make manuals-check` and `make manuals-browser` after changes.
 
 The component and case cards in the theme's GitHub README are images served
 from `static/readme/`. They are drawn from `data/home/en.yaml` and the featured

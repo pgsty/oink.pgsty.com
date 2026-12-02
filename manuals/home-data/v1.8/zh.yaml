@@ -1,0 +1,356 @@
+sections:
+  - hero
+  - capabilities
+  - type: logo-wall
+    key: content_types
+  - type: logo-wall
+    key: components
+    partial: landing/sections/component-groups.html
+  - type: cards
+    key: cases
+    partial: landing/sections/case-cards.html
+  - type: command-box
+    key: quickstart
+  - type: faq
+    key: faq
+
+hero:
+  eyebrow: OINK 1.8.0 · 本地优先 · Hugo 构建
+  title_lines:
+    - words:
+        - { text: PGSTY OINK }
+  # prettier-ignore
+  lead: 用 Markdown 创作技术内容。<br>用六套风格呈现文档、博客、书籍与相册。
+  image:
+    light: images/hero-light.webp
+    dark: images/hero-dark.webp
+    alt: OINK 工程文档插图
+  actions:
+    - label: 快速上手
+      url: docs/start/
+      icon: fa-solid fa-rocket
+      style: primary
+    - label: 查看 1.8.0 新特性
+      url: release/1.8.0/
+      icon: fa-solid fa-book-open
+      style: ghost
+
+capabilities:
+  eyebrow: 价值主张
+  title: 工程文档所需的能力，开箱即用
+  # prettier-ignore
+  text: 让技术内容共用导航、搜索与发布工具。
+  items:
+    - ref: 01 / 工程文档
+      title: 为工程师与文档站设计
+      url: docs/start/
+      motto: 从可运行的模板开始，逐步完善自己的站点
+      bullets:
+        - '[快速上手、AI 建站与项目加装文档指南](docs/start/)带你跑通第一个站点'
+        - '自带[全文检索](docs/customize/search/)、[29 个单键快捷键](docs/customize/keyboard/)、[双列视图](docs/customize/i18n/#bilingual-view)与[多版本](docs/customize/versions/)'
+        - '自带[排版复制](docs/customize/print/#typeset-copy)、[RSS](docs/write/blog/)、[SEO](docs/admin/analytics/) 与 [Google Analytics](docs/admin/analytics/) 集成'
+      value: 内容团队可以把时间用在文档上，而不是重复搭建站点基础设施。
+      visual:
+        type: shell
+        brand: OINK
+        search: 搜索内容或执行命令
+        shortcut: ⌘ K
+        section: 文档
+        section_icon: fa-solid fa-book
+        items:
+          - { label: 快速上手, active: true }
+          - { label: 站点配置 }
+          - { label: 组件参考 }
+          - { label: 部署 }
+        eyebrow: 工程文档 / 快速上线
+        title_lines: [开箱即用。, 持续维护。]
+        rules: ['88%', '72%', '55%']
+    - ref: 02 / 六套风格
+      title: 六套风格，同一个站点
+      url: docs/customize/brand/#visual-presets
+      motto: Paper · Slate · GitHub · Ink · News · Terminal
+      bullets:
+        - '[Paper](docs/customize/brand/#visual-presets) 默认纸面，Slate 技术原貌，GitHub 像 README'
+        - 'Ink 楷体笔墨，News 衬线报栏，Terminal 通篇等宽'
+        - '六套独立深色模式，从绀纸金字到荧光绿；按 T 换风格、Y 换明暗'
+      value: 内容不变，六种读法；点击风格卡片即可原地切换。
+      visual:
+        type: components
+        aria_label: OINK 的六套视觉风格
+        items:
+          - {
+              icon: fa-solid fa-file-lines,
+              title: Paper,
+              detail: 暖白纸面 · 蓝链 · 默认,
+              preset: paper,
+            }
+          - {
+              icon: fa-solid fa-layer-group,
+              title: Slate,
+              detail: 原有技术风格,
+              preset: slate,
+            }
+          - {
+              icon: fa-brands fa-github,
+              title: GitHub,
+              detail: 还原 GitHub Markdown,
+              preset: github,
+            }
+          - {
+              icon: fa-solid fa-pen-nib,
+              title: Ink,
+              detail: 笔墨 · 楷体 · 朱砂,
+              preset: ink,
+            }
+          - {
+              icon: fa-solid fa-newspaper,
+              title: News,
+              detail: 衬线报栏 · 新闻纸 · 专色蓝,
+              preset: news,
+            }
+          - {
+              icon: fa-solid fa-terminal,
+              title: Terminal,
+              detail: 全等宽 · 夜间荧光绿,
+              preset: terminal,
+            }
+    - ref: 03 / 本地优先
+      title: 使用 Hugo 构建
+      url: docs/about/features/
+      motto: 纯 CSS，内置资源，Hugo 0.170+
+      bullets:
+        - '一条 [**hugo**](https://gohugo.io/) 命令完成全部构建'
+        - '[无需 **npm install**、Sass 编译器或 PostCSS 构建](docs/about/features/)'
+        - '[内置资源本地提供](docs/about/features/)，[备齐依赖即可离线构建](docs/start/from-scratch/)'
+      value: Hugo Modules 需要 Go 解析模块，外部服务由站点按需接入。
+      visual:
+        type: code
+        aria_label: Hugo 构建示例
+        title: build.sh
+        lines:
+          - { class: c, prefix: '# ', text: 一条命令，一份确定性输出 }
+          - { class: p, prefix: '$ ', text: hugo --gc --minify }
+          - { class: ok, prefix: '✓ ', text: 本地资源已打包 }
+          - { class: ok, prefix: '✓ ', text: 多语言路由已生成 }
+          - { class: ok, prefix: '✓ ', text: public/ 可以部署 }
+    - ref: 04 / 功能扩展
+      title: 功能扩展
+      url: docs/components/
+      motto: 把工程内容需要的表达能力直接带进主题
+      bullets:
+        - '[Code Group](docs/components/tabs/)、[FileTree](docs/components/filetree/) 与 [Fields](docs/components/fields/) 覆盖日常写作'
+        - '[Gallery](docs/components/gallery/)、[Image Zoom](docs/components/image/) 与图表组件用于视觉说明'
+        - '[组件](docs/components/)在 HTML、Markdown 与打印下均有确定输出'
+      value: 重型组件引擎只在用到它们的页面按需接近加载。
+      visual:
+        type: components
+        aria_label: 浏览短代码与内容组件
+        columns: 3
+        compact: true
+        items:
+          - {
+              icon: fa-solid fa-code,
+              title: 代码块,
+              url: docs/components/code/,
+            }
+          - {
+              icon: fa-solid fa-table-list,
+              title: 参数表,
+              url: docs/components/fields/,
+            }
+          - {
+              icon: fa-solid fa-tag,
+              title: 徽章,
+              url: docs/components/badge/,
+            }
+          - {
+              icon: fa-solid fa-folder,
+              title: 标签页,
+              url: docs/components/tabs/,
+            }
+          - {
+              icon: fa-solid fa-list-ol,
+              title: 步骤,
+              url: docs/components/steps/,
+            }
+          - {
+              icon: fa-solid fa-timeline,
+              title: 时间轴,
+              url: docs/components/timeline/,
+            }
+          - {
+              icon: fa-solid fa-diagram-project,
+              title: Mermaid,
+              url: docs/components/mermaid/,
+            }
+          - {
+              icon: fa-solid fa-chart-line,
+              title: ECharts,
+              url: docs/components/echarts/,
+            }
+          - {
+              icon: fa-solid fa-folder-tree,
+              title: 文件树,
+              url: docs/components/filetree/,
+            }
+          - {
+              icon: fa-solid fa-magnifying-glass-plus,
+              title: 图片缩放,
+              url: docs/components/image/,
+            }
+          - {
+              icon: fa-solid fa-images,
+              title: 画廊,
+              url: docs/components/gallery/,
+            }
+          - {
+              icon: fa-solid fa-terminal,
+              title: Asciinema,
+              url: docs/components/asciinema/,
+            }
+
+content_types:
+  eyebrow: 不止文档
+  title: 六种内容形态，同一套外壳
+  text: 文档站很少只有文档，所有内容形态共用同一套外壳、检索与输出。
+  columns: 3
+  class: td-home-content-types
+  items:
+    - { title: 文档,          icon: fa-solid fa-book,        desc: '侧栏树 · 目录 · 翻页与编辑',     url: docs/write/pages/ }
+    - { title: 博客与 RSS,    icon: fa-solid fa-rss,         desc: '时间线 · 四视图 · 标签与订阅',   url: docs/write/blog/ }
+    - { title: 书籍,          icon: fa-solid fa-book-open,   desc: '章节编号 · 图表引用 · 整本打印', url: docs/write/book/ }
+    - { title: Landing 页,    icon: fa-solid fa-layer-group, desc: '22 种服务端渲染分区',            url: docs/customize/home/ }
+    - { title: Expo 图片相册, icon: fa-solid fa-images,      desc: '展墙 · 卡片 · 无缝 · 原图缩放',  url: docs/write/expo/ }
+    - { title: API 参考,      icon: fa-solid fa-plug,        desc: 'Swagger UI 与 Redoc 离线浏览',   url: docs/write/openapi/ }
+
+components:
+  eyebrow: 组件参考
+  title: 二十七个组件，按需加载
+  text: 每个组件均有独立指南与 HTML、打印、Markdown、RSS 输出，脚本按需下发。
+  columns: 3
+  # 按三大 3×3 分组排列，与文档侧栏及总览完全同构（9 + 9 + 9 = 27，每组均为 3 行 3 列满行）。
+  groups:
+    - key: writing
+      title: 写作与排版
+      meta: 9 个组件 · 正文、代码、表格、步骤与复用
+      items:
+        - { title: 提示块,    icon: fa-solid fa-circle-info,          desc: '`> [!NOTE]` · 十种类型',        url: docs/components/callout/ }
+        - { title: 代码块,    icon: fa-solid fa-code,                 desc: 'Chroma · 行号 · 复制 · 折叠',   url: docs/components/code/ }
+        - { title: 标签页,    icon: fa-solid fa-folder,               desc: '围栏加 `{tab=}`',               url: docs/components/tabs/ }
+        - { title: 表格,      icon: fa-solid fa-table,                desc: '标题 · 编号 · 矩阵',            url: docs/components/table/ }
+        - { title: 参数表,    icon: fa-solid fa-table-list,           desc: '表格加 `{.fields}`',            url: docs/components/fields/ }
+        - { title: 步骤,      icon: fa-solid fa-list-ol,              desc: '列表加 `{.steps}`',             url: docs/components/steps/ }
+        - { title: 徽章,      icon: fa-solid fa-tag,                  desc: '行内状态，五种 tone',            url: docs/components/badge/ }
+        - { title: 按键,      icon: fa-solid fa-keyboard,             desc: '键位与组合键',                   url: docs/components/kbd/ }
+        - { title: 引用,      icon: fa-solid fa-file-import,          desc: '引入文件、参数与构建注释',       url: docs/components/include/ }
+    - key: diagrams
+      title: 图表与公式
+      meta: 9 个组件 · 工程图示、数据图表、文件树、公式与地图
+      items:
+        - { title: Mermaid,   icon: fa-solid fa-diagram-project,      desc: '本地图示运行时',                url: docs/components/mermaid/ }
+        - { title: PlantUML,  icon: fa-solid fa-project-diagram,      desc: 'UML 图，支持本地渲染',          url: docs/components/plantuml/ }
+        - { title: Draw.io,   icon: fa-solid fa-pen-ruler,            desc: '可回编辑的图',                  url: docs/components/drawio/ }
+        - { title: ECharts,   icon: fa-solid fa-chart-line,           desc: '`echarts` 数据围栏',            url: docs/components/echarts/ }
+        - { title: 信息图,    icon: fa-solid fa-chart-pie,            desc: '声明式数据围栏',                url: docs/components/infographic/ }
+        - { title: 思维导图,  icon: fa-solid fa-sitemap,              desc: '大纲变成导图',                  url: docs/components/markmap/ }
+        - { title: 文件树,    icon: fa-solid fa-folder-tree,          desc: '`filetree` 数据围栏',           url: docs/components/filetree/ }
+        - { title: 公式,      icon: fa-solid fa-square-root-variable, desc: 'KaTeX 构建期渲染',              url: docs/components/math/ }
+        - { title: 地图,      icon: fa-solid fa-map-location-dot,     desc: '`map` 围栏 · 内置 Leaflet',     url: docs/components/map/ }
+    - key: media
+      title: 媒体与展示
+      meta: 9 个组件 · 图片、音视频、帖子、卡片与时间轴
+      items:
+        - { title: 图片,      icon: fa-solid fa-image,                desc: '图注 · 尺寸 · 缩放',            url: docs/components/image/ }
+        - { title: 画廊,      icon: fa-solid fa-images,               desc: '`gallery` 数据围栏',            url: docs/components/gallery/ }
+        - { title: 视频,      icon: fa-solid fa-film,                 desc: '统一控件栏 · 平台卡片',         url: docs/components/video/ }
+        - { title: 音频,      icon: fa-solid fa-volume-high,          desc: '统一控件栏 · 单声源互斥',       url: docs/components/audio/ }
+        - { title: Asciinema, icon: fa-solid fa-terminal,             desc: '终端录像，本地播放',            url: docs/components/asciinema/ }
+        - { title: 帖子,      icon: fa-solid fa-quote-left,           desc: '`> [!SOCIAL]` 离线引用卡片',    url: docs/components/social/ }
+        - { title: 卡片,      icon: fa-solid fa-table-cells-large,    desc: '列表加 `{.cards}`',             url: docs/components/cards/ }
+        - { title: 时间轴,    icon: fa-solid fa-timeline,             desc: '定义列表加 `{.timeline}`',      url: docs/components/timeline/ }
+        - { title: 更新,      icon: fa-solid fa-clock-rotate-left,    desc: '标题加 `{.update}`',            url: docs/components/update/ }
+
+cases:
+  eyebrow: 案例
+  title: 生产站点案例
+  # Items come from content/case/ — see layouts/_partials/landing/sections/case-cards.html
+  text: 第三方社区项目与 PGSTY 生态 79 个真实站点，完整收录于[案例库](case/)。
+  columns: 3
+  groups:
+    - key: community
+      title: 社区与第三方
+    - key: ecosystem
+      title: PGSTY 生态
+  footer_cta:
+    label: 浏览全部 79 个案例
+    url: case/
+    icon: fa-solid fa-layer-group
+  footer_guide:
+    label: 案例导览
+    url: docs/about/showcase/
+
+quickstart:
+  eyebrow: 快速开始
+  title: 用 AI Agent 帮你建站
+  text: 把【】换成你的站点信息，再交给 Claude Code、Codex 或任意编程代理。
+  class: td-home-prompt-box
+  code: |-
+    请基于 Hugo 和 OINK 主题建站，遵循 OINK 建站技能：https://oink.pgsty.com/skill.zh.md
+    参考 OINK 文档（https://oink.pgsty.com/zh/docs/）及其中的各种样例，充分利用 OINK 的特性。
+    站点信息：【名称、目录、内容与受众、主题、栏目、形式、风格偏好、域名、托管平台……】
+  note: '想让每次会话都自动带上这份技能，见[用 AI agent 建站](docs/start/#agent-skill)。'
+
+faq:
+  eyebrow: 选型之前
+  title: 值得先问的几个问题
+  items:
+    - question: OINK 1.8.0 有哪些变化？
+      answer: >-
+        [OINK 1.8.0](release/1.8.0/) 将视觉体系扩展为六套风格与各自独立的深色模式
+        （Paper 回归经典暖纸配色、新增 GitHub 与 News、Ink 重构为楷体笔墨写本、深色
+        Terminal 变为克制的荧光屏），更新外观菜单的三列排布与首页交互式风格卡片，用统一
+        的三色单进度条控件栏取代浏览器原生音视频条，并以原生 Markdown 的 `> [!SOCIAL]`
+        提示块引用社交帖子。
+    - question: 哪里需要 Node.js、npm 或打包器吗？
+      answer: >-
+        不需要。站点只依赖 Hugo 与纯 CSS 构建（已在 0.170+ 上测试），无需 Sass 编译器、
+        Node.js、npm 或打包器。以 Hugo Module 方式引入主题时需要 Go；使用离线归档或
+        Git submodule 时不需要 Go。浏览器脚本随主题分发，只在用到时加载。
+      open: true
+    - question: 我有一个 Docsy 站，迁移有多难？
+      answer: >-
+        内容与 front matter 大多可以直接沿用，替换的是外壳、导航、检索与组件。改名的配置键会告警
+        并使用安全回退，`bin/migrations/oink06.py` 在改写之前先报告它会改什么。
+        见[升级与迁移](docs/admin/upgrade/)。
+    - question: OINK 只适合大型文档树吗？
+      answer: >-
+        不是。[79 个案例站点](docs/about/showcase/)里既有两页的小工具和个人博客，
+        也有近五千页的八语种文档中心、在线书籍与 Expo 影像档案馆。外壳向下缩放和向上扩展一样自然。
+    - question: 中文与其它非拉丁文字的内容怎么处理？
+      answer: >-
+        本地检索采用单一的扫描式 BM25 引擎，对无空格中日韩查询使用重叠二元组、对拉丁词
+        支持词边界与词干匹配，不依赖 Lunr 或任何托管服务。OINK
+        提供 32 份原生界面语言包、符合当地语言规则的复数形式与已翻译的外观控件，包括英语、
+        简体中文（`zh-cn`、`zh`）和繁体中文（`zh-tw`）。支持 RTL 布局。
+    - question: 怎样选择风格？可以保留旧版外观吗？
+      answer: >-
+        点击顶栏外观按钮打开外观菜单，选择 Paper、Slate、GitHub、Ink、News 或
+        Terminal，再独立选择亮色、暗色或跟随系统；T 键与 Y 键可依次切换两者。
+        Paper 是默认风格，Slate 保留原有外观。本站提供全部六套风格，站点作者通过
+        配置显式指定菜单。
+        字体和核心脚本均从本地加载，详见[外观指南](docs/customize/brand/#visual-presets)。
+    - question: AI 助手与爬虫拿到的是什么？
+      answer: >-
+        `outputs` 里加上 `markdown`，每个页面就有一份 `index.md`，由 `rel="alternate"` 指过去；
+        `LLMS` 输出格式在站点根目录写出 `llms.txt`。「在 ChatGPT / Claude 中打开」
+        这类页面动作存在，但默认关闭，因为它会把读者的 URL 交给第三方。
+    - question: 许可证是什么？和 Docsy 是什么关系？
+      answer: >-
+        Apache License 2.0。OINK 是 Docsy 的分叉并独立演化；Docsy 的源码历史、署名与 Apache-2.0
+        义务完整保留，每个随主题分发的运行时都在 `VENDOR.json` 里连同许可证列出。
+        见[开源许可与致谢](docs/about/license/)。
+    - question: 如何参与贡献？
+      answer: >-
+        [贡献指南](docs/about/contributing/)说明在哪里报告问题、改进翻译，以及提交主题与测试改动。
+        感谢 [@imbajin](docs/about/license/#community-contributors)
+        为早期版本贡献阅读体验修复；当前版本继续保留这些修复，并加入双语阅读器。

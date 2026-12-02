@@ -1,0 +1,376 @@
+sections:
+  - hero
+  - capabilities
+  - type: cards
+    key: content_types
+  - type: logo-wall
+    key: components
+  - type: cards
+    key: cases
+    partial: landing/sections/case-cards.html
+  - type: faq
+    key: faq
+  - cta
+
+hero:
+  eyebrow: OINK 1.6.0 · Local-first · Built with Hugo
+  title_lines:
+    - words:
+        - { text: PGSTY OINK }
+  # prettier-ignore
+  lead: Technical content, written in Markdown.<br>Four styles for docs, blogs, books and API references.
+  image:
+    light: images/hero-light.webp
+    dark: images/hero-dark.webp
+    alt: OINK engineering documentation illustration
+  actions:
+    - label: Start with OINK Starter
+      url: docs/start/starter/
+      icon: fa-solid fa-rocket
+      style: primary
+    - label: What's new in 1.6.0
+      url: blog/release/1.6.0/
+      icon: fa-solid fa-book-open
+      style: ghost
+
+capabilities:
+  eyebrow: Why OINK
+  title: Docs. Engineered.
+  # prettier-ignore
+  text: Shared navigation, search and publishing tools for your technical content.
+  items:
+    - ref: 01 / ENGINEERING FIRST
+      title: Built for Engineers
+      url: docs/start/
+      motto: Ship docs, not build pipelines
+      bullets:
+        - '[Starter and deployment guides](docs/start/) for your first site'
+        - '[Full-text search](docs/customize/search/),
+          [i18n](docs/customize/i18n/), [Duo View](docs/customize/i18n/#bilingual-view), and
+          [versioning](docs/customize/versions/)
+          built in'
+        - '[RSS](docs/write/blog/),
+          [SEO](docs/admin/analytics/),
+          and [Google Analytics](docs/admin/analytics/)
+          ready'
+      value: Focus on documentation, not site plumbing.
+      visual:
+        type: shell
+        brand: OINK
+        search: Search or run a command
+        shortcut: ⌘ K
+        section: Docs
+        section_icon: fa-solid fa-book
+        items:
+          - { label: Get started, active: true }
+          - { label: Configuration }
+          - { label: Components }
+          - { label: Deployment }
+        eyebrow: ENGINEERING DOCS / SHIP FAST
+        title_lines: [Ready to use., Built to last.]
+        rules: ['88%', '72%', '55%']
+    - ref: 02 / FOUR STYLES
+      title: Four styles. One site.
+      url: docs/customize/brand/#visual-presets
+      motto: Paper · Slate · Ink · Terminal
+      bullets:
+        - '[Paper](docs/customize/brand/#visual-presets) feels warm and quiet;
+          Slate keeps its technical look'
+        - 'Ink uses black, white and red; Terminal pairs mono with sans'
+        - 'Set Style and Light separately; both stay set across pages'
+      value: Same content, a different feel. Fonts and core scripts stay local.
+      visual:
+        type: components
+        aria_label: Four visual styles in OINK
+        items:
+          - {
+              icon: fa-solid fa-file-lines,
+              title: Paper,
+              detail: warm pages · default,
+            }
+          - {
+              icon: fa-solid fa-layer-group,
+              title: Slate,
+              detail: the original technical look,
+            }
+          - {
+              icon: fa-solid fa-pen-nib,
+              title: Ink,
+              detail: black · white · red,
+            }
+          - {
+              icon: fa-solid fa-terminal,
+              title: Terminal,
+              detail: mono · teal · amber,
+            }
+    - ref: 03 / LOCAL FIRST
+      title: Build with Hugo
+      url: docs/about/features/
+      motto: Plain CSS, bundled assets, Hugo 0.169+
+      bullets:
+        - 'One [**hugo**](https://gohugo.io/) command builds everything'
+        - '[No **npm install**, Sass compiler, or
+          PostCSS.](docs/about/features/)'
+        - '[Bundled assets stay local](docs/about/features/);
+          [prepare dependencies for offline builds](docs/start/from-scratch/)'
+      value: Hugo Modules need Go for resolution; external integrations remain your choice.
+      visual:
+        type: code
+        aria_label: Hugo build example
+        title: build.sh
+        lines:
+          - {
+              class: c,
+              prefix: '# ',
+              text: 'one command, one deterministic output',
+            }
+          - { class: p, prefix: '$ ', text: hugo --gc --minify }
+          - { class: ok, prefix: '✓ ', text: assets bundled locally }
+          - { class: ok, prefix: '✓ ', text: multilingual routes built }
+          - { class: ok, prefix: '✓ ', text: public/ ready to deploy }
+    - ref: 04 / EXTENSIBLE
+      title: Content. On Demand.
+      url: docs/components/
+      motto: First-class components, loaded per page
+      bullets:
+        - '[Code Groups](docs/components/tabs/),
+          [FileTree](docs/components/filetree/), and
+          [Fields](docs/components/fields/) for everyday technical writing'
+        - '[Gallery](docs/components/gallery/), [Image
+          Zoom](docs/components/image/), and diagrams for visual
+          explanations'
+        - '[Components](docs/components/) support Markdown and print with fallbacks'
+      value: Heavy component engines load on approach, and only on pages that use them.
+      visual:
+        type: components
+        aria_label: Browse shortcodes and content components
+        columns: 3
+        compact: true
+        items:
+          - {
+              icon: fa-solid fa-code,
+              title: Code Groups,
+              url: docs/components/tabs/,
+            }
+          - {
+              icon: fa-solid fa-tags,
+              title: Badge,
+              url: docs/components/badge/,
+            }
+          - {
+              icon: fa-solid fa-keyboard,
+              title: Kbd,
+              url: docs/components/kbd/,
+            }
+          - {
+              icon: fa-solid fa-list-check,
+              title: Fields,
+              url: docs/components/fields/,
+            }
+          - {
+              icon: fa-solid fa-folder-tree,
+              title: FileTree,
+              url: docs/components/filetree/,
+            }
+          - {
+              icon: fa-solid fa-magnifying-glass-plus,
+              title: Image Zoom,
+              url: docs/components/image/,
+            }
+          - {
+              icon: fa-solid fa-images,
+              title: Gallery,
+              url: docs/components/gallery/,
+            }
+          - {
+              icon: fa-solid fa-chart-line,
+              title: ECharts,
+              url: docs/components/echarts/,
+            }
+          - {
+              icon: fa-solid fa-diagram-project,
+              title: Diagrams,
+              url: docs/components/mermaid/,
+            }
+          - {
+              icon: fa-solid fa-terminal,
+              title: Asciinema,
+              url: docs/components/asciinema/,
+            }
+          - {
+              icon: fa-solid fa-chart-simple,
+              title: Infographic,
+              url: docs/components/infographic/,
+            }
+          - {
+              icon: fa-solid fa-file-code,
+              title: API Docs,
+              url: docs/write/openapi/,
+            }
+
+content_types:
+  eyebrow: Beyond docs
+  title: Six kinds of content, one shell
+  text:
+    Documentation sites rarely stay documentation-only. The shapes that
+    normally need a second tool share this one's shell, search and outputs.
+  columns: 3
+  class: td-home-content-types
+  items:
+    - title: Documentation
+      meta: The shell
+      icon: fa-solid fa-book
+      desc:
+        Sidebar tree, page outline, breadcrumbs, pager, edit and history
+        links — the shell every other content type reuses.
+      url: docs/write/pages/
+    - title: Blog and RSS
+      meta: Updates
+      icon: fa-solid fa-rss
+      desc:
+        Dated posts, count-sorted tag panels, and a separate feed for each
+        language.
+      url: docs/write/blog/
+    - title: Books
+      meta: Long-form
+      icon: fa-solid fa-book-open
+      desc:
+        Chapter numbers, `{#id num=}` figures and equations, `xref`
+        cross-references, and whole-book print.
+      url: docs/write/book/
+    - title: Landing pages
+      meta: Presentation
+      icon: fa-solid fa-layer-group
+      desc:
+        Twenty-two server-rendered sections compose a page. The one you are
+        reading is one of them.
+      url: docs/customize/home/
+    - title: Expo image albums
+      icon: fa-solid fa-images
+      url: docs/write/expo/
+      desc: Resource-backed image collections with wall, cards, seamless layouts and an original-image viewer.
+    - title: API references
+      meta: OpenAPI
+      icon: fa-solid fa-plug
+      desc:
+        Swagger UI and Redoc as local runtimes. Keep the spec in the
+        repository; it works offline.
+      url: docs/write/openapi/
+
+components:
+  eyebrow: Component reference
+  title: 21 components, loaded on demand
+  text:
+    Each component has its own guide and HTML, print, Markdown and RSS output.
+    Scripts load only where needed.
+  layout: grid
+  columns: 3
+  # Ordered by distinctiveness: the ones you rarely find elsewhere first,
+  # then the ones you reach for every day.
+  items:
+    - { title: ECharts,     icon: fa-solid fa-chart-line,           desc: '`echarts` data fence',           url: docs/components/echarts/ }
+    - { title: Infographic, icon: fa-solid fa-chart-pie,            desc: 'declarative data fence',         url: docs/components/infographic/ }
+    - { title: Markmap,     icon: fa-solid fa-sitemap,              desc: 'mind maps from headings',        url: docs/components/markmap/ }
+    - { title: Asciinema,   icon: fa-solid fa-terminal,             desc: 'terminal casts, local player',   url: docs/components/asciinema/ }
+    - { title: PlantUML,    icon: fa-solid fa-project-diagram,      desc: 'local or server UML',            url: docs/components/plantuml/ }
+    - { title: Draw.io,     icon: fa-solid fa-pen-ruler,            desc: 'diagrams that stay editable',    url: docs/components/drawio/ }
+    - { title: Mermaid,     icon: fa-solid fa-diagram-project,      desc: 'local diagram runtime',          url: docs/components/mermaid/ }
+    - { title: Math,        icon: fa-solid fa-square-root-variable, desc: 'KaTeX at build time',            url: docs/components/math/ }
+    - { title: File trees,  icon: fa-solid fa-folder-tree,          desc: '`filetree` data fence',          url: docs/components/filetree/ }
+    - { title: Galleries,   icon: fa-solid fa-images,               desc: '`gallery` data fence',           url: docs/components/gallery/ }
+    - { title: Code blocks, icon: fa-solid fa-code,                 desc: 'Chroma · lines · copy · fold',   url: docs/components/code/ }
+    - { title: Images,      icon: fa-solid fa-image,                desc: 'captions · sizing · zoom',        url: docs/components/image/ }
+    - { title: Tables,      icon: fa-solid fa-table,                desc: 'captions · numbers · matrix',     url: docs/components/table/ }
+    - { title: Fields,      icon: fa-solid fa-table-list,           desc: 'a table plus `{.fields}`',       url: docs/components/fields/ }
+    - { title: Callouts,    icon: fa-solid fa-circle-info,          desc: '`> [!NOTE]` · 10 types',         url: docs/components/callout/ }
+    - { title: Tabs,        icon: fa-solid fa-folder,               desc: 'fences with `{tab=}`',           url: docs/components/tabs/ }
+    - { title: Steps,       icon: fa-solid fa-list-ol,              desc: 'a list plus `{.steps}`',         url: docs/components/steps/ }
+    - { title: Cards,       icon: fa-solid fa-table-cells-large,    desc: 'a list plus `{.cards}`',         url: docs/components/cards/ }
+    - { title: Badges,      icon: fa-solid fa-tag,                  desc: 'inline status, five tones',      url: docs/components/badge/ }
+    - { title: Keys,        icon: fa-solid fa-keyboard,             desc: 'key names and chords',           url: docs/components/kbd/ }
+    - { title: Include,     icon: fa-solid fa-file-import,          desc: 'files, params, build notes',     url: docs/components/include/ }
+
+cases:
+  eyebrow: Cases
+  title: Fifteen sites, one family
+  # Items come from content/case/ — see layouts/_partials/landing/sections/case-cards.html
+  text: >-
+    English, Chinese and bilingual; distribution manuals, product docs, three books, a company page, an extension catalog and a two-page tool. Every card opens the live site; the [Case library](case/) explains the content model behind each one.
+  columns: 3
+
+faq:
+  eyebrow: Before you commit
+  title: Questions worth asking first
+  items:
+    - question: What's new in OINK 1.6.0?
+      answer: >-
+        [OINK 1.6.0](blog/release/1.6.0/) moves the stylesheet to plain CSS for
+        Hugo 0.170+ compatibility, removes Bootstrap JS and Lunr, introduces
+        scanning BM25 local search with unspaced CJK queries, automatic split
+        indexes, and field anchors, and upgrades Markmap, ReDoc, Mermaid, KaTeX,
+        and the rest of the bundled runtimes. Any Hugo edition (0.169.0+) builds
+        it with no Sass compiler.
+    - question: Do I need Node.js, npm or a bundler anywhere?
+      answer: >-
+        No. Site builds use Hugo alone (0.169.0 or newer, any edition) and plain
+        CSS; no Sass compiler, Node.js, npm, or bundler is required. Go 1.27.4+
+        resolves the theme as a module; an offline archive or Git submodule
+        works without it. Browser scripts ship with the theme and load only
+        where they are used.
+      open: true
+    - question: I have a Docsy site. How hard is the move?
+      answer: >-
+        Content and front matter mostly carry over; the shell, navigation,
+        search and components are replaced. Renamed keys warn and use the
+        documented safe fallback, and `bin/migrations/oink06.py` reports what it would
+        rewrite before it writes anything. Read [Upgrade and
+        migration](docs/admin/upgrade/).
+    - question: Is OINK only for large documentation trees?
+      answer: >-
+        No. The [example sites](docs/about/showcase/) run from a two-page project
+        site to a fifteen-hundred-file distribution manual, and one uses OINK for
+        landing pages alone. The shell scales down as well as up.
+    - question: How does it handle Chinese and other non-Latin content?
+      answer: >-
+        Local search uses a single scanning BM25 engine with overlapping
+        bigrams for unspaced CJK queries and word-boundary matching with
+        stemming for Latin scripts, without Lunr or any hosted service. OINK
+        ships 32 native interface catalogs with locale-aware plurals and
+        translated appearance controls, including English, Simplified Chinese (`zh-cn`,
+        `zh`) and Traditional Chinese (`zh-tw`). RTL layouts are supported.
+    - question: How do I choose a style, and can I keep the old look?
+      answer: >-
+        Open Appearance from the sun or moon button, choose Paper, Slate, Ink
+        or Terminal, then select light, dark or system mode. Paper is the new
+        default; Slate preserves the previous look. This site offers all four
+        styles. Site owners select the menu explicitly in configuration.
+        Fonts and core scripts are served locally. See the
+        [appearance guide](docs/customize/brand/#visual-presets).
+    - question: What do AI assistants and crawlers get?
+      answer: >-
+        With `markdown` in `outputs`, every page has an `index.md` sibling
+        announced by `rel="alternate"`, and the `LLMS` format writes a
+        site-level `llms.txt`. The "open in ChatGPT / Claude" page actions exist
+        but are off by default, because they hand the reader's URL to a third
+        party.
+    - question: What is the license, and where does Docsy stand?
+      answer: >-
+        Apache License 2.0. OINK is a fork of Docsy that evolved independently;
+        Docsy's history, attribution and Apache-2.0 obligations are preserved,
+        and every vendored runtime is listed with its license in `VENDOR.json`.
+        See [License and acknowledgements](docs/about/license/).
+
+    - question: How can I contribute?
+      answer: >-
+        The [contribution guide](docs/about/contributing/) explains where to
+        report bugs, improve translations, or submit theme and test changes.
+        Thank you to [@imbajin](docs/about/license/#community-contributors)
+        for the earlier reading repairs; the current release carries those fixes
+        forward alongside the bilingual reader.
+
+cta:
+  title: Start from a repository that already works.
+  text: Start with OINK Starter, pin OINK 1.6.0, customize your site identity and content, and deploy with GitHub Pages or Cloudflare Pages.
+  label: Use OINK Starter
+  url: docs/start/starter/
+  style: primary

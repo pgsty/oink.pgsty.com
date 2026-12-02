@@ -1,9 +1,15 @@
 {{- /* These same-origin downloads belong to an edition of the OINK manual.
        Resolve their Hugo output formats even when the manuscript uses the
        production domain or a menu uses a bare filename. */ -}}
+{{- $context := . -}}
 {{- $raw := .value -}}
+{{- if and .page.IsHome (not .page.Site.Version.IsDefault) -}}
+  {{- $raw = replaceRE `^/?(zh/)?blog/release/` `/${1}release/` $raw -}}
+  {{- $raw = replaceRE `^/?(zh/)?blog/oink/blog-gallery/` `/${1}blog/blog-gallery/` $raw -}}
+  {{- $context = merge . (dict "value" $raw) -}}
+{{- end -}}
 {{- /* Ordinary logical paths can go straight to the theme resolver. */ -}}
-{{- if not (strings.Contains $raw ".") }}{{ return partial "manuals/theme-link.html" . }}{{ end -}}
+{{- if not (strings.Contains $raw ".") }}{{ return partial "manuals/theme-link.html" $context }}{{ end -}}
 {{- $page := .page -}}
 {{- $origin := "https://oink.pgsty.com" -}}
 {{- if or (eq $raw $origin) (hasPrefix $raw (print $origin "/")) (hasPrefix $raw (print $origin "?")) (hasPrefix $raw (print $origin "#")) -}}
@@ -35,4 +41,4 @@
     {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- return partial "manuals/theme-link.html" . -}}
+{{- return partial "manuals/theme-link.html" $context -}}

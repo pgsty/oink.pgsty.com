@@ -9,7 +9,7 @@ not a projection of a second theme-local document tree.
 
 ## Current baseline
 
-The documentation target is OINK `v1.8.0`. Verify the actual published theme
+The active documentation target is the upcoming OINK v1.9. The stable theme pin is `v1.8.0`. Verify the actual published theme
 version in `go.mod` and public tags before claiming release or deployment.
 The Design contracts and release notes describe the 1.8.0 behavior. Use
 sibling-checkout Make targets for development; validate the
@@ -38,11 +38,11 @@ actual tags, module resolution and deployment before making release claims.
 
 ## Historical manuals
 
-The archive contains the reviewed bilingual user manuals for 16 minor series
-from v0.1 through v1.7. The reader-facing names and routes use `vX.Y`.
+The archive contains the reviewed bilingual user manuals for 17 minor series
+from v0.1 through v1.8. The reader-facing names and routes use `vX.Y`.
 The source directory names and installation references identify the exact
-snapshot used for each manual. Edit the active v1.8 manual in `content/docs/`.
-The v1.7 and earlier manuscripts are release archives.
+snapshot used for each manual. Edit the active v1.9 manual in `content/docs/`.
+Each archive contains its release homepage and manual. Blogs, cases and other sections use the current site.
 Preserve release-specific commands, examples, source links and explicit
 heading IDs. `manuals/sources.tsv` identifies the original manuscripts and
 route inventories. See the README for the package checksum and mount layout.

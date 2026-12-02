@@ -15,7 +15,7 @@ sections:
     key: faq
 
 hero:
-  eyebrow: OINK 1.8.0 · Local-first · Built with Hugo
+  eyebrow: OINK 1.9 preview · Local-first · Built with Hugo
   title_lines:
     - words:
         - { text: PGSTY OINK }
@@ -30,7 +30,7 @@ hero:
       url: docs/start/
       icon: fa-solid fa-rocket
       style: primary
-    - label: What's new in 1.8.0
+    - label: 1.8.0 release notes
       url: release/1.8.0/
       icon: fa-solid fa-book-open
       style: ghost

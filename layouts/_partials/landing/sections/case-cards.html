@@ -15,6 +15,11 @@
 {{- $data := .data -}}
 {{- $id := .id -}}
 {{- $section := $page.Site.GetPage "/case" -}}
+{{- if not $page.Site.Version.IsDefault -}}
+  {{- range where (where hugo.Sites "Version.IsDefault" true) "Language.Lang" $page.Language.Lang -}}
+    {{- $section = .GetPage "/case" -}}
+  {{- end -}}
+{{- end -}}
 {{- $cols := $data.columns | default 3 -}}
 <section id="{{ $id }}" class="td-landing-section td-case-mini{{ with $data.class }} {{ . }}{{ end }}"{{ with $data.title }} aria-labelledby="{{ $id }}-title"{{ end }}>
   <div class="td-site-container">
@@ -41,6 +46,7 @@
       <div class="td-case-mini__grid" style="--td-columns: {{ $cols }}">
         {{- range . }}
           {{- $url := .Params.site_url | default .Params.manual_link | default .RelPermalink -}}
+          {{- if not $page.Site.Version.IsDefault }}{{ $url = .RelPermalink }}{{ end -}}
           {{- $isExt := hasPrefix $url "http" -}}
           {{- $blurb := "" -}}
           {{- with (strings.TrimSpace (.Description | default "")) -}}
@@ -57,7 +63,7 @@
             {{- if and (not $tag) (ne . "Community") (ne . "社区") -}}{{- $tag = . -}}{{- end -}}
           {{- end -}}
           {{- $found := partialCached "featured-image-resolve.html" . .RelPermalink -}}
-        <a class="td-case-mini__card" href="{{ $url }}"{{ if $isExt }} target="_blank" rel="noopener noreferrer"{{ end }}>
+        <a class="td-case-mini__card" href="{{ $url }}"{{ if not $page.Site.Version.IsDefault }} data-td-link="latest"{{ end }}{{ if $isExt }} target="_blank" rel="noopener noreferrer"{{ end }}>
           {{- with $found.resource }}
           {{- $img := cond (reflect.IsImageResourceProcessable .) (.Resize "720x") . }}
           <span class="td-case-mini__media"><img src="{{ $img.RelPermalink }}" alt="" width="{{ $img.Width }}" height="{{ $img.Height }}" loading="lazy" decoding="async"></span>
@@ -79,6 +85,7 @@
       <div class="td-case-mini__grid" style="--td-columns: {{ $cols }}">
         {{- range $allPages.ByDate.Reverse }}
           {{- $url := .Params.site_url | default .Params.manual_link | default .RelPermalink -}}
+          {{- if not $page.Site.Version.IsDefault }}{{ $url = .RelPermalink }}{{ end -}}
           {{- $isExt := hasPrefix $url "http" -}}
           {{- $blurb := "" -}}
           {{- with (strings.TrimSpace (.Description | default "")) -}}
@@ -91,7 +98,7 @@
             {{- end -}}
           {{- end -}}
           {{- $found := partialCached "featured-image-resolve.html" . .RelPermalink -}}
-        <a class="td-case-mini__card" href="{{ $url }}"{{ if $isExt }} target="_blank" rel="noopener noreferrer"{{ end }}>
+        <a class="td-case-mini__card" href="{{ $url }}"{{ if not $page.Site.Version.IsDefault }} data-td-link="latest"{{ end }}{{ if $isExt }} target="_blank" rel="noopener noreferrer"{{ end }}>
           {{- with $found.resource }}
           {{- $img := cond (reflect.IsImageResourceProcessable .) (.Resize "720x") . }}
           <span class="td-case-mini__media"><img src="{{ $img.RelPermalink }}" alt="" width="{{ $img.Width }}" height="{{ $img.Height }}" loading="lazy" decoding="async"></span>
@@ -107,16 +114,16 @@
       {{- if or $data.footer_cta $data.footer_guide }}
     <div class="td-case-mini__footer">
       {{- with $data.footer_cta }}
-      {{- $ctaUrl := partial "landing/url.html" (dict "page" $page "value" .url) -}}
-      <a class="td-landing-button td-landing-button--ghost" href="{{ $ctaUrl }}">
+      {{- $ctaUrl := partial "landing/case-action.html" (dict "page" $page "value" .url) -}}
+      <a class="td-landing-button td-landing-button--ghost" href="{{ $ctaUrl.href }}"{{ with $ctaUrl.linkAttr }} {{ . }}{{ end }}>
         {{- with .icon }}<i class="{{ . }}" aria-hidden="true"></i>{{ end }}
         <span>{{ .label }}</span>
         <span aria-hidden="true">→</span>
       </a>
       {{- end }}
       {{- with $data.footer_guide }}
-      {{- $guideUrl := partial "landing/url.html" (dict "page" $page "value" .url) -}}
-      <a class="td-case-mini__guide-link" href="{{ $guideUrl }}">
+      {{- $guideUrl := partial "landing/case-action.html" (dict "page" $page "value" .url) -}}
+      <a class="td-case-mini__guide-link" href="{{ $guideUrl.href }}"{{ with $guideUrl.linkAttr }} {{ . }}{{ end }}>
         <span>{{ .label }}</span>
         <span aria-hidden="true">→</span>
       </a>

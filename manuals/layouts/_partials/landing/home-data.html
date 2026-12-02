@@ -1,0 +1,9 @@
+{{- if .Site.Version.IsDefault }}{{ return partial "manuals/theme-home-data.html" . }}{{ end -}}
+{{- $version := .Site.Version.Name -}}
+{{- $home := index hugo.Data.editionhomes $version .Language.Lang -}}
+{{- $art := cond (in (slice "v1.7" "v1.8") $version) "v1.7" "v0.1" -}}
+{{- $directory := path.Join "images/manual-home" $art -}}
+{{- $image := dict "light" (path.Join $directory "hero-light.webp") "dark" (path.Join $directory "hero-dark.webp") -}}
+{{- /* The first two releases used a fixed sequence before home data listed sections. */ -}}
+{{- $sections := $home.sections | default (slice "hero" "capabilities" "principles" "cta") -}}
+{{- return merge $home (dict "hero" (dict "image" $image) "sections" $sections "footer" false) -}}

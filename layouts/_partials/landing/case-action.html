@@ -1,0 +1,5 @@
+{{- /* The published 1.8 theme returns the localized URL. The development
+       theme also identifies links into the shared, current site. */ -}}
+{{- $link := partial "landing/url.html" (dict "page" .page "value" .value "details" true) -}}
+{{- if reflect.IsMap $link }}{{ return $link }}{{ end -}}
+{{- return dict "href" $link -}}

@@ -300,15 +300,17 @@ params:
   # release ref -- install commands, for example -- uses `tdVersion.latest`.
   tdVersion:
     latest: &tdLatestVers v1.8.0
-  version: v1.8.0
-  version_menu: v1.8.0
+  version: v1.9-dev
+  version_menu: v1.9-dev
   version_menu_pagelinks: false
   # Populate to enable the navbar version menu, for example:
   versions: # []
     - name: '**Versions**'
-    - version: *tdLatestVers
+    - version: v1.9-dev
       kind: latest
       url: https://oink.pgsty.com
+    - version: *tdLatestVers
+      url: https://github.com/pgsty/oink.pgsty.com/tree/b1d2cb981f1b3c4954fa8c1060faf519a38b472c/content/docs
 
   productionURL: &productionURL https://oink.pgsty.com
   copyright:

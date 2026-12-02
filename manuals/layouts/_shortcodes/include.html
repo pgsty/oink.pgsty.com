@@ -1,0 +1,6 @@
+{{- $context := . -}}
+{{- if and .IsNamedParams .Page.Params.manual_snapshot (hasPrefix (.Get "file" | default "") "parts/") -}}
+  {{- $file := path.Join "manuals" .Page.Params.manual_snapshot (strings.TrimPrefix "parts/" (.Get "file")) -}}
+  {{- $context = dict "Page" .Page "Name" .Name "Position" .Position "IsNamedParams" true "Params" (merge .Params (dict "file" $file)) -}}
+{{- end -}}
+{{- partial "manuals/theme-include.html" $context -}}

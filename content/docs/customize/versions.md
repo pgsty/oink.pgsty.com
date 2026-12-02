@@ -15,7 +15,7 @@ latest release, or old releases differ only in fixed bugs, keep one site and
 mark the exceptions in the text; a single site is easier to maintain and to
 search.
 
-OINK v1.8.0 connects independently built sites with a version menu. The unreleased theme also supports publishing several versions in one Hugo build. Choose a native build when releases share source files and readers need to switch versions on the page they are reading.
+OINK v1.8.0 connects independently built sites with a version menu. The upcoming v1.9 also supports publishing several versions in one Hugo build. Choose a native build when releases share source files and readers need to switch versions on the page they are reading.
 
 ## Publish several versions in one build {#native-versions}
 

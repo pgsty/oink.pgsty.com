@@ -1,5 +1,6 @@
 # Published release tags and the historical v0.4.2 manuscript.
 # The default edition is available at /docs/ and /zh/docs/.
+/v1.8.0 /v1.8/ 301
 /v1.7.0 /v1.7/ 301
 /v1.6.0 /v1.6/ 301
 /v1.5.1 /v1.5/ 301
@@ -27,15 +28,16 @@
 /v0.2.1 /v0.2/ 301
 /v0.2.0 /v0.2/ 301
 /v0.1.0 /v0.1/ 301
-/v1.8 /docs/ 301
-/v1.8/ /docs/ 301
-/v1.8/zh /zh/docs/ 301
-/v1.8/zh/ /zh/docs/ 301
-/v1.8.0 /docs/ 301
-/v1.8.0/ /docs/ 301
-/v1.8.0/zh /zh/docs/ 301
-/v1.8.0/zh/ /zh/docs/ 301
+/v1.9 / 301
+/v1.9/ / 301
+/v1.9/zh /zh/ 301
+/v1.9/zh/ /zh/ 301
+/v1.9.0 / 301
+/v1.9.0/ / 301
+/v1.9.0/zh /zh/ 301
+/v1.9.0/zh/ /zh/ 301
 
+/v1.8.0/* /v1.8/:splat 301
 /v1.7.0/* /v1.7/:splat 301
 /v1.6.0/* /v1.6/:splat 301
 /v1.5.1/* /v1.5/:splat 301
@@ -63,5 +65,5 @@
 /v0.2.1/* /v0.2/:splat 301
 /v0.2.0/* /v0.2/:splat 301
 /v0.1.0/* /v0.1/:splat 301
-/v1.8/* /:splat 301
-/v1.8.0/* /:splat 301
+/v1.9/* /:splat 301
+/v1.9.0/* /:splat 301

@@ -1,0 +1,4 @@
+{{ partial "manuals/theme-annotation.html" . }}
+{{- if and .Params.manual_snapshot (eq .Section "docs") .File }}
+  <p>{{ partial "manuals/source.md" . | markdownify }}</p>
+{{- end }}

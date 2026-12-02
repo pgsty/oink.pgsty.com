@@ -15,7 +15,7 @@ sections:
     key: faq
 
 hero:
-  eyebrow: OINK 1.8.0 · 本地优先 · Hugo 构建
+  eyebrow: OINK 1.9 开发版 · 本地优先 · Hugo 构建
   title_lines:
     - words:
         - { text: PGSTY OINK }
@@ -30,7 +30,7 @@ hero:
       url: docs/start/
       icon: fa-solid fa-rocket
       style: primary
-    - label: 查看 1.8.0 新特性
+    - label: 1.8.0 发布说明
       url: release/1.8.0/
       icon: fa-solid fa-book-open
       style: ghost

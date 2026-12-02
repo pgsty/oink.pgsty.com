@@ -61,7 +61,7 @@ test('accepts an exact stable theme tag in either go.mod require form', () => {
   ]) {
     const result = runCheck(goMod);
     assert.equal(result.status, 0, result.stderr);
-    assert.match(result.stdout, /site and theme both use v0\.3\.0/);
+    assert.match(result.stdout, /v0\.3\.0 manual, v0\.3\.0 published theme/);
   }
 });
 
@@ -105,6 +105,12 @@ test('rejects a local replacement inside a replace block', () => {
   );
   assert.equal(result.status, 1);
   assert.match(result.stderr, /must not replace the published OINK module/);
+});
+
+test('a development manual still requires the exact published installation pin', () => {
+  const config = 'params:\n  version: v1.9-dev\n  version_menu: v1.9-dev\n  tdVersion:\n    latest: v1.8.0\n';
+  assert.equal(runCheck('require github.com/pgsty/oink v1.8.0\n', config).status, 0);
+  assert.equal(runCheck('require github.com/pgsty/oink v1.9.0\n', config).status, 1);
 });
 
 test('rejects disagreement between the advertised current and latest versions', () => {

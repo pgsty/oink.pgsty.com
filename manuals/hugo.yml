@@ -1,25 +1,27 @@
 # Native editions rendered with OINK HEAD. Paths in each mount are relative to the site.
-defaultContentVersion: v1.8
+defaultContentVersion: v1.9
 versions:
-  v1.8: {weight: 1}
-  v1.7: {weight: 2}
-  v1.6: {weight: 3}
-  v1.5: {weight: 4}
-  v1.4: {weight: 5}
-  v1.3: {weight: 6}
-  v1.2: {weight: 7}
-  v1.1: {weight: 8}
-  v1.0: {weight: 9}
-  v0.8: {weight: 10}
-  v0.7: {weight: 11}
-  v0.6: {weight: 12}
-  v0.5: {weight: 13}
-  v0.4: {weight: 14}
-  v0.3: {weight: 15}
-  v0.2: {weight: 16}
-  v0.1: {weight: 17}
+  v1.9: {weight: 1}
+  v1.8: {weight: 2}
+  v1.7: {weight: 3}
+  v1.6: {weight: 4}
+  v1.5: {weight: 5}
+  v1.4: {weight: 6}
+  v1.3: {weight: 7}
+  v1.2: {weight: 8}
+  v1.1: {weight: 9}
+  v1.0: {weight: 10}
+  v0.8: {weight: 11}
+  v0.7: {weight: 12}
+  v0.6: {weight: 13}
+  v0.5: {weight: 14}
+  v0.4: {weight: 15}
+  v0.3: {weight: 16}
+  v0.2: {weight: 17}
+  v0.1: {weight: 18}
 # Select an edition with make dev EDITION=v1.4.
 segments:
+  v1.9: {includes: [{sites: {matrix: {versions: [v1.9]}}}]}
   v1.8: {includes: [{sites: {matrix: {versions: [v1.8]}}}]}
   v1.7: {includes: [{sites: {matrix: {versions: [v1.7]}}}]}
   v1.6: {includes: [{sites: {matrix: {versions: [v1.6]}}}]}
@@ -43,17 +45,16 @@ build:
     - {source: '[.]md$', target: 'offline-search'}
 server:
   redirects:
-    - {fromRe: '^/v1[.]8(?:[.]0)?/?$', to: /docs/, status: 301, force: true}
-    - {fromRe: '^/v1[.]8(?:[.]0)?/zh/?$', to: /zh/docs/, status: 301, force: true}
-    - {fromRe: '^/v1[.]8(?:[.]0)?/+([^/].*)$', to: '/$1', status: 301, force: true}
-    - {fromRe: '^/(v1[.][0-7]|v0[.][1-8])[.]0(?:/(.*))?$', to: '/$1/$2', status: 301, force: true}
+    - {fromRe: '^/v1[.]9(?:[.]0)?/?$', to: /, status: 301, force: true}
+    - {fromRe: '^/v1[.]9(?:[.]0)?/zh/?$', to: /zh/, status: 301, force: true}
+    - {fromRe: '^/v1[.]9(?:[.]0)?/+([^/].*)$', to: '/$1', status: 301, force: true}
+    - {fromRe: '^/(v1[.][0-8]|v0[.][1-8])[.]0(?:/(.*))?$', to: '/$1/$2', status: 301, force: true}
     - {fromRe: '^/(v1[.][35]|v0[.][245678])[.]1(?:/(.*))?$', to: '/$1/$2', status: 301, force: true}
     - {fromRe: '^/(v1[.]3|v0[.][48])[.]2(?:/(.*))?$', to: '/$1/$2', status: 301, force: true}
     - {from: '/**', to: /404.html, status: 404}
 params:
-  version: v1.8
+  version: v1.9
   versions: []
-  version_home: /docs
   footer_center_info: 'Powered by [OINK](https://github.com/pgsty/oink)'
 languages:
   en: {params: {version_menu: Documentation versions}}
@@ -68,11 +69,35 @@ module:
         - {source: layouts, target: layouts}
         - {source: static, target: static}
         - {source: layouts/_partials/content/site-link.html, target: layouts/_partials/manuals/theme-link.html}
+        - {source: layouts/_partials/landing/home-data.html, target: layouts/_partials/manuals/theme-home-data.html}
+        - {source: layouts/_partials/content/markdown-document.md, target: layouts/_partials/manuals/theme-document.md}
+        - {source: layouts/_partials/page-annotation.html, target: layouts/_partials/manuals/theme-annotation.html}
+        - {source: layouts/_shortcodes/include.html, target: layouts/_partials/manuals/theme-include.html}
   mounts:
     - {source: manuals/layouts, target: layouts}
     - {source: layouts, target: layouts}
-    - {source: content, target: content, sites: {matrix: {versions: [v1.8]}}}
-    - {source: manuals/catalog, target: content, sites: {matrix: {versions: [v1.8]}}}
+    - {source: content, target: content, sites: {matrix: {versions: [v1.9]}}}
+    - {source: manuals/catalog, target: content, sites: {matrix: {versions: [v1.9]}}}
+    - {source: manuals/editions/v1.8.0, target: content, sites: {matrix: {versions: [v1.8]}}}
+    - {source: manuals/home-data, target: data/editionhomes}
+    - {source: data, target: data}
+    - {source: manuals/homes/v1.8, target: content, sites: {matrix: {versions: [v1.8]}}}
+    - {source: manuals/homes/v1.7, target: content, sites: {matrix: {versions: [v1.7]}}}
+    - {source: manuals/homes/v1.6, target: content, sites: {matrix: {versions: [v1.6]}}}
+    - {source: manuals/homes/v1.5, target: content, sites: {matrix: {versions: [v1.5]}}}
+    - {source: manuals/homes/v1.4, target: content, sites: {matrix: {versions: [v1.4]}}}
+    - {source: manuals/homes/v1.3, target: content, sites: {matrix: {versions: [v1.3]}}}
+    - {source: manuals/homes/v1.2, target: content, sites: {matrix: {versions: [v1.2]}}}
+    - {source: manuals/homes/v1.1, target: content, sites: {matrix: {versions: [v1.1]}}}
+    - {source: manuals/homes/v1.0, target: content, sites: {matrix: {versions: [v1.0]}}}
+    - {source: manuals/homes/v0.8, target: content, sites: {matrix: {versions: [v0.8]}}}
+    - {source: manuals/homes/v0.7, target: content, sites: {matrix: {versions: [v0.7]}}}
+    - {source: manuals/homes/v0.6, target: content, sites: {matrix: {versions: [v0.6]}}}
+    - {source: manuals/homes/v0.5, target: content, sites: {matrix: {versions: [v0.5]}}}
+    - {source: manuals/homes/v0.4, target: content, sites: {matrix: {versions: [v0.4]}}}
+    - {source: manuals/homes/v0.3, target: content, sites: {matrix: {versions: [v0.3]}}}
+    - {source: manuals/homes/v0.2, target: content, sites: {matrix: {versions: [v0.2]}}}
+    - {source: manuals/homes/v0.1, target: content, sites: {matrix: {versions: [v0.1]}}}
     - {source: manuals/editions/v0.1.0, target: content, sites: {matrix: {versions: [v0.1]}}}
     - {source: manuals/editions/v0.1.0--v0.2.1, target: content, sites: {matrix: {versions: [v0.1, v0.2]}}}
     - {source: manuals/editions/v0.2.1, target: content, sites: {matrix: {versions: [v0.2]}}}
@@ -140,11 +165,18 @@ module:
     - {source: assets, target: assets}
     - {source: static, target: static}
 cascade:
-  - target: {kind: "{taxonomy,term}", sites: &archived_sites {matrix: {versions: [v0.1, v0.2, v0.3, v0.4, v0.5, v0.6, v0.7, v0.8, v1.0, v1.1, v1.2, v1.3, v1.4, v1.5, v1.6, v1.7]}}}
+  - target: {kind: "{taxonomy,term}", sites: &archived_sites {matrix: {versions: [v0.1, v0.2, v0.3, v0.4, v0.5, v0.6, v0.7, v0.8, v1.0, v1.1, v1.2, v1.3, v1.4, v1.5, v1.6, v1.7, v1.8]}}}
     build: {render: never, list: never}
   # Keep edition and language switching visible on every archived manual.
   - target: {sites: *archived_sites}
     params: {navbar_enabled: true, navbar_autohide: false}
+  - target: {sites: {matrix: {versions: [v1.8]}}}
+    params:
+      version_status: archived
+      version: v1.8
+      manuscript: b1d2cb981f1b3c4954fa8c1060faf519a38b472c
+      manual_snapshot: v1.8.0
+      tdVersion: {latest: v1.8.0}
   - target: {sites: {matrix: {versions: [v1.7]}}}
     params:
       version_status: archived

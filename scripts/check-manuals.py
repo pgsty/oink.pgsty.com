@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a finished 17-edition site against the archive's bilingual route inventory."""
+"""Check the current manual and all archived homepages and user guides."""
 
 import argparse
 import csv
@@ -69,7 +69,12 @@ def check_archive(public, source, lang):
     require(expected <= exported, f"{prefix} missing full-text pages: {expected - exported}")
     require(len(set(footnote.findall(full))) == len(routes), f"{prefix} full-text manuscripts")
     require(prefix + "/navigation.json" in (root / "llms.txt").read_text(), f"{prefix} LLMS index")
-    require(f"url={prefix}/docs/" in (root / "index.html").read_text(), f"{prefix} manual home redirect")
+    home = (root / "index.html").read_text()
+    require("td-landing-hero__title" in home and "images/manual-home/" in home,
+            f"{prefix} historical homepage and artwork")
+    for section in ("blog", "case", "book", "expo", "release"):
+        require(not (root / section).exists(), f"{prefix}/{section} must use the current site")
+    require(not (root / "docs/design").exists(), f"{prefix} should contain only the user manual")
 
     if version == "v0.1":
         install = "get-started/docsy-as-module/start-from-scratch"
@@ -93,7 +98,9 @@ def main():
     latest = re.search(r"^    latest: (?:&[\w-]+ )?(v\d+\.\d+\.\d+)\b", (SITE / "hugo.yml").read_text(), re.M)
     require(edition and latest, "expected a vX.Y manual and an exact tdVersion.latest installation tag")
     current, release = edition[1], latest[1]
-    require(release.rsplit(".", 1)[0] == current, "default manual and current release disagree")
+    published_series = release.rsplit(".", 1)[0]
+    require(published_series == current or any(row["edition"] == release for row in sources),
+            f"missing the published {release} manual")
     redirects = (public / "_redirects").read_text().splitlines()
     for row in sources:
         patch = row["edition"]
@@ -101,7 +108,7 @@ def main():
         require(f"/{patch} /{series}/ 301" in redirects, f"{patch} legacy home")
         require(f"/{patch}/* /{series}/:splat 301" in redirects, f"{patch} legacy links")
         require(not (public / patch).exists(), f"{patch} should redirect instead of publishing duplicate files")
-    for alias in (current, release):
+    for alias in (current, current + ".0"):
         require(f"/{alias}/* /:splat 301" in redirects, f"{alias} must lead to the default site")
     for locale in ("", "/zh"):
         docs = public / locale.strip("/") / "docs"
@@ -109,6 +116,7 @@ def main():
         for row in sources:
             series = row["edition"].rsplit(".", 1)[0]
             require(f"](/{series}{locale}/docs/)" in catalog, f"{locale} catalog entry for {row['edition']}")
+            require(f"](/{series}{locale}/)" in catalog, f"{locale} homepage entry for {row['edition']}")
         require(f"]({locale}/docs/editions/)" in (docs / "index.md").read_text(), f"{locale} manual directory link")
         require(f"github.com/pgsty/oink@{release}" in (docs / "start/from-scratch/index.md").read_text(), f"{locale} current installation pin")
     print(f"{current} and {len(sources)} archives passed: {pages} archived HTML/Markdown pairs, navigation, search, full text and installation pins.")
