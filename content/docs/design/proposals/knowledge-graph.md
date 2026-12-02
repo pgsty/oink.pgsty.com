@@ -53,6 +53,7 @@ Non-goals:
 | G1    | Language-local link index and backlink list | None                                        | Reverse navigation in HTML, Print, and Markdown   |
 | G2    | Local graph around the current page         | Existing ECharts plus a small local runtime | Spatial view with G1 as the accessible fallback   |
 | G3    | Global graph page and graph data output     | Same runtime                                | Whole-site exploration and machine-readable edges |
+{.wide .expand}
 
 Each stage requires separate acceptance. G1 does not depend on G2.
 G2 does not require every page to load graph code.

@@ -29,6 +29,7 @@ PR #43 的小修复方向正确，明确边界并补齐测试后可以接收。�
 | [#44](https://github.com/pgsty/oink/issues/44)，lloydsun | 点击后按键出现边框的现象真实，已在另一平台复现 | 改进正文容器的焦点样式，保留滚动区域必要的键盘提示；浏览器的判断机制本身符合预期 |
 | [#42](https://github.com/pgsty/oink/issues/42)，aucru | 现有隐藏和分隔选项不能完整表达“不可跳转的分区标题，下面保留子页” | 先解释配置区别并获取作者的最小示例，确认后补齐分组能力 |
 | [#40](https://github.com/pgsty/oink/issues/40)，imbajin | 当前确实没有受支持的接口，向搜索结果追加依赖本次查询的操作 | 合理的小范围扩展需求，不是现有本地搜索失效；优先级低于正确性修复 |
+{.wide .expand}
 
 ## 基线与方法 {#baseline-and-method}
 
@@ -223,6 +224,7 @@ outline。这说明不需要作者的 Linux 桌面或 Super 键，也能复现�
 | 第一批 | PR #43 收尾与隐藏侧栏隔离，分别交付 | `check-shell.py`；文档站响应式、键盘、无障碍用例；双语 Shell 契约与导航指南 |
 | 第二批 | 正文焦点样式，以及确认后的分组行为 | 对应内容、阅读、导航检查器；浏览器焦点、滚动、skip link 用例；双语架构、外壳与创作说明 |
 | 后续 | 公开展开状态控制器，再做 search-tail API | 主题 JS 测试及 `check-navigation-contract.py` / `check-palette.py`；真实站点 fixture；已接受的双语 API 契约 |
+{.wide .expand}
 
 每项公共行为修改先跑对应检查器，再通过同级文档站的 `make check`、`make browser`、`make dev`
 做相关集成与视觉验收。不要把这些不同需求绑成一次大规模侧栏/搜索重写，也不要等待所有新功能

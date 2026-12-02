@@ -271,6 +271,7 @@ Agent-output and quality items fit between stages when they do not compete with 
 | R1 | `check-shell.py`, `check-components.py`, `check-code-blocks.py`, `check-goldens.py`, `check-i18n.py`, `check-params.py` | Content, keyboard, and accessibility suites; guides in both languages |
 | R2 | `check-shell.py`, `check-navigation-contract.py`, `check-agent-indexes.py`; a new navigation schema version | CLI inspection and correspondence checks |
 | R3 | `check-output.py`, `check-components.py`, `check-search.py` | Real-specification fixture; accessibility with no embed exclusion |
+{.wide .expand}
 
 Each stage moves its accepted behavior to the owning contract in both languages and then leaves this page.
 

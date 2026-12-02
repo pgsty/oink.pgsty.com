@@ -163,6 +163,7 @@ Styling, scoped to the article:
 | A front-matter page mode that turns every `##` into an entry | Deferred | Implicit; mixes introduction headings with entries. Revisit only if pages show the explicit marker is tedious |
 | Keyword-to-color tag mapping | Rejected | A hidden English vocabulary that never matches Chinese tags, and colored chips compete with presets |
 | Badges inside the heading text | Rejected | They leak into the TOC, anchors, and search titles |
+{.wide .expand}
 
 Costs of the chosen form:
 

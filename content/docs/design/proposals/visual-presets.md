@@ -74,6 +74,7 @@ manual):
 | Radius | 12 px / 8 px | same | |
 | Shadow | `0 2px 10px rgba(33,32,28,.07)` | black-based | warm, soft |
 | Motion | 160 ms `cubic-bezier(.2,.7,.2,1)` | same | |
+{.wide .expand}
 
 Typography is IBM Plex Sans (variable, 400–600) for interface and prose, IBM
 Plex Mono for code, dates and versions, and Chakra Petch for the wordmark
@@ -198,6 +199,7 @@ Two independent dimensions:
 | --- | --- | --- | --- |
 | Style | `data-td-preset` on `<html>` | `localStorage['td-preset']` | stable preset names |
 | Mode | `data-bs-theme` (+ `.dark-mode`, vendor `data-theme` mirror) | `localStorage['td-color-theme']` | `light`, `dark`, `auto` |
+{.wide}
 
 | Situation | Result |
 | --- | --- |

@@ -258,6 +258,7 @@ The first stage documents this and supports only WGS 84 tiles. A later
 | Hiding the list when the map mounts | Rejected | The list is the legend, the accessible alternative, and the print form |
 | Static map images rendered at build | Rejected | Needs tiles at build time, contradicting offline builds |
 | Click-to-load maps | Shipped as `loading: click` | Lazy loading on approach is the engine norm and stays the default; `params.map.loading: click` waits for an explicit button where privacy review or touch scrolling demands it |
+{.wide .expand}
 
 Costs: a vendored engine to maintain, a configuration step before any map
 appears, and no default look out of the box. These follow directly from the

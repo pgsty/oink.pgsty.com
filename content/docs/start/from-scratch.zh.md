@@ -224,6 +224,7 @@ Hugo Module 是默认推荐，因为版本解析和 `go.sum` 校验都由 Hugo �
 | Git submodule | 否 | 仓库记录精确 commit | 以引用形式 | 不用 Go 且希望在 Git 中固定引用 |
 | 离线归档 | 否 | 手工核对 checksum | 是 | 隔离网络 / 离线构建与部署 |
 | 固定版本源码副本 | 否 | 记录标签与校验值 | 是 | 托管平台要求仓库包含完整文件树 |
+{.wide .expand}
 
 ### Hugo Module（推荐） {#hugo-module}
 

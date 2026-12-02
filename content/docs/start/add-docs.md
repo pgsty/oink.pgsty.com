@@ -410,6 +410,7 @@ and configure these build settings:
 | Include watch paths | `docs/*` | Skips doc builds on commits that only touch application source code |
 | `HUGO_VERSION` | `0.170.1` (or current release) | Overrides Cloudflare's older default Hugo (OINK is tested on `0.170+`) |
 | `GOWORK` / `HUGO_MODULE_WORKSPACE` | `off` | Prevents workspaces from overriding `docs/go.mod` |
+{.wide .expand}
 
 For branch preview builds, override the preview build command with
 `--environment staging --baseURL "$CF_PAGES_URL"` so Cloudflare preview URLs

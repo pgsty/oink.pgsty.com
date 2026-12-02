@@ -42,6 +42,7 @@ The survey inspected official documentation and pinned default-theme source acro
 | VitePress 1.6.4, `1fc537b7`, 2025-08-05; 2.0.0-alpha.21 snapshot `d6d7a970`, 2026-10-26 | Both snapshots use block tables and horizontal overflow | The 2.0 snapshot adds default `tabindex="0"`; Vue components handle custom behavior ([1.6.4 CSS](https://github.com/vuejs/vitepress/blob/1fc537b78cda287fa23c1129a815ad9455fd8106/src/client/theme-default/styles/components/vp-doc.css#L166), [2.0 focus plugin](https://github.com/vuejs/vitepress/blob/d6d7a970fa9cd6424ae6f357bc2931565b44b3dc/src/node/markdown/plugins/table.ts)). |
 | Astro Starlight 0.42.7 snapshot `af9557ea`, 2026-10-24 | Markdown table styling uses `display:block; overflow:auto` | `.not-content` supplies a styling boundary; full-view and code-fullscreen features come from community plugins ([CSS](https://github.com/withastro/starlight/blob/af9557ea8c957173ea9174e19a87d80fce22a983/packages/starlight/src/style/markdown.css#L134), [directory](https://starlight.astro.build/resources/plugins/)). |
 | Nextra 4.6.5 snapshot `d6e80e1d`, 2026-06-23 | Official `Table` components wrap styled HTML with horizontal overflow | Literal MDX `<table>` requires `Table` or the documented whitelist ([Source](https://github.com/shuding/nextra/blob/d6e80e1dd627b781429a6ee989b15ebba688c8ea/packages/nextra/src/client/mdx-components/table.tsx), [HTML boundary](https://nextra.site/docs/advanced/table#literal-html-tables)). |
+{.wide .expand}
 
 The inspected code licenses are MIT: [Material](https://github.com/squidfunk/mkdocs-material/blob/0f044dbe83cd52c8bcc4cf1e84536dcf9e16cdb3/LICENSE), [Docusaurus](https://github.com/facebook/docusaurus/blob/f37f9035584917a97a260b91fc2842cba4f8b94f/LICENSE), [VitePress](https://github.com/vuejs/vitepress/blob/d6d7a970fa9cd6424ae6f357bc2931565b44b3dc/LICENSE), [Starlight](https://github.com/withastro/starlight/blob/af9557ea8c957173ea9174e19a87d80fce22a983/LICENSE), and [Nextra](https://github.com/shuding/nextra/blob/d6e80e1dd627b781429a6ee989b15ebba688c8ea/LICENSE). Docusaurus documentation separately uses [CC BY 4.0](https://github.com/facebook/docusaurus/blob/f37f9035584917a97a260b91fc2842cba4f8b94f/LICENSE-docs).
 
@@ -91,6 +92,7 @@ The comparison shell used a 230px rail, 40px desktop main gutters, 68ch normal m
 | Desktop Paper/Terminal | 652.80px | 1130px | 1358px | 1408px |
 | Desktop Slate/Ink | 686.38px | 1130px | 1358px | 1408px |
 | Mobile, all four presets | 358px | 358px | 374px | 374px |
+{.wide}
 
 These are local `qa.json` measurements at 1440×1000 and 390×844, DPR 1; light/dark geometry matched within each preset. Text remained **16px** and code **14px** throughout. Mobile intrinsic table widths remained about 969–1009px. Desktop inline widening already fits the six-column excerpt; the dialog adds bounded height, persistent controls, and isolation from prose. Its desktop visible table height was 847.20px, versus 897.20px in page mode; mobile dialog heights ranged 711.02–741.20px as controls wrapped.
 

@@ -254,6 +254,7 @@ Agent 输出和质量方面的事项，在不与当前阶段争抢资源时穿�
 | R1 | `check-shell.py`、`check-components.py`、`check-code-blocks.py`、`check-goldens.py`、`check-i18n.py`、`check-params.py` | 内容、键盘和无障碍测试；双语指南 |
 | R2 | `check-shell.py`、`check-navigation-contract.py`、`check-agent-indexes.py`；新的导航 schema 版本 | CLI 的检视与页面对应关系检查 |
 | R3 | `check-output.py`、`check-components.py`、`check-search.py` | 真实规范的测试夹具；不再排除嵌入组件的无障碍测试 |
+{.wide .expand}
 
 每个阶段被接受后，其行为以双语形式移入所属契约，然后从本页移除。
 

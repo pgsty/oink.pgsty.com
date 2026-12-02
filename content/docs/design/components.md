@@ -69,6 +69,7 @@ OINK has 29 shortcodes:
 | Audio | block image of an audio file + `{caption= id= preload=}` | none | `media` for file players |
 | Social | `> [!SOCIAL]` callout + `{avatar= date= url= platform=}` | none | none |
 | Map | `map` data fence | none | Leaflet only with complete `params.map` |
+{.wide .expand}
 
 > [!NOTE] Unified diagram reading in OINK 1.4.0
 > Mermaid and local PlantUML share pan/zoom, fit, source viewing/copy and standalone

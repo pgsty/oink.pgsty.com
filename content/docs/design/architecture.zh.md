@@ -539,6 +539,7 @@ Arabic Typesetting 或 Corsiva Hebrew。配合朱色标记、正文链接下划�
 | Terminal | IBM Plex Mono；平台黑体 | IBM Plex Mono；平台黑体 | 正文字体，直立，强调色 | 正文字体 |
 | News | 系统衬线（Charter、Iowan Old Style、Cambria、Georgia）；宋体，字号 17 px | Times New Roman；宋体-简 Black，Windows 上为粗黑体 | 楷体 | 楷体，西文为斜体 |
 | GitHub | GitHub 系统字体栈；平台黑体 | GitHub 系统字体栈；平台黑体 | 楷体 | 正文字体 |
+{.wide .expand}
 
 为此新增三个角色：`--td-emphasis-font-family` 用于 `em`、`cite`、`dfn` 与无类名的
 `i`，`--td-heading-emphasis-font-family` 用于标题内的强调，`--td-quote-font-family`

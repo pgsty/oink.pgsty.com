@@ -190,6 +190,7 @@ Choose the form by what the link points at:
 | Absolute site path | `[Configuration](/docs/customize/config/)` | The default. It names the published route, survives moving the source file, and is easy to find and replace across the site |
 | Relative path | `[another page](install.md)`, `![diagram](shell.webp)` | Resources in the same page bundle, or a neighboring page that should move with its source directory |
 | The `ref` / `relref` shortcode | `[Configuration]({{</* ref "/docs/customize/config" */>}})` | A target that must exist: a missing one fails the build instead of leaving a broken link |
+{.wide .expand}
 
 All three point at directory-style routes with a trailing slash
 (`/docs/write/pages/`), the way Hugo publishes pages by default. In a
@@ -237,6 +238,7 @@ always in this order:
 | Last modified: the time and the latest commit subject, linked to GitHub | On when Git information is available | `annotation: false` | [Repository links and page info](/docs/customize/repository/#lastmod) |
 | Pager: previous and next, in sidebar order | On for docs, book and blog | `pager: false` | [Navigation and menus](/docs/customize/navigation/#pager) |
 | Comments: Giscus | On when configured and enabled | `comments: false` | [Comments](/docs/admin/comments/) |
+{.wide .expand}
 
 The action menu beside the title (copy as Markdown, edit this page, view
 history, open an issue, print) is generated too, and is configured in

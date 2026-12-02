@@ -217,6 +217,7 @@ cascade:
 | --- | --- | --- | --- |
 | `content/docs/**` | 分区级 cascade（「定制站点」等六个） | 不打 | 术语行只有一行「分类」 |
 | `content/blog/**` | 每篇写（`release`、`oink`） | 每篇写（`Oink`、`Release`） | 术语行两行，右栏两组芯片 |
+{.wide .expand}
 
 要让整个分区退出某个分类法，删掉分区索引页 cascade 里的 `categories`。要让单个页面退出，在它的 front matter 里写 `categories: []`，空列表会覆盖 cascade。
 

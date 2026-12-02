@@ -282,6 +282,7 @@ the blog:
 | --- | --- | --- | --- |
 | `content/docs/**` | Section-level cascade (the six sections) | none | The term line has one row, Categories |
 | `content/blog/**` | Per post (`release`, `oink`) | Per post (`Oink`, `Release`) | Two rows in the term line, two chip groups in the rail |
+{.wide .expand}
 
 To take a whole section out of a taxonomy, delete `categories` from its index's
 cascade. To take out one page, write `categories: []` in its front matter; the

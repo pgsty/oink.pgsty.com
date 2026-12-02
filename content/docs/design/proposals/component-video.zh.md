@@ -123,6 +123,7 @@ proposal_date: 2026-11-27
 | YouTube | `youtube.com/watch?v=<id>`、`youtu.be/<id>`、`youtube.com/shorts/<id>`，ID 为 11 个字符；接受 `t` 或 `start` 参数 | `https://www.youtube-nocookie.com/embed/<id>?start=…&autoplay=1` |
 | Bilibili | `bilibili.com/video/BV<id>` 或 `/video/av<number>`；接受 `p` 与 `t` 参数 | `https://player.bilibili.com/player.html?bvid=…&p=…&t=…&autoplay=1&danmaku=0` |
 | Vimeo | `vimeo.com/<number>`，未公开列出的视频可附加 `/<hash>` | `https://player.vimeo.com/video/<number>?h=…&dnt=1&autoplay=1` |
+{.wide .expand}
 
 构建任何 URL 之前，先按这些模式校验 ID；作者文本绝不会进入播放器 URL。`b23.tv/BV…` 形式的短链接可以解析出播放器；只有无法离线解析的不透明短链接（例如 `b23.tv/abc`）才渲染不带播放器的卡片，并告警提示改用完整 URL 形式。
 

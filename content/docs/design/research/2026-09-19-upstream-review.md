@@ -30,6 +30,7 @@ Treat search-tail registration and public sidebar state as additional APIs requi
 | [#44](https://github.com/pgsty/oink/issues/44), lloydsun | Pointer focus followed by a key produces the reported outlines. Reproduced on another platform. | Improve the main-content focus treatment. Retain useful keyboard cues for scrollable content. The browser heuristic itself is expected. |
 | [#42](https://github.com/pgsty/oink/issues/42), aucru | Existing hiding and divider options do not provide a complete non-link section group with its children. | Explain the options separately and obtain the author's exact minimal example. If the missing group behavior is confirmed, implement it. |
 | [#40](https://github.com/pgsty/oink/issues/40), imbajin | There is no supported way to append a query-dependent action to local search. | This is a reasonable small extension proposal. It does not identify a failure of existing local search. Correctness repairs have higher priority. |
+{.wide .expand}
 
 ## Baseline and method {#baseline-and-method}
 
@@ -246,6 +247,7 @@ This is not required for the small correctness fixes.
 | First | PR #43 completion and hidden-sidebar isolation as separate small changes | `check-shell.py`; site responsive/keyboard/accessibility cases; EN/ZH Shell contract and navigation guide |
 | Next | Main-content focus styling and clarified grouping behavior | Content/reading and navigation checkers as appropriate; browser focus/scroll/skip tests; EN/ZH architecture, shell, and authoring guidance |
 | Later | Public disclosure controller, then search-tail API | Theme JS tests and `check-navigation-contract.py` / `check-palette.py`; real site fixtures; accepted bilingual API contracts |
+{.wide .expand}
 
 For each behavior change, run its owning checker first.
 Then use the sibling site's `make check`, `make browser`, and `make dev` for relevant integration and visual review.

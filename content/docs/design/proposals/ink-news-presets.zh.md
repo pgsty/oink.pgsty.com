@@ -65,6 +65,7 @@ Paper、Slate、GitHub 在上，Ink、News、Terminal 在下；深色 Terminal �
 | Palatino | Palatino Linotype | Palatino Linotype | Palatino | Palatino | 无 | URW P052 |
 | 书写体 | Gabriola、Segoe Script | 同左 | Apple Chancery、Zapfino、Snell Roundhand | Zapfino、Snell Roundhand（Apple Chancery 按需） | Dancing Script，只作为 `cursive` | URW Z003 |
 | 报纸衬线 | Times New Roman、Georgia | 同左 | Times New Roman、Georgia、Charter、Didot | Times New Roman、Georgia、Charter、Didot | Noto Serif | Liberation Serif |
+{.wide .expand}
 
 由此得出三点：
 
@@ -123,6 +124,7 @@ Ink 标题用常规字重、字距疏朗，News 标题用最粗的字重、字�
 | 引用 | `OINK Kai` | Palatino 意大利体 | 沿用共享引用角色 |
 | 界面（导航、搜索、菜单） | 平台黑体 | 平台无衬线 | 宋体、楷体在控件字号下发虚 |
 | 代码 | 共享等宽 | 共享等宽 | 不变 |
+{.wide .expand}
 
 - **新增 `OINK Fangsong` 别名。** 写法与 `OINK Kai` 相同：`local()` 依次引用华文仿宋和
   Windows 仿宋，`unicode-range` 只覆盖汉字与全角标点，`size-adjust: 108%` 弥补仿宋偏细
@@ -200,6 +202,7 @@ Ink 标题用常规字重、字距疏朗，News 标题用最粗的字重、字�
 | 正文 | 宋体 | Charter → Iowan Old Style → Georgia → Cambria | 沿用现有字体栈 |
 | 眉题、署名、表头、界面 | 平台黑体 | 平台无衬线，大写加字距 | 报纸用无衬线排栏目标签和日期 |
 | 引用 | `OINK Kai` | 衬线意大利体 | 沿用现有设定 |
+{.wide .expand}
 
 副题（页面描述）在西文中用意大利体；汉字没有真正的斜体，中文副题保持直立。
 

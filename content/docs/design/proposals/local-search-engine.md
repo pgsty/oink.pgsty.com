@@ -223,6 +223,7 @@ publishes depends on the size of that output:
 | Up to 2 MiB | `offline-search-index.<lang>.json`, byte for byte as before | Inside the index |
 | Above 2 MiB, text up to 8 MiB | The index without `body`, and `offline-search-body.<lang>.json` | Fetched by itself after the index, then added to the results |
 | Text above 8 MiB, or Save-Data | The same two files | Fetched when the reader chooses "Search page text", which shows its size |
+{.wide .expand}
 
 2 MiB is the existing raw budget of one index, so a site within the budget
 sees no change. The split index holds everything that locates a page: titles,

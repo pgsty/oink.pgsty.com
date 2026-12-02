@@ -31,7 +31,7 @@ design_status: active
 | [OINK CLI 与下一阶段产品路线](/zh/docs/design/proposals/oink-cli-roadmap/) | 独立 Go 仓库与首期边界已接受，本地 CLI 候选已实现、尚未公开发布；后续主题、迁移、采用、版本管理、OpenAPI 与平台阶段保持提案 |
 | [视觉预设与外观切换](/zh/docs/design/proposals/visual-presets/) | Paper/Slate 随 v1.2.0 发布，全部六套预设（`paper`、`slate`、`github`、`ink`、`news`、`terminal`）随 v1.8.0 交付（见 [Ink 与 Terminal 稳定化](/zh/docs/design/proposals/ink-terminal-stabilization/)）；GitHub、Ink、News 与 Terminal 仍为显式启用项；当前行为与证据见已接受决策和带日期验收记录 |
 | [Ink 与 News：写本与印本](/zh/docs/design/proposals/ink-news-presets/) | 2026-11-28 起草，主体随 OINK v1.8.0 实现并发布。Ink 为书写风格（楷体与仿宋、Palatino、正文字重的标题、墨与朱两种墨），News 为出版风格（新闻纸、规线、一种专色），暗色为绀纸金字与暗房；日文与韩文字体栈、眉题与 Blog 列表分栏仍未实现 |
-| [oink：预览与多版本服务](/zh/docs/design/proposals/oink-serve/) | PRD 草案，起草于 2026-11-28。一个内嵌 Hugo 与 OINK 的 `oink` 二进制，提供本地预览、Git 感知的多版本服务与 `.oink` 包，以及基于 SQLite 的搜索、账号、评论与浏览量；被接受时取代 CLI 契约与 CLI 路线图的版本阶段；尚未实现 |
+| [oink：预览与多版本服务](/zh/docs/design/proposals/oink-serve/) | PRD 草案（v2 重构版），2026-11-28。轻量化 `oink` 二进制调度官方 Hugo，提供本地预览、前置 Cloudflare CDN 的 Git 感知多版本服务（含 `oink freeze` 跨代归档、客户端 `versions.json`、HTTP SEO 头、分范围 SQLite FTS5 与面向 Crib 的 Brotli `.oink` 离线包）；ACL/账号/评论暂缓；被接受时取代 CLI 契约；尚未实现 |
 
 组件精修、统一图表阅读与本地搜索改进已随 1.4.0 发布，现归入[已接受决策](/zh/docs/design/decisions/)。译文对照随 1.5.0 发布，记录为[已接受决策](/zh/docs/design/decisions/document-comparison/)，草案已退役。
 

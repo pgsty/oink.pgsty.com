@@ -69,6 +69,7 @@ OINK 有 29 个 shortcode：
 | 音频 | 指向音频文件的块级图片加 `{caption= id= preload=}` | 无 | 文件播放器加载 `media` |
 | 帖子 | `> [!SOCIAL]` 提示块 + `{avatar= date= url= platform=}` | 无 | 无 |
 | 地图 | `map` 数据围栏 | 无 | 仅在 `params.map` 完整时加载 Leaflet |
+{.wide .expand}
 
 > [!NOTE] OINK 1.4.0 的统一图表阅读
 > Mermaid 与本地 PlantUML 共用查看器，支持平移、缩放、适应窗口、源码查看与

@@ -153,6 +153,7 @@ decorative pseudo-elements.
 | A `steps` variant | Rejected | Steps generate numbers; a timeline marker is authored text |
 | Reusing the Landing section through a data file | Rejected for prose | A data file per timeline moves prose out of the page. The visual tokens are shared instead |
 | `<ol>` semantics | Not chosen | An ordered list announces order but not the marker/body pair. Order is still the source order in a `<dl>` |
+{.wide .expand}
 
 Costs of the chosen form:
 

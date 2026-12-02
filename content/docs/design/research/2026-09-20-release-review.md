@@ -58,6 +58,7 @@ Implementation and regression ownership:
 | Right rail | `assets/js/docs-shell.js` | Site `tests/browser/community-feedback.spec.mjs` covers EN/ZH collapse, Tab traversal, restoration, reload and aside relocation across desktop/tablet/mobile |
 | Group keys | `assets/js/keyboard-nav.js` | `tests/js/keyboard-nav.test.js` covers LTR/RTL, arrows/WASD and link-only paging. Site community tests exercise real EN/ZH groups. |
 | Drawer trap | `assets/js/docs-shell.js` | Site community tests collapse relocated groups and wrap Shift+Tab and Tab. They assert that focus never enters an inert or hidden subtree. |
+{.wide .expand}
 
 The readiness and pending-choice regressions failed against the previous implementation before their fixes.
 The right-rail browser assertions also failed in both English and Chinese before isolation was added.

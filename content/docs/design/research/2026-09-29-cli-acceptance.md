@@ -77,6 +77,7 @@ Each run below returned CLI exit `0` with zero recorded diagnostics.
 | OINK documentation/regression site, local theme HEAD `b0af631` plus dirty changes | 1,127 | 506 | 72,562 | 8 |
 | PIG project site, root Docs/Blog route rewrites, public v1.1.0 | 1,392 | 424 | 64,440 | 4 |
 | Repository documentation with generated catalog, public v1.1.0 | 3,287 | 1,635 | 851,535 | 12 |
+{.wide .expand}
 
 The last three are local consumer repositories: PIG and the catalog
 site validate published-pin resolution, while the OINK documentation run validates

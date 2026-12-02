@@ -719,6 +719,7 @@ executable name or absolute path, not shell expressions.
 | `markdownlint` | `style` | markdownlint-cli `0.49.1` | Optional declarative JSON/YAML/TOML; no JS, JSONC, custom rules or `extends` |
 | `vale` | `style` | Vale `3.24.0` | Explicit INI plus captured styles from the supported declarative subset |
 | `lychee` | `links` | lychee `0.24.2` | Optional bounded request settings; explicit network consent |
+{.wide .expand}
 
 Unconfigured tools are not discovered. A tool outside the selected check group
 is visibly `not_checked`. A configured optional tool that is unavailable,

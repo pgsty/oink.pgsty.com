@@ -165,6 +165,7 @@ params:
 | --- | --- | --- | --- |
 | 风格 | `<html>` 上的 `data-td-preset` | `localStorage['td-preset']` | 稳定预设名 |
 | 明暗 | `data-bs-theme`（及 `.dark-mode`、供应商 `data-theme` 镜像） | `localStorage['td-color-theme']` | `light`、`dark`、`auto` |
+{.wide}
 
 | 情形 | 结果 |
 | --- | --- |

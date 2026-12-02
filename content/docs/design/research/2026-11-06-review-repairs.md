@@ -44,6 +44,7 @@ recording intentional changes.
 | Layout | Book TOCs displayed two counters, prose margins affected component lists, Landing padding was overridden, and global link rules suppressed print underlines. The owning rules are now scoped correctly. | Browser review regressions and SCSS checks |
 | Locale and schema | Pagination and breadcrumb labels were untranslated; several locale strings and the appearance legend were incorrect; the schema rejected language-code translation notices. Labels now cover all 32 locales and generated schemas match the resolver. | `check-i18n.py`, `generate-config-schema.py --check` |
 | Preset and alternate rendering | Terminal's current-row chevron selector was wrong; focus rings were translucent or clipped; forced colors hid current-state cues; the RTL artifact overwrote font roles. Targeted rules now retain these states. Repeated marquee rows are hidden from assistive technology. | Preset/SCSS checks and browser accessibility coverage |
+{.wide .expand}
 
 ## Qualifications to the original review {#qualifications}
 

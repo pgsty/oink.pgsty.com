@@ -620,6 +620,7 @@ class wherever they share a line: a sans beside Hei, a serif beside Song.
 | Terminal | IBM Plex Mono; platform Hei | IBM Plex Mono; platform Hei | Text face, upright, accent color | Text face |
 | News | System serif (Charter, Iowan Old Style, Cambria, Georgia); Song, at 17 px | Times New Roman; Songti Black, or bold Hei on Windows | Kai | Kai, with Latin in italic |
 | GitHub | GitHub's system stack; platform Hei | GitHub's system stack; platform Hei | Kai | Text face |
+{.wide .expand}
 
 Three roles serve this: `--td-emphasis-font-family` for `em`, `cite`, `dfn` and
 an `i` without a class, `--td-heading-emphasis-font-family` inside headings, and

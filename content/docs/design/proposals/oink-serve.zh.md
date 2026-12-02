@@ -1,171 +1,130 @@
 ---
 title: oink：在文档仓库上预览与发布多版本站点
 linkTitle: oink 与多版本服务
-description: PRD 草案：一个内嵌 Hugo 与 OINK 的 oink 二进制，直接在 Git 文档仓库上提供本地预览、生产服务、多版本发布、单文件包与在线功能，并列出主题需要配合的改动。
+description: PRD 草案（v2 重构版）：一个轻量化 Go 二进制 oink，调度官方 Hugo 直接在 Git 文档仓库上提供本地实时预览、自托管多版本服务（配合 Cloudflare 免费 CDN）、归档冻结、分范围 SQLite FTS5 搜索与面向 Crib 的 Brotli 压缩 .oink 离线包，以及最小化的 OINK 主题协同。
 weight: 31
 icon: fa-solid fa-server
-search_keywords: [oink, PRD, serve, 多版本, Git, tag, 分支, SQLite, 全文搜索, .oink, Crib]
+search_keywords: [oink, PRD, serve, 多版本, Git, tag, 分支, SQLite, FTS5, Brotli, .oink, Crib, freeze]
 design_kind: proposal
 design_status: draft
 proposal_date: 2026-11-28
 ---
 
-> [!WARNING] 草案，2026-11-28
+> [!WARNING] 草案，2026-11-28（v2 重构版）
 > 本提案描述尚未实现的产品方向，不能当作配置或命令参考。当前行为以
 > [架构契约](/zh/docs/design/architecture/)、[CLI 契约](/zh/docs/design/decisions/cli/)与
 > [版本指南](/zh/docs/customize/versions/)为准。
 
 ## 状态与影响面 {#status}
 
-**状态与日期**：草案，2026-11-28；产品需求与架构方向，不是实现契约
+**状态与日期**：草案（经对抗性架构评审与本机实测后的 v2 重构版），2026-11-28；产品需求与架构方向，不是实现契约。
 
-**负责人**：OINK 维护者
+**负责人**：OINK 维护者。
 
-**基线**：OINK v1.7.0；本机 Hugo v0.170.1；`pgsty/oink-cli` 的本地 `0.1.0-dev` 候选（未发布，没有用户）
+**基线**：OINK v1.7.0 / v1.8.0-dev（纯 CSS，无 Sass，无 Bootstrap JS）；本机 Hugo v0.170.1；`pgsty/oink-cli` 的本地 `0.1.0-dev` 候选（未发布，没有用户）。
 
 **受影响契约**：[CLI 契约](/zh/docs/design/decisions/cli/)（本提案被接受后将取代它）、
 [架构 · 输出与运行时](/zh/docs/design/architecture/#outputs-and-runtime)、
-[Shell · 搜索、操作与运行时](/zh/docs/design/shell/#search-actions-and-runtime)、
-[Shell · 归档版本横幅](/zh/docs/design/shell/#archived-banner)、[版本指南](/zh/docs/customize/versions/)
+[Shell · 搜索、操作与运行时](/zh/docs/design/shell/#search-actions-and-runtime)与
+[版本指南](/zh/docs/customize/versions/)。
 
 **相关提案**：接替 [CLI 路线图](/zh/docs/design/proposals/oink-cli-roadmap/#version-lifecycle)中尚未实现的版本生命周期阶段；
 回答[主题路线图 R2](/zh/docs/design/proposals/theme-roadmap/#version-lifecycle)的待决问题“原生版本维度还是独立构建”；
-落实[本地搜索提案](/zh/docs/design/proposals/local-search-engine/)预留的数据库后端
+落实[本地搜索提案](/zh/docs/design/proposals/local-search-engine/)预留的 SQLite 搜索后端。
 
-**受影响实现**：新的 `oink` 二进制仓库（见[待决问题](#open-decisions)）；主题的版本菜单、横幅、
-搜索、评论、侧栏与错误页（见[与主题的协调](#theme-coordination)）
+**受影响实现**：新建干净的 Go 二进制仓库（`pgsty/oink-server`，将 `pgsty/oink-cli` 归档保存历史）；主题侧 6 项小而低耦合的协同改动（`C1–C6`，见[与主题的协调](#theme-coordination)）。
 
-**版本意向**：分阶段交付，见[里程碑](#milestones)；本提案不承诺发布日期
+**版本意向**：分阶段交付，优先落地本地预览（`M0`）与 Git 多版本 Hugo 服务（`M1`），见[里程碑](#milestones)；本提案不承诺发布日期。
 
 ## 摘要 {#summary}
 
-在任意 OINK 文档仓库里运行同一个 `oink` 二进制：
+在任意 OINK 或 Hugo 文档仓库运行同一个轻量化 Go 二进制（`oink`，约 20 MB）：
 
 ```sh
-oink dev                      # 预览工作区，保存即刷新
-oink serve                    # 生产：把分支和 tag 发布成多版本站点
-oink build -o site.oink       # 把同样的版本导出为静态目录或单文件包
+oink                                 # 站点目录下等同 oink dev
+oink dev                             # 预览工作区，保存即刷新
+oink serve                           # 生产：把 Git 分支、tag 与冻结归档发布为多版本站点
+oink freeze v3.5                     # 在破坏性主题升级前将版本固化为不可变快照
+oink build -o dist/                  # 导出纯静态目录（适配 Cloudflare Pages 等）
+oink build --versions -o pgdoc.oink  # 导出压实、签名的只读 .oink 离线包
 ```
 
-机器上不需要 Hugo、Go 或 Node。二进制内嵌上游 Hugo（作为库导入，不 fork）和 OINK 主题。
+`oink` 不 fork Hugo，也不导入 Hugo 不稳定的内部 Go 包。它以隔离的子进程调度官方 Hugo 二进制（复用 `PATH` 或自动缓存经 SHA-256 校验的官方发布包），使用纯 Go（`CGO_ENABLED=0`）本地 SQLite 与标准 RFC 7932 Brotli 簇存储去重产物，直接部署在 Cloudflare 免费 CDN 之后，不依赖 D1 或 Workers。
 
-核心模型只有一句话：**Git 是内容库，版本是指向 ref 的标签，渲染结果是按内容寻址的快照。**
-生产服务器只发布已提交、已成功构建的快照，版本指针原子切换。存储和计算随独立内容增长，
-不随“版本数 × 页数”增长。
+核心模型只有一句话：**Git 是权威源，版本是指向 Git ref 或冻结归档的指针，产物是内容寻址的不可变快照，服务器永不改写 HTML 字节。**
 
-四条不变量贯穿全文：
+四条彼此自洽的不变量贯穿全文：
 
-1. **普通 Hugo 仍能构建站点。** oink 增加版本、服务与在线功能，不改变任何页面的含义，
-   不用 oink 时什么都不会坏。
-2. **生产只服务已提交且构建成功的快照。** 编辑中的文件、坏提交、构建超时都不会替换线上内容，
-   上一个可用快照始终在服务。
-3. **外观只有一个权威。** 所有 HTML，包括错误页、版本菜单片段和语料外壳，都由 Hugo 与 OINK
-   渲染；服务器只做路由、拼接声明过的插槽和缓存，不渲染任何模板。
-4. **成本跟随独立内容。** tag 只构建一次，没变的页面只存一份。
+1. **普通 Hugo 零破坏**。普通使用者只需官方 Hugo 二进制即可完整构建任何 OINK 站点；移除 `oink` 不会破坏任何页面。
+2. **生产只服务不可变快照，切换零撕裂**。生产模式永不读取工作树；坏提交、超时或 OOM 绝不替换线上指针；指纹静态资源在快照切换后保留 `≥ 48h` 宽限期，彻底消除跨请求 CSS/JS 404。
+3. **零服务端 HTML 拼接**。服务端不做字节偏移 HTML 改写，也不跑片段构建。版本菜单与过时/预发布横幅由客户端轻运行时读取 `/_oink/versions.json` 渐进增强（无 JS 时退化为指向 `/versions/` 静态目录页的普通链接）；SEO 规范链接与索引策略由标准 HTTP 响应头（`Link` 与 `X-Robots-Tag`）下发。
+4. **成本随活跃唯一内容增长，边界诚实**。发布新版本绝不重编任何旧版本；跨越主题破坏性退役的历史版本通过 `oink freeze` 冻结归档而非强行重编；全文索引默认只覆盖配置声明的活跃大版本线。
 
 ## 背景与证据 {#context}
 
 ### 现状 {#current-state}
 
-- OINK 把每个文档版本当作独立站点：各自构建、各自部署，`params.versions` 菜单写进每个构建。
-  所以增加一个版本，要在每个分支更新列表并全部重新构建（见[版本指南](/zh/docs/customize/versions/)）。
-- `oink-cli` 是一个调用外部 Hugo 的本地候选，没有发布，也没有用户。所有者在 2026-11-28 明确：
-  新设计可以不受它约束。
-- 评论、浏览量、登录、权限和跨版本搜索在纯静态托管上没有归宿；评论目前只有 giscus。
+- OINK 当前把每个文档版本当作独立 Hugo 站点构建，`params.versions` 菜单硬编码进每页 HTML；增加一个版本意味着更新所有维护分支并全部重建（见[版本指南](/zh/docs/customize/versions/)）。
+- `pgsty/oink-cli` 是未发布的本地 `0.1.0-dev` 候选、没有用户；所有者已明确新设计不必受它约束。
+- 类似 PostgreSQL 中文手册（`pgdoc-cn`，560 个版本）的站点若逐版生成静态树，体积将爆炸至数 GB 并击穿 Cloudflare Pages 文件数上限。
+- 自托管 Go 服务 + 本地 SQLite + Cloudflare 免费 CDN 可以彻底避开 Cloudflare D1 等边缘数据库的费用与限制，同时让本地预览、线上服务与离线阅读共享同一套架构。
 
-### 逐版本静态构建为什么会爆炸 {#explosion}
+### 本机实证基准 {#benchmarks}
 
-2026-11-28 在 pgdoc-cn 仓库（PostgreSQL 中文手册的 pgweb HTML，559 个发布版加
-`master`）和 PG 18 双语 OINK 站点上实测：
+2026-11-28 在本机对全部真实目标仓库做只读实测（`darwin/arm64`、Hugo `v0.170.1`、SQLite `3.54.0`、`zstd`、`brotli`）：
 
-| 测量 | 结果 |
-| --- | --- |
-| 全部版本检出 | 6.15 GB HTML，52.9 万个文件；Git pack 只有 78 MiB |
-| 按文件去重 | 52.7 万个独立文件，几乎去不掉：每个小版本改动约 1,000 个文件，多数改动只是页眉页脚里的版本号 |
-| 去掉页眉页脚后按正文去重 | 9.8 万份独立正文，1.29 GB |
-| 每个小版本真正改动的页面 | 中位数 107 页（p90 333）；17、18 两条版本线约 35 页 |
-| 按路径跨版本排序、约 1 MiB 一簇的 zstd | 独立正文 31 MB；带页眉页脚的原页 73 MB |
-| 从 Git 读一页 / 把一页转换成 OINK 正文 | p50 156 µs / p50 0.38 ms（p99 2.7 ms） |
-| 单版 OINK 构建（PG 18 双语，v1.7.0） | 38 s、峰值 4.2 GB、808 MB；平均每页 431 KB，SELECT 页里 55% 是侧栏 |
-| 站点自带的 OINK v1.4.0 | 在 Hugo 0.170.1 上构建失败 |
-
-爆炸有三个来源：每页都烤进了随版本变化的外壳；存储按文件逐个保存；OINK 在每页内联整棵侧栏。
-三者都与内容本身无关。去掉它们之后，全部 560 个版本的存储在 30–70 MB 之间，后台一次物化
-约 1 CPU 分钟。最后一行还说明，旧版本无法用它当年的主题重新渲染。
-
-### Hugo 已经提供的能力 {#hugo-facts}
-
-- **整个命令行就是一个函数。** Hugo 的 `commands.Execute(args []string) error` 是公开包里的入口
-  （v0.168.0 源码 `commands/commandeer.go`），内嵌 Hugo 的命令行只需要一行代码。
-- **替换主题不需要 Go。** 在 `PATH` 中没有 `go` 的环境里，用 `HUGO_MODULE_REPLACEMENTS` 把
-  `github.com/pgsty/oink` 指向本地目录，OINK 站点可以完整构建；不替换时 Hugo 报
-  `binary with name "go" not found in PATH`（2026-11-28，Hugo v0.170.1 实测）。
-- **应能静态编译。** 按 v0.168.0 源码，WebP 与 AVIF 编解码在 WASM 中运行，cgo 只服务于已移除的
-  LibSass；OINK 又是纯 CSS，所以内嵌 Hugo 的二进制应能用 `CGO_ENABLED=0` 交叉编译（尚未实测）。
-- **站点矩阵已有版本维度。** v0.153 起，`[versions]` 配置、挂载项上的 `sites.matrix.versions`、
-  模板里的 `site.Version` 与 `.Rotate` 构成原生版本维度。它把所有版本放进一次构建，
-  适合版本少的纯静态站点，见[备选方案](#alternatives)。
-- **开发服务器已经很好。** `hugo server` 自带增量重建、实时刷新和浏览器里的错误页。
+| 实测项 | 实测结果 | 对架构设计的直接约束 |
+| --- | --- | --- |
+| `pgdoc-cn` 仓库规模 | 559 个 `v*` tag + `master`（560 版本；含 `REL_*` 重复 tag 共 1,118 个），Git pack `78.18 MiB` | 正则匹配自动去重指向同一提交的双名 tag |
+| `pgdoc-cn` 树扫描与去重 | 528,798 个 HTML 条目，527,348 个唯一 Git blob（`5,856.9 MiB`）；剥离 `navheader`/`navfooter` 后剩 **98,141 份唯一正文（`1,206.7 MiB`）** | 全量读取并剥壳 527k 个 blob 在 Python 耗时 `48.9 s`（Go 约 `12–25 s`），必须后台异步物化并按提交增量跳过 |
+| `pgdoc-cn` SQLite 基础库（无 FTS5） | 1 MiB 压缩簇 + `14.60 MiB` SQLite 元数据（`entries WITHOUT ROWID`、`objects`、`paths`、`snapshots`）= **`44–62 MiB`**（取决于排序与算法） | 全部 560 版本的纯内容存储可稳控在 `65 MiB` 以内 |
+| `pgdoc-cn` 无正文 FTS5（`content=''`、`detail=full`、CJK 二元组） | **最新 1 版**（1,155 篇）：**`10.84 MiB`**（`0.92 s`）；**最新 6 个大版本线 PG 13–18**（4,250 篇）：**`32.41 MiB`**（`5.07 s`）；全 29 个大版本线（20,177 篇）：`98.46 MiB`（`20.81 s`）；**全 560 版（98,141 篇）：`> 473 MiB`**（`> 100 s`） | 把全部 560 个小版本放进 FTS5 会击穿 `< 100 MiB` 目标 5 倍以上并扭曲 IDF；独立拆分 `search.db` 并默认只索引活跃大版本线，使整站（内容 + 6 活跃线索引）控制在 **`~75–85 MiB`** |
+| 簇压缩算法实测（15 个 1 MiB `pgdoc-cn` 簇，`14.23 MiB` 原始，按 `(path, version)` 排序） | `zstd -3`：`0.411 MiB`（`34.6×`）；`zstd -9`：`0.372 MiB`（`38.3×`）；`zstd -15`：`0.361 MiB`（`39.4×`）；**`brotli -q 6 (lgwin=22)`**：**`0.337 MiB`（`42.2×`）**，`dec p50=0.29 ms / p99=0.76 ms`；**`brotli -q 9`**：**`0.326 MiB`（`43.6×`）**，`dec p50=0.26 ms / p99=0.34 ms`；**`brotli -q 11`**：**`0.306 MiB`（`46.6×`）**，`dec p50=0.27 ms / p99=0.42 ms` | **Brotli 在压缩率上优于 zstd -15，解压速度持平（p99 `< 1 ms`），Go 端纯 Go 无 CGO，且 Apple 原生 `Compression` 框架（`COMPRESSION_BROTLI`）直接支持全级别解码，Crib 零第三方依赖** |
+| `pigsty.io`（双语 OINK 文档） | 1,547 源码文件，Git pack `154.92 MiB`；`data/` 含 `contributors.yaml`、`footer/`、`landing/`、`pgext/`、`upstreams.yaml`、`star_history.json` | 证明 `data/` 与 `static/` 承载真实版本内容，不能被皮肤覆盖 |
+| `pgext.cloud` 与 `pg.center` | `pgext.cloud/public` 仅 1,493 个 HTML 就占 `1.2 GB`（单 `index.xml` 达 `71 MB`）；`pgext serve` 与 `pg.center` 均已是独立的 Go + PostgreSQL（`pgx`）应用 | 查库驱动的目录与知识图谱继续由专用 Go+PG 应用承载，通过 OINK `chrome` CSS 共享外观 |
+| 本机二进制与主题体积 | `hugo v0.170.1` 二进制 `87 MB`；OINK 运行目录（`layouts`、`assets`、`i18n`、`data`、`static`）`25.77 MiB`；主题 `tests/` 另占 `79 MB` | 解耦官方 Hugo 可把 `oink` 保持在 `~20 MB` 且允许独立升级 Hugo |
+{.wide .expand}
 
 ### 所有者输入 {#owner-inputs}
 
-以下要求来自所有者在 2026-11-27 与 2026-11-28 的讨论，是本提案的前提。本页其它内容都是提议，
-在所有者接受之前不具约束力。
+来自 2026-11-27 与 2026-11-28 多轮讨论的已确认前提：
 
-- 一个 Go 二进制，名叫 `oink`，延续 OINK 风格；Git 中的本地 Markdown 是唯一权威来源。
-- 直接在文档仓库上运行，既能本地预览、编辑时实时查看，也能在生产环境作为服务器发布。
-- 生产要感知 Git：可以固定一个分支，也可以把一组 tag 发布成多个版本；默认分支是默认版本；
-  PG 的大版本是分支、小版本是 tag；历史版本从 Git 读出并现场渲染。
-- 不能因为构建了太多静态版本而让站点爆炸。
-- 用 SQLite 维护状态和全文索引；提供更好的全文搜索、浏览量、评论，乃至权限控制。
-- 基于 Hugo，以很薄的方式嵌入，类似 Caddy 里的 Hugo 模块。
-- 提供 `.oink` 包格式，macOS 应用 Crib 可以直接打开。
-- 首轮需求：评论、用户、权限、全文搜索、浏览量、多版本；覆盖 pg.center 与 pgext；
-  支持 500 个以上的 PG 文档版本；首选 Cloudflare；图片可以由 nginx 提供。
-- 现有 `oink-cli` 可以不管，需求本身也可以优化。
+1. 一个名为 `oink` 的 Go 二进制，直接运行在 Git 文档仓库上：本地编辑实时预览（`oink dev`）与生产多版本发布（`oink serve`）。
+2. 生产模式是 Git 感知的：可以 pin 一个分支，也可以把分支与 tag 列表作为多版本站点发布，500+ 个 PG 文档版本不得爆炸。
+3. 采用自托管 Go + 本地 SQLite（规避昂贵的 Cloudflare D1），前置 Cloudflare 免费 CDN；大图片和媒体可放 nginx 或本地媒体目录。
+4. 基于 SQLite 提供全文搜索与可选浏览量；提供 `.oink` 单文件包，供 `oink serve` 与无第三方依赖的 macOS 应用 Crib 直接打开。
+5. **ACL / 权限控制暂缓不纳入 v1**；现有的未发布 `oink-cli` 不必约束本设计。
 
 ## 目标与非目标 {#goals}
 
-目标：
+**目标**：
 
-- **G1 一个二进制。** 在任意 OINK 仓库运行 `oink` 即可预览，不需要 Hugo、Go 或 Node；
-  同一个二进制就是生产服务器。
-- **G2 Git 感知的多版本。** 从分支和 tag 生成版本，`current`、`latest` 等别名原子移动；
-  pgdoc-cn 的 560 个版本全部可用。
-- **G3 不爆炸。** 存储和构建成本跟随独立内容；pgdoc-cn 全部版本的内容库不超过 100 MB。
-- **G4 不因编辑或坏提交宕机。** 生产只跟随提交，保留上一个可用快照，回滚在秒级完成。
-- **G5 体验一致。** 同一个提交在 `hugo`、`oink dev`、`oink serve` 和 `.oink` 包中外观与行为一致；
-  所有版本共享当前外观。
-- **G6 在线功能可选。** 全文搜索、浏览量、账号、权限和评论都基于 SQLite，默认关闭，按站点开启。
-- **G7 离线与分发。** 一个 `.oink` 文件可以被 `oink serve` 和 Crib 直接打开。
+- **G1 轻量化单二进制**。在任意 OINK 仓库运行 `oink` 即可本地预览（缺少 Hugo 时自动缓存经校验的官方发布包）；同一二进制承担生产服务与静态/离线包导出。
+- **G2 Git 感知的多版本发布**。分支、tag、别名（`current`、`latest`）与冻结归档确定性解析；`pgdoc-cn` 全部 560 版本可达；发布新版本绝不重建旧版本。
+- **G3 存储不爆炸**。通过 Brotli 簇按唯一内容去重；`pgdoc-cn` 全部 560 版本加上活跃大版本线 FTS5 索引总计小于 `100 MiB`。
+- **G4 原子切换与高韧性**。生产只读不可变快照；坏提交、构建 OOM、超时与 `kill -9` 绝不中断线上；回滚 `< 1 s`；指纹资源在切换后宽限期内绝不 404。
+- **G5 诚实的主题兼容边界**。普通 Hugo 构建零变化；活跃版本线安全共享样式并保留各自的 `data/` 与 `static/`；跨破坏性退役的历史版本冻结归档，严格遵守 OINK 零兼容层规则。
+- **G6 分范围搜索与统一 `.oink` 包**。活跃大版本线 FTS5 准确检索中文与技术标识符；压实签名的单一 Brotli `.oink` 包可被 `oink serve` 与 Crib 零依赖直接打开。
 
-非目标（第一版）：
+**第一版明确非目标**：
 
-- 不做可视化 CMS、网页内编辑，也不从网页提交 Git。
-- 不 fork Hugo，不另写渲染引擎或模板语言。
-- 不在一个进程里托管多个站点，不做多实例共享状态；PostgreSQL 状态后端留待以后。
-- 不内置 TLS 证书签发，放在 Cloudflare、nginx 或 Caddy 后面运行。
-- 不支持非 OINK 主题使用版本插槽和在线功能（这类站点能构建，但不在支持范围内）。
-- 不为旧 tag 复原它当年的主题外观。
+- **不做 ACL、RBAC、OAuth 账号登录与私有预览鉴权**（若未来需要，另起提案从构建层隔离私有内容，绝不在公开静态产物上打 HTTP 补丁）。
+- **不自建评论与审核系统**（v1 沿用 giscus，并增加跨版本统一的 `term` 键以复用 GitHub Discussions 的通知与反垃圾体系）。
+- **不做服务端 HTML 字节偏移插槽拼接**（彻底取消 `<template data-td-slot>` 拼接与片段构建）。
+- **不 fork Hugo，也不 `import github.com/gohugoio/hugo/commands`**。
+- **不在 `oink` 内承接 `pgext` / `pg.center` 的数据库动态业务页**（两者保留专用 Go+PG 应用并通过 OINK `chrome` CSS 保持一致视觉）。
+- **不做单进程多站点、多实例共享状态与内置 ACME TLS**（运行在 Cloudflare、nginx 或 Caddy 之后）。
+- **不支持 Hugo multihost（多语言分域名）路由**。
 
-## 用户与场景 {#scenarios}
+## 用户与目标站点 {#scenarios}
 
-| 角色 | 场景 | 期望 |
+| 目标站点 | 形态 | 使用 `oink` 的方式 |
 | --- | --- | --- |
-| 作者与译者 | 在仓库里写作 | 运行 `oink`，保存即刷新；警告连同文件和行号直接显示在页面上 |
-| 维护者 | 发布新版本 | 打 tag 后新版本自动上线；坏提交不影响线上；必要时一条命令回滚 |
-| 运维 | 部署与升级 | 一个二进制加一个数据目录；重启后立即服务；升级不用停机重建 |
-| 读者 | 阅读与查找 | 切换版本时停在同一页；旧版本有醒目横幅；可以搜索、评论 |
-| 离线读者 | Crib 或隔离网络环境 | 一个 `.oink` 文件打开全部版本 |
-
-目标站点各自用到的能力：
-
-| 站点 | 形态 | 主要用到 |
-| --- | --- | --- |
-| pgsql.cc 的 PG 文档 | 560 个版本，pgweb HTML | HTML 语料渲染器、版本线与别名、跨版本搜索、`.oink` 包 |
-| Pigsty 一类的产品文档 | 每个 minor 一条版本线 | Hugo 渲染器、默认版本在根路径、评论 |
-| pgext | 单版本，约 1 万页 | 原子发布、服务端搜索、浏览量 |
-| pg.center | Go 与 PG 的动态应用 | 文档部分由 `oink serve` 提供；作为 Go 库嵌入留待以后 |
+| `oink.pgsty.com` / `pigsty.io` | 中英双语 Hugo + OINK 文档，数十版本，含丰富 `data/` | 本地 `oink dev`；线上 `oink serve`（活跃线构建 + 跨代旧版 `oink freeze` 冻结）；前置 Cloudflare CDN |
+| `pgdoc-cn` / `pgdoc-en`（`pgsql.cc`） | 560 版本 DocBook / pgweb HTML | `renderer: html (profile: pgweb)`，版本线 + 精确小版 + `current` 别名，活跃线 FTS5（总计 `< 100 MiB`），导出 `.oink` 供 Crib 打开 |
+| Cloudflare Pages 纯静态站 | 单版本或少量版本 | `oink build [--versions] -o dist/` 导出静态树、`versions.json` 与 `_redirects` |
+| `pgext.cloud` / `pg.center` | 专用 Go + PostgreSQL 动态应用 | 保留各自的 Go+PG 后端；通过 `css/bundle.html "chrome"` 统一 OINK 风格；文档路由可反代至 `oink serve` 或后续嵌入只读 `oink/reader` 包 |
+{.wide .expand}
 
 ## 产品形态 {#product}
 
@@ -173,544 +132,332 @@ oink build -o site.oink       # 把同样的版本导出为静态目录或单文
 
 | 命令 | 作用 |
 | --- | --- |
-| `oink` | 在站点目录中等同 `oink dev`，在其它目录打印帮助 |
-| `oink dev [目录]` | 预览工作区：保存即刷新，显示草稿，默认只监听本机 |
-| `oink serve [目录 \| Git URL \| 文件.oink]` | 生产服务：从 Git ref 发布多版本，或只读服务一个包 |
-| `oink build [--versions] [-o 目录 \| 文件.oink]` | 导出静态目录或单文件包 |
-| `oink check [--versions]` | 构建并汇总 Hugo 与 OINK 诊断，退出码适合 CI |
-| `oink versions` | 列出从 Git 解析出的版本、别名和对应的 ref，不构建 |
-| `oink new [site \| page]` | 生成站点或页面骨架 |
-| `oink status`、`rebuild`、`rollback`、`user` | 通过数据目录里的本地套接字管理运行中的服务器 |
-| `oink hugo …` | 原样执行内嵌的 Hugo 命令行 |
-| `oink --version` | 打印 oink、内嵌 Hugo 和内嵌主题的版本 |
+| `oink` | 在 Hugo / OINK 站点目录下等同 `oink dev`；其他位置显示帮助 |
+| `oink dev [DIR]` | 预览工作树（含草稿与未来日期页），反代官方 `hugo server`；`--versions` 只读挂载本地已构建的历史版本 |
+| `oink serve [DIR \| GIT-URL \| FILE.oink]` | 生产服务：发布 Git refs 与冻结归档，或只读提供单个 `.oink` 文件 |
+| `oink freeze <VERSION> [--from DIR \| REF] [-o FILE]` | 将指定版本的静态构建固化为不可变归档快照，免受未来破坏性主题升级影响 |
+| `oink build [--versions] [-o DIR \| FILE.oink]` | 导出静态目录树（含 `versions.json` 与 `_redirects`）或压实签名的 `.oink` 离线包 |
+| `oink check [--versions]` | 隔离构建、校验版本配置、汇总警告与断链，并标出升级主题前需先 `freeze` 的旧版本（`0` 通过 / `1` 发现问题 / `2` 错误） |
+| `oink versions` | 仅解析 Git refs 与 `oink.yaml`，列出版本、别名、默认版与归档状态（不触发构建） |
+| `oink status \| rebuild \| rollback \| backup` | 通过数据目录内 `0600` 本地 Unix socket 管理运行中服务；`backup` 对 `state.db` 执行在线 `VACUUM INTO` |
+| `oink hugo …` | 原样透传参数调用解析到的官方 Hugo 二进制 |
+| `oink --version` | 打印 `oink`、官方 Hugo、SQLite 驱动与缓存 OINK 主题的版本号 |
 
 ### 开发模式 {#dev}
 
-- **来源是工作区**，包括未提交的文件；显示草稿和未来日期的页面；默认只监听 `127.0.0.1`。
-- **引擎是 Hugo 自己的开发服务器。** oink 在子进程里运行内嵌的 `hugo server`（渲染到内存、
-  增量重建、实时刷新），自己在前面做反向代理，补上三件事：
-  - 页面内诊断浮层：Hugo 与 OINK 的警告连同文件和行号显示在页面上，而不只在终端里；
-  - 与生产相同的 `/_oink/` 接口：搜索、评论等功能可以在本地 `state.db` 上试用；
-  - 按需加入 Git 中的其它版本（`--versions`），在本地看到带版本菜单的完整站点。
-- **出错时不白屏。** 重建失败时保留上一个可用页面，浮层显示错误位置。
-- **文件夹模式**（后续里程碑）：目录里没有 Hugo 配置时，生成临时配置并使用内嵌主题，
-  `README.md` 作为分区首页，目录结构就是侧栏。
+- 默认仅监听 `127.0.0.1`，直接服务工作树（含未提交编辑与草稿）。
+- 在随机本地端口拉起官方 `hugo server`（`--appendPort=false --liveReloadPort=<proxy_port> --baseURL=http://127.0.0.1:<proxy_port>/`）并反向代理：
+  - 完整透传 HTTP/1.1 `Upgrade: websocket`（`/livereload`），保存即实时刷新；
+  - 在本地提供相同的 `/_oink/versions.json`、`/_oink/where`、`/_oink/search` 与 `/_oink/hit` 端点；
+  - 将 Hugo 完整诊断原样输出到终端，不依赖脆弱正则去猜测 Hugo 未提供的源码行号，也不注入可能破坏站点 CSP 或 gzip 响应的脚本。
 
 ### 生产模式 {#serve}
 
-- **只读 Git，不读工作区。** 编辑到一半的文件永远进不了生产；这是“编辑文件不会导致崩溃”
-  的根本保证。
-- **启动即服务。** 内容库里的快照直接可用，启动时不重建。只有引擎身份（oink、Hugo 或主题的版本）
-  变化时，才在后台重建并逐个版本切换。
-- **三种输入**：当前检出（使用它的 `.git`）；远程仓库 URL（在数据目录里维护镜像）；
-  `.oink` 包（只读，不构建）。
-- **持续跟随 ref**：解析版本，在后台构建缺失的快照，构建成功后原子切换；状态、回滚和重建
-  通过 `oink status`、`oink rollback`、`oink rebuild` 完成。
+- 只读 Git 已提交对象与显式登记的冻结归档，永不读取工作树。
+- 启动即服务：直接复用 `cache.db` 中已有快照，冷启动不等待任何构建。
+- 接受本地工作库（读 `.git`）、本地 bare 推送目标、受信任远端 Git URL（镜像至 `--data-dir`）或单个 `.oink` 文件（只读，无后台构建）。
+- 平滑升级：替换 `oink` 二进制并重启后，只要 Hugo 版本、皮肤 commit 与语料 profile 版本未变，零全量重建。
 
-### 静态与打包输出 {#build}
+### 静态导出、归档冻结与打包 {#build}
 
-`oink build` 就是“冻结成文件的 `serve`”：同样的快照、同样的插槽拼接。
-
-- `oink build` 只构建默认版本，输出到 `public/`，与 `hugo` 的用法相同。
-- `oink build --versions -o dist/` 输出多版本静态目录：每个版本放在自己的前缀下，版本插槽在
-  导出时就拼好，另外生成 `versions.json`，别名写成 `_redirects`。适合版本少的站点，以及
-  Cloudflare Pages 这类静态托管。
-- `oink build --versions -o site.oink` 输出单文件包，见[内容库与 .oink 格式](#store)。
+- `oink build -o public/` 产出与同版本纯 Hugo 逐字节一致的结果。
+- `oink build --versions -o dist/` 将各版本输出至对应前缀，同时生成 `/_oink/versions.json`、无 JS 静态 `/versions/` 目录页与 `_redirects`（适配 Cloudflare Pages / Netlify）。
+- `oink freeze <version>` 在主题破坏性升级前固化某版本的已渲染快照。
+- `oink build --versions -o site.oink` 导出压实、带 Ed25519 逻辑清单签名的单文件 `.oink` 包，供 `oink serve site.oink` 与 Crib 直接读取。
 
 ## 核心模型 {#model}
 
+```text
+Git refs / 冻结归档 ──resolve──▶ versions ──build/import──▶ immutable snapshots ──atomic flip──▶ serve
+     (oink.yaml)               (line/tag/alias)             (cache.db + search.db)             (HTTP 头 +
+                                                                                                versions.json)
+```
+
 | 概念 | 定义 |
 | --- | --- |
-| 仓库（source） | 一个 Git 仓库；开发模式下是工作区 |
-| 版本（version） | 一个标签，绑定到一个 ref：`3.7` → `v3.7.2`，`devel` → `main` |
-| 版本线（line） | 同一系列的版本发布，例如 `17` 包含 `17.0`…`17.12` |
-| 别名（alias） | 指向版本的指针：`current` → `18`；可以移动 |
-| 外观来源（skin） | 提供配置、布局、资源和主题版本的那个 ref，默认是默认分支 |
-| 渲染器（renderer） | 把“外观来源 + 某版本内容”变成文件：`hugo` 或 `html` |
-| 快照（snapshot） | 某版本在某个提交上的渲染结果：路径到对象的清单，不可变 |
-| 内容库（store） | 按内容寻址的对象簇，可重建；格式即 `.oink` |
-| 状态库（state） | 账号、会话、评论、计数和权限；不可重建，需要备份 |
+| **Source** | Git 仓库及可选的冻结归档快照（`mode: archive`） |
+| **Version** | 绑定到 Git ref（`3.7 → v3.7.2`、`devel → main`）或冻结包（`2.7 → v2.7.oink`）的发布标识 |
+| **Line** | 发布系列（`17` 含 `17.0`–`17.12`；`3.7` 含 `3.7.0`–`3.7.x`） |
+| **Alias** | 指向某版本的可移动逻辑名（`current → 18`、`latest → 最高编号 line`） |
+| **Skin** | 为活跃 Hugo 版本提供统一外观的基准 ref（默认取 **最新稳定 release tag**，而非移动的 `main`） |
+| **Snapshot** | 不可变路径清单，键为 `H(version_commit, skin_commit, hugo_version, profile_version, url_base)` |
+| **Cache / Search / State** | 三库物理分离：`cache.db`（可重建内容存储）、`search.db`（可重建 FTS5 索引）与 `state.db`（断电持久计数器与审计日志，用 `oink backup` 备份） |
 
-```text
-Git refs ──解析──▶ 版本 ──渲染与入库──▶ 快照 ──发布──▶ 别名与版本指针 ──服务──▶ 读者
-          (标签→ref)    (Hugo 或语料)      (不可变)      (原子切换)        (拼接插槽、缓存)
-```
+### 从 Git refs 解析版本 {#versions}
 
-### 从 Git ref 生成版本 {#versions}
+- 无 `oink.yaml` 时，默认分支 HEAD 是唯一版本并服务于 `/`（`--ref <branch>` 可固定其他分支）。
+- `tags` 是带 `line` 与 `patch` 命名捕获组的正则，按点分整数逐段排序；不匹配的 tag（如 `REL_*`、`-rc1`）自动忽略；同一提交命中多个 tag 时折叠为唯一规范版本。
+- `releases: true` 额外发布所有匹配到的精确小版本（如 `/docs/17.4/`）。
+- `branches` 将分支显式映射为合法单段 URL 标签（`^[a-z0-9][a-z0-9._-]*$`），避免含 `/` 的分支名制造歧义前缀。
+- `line_branch` 允许让版本线跟踪对应维护分支的头部而非最新 tag（适配版本间持续修订的翻译项目）。
+- `default` 指定无前缀挂在 `/` 的版本。省略 `default` 时（如全版本均在 `/docs/{label}/` 下的 `pgdoc-cn`），`oink.yaml` **必须** 显式配置 `root_redirect`（例如 `302` 跳至 `/docs/current/`）或根首页来源，禁止未定义行为。
 
-- **没有配置时**，默认分支的头部就是唯一版本，服务在 `/`。“固定一个分支”就是这种情况，
-  或者用 `--ref` 指定。
-- **`tags`** 是一个带命名分组 `line` 和 `patch` 的正则表达式。每条版本线成为一个版本，
-  标签就是 `line`，内容取该线 `patch` 最大的 tag。`releases: true` 时，每个 tag 另外成为一个
-  精确发布版，例如 `17.4`。
-- **`branches`** 把标签映射到分支，用于 `devel`、`next` 这类移动版本。
-- **版本线的内容**：默认取最新的 tag；`line_branch` 可以改为发布该线分支的头部，
-  适合需要在两次发布之间持续上线修订的翻译项目。
-- **`aliases`** 把名字映射到版本，或映射到计算目标 `latest`（编号最大的版本线）。
-- **`default`** 指定不带版本前缀服务的版本；**`archived`** 标出不再维护的版本线。
-- **排序**：按点分数字逐段比较；不匹配正则表达式的 tag（例如 `v4.0.0-rc1`）不发布。
+### 双轨版本生命周期 {#lifecycle}
 
-产品文档：每个 minor 一条版本线，默认版本放在根路径。
+OINK 允许小版本退役公开接口且不留兼容层（如 v1.6.0 删除 Sass 钩子、v1.8.0 删除 `social` shortcode 会直接导致旧源码构建失败），且 `pigsty.io` 等真实站点将版本数据存于 `data/` 与 `static/`。因此 Hugo 版本采用清晰的双轨生命周期：
 
-```yaml {title="oink.yaml"}
-versions:
-  tags: '^v(?P<line>\d+\.\d+)\.(?P<patch>\d+)$' # v3.7.2 → 版本线 3.7
-  branches: { devel: main }
-  default: latest # 最新版本线服务于 /
-  url: '/v{label}/' # 其它版本：/v3.6/…
-  archived: ['< 3.0']
-```
+1. **轨道 A — 活跃构建轨（`mode: build`，默认）**，用于同代主题契约下的活跃版本线：
+   - **版本提交拥有完整内容域**：自动保留有效 `hugo.yaml` 解析出的全部 `contentDir` 与内容 mounts，加上 `data/`、`static/` 与非样式/非脚本 `assets/`（确保旧版截图、下载清单、校验和与 `data/docs_nav.json` 真实准确）。
+   - **皮肤提交仅覆盖外观域**：从固定好的 `skin` ref（默认最新稳定 release tag，而非移动主干）覆盖 `layouts/`、主题模块 pin、`assets/css/`、`assets/js/`、`i18n/` 与纯外观参数（`params.ui.preset*`、`dark_mode`）。
+   - 需要完全保留自有配置/布局的个别版本可声明 `skin: self`。
+   - **内容适配器防线**：非皮肤 ref 工作树中的 `_content.gotmpl` 默认被拒绝并报错，除非在 `oink.yaml` 中显式设置 `allow_content_adapters: true`。
+2. **轨道 B — 冻结归档轨（`mode: archive`）**，用于跨越破坏性主题或 Hugo 升级的历史版本：
+   - 升级破坏性主题前，维护者运行 `oink freeze <version>`（或导入已有静态构建目录）并在 `oink.yaml` 的 `versions.frozen` 中登记。
+   - 冻结快照直接以不可变对象进入 `cache.db`，**此后永不重新从源码编译**，同时无缝接入 `/_oink/versions.json`、归档横幅、`/_oink/where` 与 HTTP SEO 头。
 
-PostgreSQL 中文手册：两种版本号写法、560 个版本。
+### 外部 HTML 语料导入器 {#html-corpus}
 
-```yaml {title="oink.yaml"}
-versions:
-  renderer: { type: html, profile: pgweb }
-  tags: '^v(?P<line>\d+(?:\.\d+)??)\.(?P<patch>\d+)$' # v17.4 → 17；v9.6.24 → 9.6
-  releases: true # 另外发布 /docs/17.4/
-  branches: { devel: master }
-  aliases: { current: latest }
-  url: '/docs/{label}/'
-  archived: ['< 15']
-```
+针对 `pgdoc-cn` / `pgdoc-en` 等预渲染 HTML 仓库，`renderer: { type: html, profile: pgweb }` 提供独立的外部语料导入器：
 
-| URL | 含义 |
-| --- | --- |
-| `/docs/17.4/sql-select.html` | 精确发布版，不可变，`noindex` |
-| `/docs/17/sql-select.html` | 版本线 17 的最新发布版 |
-| `/docs/current/sql-select.html` | 别名，指向编号最大的版本线，原位服务 |
-| `/docs/devel/sql-select.html` | `master` 分支头部，`noindex` |
+- 直接经 `git cat-file --batch` 流式读取 Git 对象，不检出 worktree。
+- 剥离 DocBook `navheader` / `navfooter` 得到位置无关的正文 HTML，并从 `index.html` 解析轻量导航 JSON。
+- **守住外观单一权威**：导入器 **不在 Go 代码里手工拼装 OINK 复杂交互组件标记**；页面外框由主题的极简语料壳布局（主题项 `C6`）通过 Hugo 一次性渲染并缓存，专用 `.td-corpus-pgweb` 纯 CSS 适配层直接作用于原生 DocBook 类名。
 
-### 内容随版本，外观用当前 {#skin}
+### URL、重定向与 SEO {#urls}
 
-Hugo 渲染器构建一个版本时，`content/`（以及 `versions.content` 列出的其它路径）取自 **版本提交**，
-其余一切取自 **外观来源提交**：`hugo.yaml`、`layouts/`、`assets/`、`i18n/`、`data/`、`static/`、
-`go.mod` 和主题版本。工作树的 `HEAD` 是版本提交，所以页面的最后修改时间与作者属于该版本，
-不属于外观来源。
+- **路径结构**：单主机路径布局 `/{version}/{lang}/...`（默认版本省略 `{version}`）。明确不支持 Hugo multihost（多语言分域名），检测到时由 `oink check` / `oink serve` 报错。
+- **默认版本规范化跳转**：访问带当前默认版本号的路径 `/v{default}/x` 时，返回 **`302 Found`** 与 `Cache-Control: public, max-age=300`（绝不用 `301`，避免默认版本前移后浏览器长期误跳）。
+- **别名路由**：位置无关的 HTML 语料别名原位服务；Hugo 别名默认以 `302`（`max-age=300`）跳向目标版本线。
+- **基于 HTTP 头的正交 SEO 矩阵**（符合 Google Search Central 指引，零 HTML 改写）：
 
-这样做有四个理由：
+| 版本类型 | HTTP `X-Robots-Tag` | HTTP `Link: rel="canonical"` | HTML `<link rel="canonical">` 与 `hreflang` | 进入 `sitemap.xml` / RSS |
+| --- | --- | --- | --- | --- |
+| 默认版本（或主别名） | 无 | 无（由 HTML 自指） | 自指 canonical + 完整 `hreflang` | 是（唯一来源） |
+| 非默认大版本线（如 `/v3.6/`、`/docs/16/`） | 无 | 默认版存在同语言同路径时指向默认版，否则自指 | 构建期省略（`C3`） | 否 |
+| 精确小版本与预发布版（`17.4`、`devel`） | **`noindex, follow`** | **不发送**（绝不与 `noindex` 混用跨版本 canonical） | 构建期省略（`C3`） | 否 |
+{.wide .expand}
 
-1. 旧主题在新 Hugo 上不一定能构建（v1.4.0 在 0.170.1 上已经失败）。
-2. 所有版本的导航、版本菜单和搜索外观一致，读者切换版本不会进入另一个站点。
-3. 一次部署只有一个主题版本，修复和改进对全部版本同时生效。
-4. 模板只来自外观来源，旧 tag 和预览分支只贡献内容，不执行它们自带的模板。
-
-代价是：旧版本的配置差异（菜单项、参数）不再生效；旧内容用到已移除的短代码时，按主题规则
-警告并安全降级。`oink check --versions` 逐版本报告这些警告。确实需要按旧配置构建的版本，
-可以设 `skin: self`，用它自己的配置、布局和主题版本；如果它在内嵌 Hugo 上构建失败，
-该版本不可用，并在状态里报告原因。Docusaurus 采用同样的做法：版本化文档内容，主题始终是当前的。
-
-外观来源只改了内容路径时，只重建它自己的版本（通常是 `devel`）；改了配置、布局或资源时，
-其余版本在后台重建，重建期间继续服务旧快照。
-
-### URL、规范链接与索引 {#urls}
-
-- **默认版本服务在不带版本号的地址。** 采用多版本后，现有 URL 一个都不变。
-  `/v{默认版本}/x` 以 301 指向 `/x`。
-- **其它版本**：服务在 `url` 模板给出的前缀下，默认 `/{label}/`。Hugo 渲染器的前缀必须从站点根开始，
-  因为整站构建是整体平移的；HTML 语料可以挂在任意前缀，例如 `/docs/{label}/`。
-- **别名**：在输出与位置无关时原位服务（HTML 语料现在就是；Hugo 输出在主题完成
-  [T10](#theme-later) 后也是），否则用 302 重定向。
-- **规范链接**：非默认版本的页面，`canonical` 指向 `canonical` 版本（缺省等于 `default`，
-  PG 示例为 `current`）中的同一页；该页不存在时指向自身。PostgreSQL 与 Python 的文档都这样做
-  （2026-11-28 核对了 `docs/16` 与 `3.11` 的页面）。服务器在服务时改写这个链接，需要主题完成
-  [T5](#theme-stage-two)；在此之前规范链接指向自身。
-- **索引**：精确发布版和预发布版本加 `noindex`（需要 [T4](#theme-stage-one) 的构建级参数）；
-  sitemap 只列默认版本。
-- **版本感知的 404**：路径在某版本中不存在时，返回该版本自己的 404 页，由主题运行时调用
-  `/_oink/where` 列出包含此路径的版本，例如“始于 9.4”“12 起移除”（需要 [T3](#theme-stage-one)
-  与 [T8](#theme-stage-two)）。
+- **错误页**：`404` 携带 `X-Robots-Tag: noindex`，由前端请求 `/_oink/where?path=...` 提示存在该页的其他版本，并带 `data-td-no-history` 避免污染浏览历史。尚未建好的版本返回 `503 Service Unavailable` + `Retry-After: 10`。错误页语言按“URL 语言前缀 → `Accept-Language` → 站点默认语言”顺序选择。
 
 ## 架构 {#architecture}
 
 ### 流水线 {#pipeline}
 
 ```text
-                ┌──────────────────────── oink serve ────────────────────────┐
- Git refs  ───▶ │ 解析 ──▶ 物化 ──▶ 渲染 ──▶ 入库 ──▶ 发布                     │ ───▶ HTTP
- fetch/webhook/ │ 版本     外观+内容   Hugo 子进程  去重、索引  原子切换指针    │      拼接插槽
- 本地 push      │          worktree   或语料转换   插槽偏移                     │      缓存
-                └──────────────┬──────────────────────────────┬───────────────┘
-                               ▼                              ▼
-                       store.oink（可重建）            state.db（需备份）
+Git refs / 归档 ─▶ resolve ─▶ materialize ─▶ build/import ─▶ ingest ─▶ publish ─▶ HTTP
+(fetch/hook/push)  版本解析    内容+外观      Hugo 子进程或   Brotli    原子切指针  响应头 + 缓存
+                             （或冻结）      pgweb 流式导入  + FTS5
+                                                               │         │
+                                                               ▼         ▼
+                                                        cache.db +    state.db
+                                                        search.db     （需备份）
 ```
 
-1. **解析**：读取外观来源 ref 上提交的 `oink.yaml`，把 refs 映射为版本和别名。每个版本的快照键
-   = H(版本提交, 外观来源提交, 引擎身份, URL 基址)；键已存在就什么都不做。
-2. **物化**：Hugo 渲染器以版本提交建 `git worktree`，再覆盖外观来源的文件；HTML 语料不物化，
-   直接按页读取 Git 对象。
-3. **渲染**：在子进程里运行内嵌 Hugo，输出到临时目录；HTML 语料逐页转换。
-4. **入库**：哈希每个输出文件，只把新对象写入簇；记录 HTML 中插槽的字节偏移；提取搜索记录；
-   写出清单。
-5. **发布**：快照完整写入并通过检查后，在一个 SQLite 事务里把版本指针切到新快照；
-   可选地通知 CDN 按前缀清缓存。
-6. **服务**：按 URL 前缀找到版本和快照，读取对象，拼接版本插槽，按缓存策略返回。
+1. **解析**：读取配置 ref 上的 `oink.yaml`，生成版本与别名表，计算 `snapshot_key = H(version_commit, skin_commit, hugo_version, profile_version, url_base)`；命中已有快照直接跳过。
+2. **物化**：轨道 A 创建临时 `git worktree` 并仅覆盖皮肤外观文件；轨道 B 冻结归档与 HTML 语料直接读取，无需 worktree。
+3. **构建 / 导入**：在隔离的子进程中运行官方 Hugo 输出到临时目录，或流式转换 `pgweb` 页面。
+4. **摄取**：对产物计算内容哈希，仅将新对象按 Brotli 簇写入 `cache.db`，更新 `entries` 与 `recent_assets`，并按 `search.scope` 增量更新 `search.db`。
+5. **发布**：在单次 SQLite 事务中原子切换 `versions` / `aliases` 指针，刷新 `/_oink/versions.json`，并按需提交批处理 Cloudflare 前缀清除请求。
 
-### 渲染引擎 {#engine}
+### 解耦的 Hugo 引擎与进程隔离 {#engine}
 
-- **内嵌 Hugo 的命令行。** `oink` 链接 Hugo 的 `commands` 包，`oink hugo …` 就是原版 Hugo。
-  构建时以子进程重新执行自身（`oink hugo --source … --destination …`），与 Hugo 的耦合只有
-  它的命令行参数和输出目录，不触碰不稳定的 `hugolib` 内部 API。
-- **为什么用子进程。** 单版 PG 18 构建峰值 4.2 GB；放在常驻服务进程里，一次 OOM 或卡死会拖垮
-  整个服务。子进程有超时、内存上限、并发上限和较低的调度优先级，退出后内存全部归还。
-- **主题注入。** 内嵌主题按版本和校验和解压到缓存目录，子进程环境设
-  `HUGO_MODULE_REPLACEMENTS="github.com/pgsty/oink -> <目录>"`、`GOWORK=off`、
-  `HUGO_MODULE_WORKSPACE=off`。已验证这样不需要 Go。
-- **主题版本以外观来源的 `go.mod` 为准**，与普通 Hugo 一致。来源依次是：版本相同的内嵌主题、
-  站点的 `_vendor/`、本地缓存、从 Go 模块代理下载（按 `go.sum` 校验，`--offline` 时禁止）。
-  其它 Hugo 模块同样从 `_vendor/` 或缓存获取；都没有时给出明确错误。
-- **构建安全策略。** 发布用的 ref 按站点自己的 Hugo `security` 配置构建；预览用的 ref 一律收紧：
-  禁止 `exec`、`getenv` 和远程 HTTP，关闭内联短代码。子进程只拿到构建需要的环境变量，
-  任何密钥都不会传给 Hugo。
-- **增量。** 第一版在内容库层面增量：只重建变化的版本，只保存变化的对象。Hugo 层面的增量
-  （常驻 Hugo 接收 Git 差异作为文件变更事件）留到测量之后再决定。
+- **调度官方 Hugo 二进制**：`oink` 不导入 `gohugoio/hugo/commands`。按序解析 Hugo：`--hugo` → `PATH` → 自动托管缓存 `~/.cache/oink/hugo/<version>/hugo`（非 `--offline` 时从官方 GitHub Releases 下载并做 SHA-256 校验）。`oink` 本体保持在 `~20 MB`，且升级 Hugo 无需重编发版 `oink`。
+- **主题供应**：按序使用 `_vendor/` → 本机 Go 模块缓存（存在 `go` 时）→ 缓存的 OINK 主题目录（通过 `HUGO_MODULE_REPLACEMENTS`、`GOWORK=off` 与 `HUGO_MODULE_WORKSPACE=off` 注入）。若站点引用了其他未 vendor 的 Hugo 模块，明确提示安装 `go` 或运行 `hugo mod vendor`，不自研半吊子 MVS 解析器。
+- **跨平台资源隔离**：
+  - **严禁对 Go 子进程设置 `RLIMIT_AS`**（64 位 Go 运行时 `mmap` 虚拟内存保留会立刻 `ENOMEM` 崩溃）。
+  - 跨平台基线：子进程启用独立进程组（`Setpgid: true`）、传入 `GOMEMLIMIT`（为 `build_memory_limit` 的 80%，默认上限 `4 GiB`）、降低调度优先级（`setpriority`/`nice`，Linux 叠加 `ionice`），并由父进程每 500 ms 轮询子进程真实 RSS（Linux 读 `/proc/<pid>/status`，macOS 读 `proc_pidinfo`），超限或超时即 `SIGKILL` 整组进程。
+  - Linux 增强：检测到具备 cgroup v2 委派写权限（如 systemd `Delegate=yes`）时，自动叠加强制 `memory.max`。
+- **构建安全**：明确声明皮肤 ref 属于受信任代码；`oink serve` 默认仍通过配置覆盖锁定 `security.exec.allow: []`（仅显式 `--allow-exec` 放行），且仅向子进程传递白名单环境变量，绝不泄露 CDN Token 等密钥。
 
-### 两种渲染器 {#renderers}
+### 存储、Brotli 簇与资产宽限期 {#store}
 
-| | `hugo`（默认） | `html`（HTML 语料） |
-| --- | --- | --- |
-| 输入 | OINK 或 Hugo 站点的某个 ref | 已渲染的 HTML 树，例如 pgdoc-cn 的 DocBook 输出 |
-| 粒度 | 每个版本构建一次 | 逐页；首次请求或后台预热时转换 |
-| 页面外壳 | Hugo 构建出的完整页面 | 主题渲染的外壳模板，加上转换后的正文 |
-| 实测成本 | 单版 PG 18 双语 38 s、4.2 GB | 每页 0.38 ms（p99 2.7 ms）；9.8 万份正文约 1 CPU 分钟 |
-| 别名 | 302；主题完成 T10 后原位服务 | 原位服务 |
+- **SQLite Go 驱动（`CGO_ENABLED=0`）**：默认选用 **`github.com/ncruces/go-sqlite3`**（纯 Go 零 CGO 交叉编译、内置 FTS5、体积紧凑），在 `M0` 中与 `mattn/go-sqlite3` 实测对比后定型。
+- **三库物理分离**：
+  - **`cache.db`**（WAL、`PRAGMA synchronous = NORMAL`，可重建）：含 `meta`、`clusters(id, codec, raw_size, data)`、`objects(id, hash, cluster, offset, size, media_type)`、`paths(id, path)`、`snapshots(id, key, version, commit_sha, state, created_at)`、`entries(snapshot, path, object) WITHOUT ROWID`、`recent_assets(path, object, expires_at)`、`versions`、`aliases`。启动时自动清理崩溃遗留的 `state='building'` 残缺快照与孤儿簇。
+  - **`search.db`**（WAL、`PRAGMA synchronous = NORMAL`，可独立重建）：与内容存储解耦，互不争锁，不膨胀内容快照。
+  - **`state.db`**（WAL、**`PRAGMA synchronous = FULL`** 保障断电持久，不可重建）：存每日浏览量汇总与发布审计记录；内置 `oink backup`（`VACUUM INTO`）在线一致性备份，并兼容 Litestream。
+- **全生态统一 Codec — 标准 RFC 7932 Brotli（`lgwin=22`）**：
+  - 经 `pgdoc-cn` 实测，`-q 6` 压缩率达 **42.2×（`0.76 ms` p99 解压）**，`-q 9..11` 达 **43.6–46.6×（`0.34–0.42 ms` p99 解压）**，体积优于 `zstd -15`；Go 端使用纯 Go `github.com/andybalholm/brotli`，macOS/Crib 端直接使用系统原生 `COMPRESSION_BROTLI`，**零第三方依赖、零格式分裂**。
+  - 线上追加写用快速的 `-q 6`；导出 `.oink` 时按 `(path, version_sort_key)` 重排并以 `-q 9`（或 `--max-compress` 选 `-q 11`）压实。
+  - **自适应簇大小**：小页面语料（中位数 `< 64 KiB`）用 `1 MiB` 簇；大页面 Hugo 站点（中位数 `≥ 64 KiB`）用 `4 MiB` 簇（仍在 Brotli `lgwin=22` 4 MiB 窗口内），保障跨版本高去重率。
+- **指纹资产宽限期（根治跨请求 404）**：
+  - GC 保留期强制为 **`max(保留最近 3 个快照, 保留时间 ≥ 48 小时)`**，严格大于 CDN `24h` TTL 与 `1h` `stale-if-error` 之和。
+  - 当指纹静态资产（`/css/*`、`/js/*`、`/webfonts/*`、带哈希媒体）在刚切换的新快照中未命中时，自动回退查询 `recent_assets` 返回 `200 OK`。
+- **只读 `.oink` 分发包（`oink.store/v1`）**：
+  - 由 `oink build --versions -o site.oink` 生成：压实重排、`journal_mode=DELETE`、`VACUUM`、可选附带活跃线 FTS5，采用 **规范化逻辑清单 Ed25519 签名**（对排除 `signature` 的 `meta` 与排序后的 `(snapshot, path, object_hash)` 计算 SHA-256 存入 `meta['manifest_sha256']` 并签名于 `meta['signature']`，避开文件字节循环哈希）。
 
-HTML 语料渲染器按内置的 profile 工作：如何取正文和标题、删除哪些原有外壳、怎样把站内链接
-改写到版本前缀、把提示块和表格映射成主题组件的标记、从目录页生成导航树。第一版不提供
-用户脚本，profile 从 `pgweb` 开始。转换后的正文与位置无关，可以原样放在任何别名下。
+### 分范围 FTS5 搜索 {#search}
 
-### 内容库与 .oink 格式 {#store}
+- **显式索引范围（`search.scope`）**：默认 `active-lines`（所有未归档大版本线），可选 `default-only` 或 `all`。在 `pgdoc-cn` 上，索引 6 条活跃大版本线（PG 13–18，4,250 篇唯一文档）仅占 **`32.4 MiB`**（建索引 `5.1 s`），全站 `cache.db` + `search.db` 合计 **`~75–85 MiB`（稳在 `< 100 MiB` 内）**。
+- **版本与语言严格隔离**：检索在索引层按 `(version_line, lang)` 过滤，不做跨全版本 Top-K 后过滤，防止高频词在当前版本返回空结果或中英文结果串味。
+- **分词与章节粒度**：
+  - Hugo 站点直接摄取 OINK 的 `offline-search-index.<lang>.json`（保留标题、`data-td-search-entry` 锚点与摘要）；`pgweb` 按标题切分章节。
+  - FTS5 使用 `content=''` 与 `tokenize="unicode61 tokenchars '_-./:'"` 保留技术标识符（`work_mem`、`--baseURL`、`/pg/data`）；Go 预处理器输出重叠 CJK 二元组并将常见 SQL/JSON 操作符（`->>`、`::`、`@>`）映射为受控词元。
+  - 验收采用固定的 **60 题 EN + ZH + 标识符/操作符评测集**（目标 Top-5 命中率 `≥ 90%`、p99 `< 25 ms`），不强求与浏览器端 922 行扫描引擎逐位同序。
 
-内容库是一个 SQLite 文件，生产缓存、分发包和 Crib 阅读源都用这一种格式：
+### 服务、Cloudflare 缓存与更新 {#serving}
 
-```text
-meta(key, value)                         格式版本、生成器、站点、签名
-clusters(id, codec, raw_size, data)      约 1 MiB 原始数据一簇，默认 zstd
-objects(id, hash, cluster, offset, size, type)
-paths(id, path)
-snapshots(id, version, commit, skin, engine, base, created, state)
-entries(snapshot, path, object)          WITHOUT ROWID
-versions(label, snapshot, line, kind, status, sort_key)
-aliases(name, target)
-docs(object, lang, title, …) + fts5      每份独立正文一条搜索记录
-```
+请求分发链：`/_oink/*` 端点 → `/versions/` 静态目录页 → 最长前缀匹配版本/别名（或默认版 / `root_redirect`）→ 固定当前快照 → 查 `entries` → 指纹资产回退 `recent_assets` → 多语言 `404` / `503`。
 
-- **写入端承担复杂度，读取端只按路径取字节。** 读路径：路径 → 条目 → 对象 → 簇（解压后的簇
-  放在内存 LRU 里）→ 字节。
-- **服务时追加，分发前紧缩。** 运行中的服务器把新对象追加到新簇；`oink build -o x.oink` 按
-  “同一路径的各版本相邻”重新排序后打包，并可附加 Ed25519 签名。
-- **实测体积**：pgdoc-cn 全部独立正文 31 MB；即使存带页眉页脚的整页也只有 73 MB；
-  1 MiB 簇的解压 p99 在 0.3–0.43 ms 之间。
-- **压缩算法逐簇标记。** Apple 的 Compression 框架没有 zstd，而 Crib 没有第三方依赖。
-  要么在 Crib 引入只解码的 libzstd，要么为 Crib 打包时改用 Apple 自带的算法；需先测量，
-  见[待决问题](#open-decisions)。
-- **状态不进内容库。** `store.oink` 随时可以删掉重建；`state.db` 单独存放、单独备份。
+| 响应类型 | 浏览器 `Cache-Control` | Cloudflare `Cloudflare-CDN-Cache-Control` | 失效方式 |
+| --- | --- | --- | --- |
+| 指纹资产 | `public, max-age=31536000, immutable` | `max-age=31536000` | 内容哈希改名 |
+| 稳定版 / 归档页 HTML | `public, max-age=300` + `ETag` | **`max-age=86400, stale-while-revalidate=600, stale-if-error=3600`** | 发布后批处理按前缀清除 |
+| 移动分支 HTML（`devel`） | `public, max-age=60` + `ETag` | **`max-age=300, stale-while-revalidate=60, stale-if-error=1800`** | 每次发布按前缀清除 |
+| `/_oink/versions.json` | `public, max-age=60` | `max-age=60, stale-while-revalidate=300, stale-if-error=3600` | 版本变更时单 URL 清除 |
+| `/_oink/search`、`/where`、`/hit` | `private, no-store`（`/where` 为 `public, max-age=60`） | `no-store` | 不缓存 |
+{.wide .expand}
 
-### 服务路径与缓存 {#serving}
+- **Cloudflare Cache Rules 契约**：Cloudflare 默认不缓存 HTML，且 `Cache-Control` 中的 `s-maxage` 会使 Cloudflare 忽略 `stale-if-error`。改用 `Cloudflare-CDN-Cache-Control` 可在源站重启返回 502/503 时正常由边缘陈旧缓存兜底 1 小时。运维仅需添加一条 Cache Rule（排除 `/_oink/*`，设为 `Eligible for cache`，Edge TTL 选 **`Use cache-control header if present`**，严禁覆盖源站头）。清除客户端每次合并最多 100 个前缀并按 Free 套餐 `5 req/min` 速率自动防抖退避。
+- **更新与防饿死队列**：支持 60s 轮询 `git fetch`、HMAC 校验 Webhook（`POST /_oink/hooks/<provider>`）与本地 bare 仓库 push 触发。默认并发 `1`，队列引入 **等待老化（aging）** 提权机制，确保低流量版本线不会被高频 `main` 提交饿死；同版本新提交合并覆盖排队中的旧任务。
 
-一个请求依次经过：`/_oink/` 接口分流 → 按最长前缀匹配版本或别名（无前缀即默认版本）→
-权限检查 → 固定本次请求使用的快照 → 查条目 → 命中则返回，未命中则走版本感知的 404，
-版本尚未构建则返回主题渲染的 503“正在构建”页并带 `Retry-After`。
+### 无 Cookie 浏览量与混合应用边界 {#services}
 
-插槽分两类：
-
-- **版本插槽**：由服务器拼接，可以缓存，包括版本菜单、归档或预发布横幅、`canonical` 与 `robots`。
-  它们只取决于“这是哪个版本、现在有哪些版本”，所有匿名读者拿到同一份字节，CDN 可以缓存。
-- **读者插槽**：由浏览器填充，从不缓存，包括登录状态、评论、浏览量、“此页在哪些版本存在”。
-  主题运行时调用 `/_oink/` 的 JSON 接口渲染；缓存的 HTML 里永远没有读者的个人数据。
-
-版本插槽分两个阶段实现：
-
-1. **第一阶段不改主题。** 每个 Hugo 版本构建时注入现有参数：`params.version`、`params.versions`、
-   `archived_version` 和 `url_latest_version`。版本集合或外观来源变化时，在后台重建全部
-   Hugo 版本。对几十个版本的站点，这只是几分钟的后台 CPU。
-2. **第二阶段由主题提供插槽**（[T5](#theme-stage-two)）。页面里放空的
-   `<template data-td-slot="…">` 标记；版本集合变化时，oink 对外观来源跑一次很小的“片段构建”：
-   空内容，加上由内容适配器为每个版本生成的一页，复用主题现有的版本菜单与横幅 partial，
-   输出每个版本的菜单、横幅，以及 HTML 语料用的外壳模板。服务器按入库时记录的偏移拼接这些字节，
-   不渲染任何模板。版本数多的站点必须走这一步；HTML 语料从一开始就使用片段与外壳。
-
-| 响应 | `Cache-Control` | 失效方式 |
-| --- | --- | --- |
-| 带指纹的资源（CSS、JS chunk、字体） | `public, max-age=31536000, immutable` | 文件名随内容变化 |
-| 发布版与版本线的 HTML | `public, max-age=300, s-maxage=86400`，带 ETag | 发布或外观变化时清 CDN |
-| 移动版本（如 `devel`）的 HTML | `public, max-age=60, s-maxage=300`，带 ETag | 每次发布时清 |
-| `/_oink/versions.json` | `public, max-age=60` | 自然过期 |
-| 其它 `/_oink/` 接口与受保护页面 | `private, no-store` | 不缓存 |
-
-ETag 由对象哈希和插槽代数组成。`media` 挂载把 Git 之外的目录按前缀原样提供，支持 Range 请求、
-长期缓存，不进入内容库；大图片和视频也可以继续由 nginx 或 R2 直接提供。
-
-### 更新、失败与回滚 {#updates}
-
-- **触发**：定时 `git fetch`（默认 60 s）；Webhook（`POST /_oink/hooks/<provider>`，HMAC 校验）；
-  或者把服务器上的裸仓库当作 push 目标，直接监视其 refs。
-- **队列**：默认版本优先，其次是访问量高的版本线；默认并发 1；同一版本的新提交取代排队中的旧构建。
-- **原子性**：每个请求在开始时固定快照；新快照完整写入并通过检查后才切换指针。
-- **失败**：构建失败、超时或检查不通过时，保留旧快照，状态里记录提交、日志尾部和警告数；
-  可选外发通知。
-- **保留与回滚**：移动版本保留最近 3 个快照，`oink rollback <版本>` 秒级切回；
-  不再被引用的对象由垃圾回收清理，再紧缩簇。
-- **升级**：替换二进制后重启，立即用现有快照服务；引擎身份变化时，后台重建并逐个版本切换。
-- **崩溃安全**：两个 SQLite 文件都用 WAL；进程被 `kill -9` 后重启，已发布的快照不会丢失。
-
-### 搜索 {#search}
-
-- **数据**：入库时为每份独立正文生成一条记录（标题、各级标题、正文、语言），并记下它属于
-  哪些版本。Hugo 渲染器优先复用主题本地搜索索引里的字段，保证两种后端检索同一份文本。
-- **引擎**：SQLite FTS5 与 BM25。中日韩文本在 Go 中预先切分，与主题本地引擎和 Crib 的
-  `pgdash-han2-v1` 分析器对齐；FTS5 只需 `unicode61`，不用注册自定义分词器。
-- **范围**：默认当前版本线；可选全部版本，结果按页面合并并标注版本。pgdoc-cn 只需索引
-  9.8 万份正文，而不是 52.9 万页。
-- **权限**：结果按读者可见的范围过滤。
-- **界面**：沿用主题的搜索界面，只把后端换成 `/_oink/search`；静态托管继续使用本地引擎。
-
-### 账号、权限、评论与浏览量 {#services}
-
-- **账号**：OAuth/OIDC 登录，先支持 GitHub；会话存在 `state.db`。第一个管理员用
-  `oink user add --admin` 创建，终端打印一次性登录链接，不依赖邮件服务。
-- **权限**：`oink.yaml` 按路径和版本授予角色。受保护的内容不进 CDN，不出现在他人的搜索结果里，
-  `oink build` 拒绝导出它们。
-- **预览**：分支、PR 或任意提交的预览只对维护者开放，并且从单独的主机名服务，
-  那里没有主站的会话 cookie。
-- **评论**：以页面身份为键（挂载点、语言、版本内路径；Hugo `aliases` 处理改名），默认跨版本共享，
-  并标注“写于 3.7”；Markdown 子集在服务端净化；新用户首评待审，接口限速。
-  giscus 继续作为静态站点的选项。
-- **浏览量**：页面加载时用 `sendBeacon` 发到 `/_oink/hit`；不用 cookie，不存 IP；
-  内存中累加，每分钟按天写入；是否显示由主题参数决定。
+- **浏览量（`/_oink/hit`，默认关闭）**：前端通过 `navigator.sendBeacon` 上报；服务端校验同源 `Origin` / `Sec-Fetch-Site`、过滤常见爬虫 UA，并用 Plausible 风格的每日轮换随机盐值哈希 `SHA256(daily_salt || host || ip || ua || path)` 在内存中当日去重（无 Cookie、不存 IP、盐值每 24 小时销毁），每分钟将增量落盘 `state.db` 按日汇总。
+- **评论**：v1 继续使用 giscus，并由主题项 `C4` 增加跨版本统一的 `term` 映射。
+- **`pgext` 与 `pg.center` 混合边界**：两者保持各自的 Go + PostgreSQL 动态服务，通过 `partial "css/bundle.html" "chrome"` 共享 OINK 视觉外观；文档路由可经反代挂给 `oink serve`，后续再提供只读 `oink/reader` Go 库供进程内挂载 `.oink` 归档。
 
 ### 配置 {#configuration}
 
-两份配置各管一件事：
+两份文件职责分离：`hugo.yaml` 管页面外观与 `params.ui.*`；`oink.yaml`（`schema_version: oink.serve/v1`）管发布、版本、搜索范围、媒体目录与 CDN 清除；密钥一律来自环境变量。
 
-- `hugo.yaml` 决定页面外观与行为，包括评论用哪个提供者、搜索用哪个后端、是否显示浏览量。
-- `oink.yaml` 决定发布什么、发布到哪里，以及服务端策略：版本、外观来源、渲染器、权限、审核、
-  媒体目录。它不得设置 `params.ui.*`；oink 通过内嵌 Hugo 读取有效配置，以此决定开启哪些服务。
+```yaml {title="oink.yaml（产品文档示例）"}
+schema_version: oink.serve/v1
+origin: https://docs.pigsty.io
+skin: latest                                     # 默认钉在最新稳定 tag，而非移动的 main
 
-生产读取外观来源 ref 上提交的 `oink.yaml`，改发布策略也走评审和提交。密钥只来自环境变量；
-监听地址、数据目录等部署项可以用命令行参数覆盖。
-
-```yaml {title="oink.yaml"}
-origin: https://docs.example.com
-skin: main
 versions:
   tags: '^v(?P<line>\d+\.\d+)\.(?P<patch>\d+)$'
   branches: { devel: main }
   default: latest
   url: '/v{label}/'
-access:
-  - path: /internal/**
-    allow: [role:staff]
-previews:
-  refs: refs/heads/*
-  origin: https://preview.docs.example.com
-  allow: [role:maintainer]
-accounts:
-  providers: [github] # 密钥：OINK_GITHUB_CLIENT_SECRET
-comments:
-  moderation: first-post
+  archived: ['< 3.0']
+  frozen:
+    '2.7': ./archives/v2.7.oink
+
+search:
+  enable: true
+  scope: active-lines
+
+page_views:
+  enable: false
+
+cdn:
+  provider: cloudflare                           # OINK_CF_API_TOKEN、OINK_CF_ZONE_ID
+
 media:
   - url: /media/
     dir: /srv/media
 ```
 
-## 输出、无障碍与安全边界 {#boundaries}
+```yaml {title="oink.yaml（pgdoc-cn，560 版 HTML 语料示例）"}
+schema_version: oink.serve/v1
+origin: https://pgsql.cc
+root_redirect: /docs/current/
 
-- **输出**：HTML 保持语义优先、渐进增强。版本菜单与横幅由服务器拼接，没有 JavaScript 也能用；
-  读者插槽在没有 JavaScript 时不出现，页面依然完整可读。Print、Markdown 与 LLMS 输出逐版本
-  生成，`llms.txt` 列出版本；RSS 只来自默认版本。
-- **无障碍**：新增界面（版本菜单的动态形态、横幅、登录、评论、浏览量、错误页）遵循主题组件规则，
-  32 种语言的字符串齐全，并通过文档站的 axe 检查。
-- **构建隔离**：生产只构建配置匹配的 ref；预览从独立主机名服务，并使用收紧的构建策略；
-  子进程有超时和内存上限。
-- **会话与接口**：cookie 使用 `__Host-` 前缀，带 `HttpOnly`、`Secure` 和 `SameSite=Lax`；
-  写接口校验 `Origin`；评论在服务端净化；CSP 由服务器设置。
-- **管理面**：管理命令只走数据目录里的本地套接字；`/_oink/metrics` 只对本机或管理员开放。
-- **隐私**：浏览量不收集能识别个人的数据，不使用 cookie。
+versions:
+  renderer: { type: html, profile: pgweb }
+  tags: '^v(?P<line>\d+(?:\.\d+)??)\.(?P<patch>\d+)$'
+  releases: true
+  branches: { devel: master }
+  aliases: { current: latest }
+  url: '/docs/{label}/'
+  archived: ['< 15']
 
-## 与 OINK 主题的协调 {#theme-coordination}
+search:
+  enable: true
+  scope: active-lines
+```
 
-要让同一个站点在普通 Hugo、`oink dev`、`oink serve` 与 `.oink` 包里体验一致，主题需要配合下列改动。
-“现状”来自 2026-11-28 对主题工作区的只读盘点，路径相对于主题仓库根目录。每一项都按主题规则，
-随归属检查器、32 种语言的字符串与双语契约一起交付。第一阶段只依赖 T1–T4；有了版本插槽（T5），
-发布新版本才不必重建旧版本。
+### 输出、无障碍与安全边界 {#boundaries}
 
-### 第一阶段之前（M1–M2） {#theme-stage-one}
+- **输出与渐进增强**：无 JS 时 HTML 正文与导航完整，版本控件退化为指向 `/versions/` 静态目录页的普通链接；Print、Markdown 与 LLMS 按版本产出；RSS 与 `sitemap.xml` 仅来自默认版本。
+- **无障碍与本地化**：所有新增可见字符串（`503`、`prerelease` 横幅、`/versions/` 目录、404 版本提示、版本搜索范围）须原生翻译进全部 32 个语言文件，并通过文档站 axe 无障碍套件。
+- **管理面与指标隔离**：管理命令仅通过模式为 `0600` 的 `<data-dir>/oink.sock` 通信；Prometheus `/metrics` **仅** 挂在 `oink.sock` 或独立回环端口（`--metrics-listen 127.0.0.1:9091`），绝不暴露在公网反代 HTTP 端口上。
+- **安全默认**：Hugo 子进程默认覆盖 `security.exec.allow: []` 并剔除宿主机密钥环境变量；CSP 与 OINK 启动脚本兼容且不放开任意内联执行。
 
-- **T1 可嵌入的主题模块。** 现状：根目录没有 Go 文件，`go.mod` 为 `module github.com/pgsty/oink`、
-  `go 1.27.4`。改动：增加一个只有几行的 `embed.go`，用 `//go:embed all:layouts all:assets …`
-  把模块文件导出为 `embed.FS`。二进制从 Hugo 下载的同一个模块 zip 中取主题，二进制仓库不保存
-  第二份副本，普通 Hugo 用户不受影响。
-- **T2 侧栏与上下页的成本。** 现状：侧栏渲染进每个 shell 页面；页数达到 `sidebar_cache_limit`
-  （500）时，整棵树 `partialCached` 后在浏览器里激活当前项。实测侧栏占页面字节的比例：
-  oink.pgsty.com 为 31%（51 KB / 163 KB），pigsty.io 为 63%（203.5 KB / 313 KB，2026-11-13 的构建）。
-  `pager-state.html` 为每一页线性扫描整个阅读序列。改动：完整导航树按版本输出为一个带指纹的文件，
-  页面只内联当前分支；上下页改用一次预计算的索引。这样构建更快、内存更低，版本之间未变化的页面
-  字节相同，内容库的去重才真正生效；对约 1 万页的 pgext 这也是前提。
-- **T3 错误与状态页。** 现状：只有 `404.html`；它在生产环境输出 `index, follow`，也不包含归档横幅。
-  改动：增加 401、403 和 503（正在构建）模板，状态页一律 `noindex`；404 页增加一个读者插槽，
-  供运行时列出包含该路径的版本。服务器返回的每一种页面都由主题渲染。
-- **T4 每个版本的编辑链接与索引控制。** 现状：编辑与历史链接由 `actions/page-urls.html` 根据
-  `github_repo` 和 `github_branch`（默认 `main`）构造，分支可以按站点、分区或页面设置；robots 元标签
-  只取决于是否生产环境（`head.html`），没有 `noindex` 参数；快捷键偏好与阅读历史按 `baseURL`
-  的路径分区（`scripts.html`、`shell/history-dialog.html`）。改动：oink 为每个版本注入
-  `github_branch`（版本线分支或默认分支），主题为只有 tag 的版本提供隐藏编辑链接的开关；
-  增加构建级的 `noindex` 参数；本地存储改为按站点而不是按版本前缀分区，读者的偏好和历史在各版本
-  之间保留。
+## 与主题的协调 {#theme-coordination}
 
-### 第二阶段（M3–M4） {#theme-stage-two}
+取消服务端 HTML 槽位拼接、账号与自建评论后，主题侧改动收窄为 6 项小而低耦合的变更（`C1–C6`），以下路径均相对主题仓库根目录。
 
-- **T5 版本插槽与片段。** 现状：版本列表在构建时写进导航栏、抽屉和页脚（`navbar.html`、
-  `navbar-version-selector.html`、`shell/footer-line.html`），也写进每页约 9 KB 的命令面板 JSON
-  （`actions/context.html`）；当前项的判定和 `version_menu_pagelinks` 的路径拼接
-  （`content/version-url.html`）同样在构建时完成。`canonical` 固定为 `.Permalink`，没有覆盖参数
-  （`seo-alternates.html`）。页数达到 500 时，`sidebar-nav.js` 依据 `link[rel="canonical"]`
-  激活侧栏当前项，规范链接一旦指向别的版本，这一步就会失效。改动：版本菜单、横幅（包括 404 页）和
-  `canonical` 改用 `<template data-td-slot>` 标记，并提供能单独渲染的片段布局；命令面板与 `V` 键
-  从同一份片段数据取选项；侧栏改用页面自身的 URL 定位当前项；指向本站的归档横幅链接不再新开
-  标签页。静态托管时，运行时从 `versions.json` 填充同一批插槽。
-- **T6 搜索后端。** 现状：本地索引是资源 `offline-search-index.<lang>.json`，超过 2 MiB 时另拆
-  正文文件，页面用 `data-td-index-src` 给出带基址的路径；没有服务端后端：`initSearch` 虽然接受
-  `searchApi`，但面板会自动初始化，`registerSearchTail` 也只接受同步结果。改动：增加一个由配置选择的
-  服务端后端（`/_oink/search`），结果结构与本地引擎相同，支持版本范围，中日韩切分与服务端一致。
-  oink 入库时直接读取每个版本的本地索引文件，两种后端检索同一份文本。
-- **T7 评论提供者。** 现状：`comments.type` 只支持 `giscus`，其它值会警告（`comments.html`、
-  `comments-state.html`）；giscus 默认按 `pathname` 映射，同一页在不同版本前缀下会分成不同的讨论。
-  改动：增加 `oink` 提供者，渲染读者插槽并沿用主题样式；giscus 在多版本站点上改用与版本无关的
-  页面键。
-- **T8 读者插槽运行时。** 现状：没有登录、用户菜单或浏览量组件；访问统计只有 Google Analytics。
-  改动：新增一个稳定的 `js/chunks/` 目标，只在开启 oink 服务的页面加载，负责登录状态、浏览量和
-  “此页在哪些版本存在”；所有新字符串进入 32 种语言文件。
-- **T9 语料外壳与正文标记。** 现状：不存在。改动：提供外壳布局，让片段构建输出带插槽的整页外壳；
-  发布 HTML 语料渲染器必须产出的正文标记契约（提示块、表格、代码块），让转换后的正文直接得到
-  主题样式。M0 原型暂时从一张已构建的 OINK 页面切出外壳。
+### 主题改动清单（C1–C6） {#theme-changes}
 
-### 以后 {#theme-later}
+| 编号 | 改动内容 | 涉及路径 | 阶段 |
+| --- | --- | --- | --- |
+| **C1** | 用缓存 `path → index` 映射消除 `pager-state.html` 的 O(N²) 线性扫描；`sidebar-nav.js` 改用 `window.location.pathname` 定位当前侧栏行，不再读取 `link[rel="canonical"]` | `layouts/_partials/pager-state.html`、`assets/js/sidebar-nav.js` | M1 |
+| **C2** | `404.html` 输出 `noindex`；新增全 32 语言 `503`（构建中）模板；所有错误页加 `data-td-no-history`，`history.js` 统一跳过记录 | `layouts/404.html`、`layouts/_partials/head.html`、`assets/js/history.js`、`i18n/*.yaml` | M1 |
+| **C3** | 新增构建级 `oink_managed_seo` 开关，允许非默认版本省略 HTML `canonical` 与 `hreflang`（交由 HTTP 头控制）；去掉同站归档横幅的 `target="_blank"` 并新增 32 语言 `prerelease` 横幅；支持配置站点根级本地存储范围（剔除版本前缀、保留部署子路径围栏） | `layouts/_partials/seo-alternates.html`、`layouts/_partials/version-banner.html`、`layouts/_partials/scripts.html`、`layouts/_partials/shell/history-dialog.html` | M1 |
+| **C4** | 新增按需加载的 `js/chunks/oink-versions.js`，从 `/_oink/versions.json` 填充顶栏/抽屉/底栏版本菜单、命令面板 `switch_version`（自动拼接当前页面路径）与归档/预发布横幅，无 JS 时保留指向 `/versions/` 的静态链接；404 页拉取 `/_oink/where`；为 `giscus.html` 增加跨版本 `term` 开关 | `layouts/_partials/navbar.html`、`layouts/_partials/actions/context.html`、`layouts/_partials/giscus.html`、`assets/js/` | M1 |
+| **C5** | 重构 `command-palette.js` 查询管线支持可选异步远程搜索（`/_oink/search`，含防抖、`AbortController` 与版本范围切换），未配置时零网络请求 | `assets/js/command-palette.js`、`layouts/_partials/shell/search-dialog.html` | M2 |
+| **C6** | 提供极简语料壳页布局（单正文槽 + 导航 JSON 挂点）与 `.td-corpus-pgweb` 纯 CSS 适配层，供外部 HTML 语料复用 OINK 外观 | `layouts/`、`assets/css/td/` | M2 |
+{.wide .expand}
 
-- **T10 与位置无关的输出。** 现状：主题已测试子路径部署（多个检查器以 `/preview/` 为基址），
-  没有写死的根相对路径，CSS 使用相对路径；但 `canonical`、hreflang、分类词链接、分享与复制链接
-  使用绝对的 `.Permalink`，PlantUML 与 ReDoc 的 chunk 在构建时写入 URL，NAVJSON 与 LLMS 输出绝对
-  地址，`relativeURLs` 未经支持。改动：让同一份输出能在任意前缀下服务，Hugo 版本的别名就可以
-  原位服务。在此之前别名用 302，第一阶段不受影响。
-- **T11 每个版本的机器输出。** LLMS、NAVJSON 与 BookManifest 带绝对地址和 `baseURL`，按版本生成即可；
-  `llms.txt` 增加版本列表，让代理知道其它版本在哪里。
-- **T12 Hugo 原生版本维度。** 主题目前没有使用 `site.Version`、`.Rotate` 或带版本的 `sites.matrix`。
-  是否为纯静态的小型多版本站点支持原生维度，由主题路线图 R2 决定；本提案的插槽契约应与它兼容。
+（非阻塞的主题顺手优化：在主题仓库 `tests/` 下增加空 `tests/go.mod`，可将 `79 MB` 回归测试夹具排除出 Go module zip，大幅加速消费者拉取。）
 
-### 流程上的协调 {#theme-process}
+### 流程协调 {#theme-process}
 
-- **发布顺序**：主题打 tag → 内嵌它的 oink 版本发布 → 站点更新 `go.mod` → 部署升级 oink。
-  主题发布后的采用流程（`update-consumers.py`）增加一步：使用 `oink serve` 的站点同时升级二进制。
-- **契约归属**：插槽、片段、`versions.json` 与语料正文标记都是主题的公开契约，写进双语 Design 契约
-  并带版本号；oink 检测外观来源的主题版本，不支持插槽时退回第一阶段。
-- **配置边界**：`oink.yaml` 的 schema 由二进制仓库从自己的类型生成，不进入主题的
-  `schema/site-params.schema.json`；`params.ui.*` 仍只写在 `hugo.yaml` 里。
-- **检查器**：`check-shell.py` 验证插槽标记与片段布局，`check-goldens.py` 记录新的 HTML 结构，
-  `check-i18n.py` 保证 32 种语言一致；文档站用 `oink serve` 运行浏览器套件。
+- **独立发版**：由于 `oink` 不内嵌 Hugo 也不强制在主题根放 `embed.go`，主题与 `oink` 二进制保持完全独立发版。
+- **契约归属**：`/_oink/versions.json` 结构、`/_oink/search` 响应格式与 `C6` 语料壳契约写入双语设计契约并显式标版本号。
+- **检查器**：`oink` 的 Go 测试覆盖纯 Hugo 一致性、`pgdoc-cn` 体积与延迟、`kill -9` 恢复、资产宽限期、HTTP SEO 头与 `exec` 隔离；主题侧由 `check-shell.py`、`check-goldens.py`、`check-i18n.py` 与文档站 Playwright 套件回归验证。
 
 ## 兼容与迁移 {#compatibility}
 
-- **不用 oink 的站点不受影响。** 主题仓库仍是纯 Hugo 模块，不放服务端代码；
-  普通 Hugo 构建的结果不变。
-- **已用 `params.versions` 的多站点部署可以原样保留。** 迁移到 `oink serve` 后，第一阶段由 oink
-  注入 `params.versions`；仓库里手写的列表会被覆盖，oink 给出警告。
-- **现有 URL 不变。** 默认版本服务在根路径；原先放在子域名的旧版本站点，可以用 301 指向新前缀。
-- **`oink-cli` 候选退役。** 其中仍有价值的检查（链接、翻译）移植到 `oink check`；没有用户的
-  `oink.result/v1` 结果格式不再保留。本提案被接受时，[CLI 契约](/zh/docs/design/decisions/cli/)
-  标记为被取代，CLI 路线图的版本生命周期与平台阶段一并退役。
-- **对既有决定的修订。** CLI 契约要求“调用外部 Hugo、不引入 Hugo 私有运行时、不另建路由或导航权威”。
-  新设计内嵌的是 Hugo 的公开命令行，单个版本内的路由与渲染仍归 Hugo；oink 只新增两项权威：
-  版本维度和外部语料导入。
-- **Crib**：`.crib` 格式不变；Crib 新增打开 `.oink` 的阅读模式，见里程碑 M5。
+- **不用 `oink` 的站点零影响**。主题仓库保持纯模板、CSS、JS 与 i18n，不含任何服务端代码。
+- **既有 `params.versions` 多站点部署可照常保留**。迁移至 `oink serve` 后直接切到 `/_oink/versions.json`，无需修改历史 tag。
+- **退役 `oink-cli`**。提案被接受后，[CLI 契约](/zh/docs/design/decisions/cli/)标为已取代并归档 `pgsty/oink-cli`；断链与译文检查迁入 `oink check`，废弃无用户的 `oink.result/v1` 与 `oink.policy/v1`（新配置使用 `schema_version: oink.serve/v1`）。
+- **Crib 兼容**。既有 `.crib` 格式不变；Crib 直接用系统自带 `libsqlite3` 与 `COMPRESSION_BROTLI` 读取 `.oink`（`oink.store/v1`），零新增第三方依赖。
 
-## 实现与检查器计划 {#implementation}
+## 实现与检查计划 {#implementation}
 
-- **二进制仓库**：新的 `oink` 放在独立仓库（沿用 `pgsty/oink-cli` 还是新建，见待决问题）。
-  Go 包大致划分为：`engine`（内嵌 Hugo、主题注入、子进程）、`gitsrc`（ref 解析、worktree、
-  对象读取）、`render/hugo`、`render/html`、`store`（`.oink`）、`serve`（路由、插槽、缓存）、
-  `search`、`state`（账号、评论、计数）、`admin`。
-- **主题仓库**：按[与主题的协调](#theme-coordination)的优先级实现，每一项都随归属检查器和
-  双语契约一起交付。
-- **文档站**：本提案被接受后，新增 `oink` 用户指南与契约页；`make browser` 增加以
-  `oink serve` 提供页面的 Playwright 套件。
-- **检查器**：二进制仓库的 Go 测试覆盖输出与普通 Hugo 的一致性、pgdoc 子集基准、
-  `kill -9` 恢复、ETag 与缓存头、权限不泄漏；主题侧由 `check-shell.py`、`check-goldens.py`、
-  `check-i18n.py` 覆盖新的标记和字符串。
+新建干净的 Go 仓库（`pgsty/oink-server`，产出 `oink` 二进制），包结构划分：`hugoexec`（官方 Hugo 解析、SHA-256 自动缓存、隔离运行器与 RSS 监控）、`gitsrc`（ref 解析、worktree 物化与 `cat-file --batch` 流式读取）、`corpus/pgweb`、`store`（`cache.db`、Brotli 簇、`.oink` 压实与 Ed25519 清单签名）、`search`（`search.db` 分范围 FTS5 与分词）、`serve`（路由、HTTP SEO/CDN 头、Cloudflare 批处理清除与 `recent_assets` 回退）、`pv`（日盐内存去重计数与 `state.db`）与 `admin`（`0600` Unix socket 与 `VACUUM INTO` 备份）。
 
 ### 里程碑 {#milestones}
 
-| 里程碑 | 内容 | 退出证据 |
-| --- | --- | --- |
-| M0 原型（约 2–3 周） | `oink serve --git pgdoc-cn`：HTML 渲染器、版本与别名、内容库、FTS；外壳暂取自一张 OINK 页面 | 560 个版本全部可访问；内容库不超过 100 MB；延迟达标；主题零改动 |
-| M1 单二进制 | `oink dev`、`build`、`check`、`hugo`；主题内嵌（T1） | 只装了 oink 与 git 的机器能预览并构建文档站，输出与同一 Hugo 版本的构建一致 |
-| M2 多版本服务 | Hugo 渲染器、`oink.yaml`、原子发布、保留上一个可用快照、回滚、状态、Webhook；第一阶段版本界面；主题 T2–T4 | 有 5 个以上 tag 的站点上线；坏提交不上线；`kill -9` 后恢复；版本菜单与静态构建一致 |
-| M3 搜索与插槽 | FTS5、浏览量、版本插槽、语料外壳；主题 T5、T6、T8、T9 | 发布新版本无需重建旧版本；服务端搜索与本地引擎的结果一致率达标 |
-| M4 账号与评论 | OAuth、角色、权限、评论、预览主机名；主题 T7 | 受保护内容不进入缓存、他人搜索和导出 |
-| M5 包与 Crib | `.oink` 紧缩、签名、`oink serve x.oink`、Crib 阅读模式 | 打包往返字节一致；Crib 打开 pgdoc 全部版本 |
+| 里程碑 | 预计周期 | 范围 | 出口证据 |
+| --- | --- | --- | --- |
+| **M0 轻量开发与校验** | 2 周 | `oink`（`dev`、`build`、`check`、`versions`、`hugo`）；官方 Hugo 自动缓存与 SHA-256 校验；LiveReload WebSocket 代理；`ncruces` vs `mattn` SQLite 基准 | 无预装 Hugo/Go 的干净机器运行 `oink` 实时预览 `oink.pgsty.com` 与 `pigsty.io`；`oink build` 与同版纯 Hugo 逐字节一致 |
+| **M1 Hugo 多版本服务** | 3 周 | `oink serve`、`oink.yaml (v1)`、`oink freeze`、双轨生命周期、`cache.db`（Brotli 簇 + 48h `recent_assets` 宽限期）、原子切换、`status`/`rebuild`/`rollback`/`backup`、HTTP SEO 与 Cloudflare 头、主题 **C1–C4** | 双语站（含 5+ tag、1 个冻结跨代旧版与移动 `devel`）上线；发新 tag 零旧版重编；坏提交/OOM/`kill -9` 不中断服务；旧 HTML 拉旧指纹 CSS 返回 `200`；回滚 `< 1 s`；中英与 axe 检查通过 |
+| **M2 `pgdoc-cn` 560 版与范围搜索** | 2–3 周 | `pgweb` 导入器、主题 **C5–C6**、`search.db`（活跃大版本线 FTS5 + CJK 二元组 + 标识符/操作符）、60 题基准集 | `pgdoc-cn` 全部 560 版可达；`cache.db` + 6 活跃线 `search.db` 总计 **`< 100 MiB`**；冷启动 `< 2 s`；命中 p99 `< 5 ms`，解压 `< 15 ms`；常驻内存 `< 512 MiB`；60 题 Top-5 命中 `≥ 90%` |
+| **M3 `.oink` 包、Crib 与浏览量** | 2 周 | 压实导出 `.oink`（`brotli -q 9`）、Ed25519 清单签名验证、`oink serve x.oink`、Crib 原生读取（`libsqlite3` + `COMPRESSION_BROTLI`）、日盐 `/_oink/hit` 浏览量 | 签名 `.oink` 回环服务与源站逐字节一致；Crib 零第三方依赖打开全部 560 版 `pgdoc-cn`；PV 同 IP 刷新去重且不落盘任何 IP |
+{.wide .expand}
 
-## 验收标准 {#acceptance}
+### 验收标准 {#acceptance}
 
-1. 在只装了 `oink` 和 `git` 的机器上，`oink dev` 能预览本文档站，`oink build` 的输出与同一 Hugo
-   版本、同一主题版本的普通 Hugo 构建一致（构建时间戳除外）。
-2. `oink serve` 服务 pgdoc-cn：560 个版本全部可解析；内容库不超过 100 MB；冷启动 2 s 内开始服务；
-   命中时源站 p99 延迟不超过 5 ms，簇未命中时不超过 10 ms，语料页首次转换不超过 20 ms；
-   服务进程常驻内存不超过 512 MB（不含构建子进程）。
-3. 推送新 tag 后，轮询模式 90 s 内、Webhook 模式 10 s 内开始构建，构建成功后指针原子切换；
-   切换前后不存在新旧内容混杂的页面。
-4. 在 Hugo 站点上：坏提交、构建超时和 `kill -9` 都不会替换或丢失已发布的快照；
-   `oink rollback` 在 1 s 内生效。
-5. 同一版本菜单在 `params.versions` 静态构建与 `oink serve` 中呈现一致（golden 比对）；
-   文档站在 `oink serve` 下通过中英文、桌面与移动、亮色与暗色、axe 检查。
-6. 服务端搜索在固定语料上的前 10 条结果与主题本地引擎的一致率达到约定阈值，中文查询同样达标。
-7. 受保护路径对匿名读者不可见，不出现在 CDN 缓存、搜索结果和 `oink build` 输出中；
-   预览主机名上没有主站的会话 cookie。
-8. `oink build -o x.oink` 与 `oink serve x.oink` 往返后，每个 URL 返回的字节与原服务器一致。
+1. **发新版零重编**：在 M1 站点推送新 tag `v3.8.0` 后，日志证实仅触发 `v3.8.0` 一次构建，旧版本零重编，`/_oink/versions.json` 更新后旧页面客户端菜单自动出现 `v3.8.0` 并支持同页跳转。
+2. **跨请求无撕裂**：连续发布 4 个改 CSS 的提交并运行 GC（48h 宽限期内），持有旧 HTML 的客户端请求旧指纹 CSS 仍返回 `200 OK`。
+3. **韧性与内存隔离**：设置低 `build_memory_limit` 触发 RSS watchdog `SIGKILL` 子进程组时主服务不受影响；写入 `cache.db` 中途 `kill -9` 重启后自动清理残缺快照与孤儿簇；`oink rollback` 1 秒内生效。
+4. **`pgdoc-cn` 规模与性能**：全部 560 版可达，`cache.db` + 6 活跃线 `search.db` 总计 `< 100 MiB`；冷启动 `< 2 s`；p99 `< 5 ms`（热命中）/ `< 15 ms`（簇解码）；60 题 EN/ZH/标识符评测集 Top-5 命中 `≥ 90%` 且 p99 `< 25 ms`。
+5. **SEO 与安全验证**：默认版自指 canonical + `hreflang`；非默认大版本线仅发 HTTP `Link: rel="canonical"` 且无冲突 HTML canonical/`hreflang`；小版本与 `devel` 仅发 `X-Robots-Tag: noindex, follow`；`/v{default}/x` 返回 `302`；含 `security.exec` 的仓库默认被拒；`oink.sock` 为 `0600`；公网端口访问 `/_oink/metrics` 返回 `404`。
+6. **离线包回环**：`oink build --versions -o x.oink` 与 `oink serve x.oink` 通过 Ed25519 验签且每个 URL 与原站逐字节一致。
 
 ## 风险 {#risks}
 
 | 风险 | 对策 |
 | --- | --- |
-| Hugo 命令行或输出在升级中变化 | 钉住内嵌 Hugo 版本；CI 同时跑最新 Hugo；耦合面只有命令行参数和输出目录 |
-| 二进制体积（Hugo 约 87 MB，主题文件约 36 MB） | 发布压缩包；必要时提供不内嵌主题、首次使用时下载的精简版 |
-| 第一阶段的全量重建过慢 | 并发与优先级控制；侧栏外置（T2）缩短构建；第二阶段插槽（T5）消除这类重建 |
-| 旧内容在当前外观下警告很多 | `oink check --versions` 逐版本报告；必要时对个别版本使用 `skin: self` |
-| 插槽契约与主题版本不匹配 | 插槽契约带版本号；oink 检测外观来源的主题版本，不支持时回到第一阶段 |
-| 在线功能导致范围蔓延 | M2 之前不做账号和评论；每项默认关闭，可以单独开启 |
-| 预览不可信分支带来安全问题 | 独立主机名、收紧的构建策略、只取内容不取模板 |
+| 无 JS 时看不到交互式版本下拉菜单 | 页面保留静态 `<a href="/versions/">` 指向服务端渲染的完整版本目录页；SEO 完全靠 HTTP 头保障 |
+| 维护者跨越破坏性主题升级前忘记冻结旧版本线 | `oink check --versions` 在升级前扫描所有活跃版本并列出需先执行 `oink freeze` 的清单 |
+| Cloudflare Cache Rule 误配或触发 Free 套餐清除限流（`5 req/min`） | 提供标准 Respect-Origin 规则模板与 `oink verify-cdn`；清除器按最多 100 前缀合批并限速退避 |
+| 单核小 VPS 后台构建抢占线上响应 | 构建默认并发 `1` + `nice`/`ionice` + `GOMEMLIMIT` + RSS watchdog，边缘流量由 Cloudflare 吸收（`stale-if-error=3600`） |
+| `pgweb` 横跨 25 年（PG 6.0–20devel）的 HTML 边缘差异 | M2 在全部 560 个真实 `pgdoc-cn` / `pgdoc-en` tag 上跑自动化回归验证 |
 
 ## 备选方案 {#alternatives}
 
 | 方案 | 结论 |
 | --- | --- |
-| 逐版本静态构建（mike、Read the Docs 的做法） | 存储爆炸（pgdoc-cn 原样 6.15 GB；OINK 单版 808 MB）；旧主题在新 Hugo 上构建失败；版本菜单要求每次全部重建 |
-| Hugo 原生版本维度，一次构建全部版本 | 构建成本与内存随“版本数 × 页数”增长，560 版不可行，每个新 tag 都要重建全部版本；适合版本少的纯静态站点，留给主题路线图 R2 |
-| fork Hugo，或在进程内调用 `hugolib` | fork 维护成本高；`hugolib` 不是稳定 API；进程内构建把内存峰值和崩溃都带进服务进程 |
-| 全部内容放进数据库的 CMS | 失去 Git 与 Markdown 的权威，也失去评审流程 |
-| 每个请求现场跑 Hugo 渲染单页 | Hugo 需要整站图才能渲染一页，做不到逐页 |
-| Cloudflare Pages + Functions + D1 或 Hyperdrive | 多版本静态树受每次部署的文件数限制；构建时间有限；在线功能分散在 Workers 里。保留 Pages 作为 `oink build` 的静态目标，Cloudflare 作为 `oink serve` 前面的 CDN |
-| `.oink` 用 tar.zst、ZIP、Git pack 或自定义 ZIM 式二进制 | tar 不能随机访问；ZIP 逐文件压缩，体积是按簇的 12 倍；Git pack 要求每个读取端都实现 Git 和渲染；自定义二进制需要另写解析器，可作为远程 Range 读取的二期选项 |
+| 逐版本静态构建部署到 Cloudflare Pages（`mike` / Read the Docs 模式） | `mike` 与 RTD 已使用客户端 `versions.json`（无需全量重编），适合少量版本（本方案通过 `oink build --versions` 支持）；但 560 版 `pgdoc-cn`（`529k` 文件、`6.15 GB`）超出 Pages 20k/100k 文件上限且存储爆炸 |
+| Cloudflare R2 + Workers + D1 | 虽免自建源站，但 529k 条目清单与全文检索使用 D1 费用过高；自托管 `oink` + 本地 SQLite + Cloudflare 免费 CDN 成本固定且离线同构 |
+| 在二进制中直接 `import github.com/gohugoio/hugo/commands` | 耦合无稳定性承诺的 Hugo 内部包、二进制膨胀至 `130–145 MB` 且每次升级 Hugo 都必须重编 `oink`；解耦调度官方 Hugo 更干净轻量 |
+| 服务端 HTML 字节偏移插槽拼接（v1 草案第二阶段） | 与 `version_menu_pagelinks` 及每页 canonical 冲突、引发跨版本缓存雪崩并使主题改动翻倍；客户端 `versions.json` + HTTP SEO 头简洁得多 |
+| Kiwix / ZIM 或 `docs.rs`（S3 + PostgreSQL） | ZIM 是优秀的只读离线簇归档参照，但 SQLite + Brotli 免去自写二进制解析器（Apple 原生自带 `libsqlite3` + `COMPRESSION_BROTLI`）；`docs.rs` 面向 TB 级容器构建集群，对单仓库文档过重 |
+| Hugo 原生 `[versions]` 维度（v0.153+） | 单次构建承载全版本，内存与时间随“版本数 × 页数”增长，560 版不可行；仅适合少量版本的纯静态站，归属主题路线图 R2 |
 
-## 待决问题 {#open-decisions}
+## 已落定的架构决策 {#decisions}
 
-括号里是默认建议，所有者未回答时按建议推进原型，但不视为已接受。
+此前待决的架构分歧在 v2 基线中已全部拍板落定：
 
-1. 接受本提案时，正式取代 CLI 契约与 CLI 路线图的相关阶段，退役 `oink-cli` 候选？（是）
-2. 二进制放在沿用的 `pgsty/oink-cli` 仓库，还是新建仓库？（沿用并改名，保留历史）
-3. 外观来源默认用默认分支的头部，还是最新发布的 tag？（默认分支）
-4. 规范链接：旧版本页面指向默认版本的同一页（本提案），还是保留自身（CLI 路线图草案的立场）？（指向默认版本）
-5. 默认版本放在不带版本号的地址，还是所有版本都带前缀？（不带）
-6. 版本线内容默认取最新 tag，还是该线分支的头部？（最新 tag；翻译项目可改为分支）
-7. 评论跨版本共享，还是每个版本单独一份？（共享并标注版本）
-8. 主题版本严格遵循 `go.mod`，还是允许用内嵌主题覆盖？（严格遵循）
-9. `.oink` 的压缩算法：zstd 加 Crib 侧解码器，还是为 Crib 打包时用 Apple 自带算法？（先测量）
-10. 第一版只支持 SQLite 状态库？（是；PostgreSQL 后端等到 pg.center 有多实例需求时再做）
-11. 不带子命令的 `oink` 在站点目录里等同 `oink dev`？（是）
-12. 主题是否为纯静态用户支持 Hugo 原生版本维度？（不在本提案范围，交给主题路线图 R2）
+1. **解耦官方 Hugo 二进制**（放弃导入 `gohugoio/hugo/commands`）：`oink` 保持 `~20 MB`，独立升级 Hugo，无依赖污染。
+2. **零服务端 HTML 拼接（`/_oink/versions.json` + HTTP `Link` / `X-Robots-Tag` 响应头）**：取消 Stage-2 槽位拼接，发新版零旧版重建，主题改动从 12 项减至 6 项。
+3. **双轨版本生命周期（`mode: build` + `oink freeze`）**：活跃线随版本保留 `data/` 与 `static/` 并共享稳定 release tag 皮肤；跨破坏性退役的历史版本冻结归档，严守零兼容层原则。
+4. **`oink.store/v1` 唯一必选 Codec 锁定为标准 RFC 7932 Brotli（`lgwin=22`）**：实测在 `pgdoc-cn` 1 MiB 簇上压缩率优于 `zstd -15`（`42.2–46.6×`）、解码 p99 `< 0.8 ms`，Go 端纯 Go 无 CGO，Crib 端由 Apple `COMPRESSION_BROTLI` 原生支持、零第三方依赖。
+5. **分范围 `search.db`（默认 `active-lines`）**：FTS5 与 `cache.db` 物理分离并默认索引活跃大版本线（PG 13–18 仅 `32.4 MiB`），确保 `pgdoc-cn` 全站稳在 `< 100 MiB`。
+6. **新建独立仓库 `pgsty/oink-server` 并显式版本化 `oink.yaml`（`oink.serve/v1`）**：彻底归档 `pgsty/oink-cli`，不背负废弃的 `oink.result/v1` 历史。
+7. **v1 暂缓 ACL / 账号 / 自建评论，并保持 `pgext` / `pg.center` 专用 Go+PG 应用独立**：收敛核心范围，约 9–10 周交付 `M0–M3`。
 
 ## 决策记录 {#decision-log}
 
 | 日期 | 记录 |
 | --- | --- |
-| 2026-11-27 | 所有者提出在线形态的需求：评论、用户、权限、全文搜索、浏览量、多版本，覆盖 pg.center、pgext 与 500 个以上 PG 文档版本，首选 Cloudflare |
-| 2026-11-28 | 所有者提出 `oink` 二进制、Git 感知的生产模式、SQLite、`.oink` 包与 Crib；在 pgdoc-cn 与 PG 18 站点上完成去重、打包与渲染测量 |
-| 2026-11-28 | 所有者明确现有 `oink-cli` 可以不受约束，需求可以优化；起草本提案 |
+| 2026-11-27 | 所有者提出在线文档形态诉求：多版本（含 500+ PG 手册）、搜索、浏览量、评论、覆盖 `pgext` 与 `pg.center`，首选 Cloudflare |
+| 2026-11-28 | 起草 v1 提案（内嵌 Hugo CLI、第二阶段 HTML 插槽拼接、zstd SQLite 存储、全量 FTS5、账号/ACL/评论） |
+| 2026-11-28 | 完成对抗性评审与本机 `pgdoc-cn`、`pigsty.io`、`pgext.cloud`、`pg.center` 实测，暴露全量 560 版 FTS5 超 `473 MiB`、插槽与同页切换/每页 canonical 冲突、仅 `content/` 随版本破坏 `data/`/`static/` 与已删 shortcode、`RLIMIT_AS` 击溃 Go 子进程、`s-maxage` 屏蔽 Cloudflare `stale-if-error` 等问题，并实测确认 Brotli 在压缩率与 Apple 原生解码上均优于 zstd |
+| 2026-11-28 | 所有者确认自托管本地 SQLite + Cloudflare 免费 CDN（不用 D1）、v1 暂不做 ACL，并授权敲定其余架构决策；重写为 v2 提案 |
