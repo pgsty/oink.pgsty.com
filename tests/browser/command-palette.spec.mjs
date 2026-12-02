@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
@@ -5,7 +6,8 @@ import { expect, test } from "@playwright/test";
 const siteVersion = readFileSync(
   new URL("../../hugo.yml", import.meta.url),
   "utf8",
-).match(/^  version: (v\d+\.\d+\.\d+)$/m)?.[1];
+).match(/^  version: (\S+)$/m)?.[1];
+assert.ok(siteVersion, "hugo.yml must define the manual version");
 const docsPath = "/docs/customize/config/";
 const zhDocsPath = "/zh/docs/customize/config/";
 
