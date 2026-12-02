@@ -87,7 +87,7 @@ for (const kind of kinds) {
     await sourceMode.click();
     await expect(page.locator('[data-td-diagram-zoom-source] code')).toHaveText(expected);
     await page.locator('[data-td-diagram-copy]').click();
-    await expect(page.locator('[data-td-diagram-status]')).toHaveText('Copied');
+    await expect(page.locator('[data-td-diagram-copy]')).toHaveAccessibleName('Copied');
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(expected);
     const downloadPromise = page.waitForEvent('download');
     await page.locator('[data-td-diagram-download]').click();
@@ -113,12 +113,12 @@ for (const kind of kinds) {
       Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new Error('blocked')) } });
     });
     await page.locator('[data-td-diagram-copy]').click();
-    await expect(page.locator('[data-td-diagram-status]')).toHaveText('Copied');
-    expect(await page.evaluate(() => readDiagramClipboard())).toBe(expected);
+    await expect(page.locator('[data-td-diagram-copy]')).toHaveAccessibleName('Copied');
+    await expect.poll(() => page.evaluate(() => readDiagramClipboard())).toBe(expected);
     await expect(page.locator('[data-td-diagram-copy]')).toBeFocused();
     await page.evaluate(() => { document.execCommand = () => false; });
     await page.locator('[data-td-diagram-copy]').click();
-    await expect(page.locator('[data-td-diagram-status]')).toHaveText('Copy failed');
+    await expect(page.locator('[data-td-diagram-copy]')).toHaveAccessibleName('Copy failed');
     await page.evaluate(() => { HTMLAnchorElement.prototype.click = () => { throw new Error('blocked'); }; });
     await page.locator('[data-td-diagram-download]').click();
     await expect(page.locator('[data-td-diagram-status]')).toHaveText('Could not download SVG');
@@ -237,93 +237,273 @@ test('closing returns focus to the diagram after an activation that did not focu
   await expect(entry).toBeFocused();
 });
 
+const nextPaint = page => page.evaluate(() => new Promise(resolve =>
+  requestAnimationFrame(() => requestAnimationFrame(resolve))));
+
 for (const touch of [false, true]) {
   test(`the open viewer keeps the article where the reader left it (${touch ? 'touch' : 'wheel and keys'})`, async ({ browser, baseURL }) => {
-    const context = await browser.newContext({
-      baseURL, viewport: touch ? { width: 320, height: 640 } : { width: 1280, height: 840 }, hasTouch: touch, isMobile: touch,
-    });
+    const viewport = touch ? { width: 320, height: 640 } : { width: 1280, height: 840 };
+    const context = await browser.newContext({ baseURL, viewport, hasTouch: touch, isMobile: touch, reducedMotion: 'reduce' });
     const page = await context.newPage();
     await page.goto('/docs/components/mermaid/');
-    await enlarge(page, figure(page, 'mermaid', 1));
-    const place = await page.evaluate(() => scrollY);
+    const block = figure(page, 'mermaid', 1);
+    await ready(block);
+    const entry = block.locator('[data-td-diagram-expand]');
+    await entry.scrollIntoViewIfNeeded();
+    await nextPaint(page);
+    const place = await page.evaluate(() => {
+      const start = scrollY;
+      window.articleMovement = 0;
+      window.addEventListener('scroll', () => {
+        window.articleMovement = Math.max(window.articleMovement, Math.abs(scrollY - start));
+      });
+      return start;
+    });
     expect(place).toBeGreaterThan(0);
-    expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight - scrollY)).toBeGreaterThan(1000);
-    // Scrolling is asynchronous: give a leak time to show before measuring.
-    const moved = async () => { await page.waitForTimeout(350); return await page.evaluate(() => scrollY) - place; };
-    const middle = async locator => { const box = await locator.boundingBox(); return [box.x + box.width / 2, box.y + box.height / 2]; };
+    await entry.click();
+    await expect(page.locator(`${dialog} img`)).toBeVisible();
     const session = touch ? await context.newCDPSession(page) : null;
-    const push = async locator => {
-      const [x, y] = await middle(locator);
-      if (!touch) { await page.mouse.move(x, y); await page.mouse.wheel(0, 400); return; }
-      await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
-      for (let step = 1; step <= 6; step++) await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - step * 25 }] });
-      await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    };
-    await push(page.locator('.td-diagram-zoom__controls'));
-    expect(await moved(), 'the toolbar does not pass scrolling to the article').toBe(0);
+    async function push(locator, delta) {
+      const { x, y } = await locator.evaluate(el => {
+        const r = el.getBoundingClientRect();
+        const x = (Math.max(0, r.left) + Math.min(innerWidth, r.right)) / 2;
+        const y = (Math.max(0, r.top) + Math.min(innerHeight, r.bottom)) / 2;
+        if (!el.contains(document.elementFromPoint(x, y))) throw new Error('Gesture misses the visible target');
+        return { x, y };
+      });
+      if (touch) {
+        const end = Math.max(2, Math.min(viewport.height - 2, y - delta));
+        await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+        for (let step = 1; step <= 6; step++) {
+          await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + (end - y) * step / 6 }] });
+        }
+        await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+      } else {
+        await page.mouse.move(x, y);
+        await page.mouse.wheel(0, delta);
+      }
+    }
+    async function still() {
+      await nextPaint(page);
+      expect(await page.evaluate(() => [scrollY, window.articleMovement])).toEqual([place, 0]);
+    }
+    await push(page.locator('.td-diagram-zoom__controls'), -160);
+    await still();
     if (!touch) {
       await page.locator('[data-td-diagram-zoom-viewport]').focus();
-      for (const key of ['PageDown', 'Space', 'End', 'Home']) await page.keyboard.press(key);
-      expect(await moved(), 'keys the viewer does not use leave the article alone').toBe(0);
+      for (const key of ['PageDown', 'Space', 'End', 'Home']) {
+        await page.keyboard.press(key);
+        await still();
+      }
     }
     await page.getByRole('button', { name: 'Source', exact: true }).click();
     const source = page.locator('[data-td-diagram-zoom-source]');
-    await push(source);
+    await source.evaluate(el => { el.style.maxBlockSize = '6rem'; });
+    await push(source, 160);
+    await expect.poll(() => source.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+    await source.evaluate(el => { el.scrollTop = el.scrollHeight; });
+    await push(source, 160);
     if (!touch) { await source.focus(); await page.keyboard.press('PageDown'); }
-    expect(await moved(), 'reading the source does not scroll the article').toBe(0);
+    await still();
     await page.keyboard.press('Escape');
     await expect(page.locator(dialog)).toBeHidden();
-    expect(await page.evaluate(() => scrollY)).toBe(place);
-    await push(page.locator('main').first());
-    await expect.poll(() => page.evaluate(() => scrollY), 'the article scrolls again once the viewer closes').toBeGreaterThan(place);
+    await still();
+    await push(page.locator('main').first(), 160);
+    await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(place);
     await context.close();
   });
 }
 
-test('Copy source reports its result on the button, then returns to its label', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+test.describe('document geometry under the diagram viewer', () => {
+  const classic = test.extend({ launchOptions: { ignoreDefaultArgs: ['--hide-scrollbars'], args: ['--disable-features=OverlayScrollbar,FluentOverlayScrollbar'] } });
+  for (const layout of ['short root', 'long root', 'both edges']) {
+    classic(`the viewer preserves the reading area with classic scrollbars (${layout})`, async ({ page }) => {
+      await page.goto(path);
+      if (layout === 'short root') {
+        // A site-owned shell scrolls its article inside a viewport-height container.
+        await page.addStyleTag({ content: 'body > .td-outer {height:65vh; min-height:0; overflow:auto}' });
+      } else if (layout === 'both edges') {
+        await page.addStyleTag({ content: 'html {scrollbar-gutter: stable both-edges}' });
+      }
+      const block = figure(page, 'mermaid');
+      await ready(block);
+      const entry = block.locator('[data-td-diagram-expand]');
+      await entry.scrollIntoViewIfNeeded();
+      const shell = page.locator('body > .td-outer');
+      const geometry = () => shell.evaluate(el => {
+        const rect = el.getBoundingClientRect();
+        return [rect.left, rect.right, el.scrollTop, scrollY];
+      });
+      const initial = await geometry();
+      if (layout === 'short root') {
+        expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBe(await page.evaluate(() => innerHeight));
+        expect(initial[2]).toBeGreaterThan(0);
+      } else {
+        expect(await page.evaluate(() => innerWidth - document.documentElement.getBoundingClientRect().width)).toBeGreaterThan(0);
+      }
+      await entry.click();
+      await expect(page.locator(`${dialog} img`)).toBeVisible();
+      expect(await geometry()).toEqual(initial);
+      await page.keyboard.press('Escape');
+      await expect(page.locator(dialog)).toBeHidden();
+      expect(await geometry()).toEqual(initial);
+    });
+  }
+});
+
+test.describe('Expo diagram with a custom scrollbar', () => {
+  const visibleBars = test.extend({ launchOptions: { ignoreDefaultArgs: ['--hide-scrollbars'] } });
+  visibleBars('the album keeps its width when a diagram opens', async ({ page }) => {
+    await page.goto('/tests/expo-runtime/');
+    await page.addStyleTag({ content: 'html::-webkit-scrollbar {width:15px; height:15px}' });
+    const block = figure(page, 'mermaid');
+    await ready(block);
+    await page.evaluate(() => document.fonts.ready);
+    const grid = page.locator('[data-td-expo-grid]');
+    const width = () => grid.evaluate(el => el.getBoundingClientRect().width);
+    const initial = await width();
+    expect(await page.evaluate(() => innerWidth - document.documentElement.clientWidth)).toBeGreaterThan(0);
+    await enlarge(page, block);
+    expect(await width()).toBe(initial);
+    await page.keyboard.press('Escape');
+    await expect(page.locator(dialog)).toBeHidden();
+    expect(await width()).toBe(initial);
+  });
+});
+
+test('copy feedback keeps its width until the last result expires', async ({ page }) => {
+  // Use the shipped German failure label to exercise error-to-success shrinkage.
+  const failure = 'Kopieren fehlgeschlagen';
+  await page.route('**/tests/diagrams/', async route => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: (await response.text()).replaceAll('Copy failed', failure) });
+  });
   await page.goto(path);
-  const block = figure(page, 'mermaid');
-  await enlarge(page, block);
-  const copy = page.locator('[data-td-diagram-copy]');
-  const label = copy.locator('.td-diagram-zoom__copy-label');
-  const icon = copy.locator('i');
-  await expect(copy).toHaveAccessibleName('Copy source');
-  const idle = await copy.boundingBox();
-  await copy.click();
-  await expect(copy).toHaveAccessibleName('Copied');
-  await expect(copy).toHaveAttribute('data-td-state', 'success');
-  await expect(label).toHaveText('Copied');
-  await expect(icon).toHaveClass(/fa-check/);
-  const confirmed = await copy.boundingBox();
-  expect(confirmed.x, 'a shorter word keeps the button under the pointer').toBeLessThanOrEqual(idle.x + 0.5);
-  await expect(copy).toHaveAccessibleName('Copy source');
-  await expect(label).toHaveText('Copy source');
-  await expect(icon).toHaveClass(/fa-copy/);
-  expect(await copy.getAttribute('data-td-state')).toBeNull();
-  expect((await copy.boundingBox()).width).toBeCloseTo(idle.width, 0);
-
-  // On a narrow phone the label is hidden and the glyph carries the result.
-  await page.setViewportSize({ width: 320, height: 640 });
-  await expect(label).toBeHidden();
-  await copy.click();
-  await expect(icon).toHaveClass(/fa-check/);
-  await expect(copy).toHaveAccessibleName('Copied');
-  await expect(icon).toHaveClass(/fa-copy/);
-
+  await enlarge(page, figure(page, 'mermaid'));
+  const copy = page.getByRole('dialog').getByRole('button', { name: 'Copy source', exact: true });
+  const control = page.locator('[data-td-diagram-copy]');
+  const status = page.locator('[data-td-diagram-status]');
   await page.evaluate(() => {
-    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new Error('blocked')) } });
+    window.copySucceeds = false;
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+      writeText: () => window.copySucceeds ? Promise.resolve() : Promise.reject(new Error('denied')),
+    } });
     document.execCommand = () => false;
   });
-  await copy.click();
+  const width = () => control.evaluate(el => el.getBoundingClientRect().width);
+  await page.evaluate(() => document.fonts.ready);
+  const idleWidth = await width();
+  await copy.focus();
+  await page.clock.install({ time: new Date('2030-01-01T00:00:00Z') });
+  await page.clock.pauseAt(new Date('2030-01-01T01:00:00Z'));
+  await copy.press('Enter');
+  await expect(control).toHaveAccessibleName(failure);
+  await expect(control).toHaveText(failure);
+  expect(await width()).toBeGreaterThan(idleWidth);
+  const failedWidth = await width();
+  await expect(status).toBeEmpty();
+  await page.clock.runFor(600);
+  await page.evaluate(() => { window.copySucceeds = true; });
+  await control.press('Enter');
+  await expect(control).toHaveAccessibleName('Copied');
+  await expect(control).toHaveText('Copied');
+  expect(await width()).toBeGreaterThanOrEqual(failedWidth);
+  await page.clock.runFor(1499);
+  await expect(control).toHaveAccessibleName('Copied');
+  await page.clock.runFor(1);
+  await expect(control).toHaveAccessibleName('Copy source');
+  expect(await width()).toBe(idleWidth);
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.addStyleTag({ content: '[data-td-diagram-copy] { color: black !important }' });
+  await expect(control).toHaveJSProperty('innerText', '');
+  const icon = () => control.screenshot({ animations: 'allow' });
+  const initialIcon = await icon();
+  await control.press('Enter');
+  await expect(control).toHaveAccessibleName('Copied');
+  const successIcon = await icon();
+  expect(successIcon).not.toEqual(initialIcon);
+  await page.evaluate(() => { window.copySucceeds = false; });
+  await control.press('Enter');
+  await expect(control).toHaveAccessibleName(failure);
+  const errorIcon = await icon();
+  expect(errorIcon).not.toEqual(successIcon);
+  expect(errorIcon).not.toEqual(initialIcon);
+  await page.clock.runFor(1500);
+  expect(await icon()).toEqual(initialIcon);
+});
+
+test('only the latest copy in the current opening may report a result', async ({ page }) => {
+  await page.goto(path);
+  const a = figure(page, 'mermaid'), b = figure(page, 'plantuml');
+  await ready(b);
+  await enlarge(page, a);
+  const copy = page.locator('[data-td-diagram-copy]');
+  const status = page.locator('[data-td-diagram-status]');
+  await page.evaluate(() => {
+    window.writes = [];
+    window.fallbacks = 0;
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: {
+      writeText: () => new Promise((resolve, reject) => window.writes.push({ resolve, reject })),
+    } });
+    document.execCommand = () => { window.fallbacks++; return false; };
+  });
+  const complete = async (i, success) => {
+    await page.evaluate(([i, success]) => {
+      if (success) window.writes[i].resolve();
+      else window.writes[i].reject(new Error('denied'));
+    }, [i, success]);
+    await nextPaint(page);
+  };
+  const reopen = async block => {
+    await block.locator('[data-td-diagram-expand]').evaluate(button => {
+      document.querySelector('[data-td-diagram-zoom-close]').click();
+      button.click(); // The native close event for the previous opening is still queued.
+    });
+    await expect(copy).toHaveAccessibleName('Copy source');
+    await expect(status).toBeEmpty();
+  };
+  await copy.press('Enter');
+  await reopen(b);
+  await copy.press('Enter');
+  await complete(1, true);
+  await complete(0, false);
+  await expect(copy).toHaveAccessibleName('Copied');
+  await expect(status).toBeEmpty();
+  await reopen(a);
+  await copy.press('Enter');
+  await reopen(a);
+  await complete(2, true);
+  await expect(copy).toHaveAccessibleName('Copy source');
+  await copy.press('Enter');
+  await copy.press('Enter');
+  await complete(4, true);
+  await complete(3, false);
+  await expect(copy).toHaveAccessibleName('Copied');
+  await expect(status).toBeEmpty();
+  expect(await page.evaluate(() => window.fallbacks)).toBe(0);
+  // Focus moved during a slow write, so the single live status supplies the result.
+  await copy.press('Enter');
+  await page.locator('[data-td-diagram-source-toggle]').focus();
+  await complete(5, false);
   await expect(copy).toHaveAccessibleName('Copy failed');
-  await expect(copy).toHaveAttribute('data-td-state', 'error');
-  await expect(icon).toHaveClass(/fa-triangle-exclamation/);
-  await expect(page.locator('[data-td-diagram-status]')).toHaveText('Copy failed');
-  // Closing does not wait for the timer: the next diagram starts from the idle label.
+  await expect(status).toHaveText('Copy failed');
+  await copy.press('Enter');
+  await page.locator('[data-td-diagram-download]').click();
+  await complete(6, true);
+  await expect(copy).toHaveAccessibleName('Copied');
+  await expect(status).toHaveText('SVG download requested');
   await page.keyboard.press('Escape');
-  await expect(copy).toHaveAttribute('aria-label', 'Copy source', { timeout: 500 });
-  await expect(icon).toHaveClass(/fa-copy/, { timeout: 500 });
+  await enlarge(page, b);
+  await expect(copy).toHaveAccessibleName('Copy source');
+  await expect(status).toBeEmpty();
+  await copy.press('Enter');
+  const fallbacks = await page.evaluate(() => window.fallbacks);
+  await page.evaluate(() => {
+    document.querySelector('[data-td-diagram-zoom-close]').click();
+    window.writes.at(-1).reject(new Error('denied before the native close event'));
+  });
+  await nextPaint(page);
+  expect(await page.evaluate(() => window.fallbacks)).toBe(fallbacks);
 });
 
 test('rapid themes preserve the open view, discard stale work and revoke Blob URLs', async ({ page }) => {

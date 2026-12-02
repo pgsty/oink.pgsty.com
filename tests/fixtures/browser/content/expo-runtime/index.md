@@ -20,3 +20,8 @@ resources:
 ---
 
 Synthetic raster inputs are generated outside Git by `scripts/prepare-expo-browser.py`.
+
+```mermaid
+flowchart LR
+  Album --> Diagram
+```
