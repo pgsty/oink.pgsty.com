@@ -407,9 +407,13 @@ CSS 或 SVG 发起的请求也受此限制。
 
 页面地址取自 Hugo 页面的永久链接或 `content/site-link.html`。解析器接受 `page`、`value` 和可选的 `quiet`。第一次查找直接调用源页面的 `GetPage`，落空后才读取按语言、版本和角色缓存的查找表。显式版本和语言段用于选择同一角色下的目标站点。省略版本且当前版本缺页时，可回退到所选语言的默认版本。随后查找页面资源和全局资源，带文件扩展名的路径按共享静态文件处理。地址保留查询参数和片段，跨域语言链接带上目标站点的域名。
 
-解析器返回 `page`、`self`、`language`、`latest`、`version`、`resource`、`file`、`missing` 或 `external`。在原生版本矩阵中，`latest`、`version` 和 `missing` 会写入链接的 `data-td-link` 属性。缺页保留原地址，站点可以用 `params.links.missing` 选择 `warn`（默认）、`error` 或 `ignore`。单版本站点仍可为菜单和组件配置由 Hugo 页面树以外的服务提供的地址。HTML 钩子使用 `.PageInner`。语义 Markdown 静默改写行内链接目标，保留代码示例和本页片段。裸 HTML 由作者维护。
+链接目标也可以是已发布的路由，而不是内容路径。在解析器查找的每个站点中，不是内容路径的相对地址按页面自身的 URL 解析，与浏览器的解析方式一致。随后 `content/site-route.html` 查找别名背后的页面，以及在路径前缀下保留页面路径的输出，例如 `/_print/docs/`。`content/link-output.html` 让 `/docs/install/index.md` 这类路由指向该页面的 Markdown 输出。相对的 `.md` 路径和页面包自己的 `index.md` 仍视为源文件引用，解析到 HTML 页面。`/llms.txt`、`/docs/index.xml` 等其他文件名仍按共享静态文件处理。
 
-`content/site-peers.html` 每次沿一个维度枚举站点。LLMS 分别列出语言与版本，NAVJSON v1 沿用封闭模式。版本检查器以差异层和基线构建三版本、双语言夹具，验证域名根路径、部署子路径和各语言独立域名，并检查旧版本中未经标记的跨版本链接。
+解析器返回 `page`、`self`、`language`、`latest`、`version`、`resource`、`file`、`missing` 或 `external`。在原生版本矩阵中，`latest`、`version` 和 `missing` 会写入链接的 `data-td-link` 属性。缺页保留原地址，站点可以用 `params.links.missing` 选择 `warn`（默认）、`error` 或 `ignore`。Hugo 对相同的消息只记录一次，因此诊断会写明链接所在的内容文件。由站点配置渲染到每个页面的链接改为写明配置来源：站点菜单、`params.ui.command_palette.commands` 或 `params.ui.page_context_menu.links`。站点有多个版本或多种语言时，方括号里列出当前的版本和语言；角色不是默认角色时也会列出。单版本站点仍可为菜单和组件配置由 Hugo 页面树以外的服务提供的地址。HTML 钩子使用 `.PageInner`。裸 HTML 由作者维护。
+
+语义 Markdown 静默使用同一个解析器，改写行内链接目标和引用式链接定义，保留围栏代码、行内代码、缩进代码、脚注和本页片段。列表项或定义内的缩进文本属于正文，比其内容再缩进四列才是代码。没有任何目标需要改写时，正文原样返回。
+
+`content/site-peers.html` 每次沿一个维度枚举站点。LLMS 分别列出语言与版本，NAVJSON v1 沿用封闭模式。版本检查器以差异层和基线构建三版本、双语言夹具，验证域名根路径、部署子路径和各语言独立域名，并检查旧版本中未经标记的跨版本链接。它还构建一个单版本、单语言的站点，确认别名和相对 URL 可以解析，死链的诊断只写明所在页面。
 
 ## 信任边界、CSS 与无障碍 {#trust-css-and-accessibility}
 
