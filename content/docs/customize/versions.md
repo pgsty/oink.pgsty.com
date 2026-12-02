@@ -19,6 +19,8 @@ OINK v1.8.0 connects independently built sites with a version menu. The unreleas
 
 ## Publish several versions in one build {#native-versions}
 
+The key under `versions` supplies both the menu label and the URL prefix of an archived edition. Use `v4.1` for a manual that covers the whole minor series. Installation commands can still specify an exact tag such as `v4.1.2`.
+
 The following configuration publishes two manuals. Put shared English and Chinese pages in `manual/v4/docs/`, for example `install.md` and `install.zh.md`. Put files introduced or changed in v4.2 at the same paths beneath `manual/v4.2/`. Hugo picks the first matching mount. Keep the blog in `content/blog/` so only the default version publishes it.
 
 ```yaml {title="hugo.yml"}

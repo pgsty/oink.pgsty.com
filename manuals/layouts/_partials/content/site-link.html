@@ -1,0 +1,38 @@
+{{- /* These same-origin downloads belong to an edition of the OINK manual.
+       Resolve their Hugo output formats even when the manuscript uses the
+       production domain or a menu uses a bare filename. */ -}}
+{{- $raw := .value -}}
+{{- /* Ordinary logical paths can go straight to the theme resolver. */ -}}
+{{- if not (strings.Contains $raw ".") }}{{ return partial "manuals/theme-link.html" . }}{{ end -}}
+{{- $page := .page -}}
+{{- $origin := "https://oink.pgsty.com" -}}
+{{- if or (eq $raw $origin) (hasPrefix $raw (print $origin "/")) (hasPrefix $raw (print $origin "?")) (hasPrefix $raw (print $origin "#")) -}}
+  {{- $raw = strings.TrimPrefix $origin $raw -}}
+  {{- $raw = print "/" (strings.TrimPrefix "/" $raw) -}}
+  {{- if or (eq $raw "/") (hasPrefix $raw "/?") (hasPrefix $raw "/#") -}}
+    {{- return (dict "href" (print ($page.Site.Home.OutputFormats.Get "HTML").RelPermalink (strings.TrimPrefix "/" $raw)) "state" "page") -}}
+  {{- end -}}
+{{- end -}}
+{{- if or (strings.Contains $raw "llms") (strings.Contains $raw "navigation.json") (strings.Contains $raw "skill") -}}
+  {{- $path := strings.TrimPrefix "/" (index (split (index (split $raw "?") 0) "#") 0) -}}
+  {{- $name := strings.TrimPrefix "zh/" $path -}}
+  {{- $formats := dict "llms.txt" "LLMS" "navigation.json" "NAVJSON" "docs/llms-full.txt" "LLMSFULL" -}}
+  {{- $suffix := replaceRE `^[^?#]*` "" $raw -}}
+  {{- with index $formats $name -}}
+    {{- $format := . -}}
+    {{- $lang := cond (hasPrefix $path "zh/") "zh" "en" -}}
+    {{- $home := index (where $page.Site.Home.AllTranslations "Language.Lang" $lang) 0 -}}
+    {{- $target := $home -}}
+    {{- if eq $format "LLMSFULL" }}{{ $target = $home.Site.GetPage "/docs" }}{{ end -}}
+    {{- with $target.OutputFormats.Get $format -}}
+      {{- return (dict "href" (print .RelPermalink $suffix) "state" "file") -}}
+    {{- end -}}
+  {{- end -}}
+  {{- if in (slice "skill.md" "skill.zh.md") $path -}}
+    {{- $asset := path.Join $page.Site.Version.Name $path -}}
+    {{- if fileExists (path.Join "manuals/static" $asset) -}}
+      {{- return (dict "href" (print (relURL $asset) $suffix) "state" "file") -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return partial "manuals/theme-link.html" . -}}

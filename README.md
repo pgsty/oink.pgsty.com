@@ -69,23 +69,77 @@ For theme development, clone both repositories as siblings:
 └── oink.pgsty.com/
 ```
 
-The five Make targets separate published-theme checks from local-theme work:
+Run the following targets from the site checkout:
 
 ```sh
 make build    # Build production output with the version pinned in go.mod
 make check    # Test the sibling theme with the non-browser regression suite
 make browser  # Run the browser regression suite with the sibling theme
-make dev      # Start the fastest server with the sibling theme
+make dev      # Preview all 17 manual editions with the sibling theme
+make dev EDITION=v1.4 # Edit the English and Chinese v1.4 manual at /v1.4/docs/ and /v1.4/zh/docs/
+make dev EDITION=v1.8 # Edit the current site at /docs/ and /zh/docs/
 make serve    # Preview the pinned theme in the production environment
+make manuals-build    # Build all editions into tmp/manuals/public/ with the sibling theme
+make manuals-build EDITION=v1.4 # Build only v1.4 into tmp/manuals/edition/
+make manuals-check    # Build and check archived pages, local links and edition boundaries
+make manuals-browser  # Build and exercise the real edition menus, search and comparison
 ```
 
 `build` and `serve` invoke Hugo directly and resolve the published version of
 `github.com/pgsty/oink` pinned in `go.mod`. `dev`, `check`, and `browser` set a
 one-command module replacement to `../oink`; they do not create a `go.work`
-file or modify `go.mod`. `dev` keeps Hugo's fast-render defaults and renders to memory;
+file or modify `go.mod`. `dev` renders to memory. An all-editions preview keeps
+Hugo's fast render. A one-edition preview refreshes the selected edition's exports on save.
 `serve` uses the production environment, minifies the output, performs full
 renders after changes, and does not inject live reload. Node and npm are needed
 for the regression tests, not to build the OINK theme or site.
+
+### Versioned manuals
+
+Open `/docs/editions/` or `/zh/docs/editions/` in the full preview. The v1.8
+manual lives at `/docs/` and `/zh/docs/`. Each older minor series has one
+bilingual manual. Its menu label and URL use the same name, for example
+`v1.3` and `/v1.3/zh/docs/`. The version menu keeps the page and language when
+possible and falls back to the archive’s manual index or the current site homepage. Case studies,
+release notes and Design records live in the current site. Each archived page
+links to its contemporary source at the original Git revision.
+
+`make dev EDITION=v1.4` renders one edition in both languages. To compare two
+editions, use `make dev EDITION=v1.3,v1.4`. The same selector works with
+`make manuals-build`. Use `make dev` to browse all 17 editions.
+For a live review of all full-text exports,
+use `make dev HUGO_SERVER_FLAGS=--disableFastRender` to rebuild them after edits.
+`make manuals-build EDITION=v1.4` writes a separate static preview to
+`tmp/manuals/edition/`. The full build ships `_redirects` for hosts
+that support Cloudflare Pages rules. For example, `/v1.3.2/zh/docs/start/`
+redirects to `/v1.3/zh/docs/start/`. Preview these HTTP redirects locally with
+`python3 tests/manuals/serve.py tmp/manuals/public` after `make manuals-build`.
+
+`make dev` and the `manuals-*` targets load `hugo.yml,manuals/hugo.yml` with
+the sibling theme HEAD. The edition configuration mounts the current site's
+content once and the reviewed historical pages from `manuals/editions/`.
+Source directories carry the precise manuscript version. A directory named
+with two versions contains files shared byte-for-byte by that range.
+The historical authoring examples retain their release syntax.
+Live previews of retired components use the current theme. The installation
+instructions and downloadable skills keep their
+edition-specific pins and contents. The historical v0.4.2 manual uses theme
+commit `a83891051a9d7338a66c41ca2f6af02ac5ec34e0`. The published module
+used by `make build` and `make serve` is v1.8.0. The native edition renderer
+is part of the proposed v1.9.0 release. To reproduce the versioned production
+output today, use `make manuals-build`. Once the published site pin includes
+native editions, the production Hugo command can use the same
+`--config hugo.yml,manuals/hugo.yml` without a module replacement.
+
+The import used the reviewed `OINK-manuals-v0.1-to-v1.7.tar.gz` handoff
+(SHA-256 `8f12a814df9c7583c8fec3e67106fde83fa0abf96e66ffcb1d45dfa1869c26b7`).
+The archive and its verification evidence are stored separately from the site.
+All inputs needed to build the site are in this checkout and the theme.
+`manuals/sources.tsv` records the 16 source revisions, install references,
+page-pair counts and digests of the original route-to-source mappings.
+When correcting an archived page, edit its English and Chinese files in the
+mount that owns it. Split a shared mount if the correction applies to fewer
+editions. Run `make manuals-check` and `make manuals-browser` after changes.
 
 The component and case cards in the theme's GitHub README are images served
 from `static/readme/`. They are drawn from `data/home/en.yaml` and the featured

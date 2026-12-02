@@ -1,0 +1,102 @@
+---
+title: 快速上手
+linkTitle: 快速上手
+description: 从官方 OINK Starter 建立可运行的本地基线，再依次定制内容、语言、品牌、集成与部署。
+weight: 20
+icon: fa-solid fa-rocket
+no_list: true
+search_keywords: [快速上手, OINK Starter, 模板, 安装, Hugo, 本地预览, 部署]
+aliases:
+  - /docs/tutorial/
+  - /docs/tutorial/prerequisites/
+  - /docs/tutorial/project-site/
+---
+
+新建站点推荐从公开的 GitHub 模板
+[`pgsty/oink-starter`](https://github.com/pgsty/oink-starter) 开始。该模板固定了已发布的 OINK 版本，开箱即可构建，仅包含干净的示例内容与部署 workflow，不夹带本站的回归测试套件。
+
+> [!IMPORTANT] 当前 Hugo 基线
+> 开发、CI 与发布测试统一使用 Hugo Extended {{% param hugoMinVersion %}} 和
+> Go 1.27，Hugo 基线随稳定版更新。使用旧 Starter 快照时，同步更新它的 Hugo
+> workflow 固定版本；不再维护旧 Hugo 兼容性。
+
+## 选择起点 {#choose}
+
+| 你手上有 | 走这条路 | 最后得到 |
+| --- | --- | --- |
+| 什么都还没有 | [OINK Starter](/zh/docs/start/starter/) | 一个中、英、法三语的精简 Docs、Blog、Book 站点，附 GitHub Pages 与 Cloudflare Pages workflow |
+| 一个有内容的 Hugo 站点 | [从零安装](/zh/docs/start/from-scratch/) | 加上主题模块和三项 Goldmark 设置后，原有内容由 OINK 渲染 |
+| 一个 Docsy 站点或旧版 OINK 站点 | [版本升级](/zh/docs/admin/upgrade/) | 内容不变，受支持的语法完成迁移，站点覆盖逐项审过 |
+
+## 五分钟建立基线 {#baseline}
+
+1. ### 安装工具 {#tools}
+
+   安装 Git、Go 1.27 或更新版本，以及 Hugo Extended 0.168.0 或更新版本。Hugo
+   输出必须包含 `extended`：
+
+   ```console
+   $ go version
+   go version go1.27.0 darwin/arm64
+   $ hugo version
+   hugo v0.168.0+extended+withdeploy darwin/arm64
+   ```
+
+   macOS 可以执行 `brew install git go hugo`。Linux 与 Windows 请按官方
+   [Hugo 安装指南](https://gohugo.io/installation/)和
+   [Go 下载页](https://go.dev/dl/)安装，并确认选择 Hugo **Extended**。
+
+1. ### 创建或克隆站点 {#clone}
+
+   准备长期维护时，请打开 Starter 仓库并点击 **Use this template**，然后克隆
+   GitHub 为你创建的新仓库。只想在本机评估原始模板时执行：
+
+   ```bash
+   git clone https://github.com/pgsty/oink-starter.git my-docs
+   cd my-docs
+   git checkout --detach 5b389e8cb1f22e9fe4117b4430bf754851f9574e
+   hugo server
+   ```
+
+1. ### 打开基线 {#open}
+
+   打开 <http://localhost:1313/>。默认 Starter 还在 `/zh/` 发布中文，在 `/fr/`
+   发布法语。开始修改前，先确认 Docs、Blog、Book、本地搜索、语言切换与深浅色
+   模式都能工作。
+
+1. ### 完成一个可见修改 {#first-change}
+
+   修改 `hugo.yaml` 顶部的站名与规范 URL，再修改 `data/home/en.yaml` 中的一句话。
+   浏览器刷新后能同时看到两处变化，才算证明配置、内容与固定版本的主题已经正确连通。
+{.steps}
+
+## 换成自己的站点 {#learning-path}
+
+每次只改一层，改完就预览。出了问题，你立刻知道是哪一处修改引起的。
+
+- [使用 OINK Starter](/zh/docs/start/starter/) — 完整流程：语言、身份、首页、内容、导航、品牌、集成、部署，按这个顺序来。
+- [Starter 仓库导览](/zh/docs/start/anatomy/) — 哪个文件管站点的哪一部分，哪些可以删。
+- [编写页面](/zh/docs/write/pages/) — front matter、标题、链接、图片与草稿。
+- [组件总览](/zh/docs/components/) — 提示块、标签页、图表等组件，等内容树稳定后再加。
+- [品牌外观](/zh/docs/customize/brand/) — Logo、强调色、字体、页宽与自定义 CSS。
+- [发布上线](/zh/docs/admin/deploy/) — 使用自带的 GitHub Pages 或 Cloudflare Pages workflow，并检查线上站点。
+{.cards}
+
+## 发布门禁 {#publication-gate}
+
+首次推送前，先在本地执行与 Starter workflow 一致的生产构建：
+
+```bash
+hugo --cleanDestinationDir --gc --minify --environment production \
+  --printPathWarnings
+```
+
+确认命令正常退出并输出 `Total in …`，且 `public/` 下已生成各语言根目录以及代表性的 Docs、Blog、Book 页面。推送后，再进一步核对 CI workflow 状态与线上公开地址的渲染结果。
+
+## 下一步 {#next}
+
+继续阅读[完整 Starter 教程](/zh/docs/start/starter/)。如果模板有你不需要的结构，
+按[仓库导览](/zh/docs/start/anatomy/)安全删减。只有在给既有站点接入 OINK，或者
+明确想亲手组装每个文件时，才走[从零建站](/zh/docs/start/from-scratch/)路径。
+
+OINK {{< param version >}} · [同期原稿](https://github.com/pgsty/oink.pgsty.com/blob/{{< param manuscript >}}/content/docs/start/_index.zh.md)

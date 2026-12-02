@@ -48,7 +48,7 @@ function relative(file) {
 }
 
 function inScope(file) {
-  const name = relative(file);
+  const name = relative(file).replace(/^v\d+\.\d+\//, '');
   if (name.includes('/_print/') || /\/page\/\d+\//.test(name)) return false;
   return (
     name === 'index.html' ||

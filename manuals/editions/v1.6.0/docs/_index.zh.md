@@ -1,0 +1,65 @@
+---
+# LLMSFULL 为本栏目每种语言发布一份 llms-full.txt；front matter 的 outputs
+# 整体覆盖站点列表，所以这里重复常规格式。
+outputs: [HTML, RSS, print, markdown, LLMSFULL]
+title: OINK 文档
+linkTitle: 文档
+description: 为文档、博客、书籍与 API 参考建立统一的技术内容站点，共用导航、多语言与搜索。
+search_keywords: [OINK, Hugo 主题, 技术文档, 文档站, Hugo theme, documentation]
+type: docs
+icon: fa-solid fa-book
+sidebar_expanded: true
+sidebar_root_for: self
+sidebar_root_link_self: true
+# 栏目根页是一份目录而不是落点：反向链接属于它指向的那些页面，所以这一页
+# 退出站点级默认。
+backlinks: false
+# 文档区固定顶栏：参考树是靠页面间跳转来读的，全局菜单必须停在指针离开时的位置。
+navbar_autohide: false
+# 分区身份：文档保持品牌蓝，但显式写出而不是隐式继承 —— 这样侧栏根切换器里
+# 四个分区的图标都有自己的颜色，不会有一个空着。
+cascade:
+  theme_color: '#245f94'
+  theme_color_dark: '#5da2dd'
+  type: docs
+  navbar_autohide: false
+  footer_style: fat
+  comments: true
+  feedback: false
+  search_boost: 1.35
+---
+
+第一次使用 OINK，请从 [Starter](/zh/docs/start/) 预览一个可运行的站点，再替换成
+自己的内容。正文用 Markdown 编写，由 Hugo 构建；主题的样式表是纯 CSS，只有 OINK 1.5.1
+及更早版本需要 Hugo 的 Extended 版。采用 Hugo Modules 时还需要 Go 解析主题模块。主题内置资源无需 CDN，也不需要 npm 构建流程。
+
+已有站点可查看
+[1.6.0 发布说明](/zh/blog/release/1.6.0/)与[升级指南](/zh/docs/admin/upgrade/#preparing-1-6)。
+
+## 从哪里开始 {#five-entries}
+
+- [快速上手](/zh/docs/start/) — 克隆 Starter，预览，换成自己的内容，部署上线。
+- [组件总览](/zh/docs/components/) — 提示块、标签页、图表、卡片等组件，源码与效果并排展示。
+- [使用 OINK 创作优美的内容](/zh/book/) — 六章动手教程，把一个站点从空仓库做到双语发布。
+- [案例](/zh/case/) — 看生产站点怎样解决导航、迁移与首页设计问题。
+{.cards}
+
+## 按任务查找 {#where-to-go}
+
+| 我想… | 去读 |
+| ------------------------------ | -------------------------------------- |
+| 判断 OINK 是否适合我的项目     | [OINK 是什么](/zh/docs/about/)         |
+| 写一页文档                     | [编写页面](/zh/docs/write/pages/)      |
+| 把目录树变成侧栏               | [组织内容](/zh/docs/write/organize/)   |
+| 查组件写法                     | [组件总览](/zh/docs/components/)       |
+| 发布博客、书籍或图片相册       | [博客与文章](/zh/docs/write/blog/) · [书籍出版](/zh/docs/write/book/) · [Expo 相册](/zh/docs/write/expo/) |
+| 修改站名、Logo、配色与字体     | [品牌外观](/zh/docs/customize/brand/)  |
+| 查某个配置键及其默认值         | [配置总览](/zh/docs/customize/config/) |
+| 用两种以上语言发布             | [多语言](/zh/docs/customize/i18n/)     |
+| 部署到 GitHub Pages、Cloudflare 或自己的服务器 | [发布上线](/zh/docs/admin/deploy/) |
+| 升级 OINK 或从 Docsy 迁移      | [版本升级](/zh/docs/admin/upgrade/)    |
+| 排查构建报错或功能不生效       | [排错与检查](/zh/docs/admin/troubleshooting/) |
+
+侧栏底部的 **设计** 与 **CLI** 记录 OINK 自身如何构建与维护，搭建站点用不到它们。
+
+OINK {{< param version >}} · [同期原稿](https://github.com/pgsty/oink.pgsty.com/blob/{{< param manuscript >}}/content/docs/_index.zh.md)

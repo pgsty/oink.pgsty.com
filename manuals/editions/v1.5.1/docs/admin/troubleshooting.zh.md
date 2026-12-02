@@ -1,0 +1,140 @@
+---
+title: "故障排查"
+linkTitle: "故障排查"
+description: "按症状查出构建、语言、搜索与托管平台问题的原因和修法，并在发布前检查站点。"
+weight: 60
+search_keywords: [排错, 故障, 报错, 构建失败, 搜索不到, 404, baseURL, 检查, troubleshooting, error, debug]
+aliases:
+  - /docs/tutorial/troubleshooting/
+---
+
+构建失败或页面显示不对时，先做一次干净的生产构建，从第一条错误看起，因为后面的错误多半由它引起：
+
+```bash {title="终端"}
+rm -rf public resources/_gen
+hugo --gc --minify --printPathWarnings --logLevel info
+```
+
+OINK 站点的构建就只有这一条 Hugo 命令。日志里如果出现 npm、PostCSS、Autoprefixer 或下载浏览器资源的步骤，说明站点还带着上游 Docsy 的构建流程，见[从 Docsy 迁移](/zh/docs/admin/upgrade/#from-docsy)。
+
+## 构建 {#build}
+
+| 症状 | 原因 | 修法 |
+| --- | --- | --- |
+| 构建报要求更高的 Hugo 版本 | 装的是标准版而不是 Extended，或版本低于 {{< param hugoMinVersion >}} |`hugo version` 输出里必须有 `extended`。多个 Hugo 共存时先查 `PATH` 与版本固定配置，而不是再装一份 |
+| `module "github.com/pgsty/oink" not found` | 主题没解析出来 | Hugo Module：看 `hugo mod graph`、`go.mod`、`go.sum`，以及有没有多余的 workspace / replace。submodule：CI 有没有在 Hugo 之前跑 `git submodule update --init`。归档 / 克隆：`theme:` 的值要与 `themes/` 下的目录名一致 |
+| 模块下载卡住或超时 | Go 的模块代理不通 | Hugo 通过 Go 拉模块，所以走 `GOPROXY`。国内网络可以 `export GOPROXY=https://goproxy.cn,direct`；隔离环境改用离线归档或提交 `themes/oink/` |
+| 页面上出现 `{.cards}`、`{.steps}`、`{caption=…}` 这类原样文字 | 站点没开 goldmark 的块级属性 | 站点的 `hugo.yml` 里必须有下面那三项，主题的 `markup` 配置不会被 Hugo 合并进来 |
+| 图片带属性行时被包进了 `<p>`，图注没生效 | 缺 `wrapStandAloneImageWithinParagraph: false` | 同上，三项一起加 |
+| 行内 HTML 被转义成文字 | 缺 `renderer.unsafe: true` | 同上 |
+| `\(…\)` `$$…$$` 原样显示 | 站点没启用 goldmark passthrough | 见[公式](/zh/docs/components/math/)；`math: true` 不是启用开关 |
+| `shortcode "tabs" must be closed or self-closed` | 有 `{{</* tabs */>}}` 没写对应的 `{{</* /tabs */>}}` | 报错里带 `文件:行:列`，去那一行补上闭合标记 |
+| `template for shortcode "tabs" not found` | 正文里写了一个不存在的 shortcode，或引用 shortcode 语法时没有转义 | 文档里讲解 shortcode 语法时必须转义：在开标记与闭标记的内侧各加一对 `/*` 与 `*/`，Hugo 才会把它当文字而不是调用。名字打错就改回正确的名字 |
+| `... attributes: unknown attribute "witdh" at ...` | 属性行里的键拼错或不被允许 | 警告列出允许键并忽略坏属性；`style` 与 `on*` 同样丢弃。按提示修正属性名 |
+| `shortcode "field": unsupported parameter "colour" at ...` | shortcode 参数名不对 | 警告指出 shortcode、参数、文件与行号，并忽略不支持的参数以保证本地预览可用；按提示修正参数名 |
+| `invalid params.ui.page_width "widee" (allowed: normal \| wide \| full) -- using "normal"` | **配置或 front matter 的取值**，不在允许集合里 | 配置类错误降级而不中断，避免一个笔误导致 `hugo server` 下每个 URL 都返回 500。消息列出键名、收到的值和回退值 |
+| 某个页面设置不生效，也没有任何提示 | 键写在了 front matter 的 `ui:` 段里 | 页面键写在 front matter 顶层，键名是站点键去掉 `ui.`。写进 `ui:` 段的键没有人读，也没有人报错，见[页面参数](/zh/docs/write/frontmatter/) |
+| 构建通过但线上少东西 | 有 WARNING 没人看 | 审阅构建告警，修正非法配置取值、缺失的 giscus 必填键或不支持的 `comments.type`。上游 LibSass 弃用告警允许出现 |
+{.wide .expand}
+
+那三项 goldmark 配置：
+
+```yaml {title="hugo.yml"}
+markup:
+  goldmark:
+    parser:
+      wrapStandAloneImageWithinParagraph: false
+      attribute:
+        block: true
+    renderer:
+      unsafe: true
+```
+
+两个最常见的 shortcode 报错长这样，注意结尾的 `文件:行:列`：
+
+```text {title="构建输出" copy=false}
+ERROR error building site: assemble: failed to create page from pageMetaSource /a:
+  "…/content/docs/x.md:4:1": failed to extract shortcode:
+  shortcode "tabs" must be closed or self-closed
+
+ERROR error building site: assemble: failed to create page from pageMetaSource /a:
+  "…/content/docs/x.md:4:5": failed to extract shortcode:
+  template for shortcode "tabs" not found
+```
+
+## 语言 {#language}
+
+| 症状 | 原因 | 修法 |
+| --- | --- | --- |
+| 译文页面不出现 | 四种可能，按顺序查 | ① `hugo.yml` 里有 `languages.zh` 且设了 `weight`；② 文件名是 `page.zh.md`，`zh` 必须小写；③ 译文 front matter 没有 `draft: true`，`date` 不在未来；④ 影响路由的元数据与源文件一致 |
+| 语言切换跳到了首页 | Hugo 没找到对应译文 | 页面没有译文时，切换器回退到目标语言首页。补上译文文件，两个页面就能互相跳转 |
+| 锚点链接打开了页面却不定位 | 译文标题文字不同，自动生成的 ID 也不同 | 在译文标题上显式写英文 ID：`## 安装 {#installation}`。标题里含短代码或行内 HTML 时，去看英文页渲染出来的 HTML，不要凭文字猜 ID |
+| 菜单或首页分区没翻译 | 这些内容在配置和数据文件里，不在页面里 | 菜单在 `languages.<lang>.menus`，首页分区在 `data/home/<lang>.yaml`，界面字符串在 `i18n/<lang>.yaml`，见[多语言](/zh/docs/customize/i18n/) |
+
+## 搜索 {#search}
+
+| 症状 | 原因 | 修法 |
+| --- | --- | --- |
+| 搜索框有但一直没结果 | 索引没生成 | 检查 `params.offline_search` 并打开搜索，在 Network 中查看页面 `data-td-index-src` 指定的请求。生产文件名为 `offline-search-index.<语言>.<hash>.json`，开发环境不带 hash；`hugo server` 未生成索引时还要检查 `offline_search_on_serve` |
+| 索引文件请求 404 | `baseURL` 不对 | 子路径部署下 `baseURL` 配错是索引 404 最常见的原因。先在浏览器网络面板看它去哪里取索引，见[发布上线](/zh/docs/admin/deploy/#baseurl) |
+| `hugo server` 下搜不了，构建出来就正常 | 站点把预览期的索引关掉了 | `params.offline_search_on_serve` 默认为 `true`，预览与线上行为一致；配置里显式写成 `false` 时预览不生成索引，删掉或改回 `true` |
+| 中文搜不到 | 多数不是分词问题 | 中文查询走主题的 CJK 子串回退。先确认那个中文页面的内容进了中文索引（打开中文页面 `data-td-index-src` 指定的实际 URL），再看分词 |
+| 新页面搜不到，旧页面正常 | 索引是构建产物 | 重新构建。`hugo server` 下改了页面要等它重建完 |
+| `params.search.algolia requires explicit appId, apiKey, and indexName values` | Algolia 三个键没配全 | 三个键必须显式给全，主题不会替你用别的项目的 DocSearch 凭据。不用 Algolia 就把这段配置删掉 |
+| 命令面板搜不到内容 | 它与全文检索是两件事 | 索引不可用时命令面板仍然能打开，只是提示索引不可用，页面操作与命令照常，见[命令面板](/zh/docs/customize/panel/) |
+
+## 平台 {#platform}
+
+| 症状 | 原因 | 修法 |
+| --- | --- | --- |
+| GitHub Pages 上页面 404 或样式全丢 | 项目站点的 URL 带仓库路径，`baseURL` 没带 | 用工作流里的 `--baseURL "${{ steps.pages.outputs.base_url }}/"`，别手写。完整工作流见[发布上线](/zh/docs/admin/deploy/#hosts) |
+| GitHub Pages 上「最后修改时间」「贡献者」全空 | checkout 是浅克隆 | `actions/checkout` 加 `fetch-depth: 0`：`enableGitInfo` 要读完整历史 |
+| Cloudflare Pages 构建报 Hugo 版本太低 | 构建镜像的默认 Hugo 低于主题要求 | 在 Production 和 Preview 两个环境都设 `HUGO_VERSION`，并设 `SKIP_DEPENDENCY_INSTALL=1` |
+| 托管商构建时拉不到主题 | 构建环境没有 Go | Hugo Module 需要 Go。平台不提供就改用 submodule 或把 `themes/oink/` 提交进仓库 |
+| CI 上构建结果和本地不一样 | `go.work` 参与了 CI 构建 | CI 里设 `GOWORK: off` 与 `HUGO_MODULE_WORKSPACE: off`，让它只认 `go.mod` 里固定的版本 |
+| 预览部署被搜索引擎收录了 | 预览也用了 production 环境构建 | 预览构建不要带 `--environment production`，非 production 自带 `noindex` 与 `Disallow: /`，见[分析与 SEO](/zh/docs/admin/analytics/#robots) |
+| macOS 报打开文件过多 | 实时预览监视的文件超过了 shell 限制 | 先把生成目录与无关目录排除出监视范围，这通常才是根因；再考虑 `ulimit -n` |
+| WSL 下很慢或漏掉改动 | 跨 Windows 挂载点工作 | 让 Hugo 处理 Linux 文件系统里的路径，跨文件系统的变更通知和权限行为会让实时重载失效 |
+| 缺 Bootstrap / Font Awesome / Lunr / Mermaid 之类资源 | 发行物不完整 | 不要用 CDN URL 掩盖。确认 `assets/third_party/`、`assets/js/third_party/`、`static/webfonts/`、`VENDOR.json` 都在；确实缺就重新获取同一个固定版本 |
+
+## 站点自带检查 {#site-checks}
+
+每次改动都跑一遍构建。两个脚本来自主题仓库的 checkout（下文写作 `/path/to/oink`，版本与站点固定的发布版本一致），只需要 Python 3；把站点路径和 base URL 换成自己的。
+
+| 检查 | 命令 | 管什么 |
+| --- | --- | --- |
+| 生产构建 | `hugo --printPathWarnings` | 重复输出路径、参数非法、外部集成配置不全 |
+| 输出信任检查 | `python3 /path/to/oink/bin/check-output-security.py --public /path/to/my-site/public --base-url https://my-site.example/` | 四种输出里的每个 `href` / `src` 都是站内相对路径或 `http(s)` / `mailto` / `tel`；没有 `javascript:` URL 和行内 `on*` 事件处理器；跨站的 `<iframe>`、`<script>`、`<img>` 要显式加 `--third-party` 才放行。详见[断网构建验证](/zh/docs/admin/preview/#air-gapped) |
+| 书籍锚点 | `python3 /path/to/oink/bin/check-book.py --site-public /path/to/my-site/public` | 适用于有[书籍](/zh/docs/write/book/#verify)的站点：每个交叉引用的目标都存在，类型与编号一致，页内 ID 唯一 |
+{.fields}
+
+构建告警一定要读：每条告警都写明键名、被拒绝的值和主题改用的默认值。OINK 为什么告警而不中断构建，见[取值写错时](/zh/docs/customize/config/#principles)。
+
+## 诊断习惯 {#habits}
+
+上面的表覆盖不到的问题，按这几条挖：
+
+- 用固定的 Hugo Extended 版本复现，不在版本浮动的环境里判断。
+- 清掉 `public/` 与 `resources/_gen` 再重建，排除陈旧缓存。
+- 对比开发与生产两套配置层，很多只在线上出现的问题是环境差异。
+- 看第一条错误，不是最后那条。
+- 用一个最小页面区分「主题行为」和「站点覆盖」：把可疑内容单独放一页，站点覆盖分批重新启用，定位到具体那一项。
+- 看故障页面的浏览器控制台与网络面板，尤其是 404 的资源路径。
+
+## 求助渠道 {#getting-help}
+
+开 issue 时附上 `hugo version` 的完整输出、`hugo mod graph | grep oink` 给出的主题版本、第一条完整错误，以及能复现问题的最小页面或最小站点。有了这四样，就省掉一轮追问。
+
+- 主题与文档的问题：<https://github.com/pgsty/oink/issues>
+- 本站内容的问题：<https://github.com/pgsty/oink.pgsty.com/issues>
+- 上游 Docsy 的兼容性讨论：<https://github.com/google/docsy/discussions>
+
+## 相关 {#related}
+
+- [本地预览](/zh/docs/admin/preview/) — 干净构建、清缓存、容器与工作区
+- [发布上线](/zh/docs/admin/deploy/) — `baseURL`、验收清单与回滚
+- [版本升级](/zh/docs/admin/upgrade/) — 升级引入的问题与迁移工具
+- [全文检索](/zh/docs/customize/search/) — 索引范围、权重与 Algolia
+- [多语言](/zh/docs/customize/i18n/) — 语言配置与锚点对齐流程
+
+OINK {{< param version >}} · [同期原稿](https://github.com/pgsty/oink.pgsty.com/blob/{{< param manuscript >}}/content/docs/admin/troubleshooting.zh.md)

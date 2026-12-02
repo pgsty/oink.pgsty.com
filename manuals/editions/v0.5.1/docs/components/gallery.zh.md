@@ -1,0 +1,174 @@
+---
+title: 画廊
+linkTitle: 画廊
+description: "用 `gallery` 围栏把一组相关截图排成响应式网格，每张图可以带说明或链接。"
+weight: 170
+search_keywords: [画廊, Gallery, 图库, 截图网格, 围栏, 图片缩放, image zoom, link, class]
+image_zoom: true
+---
+
+画廊（Gallery）把一组相关的图片并排摆在一起，方便读者对照：安装向导的几个界面、同一块仪表盘的浅色与深色版本、修复前后的同一张图表。在 `gallery` 围栏里每行写一张图，主题会把它们排成网格，屏幕变窄时自动减少列数。
+
+单张图请用[图片](/zh/docs/components/image/)。彼此之间没有先后、也不构成对比的图片，更适合作为独立的图分散在正文里。
+
+## 最简例子 {#minimal}
+
+每行是一张 Markdown 图片：`![替代文字](来源)`。
+
+````markdown {title="源码"}
+```gallery
+![OINK 默认文档布局](/images/oink.webp)
+![上游 Docsy 的经典布局](/images/docsy.webp)
+```
+````
+
+```gallery
+![OINK 默认文档布局](/images/oink.webp)
+![上游 Docsy 的经典布局](/images/docsy.webp)
+```
+
+替代文字一定要写：它是这一项的标题，是读屏器能读到的唯一文字，也决定这张图能否缩放。列数没有参数，网格跟随容器宽度变化。
+
+## 加说明 {#description}
+
+在图片后面写 ` # `，再写说明，说明显示在图片下方。说明是纯文本，其中的 Markdown 按字面显示；需要字面井号时写 `\#`。
+
+````markdown {title="源码"}
+```gallery
+![OINK 文档页面的三栏布局](/images/oink.webp) # 默认外壳：侧栏、正文、目录
+![Docsy 的经典文档布局](/images/docsy.webp) # OINK 的上游 Docsy，内容模型一脉相承
+![发布说明页面](/images/releasenote.webp) # 发布卡片使用 release_url 与 date，checksums 块列出下载资产
+```
+````
+
+```gallery
+![OINK 文档页面的三栏布局](/images/oink.webp) # 默认外壳：侧栏、正文、目录
+![Docsy 的经典文档布局](/images/docsy.webp) # OINK 的上游 Docsy，内容模型一脉相承
+![发布说明页面](/images/releasenote.webp) # 发布卡片使用 release_url 与 date，checksums 块列出下载资产
+```
+
+说明可以长短不一：同一行的各项按最高的一项对齐，某条说明换行也不会挤动相邻的图。图片部分先于说明解析，所以替代文字和路径里的 `#` 不需要转义。
+
+## 每项一个链接 {#link}
+
+在行尾加 `{link=…}`，这一项就成为链接，例如指向讲解这个界面的页面。站内路径、相对路径、`http(s):` 都可以。
+
+````markdown {title="源码"}
+```gallery
+![OINK 的默认文档外壳](/images/oink.webp) # 点击进入「图片」组件页 {link=/zh/docs/components/image/}
+![发布说明页面](/images/releasenote.webp) # 点击进入「发布与下载页」 {link=/zh/docs/write/releases/}
+```
+````
+
+```gallery
+![OINK 的默认文档外壳](/images/oink.webp) # 点击进入「图片」组件页 {link=/zh/docs/components/image/}
+![发布说明页面](/images/releasenote.webp) # 点击进入「发布与下载页」 {link=/zh/docs/write/releases/}
+```
+
+点击带链接的项会跳转，所以它不参与缩放。同一个画廊可以两种项混排：带链接的打开页面，其余的打开大图。
+
+## 图片来源 {#sources}
+来源解析顺序与普通图片一致：页面资源（页面包里的同目录文件）→ 全局资源 `assets/` → 静态路径 `/images/…` → 远程 URL。本地资源带上固有尺寸，加载时不跳版；远程图构建期不下载，也取不到尺寸。
+
+````markdown {title="源码"}
+```gallery
+![OINK 文档总览（全局资源）](images/content-primitives/oink.webp) # assets/images/… 下的图，可以做构建期处理
+![浅色首页（静态路径）](/images/hero-light.webp) # static/images/… 下的图，原样发布
+```
+````
+
+```gallery
+![OINK 文档总览（全局资源）](images/content-primitives/oink.webp) # assets/images/… 下的图，可以做构建期处理
+![浅色首页（静态路径）](/images/hero-light.webp) # static/images/… 下的图，原样发布
+```
+
+页面资源与全局资源找不到时构建失败；静态路径与远程 URL 不检查存在性。
+
+## 装饰图与缩放 {#zoom}
+
+替代文字留空表示装饰性图片：它没有标题，读屏器会跳过，也永远不参与缩放。
+
+图片缩放默认关闭，可以用 `params.ui.image_zoom` 为整个站点开启，也可以在某一页的 front matter 里写 `image_zoom`，本页用的是后者。上面每张有替代文字、没有链接的图都能点开看大图，按 <kbd>Esc</kbd> 关闭，焦点回到原来的图片上。
+
+```yaml {title="这一页的 front matter"}
+image_zoom: true
+```
+
+````markdown {title="源码：一张装饰图配一张正常图"}
+```gallery
+![](/images/docsy.webp) # 装饰性配图，不参与缩放
+![Pigsty 发布说明页面](/images/releasenote.webp) # 有替代文字，可以点开
+```
+````
+
+```gallery
+![](/images/docsy.webp) # 装饰性配图，不参与缩放
+![Pigsty 发布说明页面](/images/releasenote.webp) # 有替代文字，可以点开
+```
+
+画廊没有自己的缩放对话框，而是复用整页共用的那一个；页面上至少有一张可缩放的图时，缩放脚本才会加载。完整规则见[图片 · 缩放](/zh/docs/components/image/#zoom)。
+
+## 加 class 与分标签页 {#class-and-tabs}
+
+`class` 用来挂站点自己的样式，可以加在整个围栏上（写在语言后面），也可以加在某一项上（写在行尾），主题不解释它，原样透传。围栏带 `tab=`（以及 `group=`、`value=`）时成为一组[标签页](/zh/docs/components/tabs/)中的一页，适合按平台或配色各放一组图。
+
+````markdown {title="源码"}
+```gallery {tab="OINK" group="shell" value="oink"}
+![OINK 默认文档布局](/images/oink.webp) # 侧栏、正文和目录
+```
+```gallery {tab="Docsy" value="docsy"}
+![上游 Docsy 的经典布局](/images/docsy.webp) # 沿用同一套内容模型
+```
+````
+
+```gallery {tab="OINK" group="shell" value="oink"}
+![OINK 默认文档布局](/images/oink.webp) # 侧栏、正文和目录
+```
+```gallery {tab="Docsy" value="docsy"}
+![上游 Docsy 的经典布局](/images/docsy.webp) # 沿用同一套内容模型
+```
+
+## 输出形态 {#outputs}
+
+画廊本身不加载脚本，所有图片都懒加载。打印与 RSS 把图片依次堆叠，没有缩放；页面的 Markdown 输出原样保留 `gallery` 围栏。
+
+## 参数参考 {#reference}
+
+行语法 `![alt](src) [# 说明] [{key=value …}]`：
+
+| 元素 | 必填 | 说明 |
+| --- | --- | --- |
+| `![alt](src)` | 是 | 必须顶在行首。`alt` 是这一项的标题；留空表示装饰图 |
+| `src` | 是 | 页面资源 / 全局资源 / 静态路径 / 远程 URL |
+| `# 说明` | 否 | 纯文本，显示在图下方；`\#` 是字面井号；不能为空 |
+| `{link=…}` | 否 | 让这一项成为链接，因而不可缩放 |
+| `{class=…}` | 否 | 给这一项加站点 CSS class |
+{.fields}
+
+围栏属性：
+
+| 属性 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `tab` | 纯文本 | — | 让这个画廊成为一个标签页 |
+| `group` / `value` | 字符串 | — | 标签页分组与同步值；必须与 `tab` 同时出现 |
+| `class` | class 列表 | — | 透传给站点 CSS |
+{.fields meta="type default"}
+
+没有 `columns`、`caption`、`title` 属性。行首不是图片、`#` 之外的尾随文字、空说明、未知属性、格式错误的 `{…}` 都会让构建失败，报错给出围栏内的行号。
+
+## 使用限制 {#limits}
+
+- 只有围栏一种形态：没有 `{.gallery}` 列表标记，也没有 shortcode。代价是源码在 GitHub 上不渲染成图片，收益是四态输出与缩放资格由主题保证。
+- 不能指定列数，也不裁成统一宽高比：网格按视口自适应，图片按原始比例排列。
+- 没有幻灯片、轮播与上一张 / 下一张：缩放对话框一次显示一张。
+- 不下载远程图：构建期没有网络请求，远程图在浏览器加载前尺寸未知，可能跳版。
+- 说明不解析 Markdown：需要富文本时写在画廊下方的段落里。
+
+## 相关 {#related}
+
+- [图片](/zh/docs/components/image/) — 单张图、图注、编号、缩放开关
+- [卡片](/zh/docs/components/cards/) — 带图片的链接网格
+- [标签页](/zh/docs/components/tabs/) — 按平台 / 主题并列多组图
+- [文件树](/zh/docs/components/filetree/) — 行语法与画廊同源
+
+OINK {{< param version >}} · [同期原稿](https://github.com/pgsty/oink.pgsty.com/blob/{{< param manuscript >}}/content/docs/components/gallery.zh.md)

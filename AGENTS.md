@@ -29,13 +29,24 @@ actual tags, module resolution and deployment before making release claims.
 - This site is the canonical integration, browser, accessibility, responsive,
   and visual-review surface for theme development.
 - The site imports the theme in `hugo.yml` and pins it in `go.mod`.
-- Site configuration is a single root `hugo.yml`; there is no `config/`
-  directory and no per-environment config overlay.
+- The root `hugo.yml` owns site configuration and the published-pin build.
+  Native manual builds additionally load `manuals/hugo.yml` for release
+  identities, archived content mounts and per-edition metadata.
 - For sibling-checkout development, set `HUGO_MODULE_REPLACEMENTS` inline for
   the command that needs the local theme; do not generate a workspace from the
   Makefile or commit a filesystem module replacement.
 - New consumer sites start from `pgsty/oink-starter`, not this documentation
   and regression repository.
+
+## Historical manuals
+
+The archive contains the reviewed bilingual user manuals for 16 minor series
+from v0.1 through v1.7. The reader-facing names and routes use `vX.Y`.
+The source directory names and installation references identify the exact
+snapshot used for each manual. Current documents live under `content/`.
+Preserve release-specific commands, examples, source links and explicit
+heading IDs. `manuals/sources.tsv` identifies the original manuscripts and
+route inventories. See the README for the package checksum and mount layout.
 
 ## Content conventions
 
@@ -68,14 +79,18 @@ actual tags, module resolution and deployment before making release claims.
 
 ## Validation
 
-Use the smallest relevant command from `package.json`. The five Make targets
-select different theme sources:
+Use the smallest relevant command from `package.json`. The Make targets select the theme source and content set as follows:
 
 | Target         | Theme source and purpose                                     |
 |----------------|--------------------------------------------------------------|
-| `make check`   | Sibling `../oink`; complete non-browser site suite           |
-| `make browser` | Sibling `../oink`; Playwright and axe suites                 |
-| `make dev`     | Sibling `../oink`; fast, memory-rendered development preview |
+| `make check`   | Sibling `../oink`; current-site non-browser regression suite           |
+| `make browser` | Sibling `../oink`; current-site and fixture Playwright/axe suites|
+| `make dev`     | Sibling `../oink`; all manual editions in a memory-rendered preview |
+| `make dev EDITION=v1.4` | Bilingual preview of one edition at its usual URLs |
+| `make manuals-build` | Sibling `../oink`; minified matrix at `tmp/manuals/public/` |
+| `make manuals-build EDITION=v1.4` | One edition at `tmp/manuals/edition/` |
+| `make manuals-check` | Full matrix build, manuscript/route inventory and link checks |
+| `make manuals-browser` | Full matrix build and browser tests on that output |
 | `make build`   | Published pin; minified Hugo build                           |
 | `make serve`   | Published pin; production preview without fast/live reload   |
 
@@ -100,8 +115,8 @@ Hugo version or prescribe a Go version for users, and do not test older Hugo
 releases in CI. The stylesheet is plain CSS in `assets/css/project.css` with no
 Sass compiler. Never enable `--panicOnWarning` or `HUGO_PANICONWARNING`.
 Warnings remain visible and are reviewed. CI uses Node 26.13.0, Hugo `latest`,
-and stable Go. Test overlays do not change the single-root-config rule for the
-production site.
+and stable Go. The edition mounts and the small browser fixture are separate inputs.
+Use the real manual targets to validate historical coverage and switching.
 
 For published-pin acceptance, disable environment replacements and both
 workspace mechanisms, verify advertised/pinned versions, and build:

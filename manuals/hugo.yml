@@ -1,0 +1,259 @@
+# Native editions rendered with OINK HEAD. Paths in each mount are relative to the site.
+defaultContentVersion: v1.8
+versions:
+  v1.8: {weight: 1}
+  v1.7: {weight: 2}
+  v1.6: {weight: 3}
+  v1.5: {weight: 4}
+  v1.4: {weight: 5}
+  v1.3: {weight: 6}
+  v1.2: {weight: 7}
+  v1.1: {weight: 8}
+  v1.0: {weight: 9}
+  v0.8: {weight: 10}
+  v0.7: {weight: 11}
+  v0.6: {weight: 12}
+  v0.5: {weight: 13}
+  v0.4: {weight: 14}
+  v0.3: {weight: 15}
+  v0.2: {weight: 16}
+  v0.1: {weight: 17}
+# Select an edition with make dev EDITION=v1.4.
+segments:
+  v1.8: {includes: [{sites: {matrix: {versions: [v1.8]}}}]}
+  v1.7: {includes: [{sites: {matrix: {versions: [v1.7]}}}]}
+  v1.6: {includes: [{sites: {matrix: {versions: [v1.6]}}}]}
+  v1.5: {includes: [{sites: {matrix: {versions: [v1.5]}}}]}
+  v1.4: {includes: [{sites: {matrix: {versions: [v1.4]}}}]}
+  v1.3: {includes: [{sites: {matrix: {versions: [v1.3]}}}]}
+  v1.2: {includes: [{sites: {matrix: {versions: [v1.2]}}}]}
+  v1.1: {includes: [{sites: {matrix: {versions: [v1.1]}}}]}
+  v1.0: {includes: [{sites: {matrix: {versions: [v1.0]}}}]}
+  v0.8: {includes: [{sites: {matrix: {versions: [v0.8]}}}]}
+  v0.7: {includes: [{sites: {matrix: {versions: [v0.7]}}}]}
+  v0.6: {includes: [{sites: {matrix: {versions: [v0.6]}}}]}
+  v0.5: {includes: [{sites: {matrix: {versions: [v0.5]}}}]}
+  v0.4: {includes: [{sites: {matrix: {versions: [v0.4]}}}]}
+  v0.3: {includes: [{sites: {matrix: {versions: [v0.3]}}}]}
+  v0.2: {includes: [{sites: {matrix: {versions: [v0.2]}}}]}
+  v0.1: {includes: [{sites: {matrix: {versions: [v0.1]}}}]}
+build:
+  cacheBusters:
+    # The search resource template reads page titles, headings and summaries.
+    - {source: '[.]md$', target: 'offline-search'}
+server:
+  redirects:
+    - {fromRe: '^/v1[.]8(?:[.]0)?/?$', to: /docs/, status: 301, force: true}
+    - {fromRe: '^/v1[.]8(?:[.]0)?/zh/?$', to: /zh/docs/, status: 301, force: true}
+    - {fromRe: '^/v1[.]8(?:[.]0)?/+([^/].*)$', to: '/$1', status: 301, force: true}
+    - {fromRe: '^/(v1[.][0-7]|v0[.][1-8])[.]0(?:/(.*))?$', to: '/$1/$2', status: 301, force: true}
+    - {fromRe: '^/(v1[.][35]|v0[.][245678])[.]1(?:/(.*))?$', to: '/$1/$2', status: 301, force: true}
+    - {fromRe: '^/(v1[.]3|v0[.][48])[.]2(?:/(.*))?$', to: '/$1/$2', status: 301, force: true}
+    - {from: '/**', to: /404.html, status: 404}
+params:
+  version: v1.8
+  versions: []
+  version_home: /docs
+  footer_center_info: 'Powered by [OINK](https://github.com/pgsty/oink)'
+languages:
+  en: {params: {version_menu: Documentation versions}}
+  zh: {params: {version_menu: 文档版本}}
+module:
+  imports:
+    - path: github.com/pgsty/oink
+      mounts:
+        - {source: assets, target: assets}
+        - {source: data, target: data}
+        - {source: i18n, target: i18n}
+        - {source: layouts, target: layouts}
+        - {source: static, target: static}
+        - {source: layouts/_partials/content/site-link.html, target: layouts/_partials/manuals/theme-link.html}
+  mounts:
+    - {source: manuals/layouts, target: layouts}
+    - {source: layouts, target: layouts}
+    - {source: content, target: content, sites: {matrix: {versions: [v1.8]}}}
+    - {source: manuals/catalog, target: content, sites: {matrix: {versions: [v1.8]}}}
+    - {source: manuals/editions/v0.1.0, target: content, sites: {matrix: {versions: [v0.1]}}}
+    - {source: manuals/editions/v0.1.0--v0.2.1, target: content, sites: {matrix: {versions: [v0.1, v0.2]}}}
+    - {source: manuals/editions/v0.2.1, target: content, sites: {matrix: {versions: [v0.2]}}}
+    - {source: manuals/editions/v0.2.1--v0.4.2, target: content, sites: {matrix: {versions: [v0.2, v0.3, v0.4]}}}
+    - {source: manuals/editions/v0.3.0, target: content, sites: {matrix: {versions: [v0.3]}}}
+    - {source: manuals/editions/v0.3.0--v0.4.2, target: content, sites: {matrix: {versions: [v0.3, v0.4]}}}
+    - {source: manuals/editions/v0.4.2, target: content, sites: {matrix: {versions: [v0.4]}}}
+    - {source: manuals/editions/v0.5.1, target: content, sites: {matrix: {versions: [v0.5]}}}
+    - {source: manuals/editions/v0.5.1--v0.6.1, target: content, sites: {matrix: {versions: [v0.5, v0.6]}}}
+    - {source: manuals/editions/v0.5.1--v0.7.1, target: content, sites: {matrix: {versions: [v0.5, v0.6, v0.7]}}}
+    - {source: manuals/editions/v0.5.1--v1.0.0, target: content, sites: {matrix: {versions: [v0.5, v0.6, v0.7, v0.8, v1.0]}}}
+    - {source: manuals/editions/v0.5.1--v1.1.0, target: content, sites: {matrix: {versions: [v0.5, v0.6, v0.7, v0.8, v1.0, v1.1]}}}
+    - {source: manuals/editions/v0.5.1--v1.2.0, target: content, sites: {matrix: {versions: [v0.5, v0.6, v0.7, v0.8, v1.0, v1.1, v1.2]}}}
+    - {source: manuals/editions/v0.5.1--v1.6.0, target: content, sites: {matrix: {versions: [v0.5, v0.6, v0.7, v0.8, v1.0, v1.1, v1.2, v1.3, v1.4, v1.5, v1.6]}}}
+    - {source: manuals/editions/v0.6.1, target: content, sites: {matrix: {versions: [v0.6]}}}
+    - {source: manuals/editions/v0.6.1--v0.7.1, target: content, sites: {matrix: {versions: [v0.6, v0.7]}}}
+    - {source: manuals/editions/v0.6.1--v1.0.0, target: content, sites: {matrix: {versions: [v0.6, v0.7, v0.8, v1.0]}}}
+    - {source: manuals/editions/v0.6.1--v1.1.0, target: content, sites: {matrix: {versions: [v0.6, v0.7, v0.8, v1.0, v1.1]}}}
+    - {source: manuals/editions/v0.6.1--v1.2.0, target: content, sites: {matrix: {versions: [v0.6, v0.7, v0.8, v1.0, v1.1, v1.2]}}}
+    - {source: manuals/editions/v0.6.1--v1.3.2, target: content, sites: {matrix: {versions: [v0.6, v0.7, v0.8, v1.0, v1.1, v1.2, v1.3]}}}
+    - {source: manuals/editions/v0.6.1--v1.6.0, target: content, sites: {matrix: {versions: [v0.6, v0.7, v0.8, v1.0, v1.1, v1.2, v1.3, v1.4, v1.5, v1.6]}}}
+    - {source: manuals/editions/v0.7.1, target: content, sites: {matrix: {versions: [v0.7]}}}
+    - {source: manuals/editions/v0.7.1--v1.0.0, target: content, sites: {matrix: {versions: [v0.7, v0.8, v1.0]}}}
+    - {source: manuals/editions/v0.7.1--v1.1.0, target: content, sites: {matrix: {versions: [v0.7, v0.8, v1.0, v1.1]}}}
+    - {source: manuals/editions/v0.7.1--v1.2.0, target: content, sites: {matrix: {versions: [v0.7, v0.8, v1.0, v1.1, v1.2]}}}
+    - {source: manuals/editions/v0.7.1--v1.3.2, target: content, sites: {matrix: {versions: [v0.7, v0.8, v1.0, v1.1, v1.2, v1.3]}}}
+    - {source: manuals/editions/v0.7.1--v1.6.0, target: content, sites: {matrix: {versions: [v0.7, v0.8, v1.0, v1.1, v1.2, v1.3, v1.4, v1.5, v1.6]}}}
+    - {source: manuals/editions/v0.8.2, target: content, sites: {matrix: {versions: [v0.8]}}}
+    - {source: manuals/editions/v0.8.2--v1.0.0, target: content, sites: {matrix: {versions: [v0.8, v1.0]}}}
+    - {source: manuals/editions/v0.8.2--v1.1.0, target: content, sites: {matrix: {versions: [v0.8, v1.0, v1.1]}}}
+    - {source: manuals/editions/v0.8.2--v1.2.0, target: content, sites: {matrix: {versions: [v0.8, v1.0, v1.1, v1.2]}}}
+    - {source: manuals/editions/v0.8.2--v1.6.0, target: content, sites: {matrix: {versions: [v0.8, v1.0, v1.1, v1.2, v1.3, v1.4, v1.5, v1.6]}}}
+    - {source: manuals/editions/v1.0.0, target: content, sites: {matrix: {versions: [v1.0]}}}
+    - {source: manuals/editions/v1.0.0--v1.1.0, target: content, sites: {matrix: {versions: [v1.0, v1.1]}}}
+    - {source: manuals/editions/v1.0.0--v1.2.0, target: content, sites: {matrix: {versions: [v1.0, v1.1, v1.2]}}}
+    - {source: manuals/editions/v1.1.0, target: content, sites: {matrix: {versions: [v1.1]}}}
+    - {source: manuals/editions/v1.1.0--v1.2.0, target: content, sites: {matrix: {versions: [v1.1, v1.2]}}}
+    - {source: manuals/editions/v1.2.0, target: content, sites: {matrix: {versions: [v1.2]}}}
+    - {source: manuals/editions/v1.2.0--v1.3.2, target: content, sites: {matrix: {versions: [v1.2, v1.3]}}}
+    - {source: manuals/editions/v1.2.0--v1.6.0, target: content, sites: {matrix: {versions: [v1.2, v1.3, v1.4, v1.5, v1.6]}}}
+    - {source: manuals/editions/v1.3.2, target: content, sites: {matrix: {versions: [v1.3]}}}
+    - {source: manuals/editions/v1.3.2--v1.4.0, target: content, sites: {matrix: {versions: [v1.3, v1.4]}}}
+    - {source: manuals/editions/v1.3.2--v1.5.1, target: content, sites: {matrix: {versions: [v1.3, v1.4, v1.5]}}}
+    - {source: manuals/editions/v1.3.2--v1.6.0, target: content, sites: {matrix: {versions: [v1.3, v1.4, v1.5, v1.6]}}}
+    - {source: manuals/editions/v1.3.2--v1.7.0, target: content, sites: {matrix: {versions: [v1.3, v1.4, v1.5, v1.6, v1.7]}}}
+    - {source: manuals/editions/v1.4.0, target: content, sites: {matrix: {versions: [v1.4]}}}
+    - {source: manuals/editions/v1.4.0--v1.5.1, target: content, sites: {matrix: {versions: [v1.4, v1.5]}}}
+    - {source: manuals/editions/v1.4.0--v1.6.0, target: content, sites: {matrix: {versions: [v1.4, v1.5, v1.6]}}}
+    - {source: manuals/editions/v1.5.1, target: content, sites: {matrix: {versions: [v1.5]}}}
+    - {source: manuals/editions/v1.5.1--v1.6.0, target: content, sites: {matrix: {versions: [v1.5, v1.6]}}}
+    - {source: manuals/editions/v1.6.0, target: content, sites: {matrix: {versions: [v1.6]}}}
+    - {source: manuals/editions/v1.6.0--v1.7.0, target: content, sites: {matrix: {versions: [v1.6, v1.7]}}}
+    - {source: manuals/editions/v1.7.0, target: content, sites: {matrix: {versions: [v1.7]}}}
+    # Existing page-bundle media also belong to the archived examples.
+    - source: content/docs/components
+      target: content/docs/components
+      files: ["drawio/*.png", "drawio/*.svg", "image/*.webp"]
+      sites: {matrix: {versions: [v0.5, v0.6, v0.7, v0.8, v1.0, v1.1, v1.2, v1.3, v1.4, v1.5, v1.6, v1.7]}}
+    - source: content/docs/components
+      target: content/docs/components
+      files: ["audio/*.mp3", "map/*.webp", "video/*.jpg", "video/*.mp4", "video/*.vtt"]
+      sites: {matrix: {versions: [v1.7]}}
+    - {source: manuals/includes, target: assets/manuals}
+    - {source: manuals/static, target: static}
+    - {source: assets, target: assets}
+    - {source: static, target: static}
+cascade:
+  - target: {kind: "{taxonomy,term}", sites: &archived_sites {matrix: {versions: [v0.1, v0.2, v0.3, v0.4, v0.5, v0.6, v0.7, v0.8, v1.0, v1.1, v1.2, v1.3, v1.4, v1.5, v1.6, v1.7]}}}
+    build: {render: never, list: never}
+  # Keep edition and language switching visible on every archived manual.
+  - target: {sites: *archived_sites}
+    params: {navbar_enabled: true, navbar_autohide: false}
+  - target: {sites: {matrix: {versions: [v1.7]}}}
+    params:
+      version_status: archived
+      version: v1.7
+      manuscript: 50819366af2cfd54f5ac672b3d799f178822d5a1
+      tdVersion: {latest: v1.7.0}
+      hugoMinVersion: "0.169.0"
+  - target: {sites: {matrix: {versions: [v1.6]}}}
+    params:
+      version_status: archived
+      version: v1.6
+      manuscript: 53ffb8ad82453a313473df3b807020df7e73b0a8
+      tdVersion: {latest: v1.6.0}
+      hugoMinVersion: "0.169.0"
+  - target: {sites: {matrix: {versions: [v1.5]}}}
+    params:
+      version_status: archived
+      version: v1.5
+      manuscript: 18cca3dd03f44f53398903500df9b9b6a605e4e4
+      tdVersion: {latest: v1.5.1}
+      hugoMinVersion: "0.168.0"
+  - target: {sites: {matrix: {versions: [v1.4]}}}
+    params:
+      version_status: archived
+      version: v1.4
+      manuscript: db20c4ecb4a833afe06417a967d9f93ad57e9a77
+      tdVersion: {latest: v1.4.0}
+      hugoMinVersion: "0.168.0"
+  - target: {sites: {matrix: {versions: [v1.3]}}}
+    params:
+      version_status: archived
+      version: v1.3
+      manuscript: 2f5a90acc594f3bf6790a54abeadc367fff82c65
+      tdVersion: {latest: v1.3.2}
+      hugoMinVersion: "0.168.0"
+  - target: {sites: {matrix: {versions: [v1.2]}}}
+    params:
+      version_status: archived
+      version: v1.2
+      manuscript: 292a9128dff7c0e6459968abc13887eac1b482bb
+      tdVersion: {latest: v1.2.0}
+      hugoMinVersion: "0.160.1"
+  - target: {sites: {matrix: {versions: [v1.1]}}}
+    params:
+      version_status: archived
+      version: v1.1
+      manuscript: 85f16bf555f0673c858947ba303da9d475cd1e91
+      tdVersion: {latest: v1.1.0}
+      hugoMinVersion: "0.160.1"
+  - target: {sites: {matrix: {versions: [v1.0]}}}
+    params:
+      version_status: archived
+      version: v1.0
+      manuscript: bf9bb04d3ffe95f85a17d59851d97815b71f3747
+      tdVersion: {latest: v1.0.0}
+      hugoMinVersion: "0.160.1"
+  - target: {sites: {matrix: {versions: [v0.8]}}}
+    params:
+      version_status: archived
+      version: v0.8
+      manuscript: fa1a6025751fbb54fe4d50ee2a81776e0046cc8e
+      tdVersion: {latest: v0.8.2}
+      hugoMinVersion: "0.160.1"
+  - target: {sites: {matrix: {versions: [v0.7]}}}
+    params:
+      version_status: archived
+      version: v0.7
+      manuscript: 9df883b9babf7c400e4999b22cf754be29bc1b4e
+      tdVersion: {latest: v0.7.1}
+      hugoMinVersion: "0.160.1"
+  - target: {sites: {matrix: {versions: [v0.6]}}}
+    params:
+      version_status: archived
+      version: v0.6
+      manuscript: 634aab1e5de71a7e5227a663f261572a9349d056
+      tdVersion: {latest: v0.6.1}
+      hugoMinVersion: "0.160.1"
+  - target: {sites: {matrix: {versions: [v0.5]}}}
+    params:
+      version_status: archived
+      version: v0.5
+      manuscript: 2a5103d91604d95f98a91ce52755976216df6bda
+      tdVersion: {latest: v0.5.1}
+      hugoMinVersion: "0.160.1"
+  - target: {sites: {matrix: {versions: [v0.4]}}}
+    params:
+      version_status: archived
+      version: v0.4
+      manuscript: eec9c466209be2976b622fdd340019b0871afb6e
+      tdVersion: {latest: a83891051a9d7338a66c41ca2f6af02ac5ec34e0}
+      hugoMinVersion: "0.160.1"
+  - target: {sites: {matrix: {versions: [v0.3]}}}
+    params:
+      version_status: archived
+      version: v0.3
+      manuscript: 42101d4ca4f10d69762f7b8e4b0ea44ce58c9754
+      tdVersion: {latest: v0.3.0}
+      hugoMinVersion: "0.160.1"
+  - target: {sites: {matrix: {versions: [v0.2]}}}
+    params:
+      version_status: archived
+      version: v0.2
+      manuscript: 8adae052bca67cc8d4ae7a611075911f295ab6d4
+      tdVersion: {latest: v0.2.1}
+      hugoMinVersion: "0.160.1"
+  - target: {sites: {matrix: {versions: [v0.1]}}}
+    params:
+      version_status: archived
+      version: v0.1
+      manuscript: d9b13d8809951786283af210451b4ae3f0eb6396
+      tdVersion: {latest: v0.1.0}
+      hugoMinVersion: "0.160.1"

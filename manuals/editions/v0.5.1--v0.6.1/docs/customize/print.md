@@ -1,0 +1,208 @@
+---
+title: Print
+linkTitle: Print
+description: "Print one page with the browser's Cmd/Ctrl+P. Use the print output format to combine a section into one continuous document."
+weight: 130
+search_keywords:
+  [print, print a chapter, print view, PDF, export, outputs, _print, no_print]
+aliases:
+  - /docs/advanced/print/
+---
+
+Documentation ends up on paper more often than you might expect: a runbook
+taken into a server room with no network, a chapter handed out at a training,
+a PDF attached to a change request. Any single page already prints cleanly
+with the browser's `Cmd/Ctrl+P`: the navbar, sidebar, outline and buttons
+carry Bootstrap's `d-print-none` class and stay off the paper, so the theme
+needs no "print this page" button. For a whole section or book, turn on the
+`print` output format. Every section then gets a print view that joins its
+pages, in sidebar order, into one document with a table of contents, ready to
+print or save as a PDF.
+
+## Enabling whole-section print {#enable}
+
+The theme defines the `print` output format but leaves it to the site, because
+it adds a page per section to every build. Add it to `section` in your
+`hugo.yml`:
+
+```yaml {title="hugo.yml"}
+outputs:
+  home: [HTML, markdown, LLMS]
+  page: [HTML, markdown]
+  section: [HTML, RSS, print, markdown]
+```
+
+Each key under `outputs` replaces the list for that page kind rather than
+adding to it, so keep every format the kind already had (here `HTML`, `RSS`
+and `markdown`); a format you leave out is no longer generated.
+
+Each section's print view lives under `_print`, which comes right after the
+language prefix:
+
+| Page | Print view |
+| --- | --- |
+| `/docs/customize/` | [`/_print/docs/customize/`](/_print/docs/customize/) |
+| `/docs/` | `/_print/docs/` |
+| `/blog/release/` | `/_print/blog/release/` |
+
+Readers reach it through **Print entire section** in the page action menu, or
+by searching the command palette for the same action (`print_section`). It
+prints the section the page belongs to: from `/docs/customize/print/` it
+prints the whole Customization section, not just this page.
+
+## The structure of a print view {#anatomy}
+
+A print view contains, from top to bottom:
+
+1. A notice: "This is the multi-page printable view of this section. Click here to print. Return to the regular view of this page." It appears on screen only, never on paper.
+2. The section title and summary.
+3. A table of contents for the whole section, numbered `1:`, `2:`, `2.1:` by level and linked to anchors in the document.
+4. Every page in turn, titled "number - title" (for example "1 - Configuration"), with its description as a standfirst and its body unchanged.
+
+Pages follow the sidebar order (`weight`), with subsections expanded in place.
+Every page after the first starts on a new sheet. The first page does so only
+when the section index's own body is longer than 50 words, so that an index of
+one sentence does not waste a sheet. To change the threshold:
+
+```yaml {title="hugo.yml"}
+params:
+  print:
+    section_break_wordcount: 120
+```
+
+To leave out the table of contents for the whole site:
+
+```yaml {title="hugo.yml"}
+params:
+  print:
+    toc: false
+```
+
+or for one section, in its index's front matter:
+
+```yaml {title="content/docs/components/_index.md"}
+---
+title: Components
+print:
+  toc: false
+---
+```
+
+## Excluding pages {#exclude-pages}
+
+Link-only pages, pages that are one redirect note, and pages that are one
+enormous screenshot are not worth paper. Give them `no_print`:
+
+```yaml {title="content/docs/about/showcase.md"}
+---
+title: Showcase
+no_print: true
+---
+```
+
+It affects the whole-section print view only; the page's own HTML and the
+browser's `Cmd/Ctrl+P` are unaffected. Sidebar dividers (`sidebar_divider`) are
+excluded automatically.
+
+## How components look in print {#components}
+
+Print is one of the four outputs, and every component has a defined print shape.
+The whole-section print view and the browser printing one page follow the same
+rule: **anything interactive degrades to static, and anything collapsible is
+expanded**.
+
+| Component | Print shape |
+| --- | --- |
+| [Callouts](/docs/components/callout/) | Static blocks, with every collapsible kind (`-` / `+` / `DETAILS`) expanded; borders go grey and backgrounds drop |
+| [Tabs](/docs/components/tabs/) | The tab bar disappears and every panel is expanded in turn, each with its own heading |
+| [Code Blocks](/docs/components/code/) | Copy and fold controls removed, max height and scrolling dropped, long lines wrapped |
+| [Tables](/docs/components/table/) | Full-width static tables with no horizontal scroll; headers repeat across pages |
+| [Images](/docs/components/image/) | Image and caption kept, zoom attributes stripped, width brought inside the measure |
+| [Gallery](/docs/components/gallery/) | The grid becomes a vertical stack |
+| [FileTree](/docs/components/filetree/) | A static panel with every directory expanded and the split frozen at its build-time width |
+| [Fields](/docs/components/fields/) | A complete definition list, identical in both forms |
+| [Math](/docs/components/math/) | Statically rendered KaTeX / MathML |
+| [Mermaid](/docs/components/mermaid/) · [Markmap](/docs/components/markmap/) · [PlantUML](/docs/components/plantuml/) | Still rendered as diagrams: the print view is an HTML page, and these runtimes load as usual |
+| [ECharts](/docs/components/echarts/) · [Infographic](/docs/components/infographic/) | Degrade to the fence source block; no chart is drawn |
+| Cards / steps / badges / keys | Static, with content unchanged |
+
+The page shell never reaches paper: sidebar, outline, navbar, the page action
+menu, the feedback widget, heading anchor links and inline copy buttons.
+
+For the three diagram kinds above that a browser runtime draws (Mermaid, Markmap,
+PlantUML), confirm they have finished drawing before triggering print.
+
+## Browser print styles {#print-css}
+
+The theme ships a layer of `@media print` rules shared by single-page and
+whole-section printing:
+
+- `A4` paper with `18mm 16mm 20mm` margins; 10.5pt body text; the light palette forced.
+- Fonts use the `--td-print-font-family` typography token. See [Brand and appearance](/docs/customize/brand/).
+- Headings do not separate from their body (`break-after: avoid-page`), and paragraphs and list items keep three-line orphan and widow control.
+- Tables, images, blockquotes, callouts, cards, and tabs avoid page breaks where possible. Code blocks may break across pages. Long lines wrap instead of truncating.
+- Links are underlined and dark blue. Print does not append URL text. To append it, add this rule:
+
+```scss {title="assets/scss/_styles_project.scss"}
+@media print {
+  .td-content a[href^='http']::after {
+    content: ' (' attr(href) ')';
+    font-size: 0.85em;
+    word-break: break-all;
+  }
+}
+```
+
+- A closed `<details>` always expands. Printed callouts and file tree directories therefore show all content.
+
+Custom print styling goes in a `@media print` block in
+`assets/scss/_styles_project.scss` and needs no template change.
+
+## Replacing the print templates {#customize-templates}
+
+To change the structure, for example to add a running header or a different
+numbering, override the narrowest partial under `layouts/_partials/print/`:
+
+| Partial | Responsibility |
+| --- | --- |
+| `print/render.html` | The section view's skeleton: notice, table of contents, the pages in order |
+| `print/page-heading.html` | The title and standfirst at the top of the document |
+| `print/content.html` | How one page appears inside the section view |
+| `print/toc-li.html` | One row of the table of contents |
+
+The last three can also be overridden for one content type: a file such as
+`print/page-heading-blog.html` or `print/content-book.html` takes precedence
+over the generic partial for pages of that type.
+
+A whole book (`type: book`) prints through its own path, which keeps chapter
+numbers, figure numbers and cross-references continuous across the book; see
+[Books](/docs/write/book/).
+
+## Verify {#verify}
+
+In your site's root, build and check the print output for a section where you
+enabled `print`. Replace the example path with that section's actual output,
+including its language prefix if applicable:
+
+```bash
+hugo --printPathWarnings
+PRINT_PAGE=public/_print/docs/index.html
+test -f "$PRINT_PAGE"
+```
+
+Then open that section's **Print the whole section** action on the running site:
+
+- Confirm the print view contains the section's pages, excluding `no_print: true` pages.
+- Press `Cmd/Ctrl+P`: the print preview should show no notice bar, navbar or buttons.
+- Use a page with tabs and a collapsed callout and confirm every panel is expanded in the preview. [Tabs](/docs/components/tabs/) shows suitable authoring syntax.
+- Print a PDF and read through the pagination, adjusting `section_break_wordcount` if needed.
+
+## Related {#related}
+
+- [Books](/docs/write/book/) — numbering, indexes and print for a whole book
+- [Organizing content](/docs/write/organize/) — print order is sidebar order
+- [Brand and appearance](/docs/customize/brand/) — the print font token
+- [AI-agent support](/docs/customize/agents/) — the other non-HTML output
+- [Configuration](/docs/customize/config/) — full definitions of `outputs` and `params.print.*`
+
+OINK {{< param version >}} · [Source manuscript](https://github.com/pgsty/oink.pgsty.com/blob/{{< param manuscript >}}/content/docs/customize/print.md)

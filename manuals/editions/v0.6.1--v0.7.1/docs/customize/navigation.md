@@ -1,0 +1,426 @@
+---
+title: Navigation and menus
+linkTitle: Navigation and menus
+description: "Configure the navbar menu, dropdowns, section switcher, breadcrumbs, page actions, pager, and footer links."
+weight: 40
+search_keywords:
+  [navigation, menu, navbar, dropdown, breadcrumb, pager, footer, page actions]
+aliases:
+  - /docs/configure/navigation/
+---
+
+This page covers the ways a reader moves between pages: the navbar menu, the
+section switcher, breadcrumbs, page actions, previous / next, and the footer.
+The sidebar tree and the outline belong to
+[Layouts and page types](/docs/customize/layout/).
+
+Navigation has no second information architecture: the navbar comes from Hugo's
+`menus.main`, and the sidebar from the shape of `content/`. The theme reads no
+parallel navigation tree such as a `docs.json` or a `navigation.yaml`.
+
+## The navbar menu {#main-menu}
+
+Top-level entries go in each language's `menus.main`:
+
+```yaml {title="hugo.yml"}
+languages:
+  en:
+    menus:
+      main:
+        - identifier: docs
+          name: Docs
+          pageRef: /docs
+          weight: 20
+        - identifier: blog
+          name: Blog
+          pageRef: /blog
+          weight: 50
+        - identifier: download
+          name: Download
+          pageRef: /download
+          weight: 60
+          params:
+            icon: fa-solid fa-download
+```
+
+Entries appear in ascending `weight`. Point at your own pages with `pageRef`,
+so that Hugo resolves the page in each language and marks the entry active on
+every page beneath it, and use `url` for anything else. An external `url` opens
+in a new tab with `rel="noopener noreferrer"` and carries an external-link
+mark. Translate `name` in every language but keep `identifier` the same,
+because other settings refer to entries by it: `params.ui.quick_links` picks
+[command palette](/docs/customize/panel/) quick links by identifier,
+and the default icon is matched against it.
+
+A page can also add itself to the menu from its front matter, which is handy
+when the page itself is the top-level destination:
+
+```yaml {title="content/download/_index.md"}
+---
+title: Download
+menu:
+  main:
+    weight: 30
+---
+```
+
+The GitHub button at the right end of the navbar is not a menu entry, and a
+menu entry with the identifier `github` is skipped. The button links to
+`params.github_project_repo`, or to `params.github_repo` when that is unset, so
+change those to change it; see
+[Repository links and page info](/docs/customize/repository/).
+
+### Dropdowns {#dropdown}
+
+Use Hugo's `parent` to establish a parent-child relationship. **Only one level
+of children is supported**:
+
+```yaml {title="hugo.yml"}
+menus:
+  main:
+    - identifier: docs
+      name: Docs
+      pageRef: /docs
+      weight: 20
+    - identifier: docs-start
+      parent: docs
+      name: Get started
+      pageRef: /docs/start
+      weight: 10
+      params:
+        icon: fa-solid fa-rocket
+        description: Install Hugo, clone this site, deploy in ten minutes
+    - identifier: docs-components
+      parent: docs
+      name: Components
+      pageRef: /docs/components
+      weight: 20
+      params:
+        icon: fa-solid fa-cubes
+```
+
+- Every entry is one icon and one title on its own row, in one
+  moderate-width column. A child's `params.description` is configuration
+  data only; the panel never renders it.
+- **The parent is itself an ordinary link**: hovering or focusing it expands the panel, and clicking or pressing Enter goes to the parent page. There is no separate expand arrow, and a touch reader lands on the parent page, whose body lists the same links.
+- Keyboard: the down arrow expands and focuses the first item, {{< kbd "Esc" >}} closes and returns focus to the link, and clicking outside closes it.
+- The 0.5 `params.columns` parameter is retired: setting it emits a build
+  warning and the panel keeps its single column.
+- A third level warns at build time and degrades to a static group heading; it does **not** produce a third-level flyout. Put deeper levels in the sidebar.
+
+### Menu icons {#menu-icons}
+
+Below `lg` a menu entry is reduced to its icon, so every top-level entry should
+have one. Icons resolve in this order:
+
+1. `icon` in the target page's front matter;
+2. The menu entry's own `params.icon`;
+3. A built-in default matched by identifier or section name (`docs`, `blog`, `examples`, `community`, `about`, `download`, `github` and others);
+4. `fa-solid fa-link` when none matched.
+
+An icon is one Font Awesome class pair, with the free faces supplied locally by
+the theme:
+
+```yaml {title="hugo.yml"}
+menus:
+  main:
+    - identifier: handbook
+      name: Operations handbook
+      pageRef: /handbook
+      weight: 40
+      params:
+        icon: fa-solid fa-screwdriver-wrench
+```
+
+### Taxonomy menus {#taxonomy-menu}
+
+A top-level entry that points at a taxonomy list page such as `/tags/` needs
+no children: its panel fills itself with the taxonomy's terms and their page
+counts, most-used first. The entry is written like any other; see
+[The taxonomy panel in the navbar](/docs/customize/taxonomy/#navbar-panel).
+
+## Navbar controls {#navbar}
+
+The navbar is 50px tall and holds, left to right: the brand logo and site name or wordmark,
+the menu area, search, version, language, theme, GitHub. Home and Landing pages
+keep a final drawer menu button at the right edge. The navbar renders on every
+layout; documentation, blog and taxonomy pages use the same controls without
+that Landing drawer.
+
+The navbar has a full desktop tier and a compact icon tier:
+
+| Viewport | State |
+| --- | --- |
+| `lg` and above | Full: brand, menu entries with text, all utility controls; Home/Landing ends with the drawer button |
+| Below `lg` | Compact: the brand stays, everything else becomes right-aligned icons |
+| Below `md` | Only search and the drawer button remain in the navbar; version, language, theme and keyboard help remain in the footer's bottom bar |
+
+The individual controls are switched on elsewhere: the search icon needs
+`params.offline_search` (see [Search](/docs/customize/search/)), the version
+menu needs `params.versions` (see [Versions](/docs/customize/versions/)), the
+language menu appears automatically with two or more languages configured (see
+[Languages](/docs/customize/i18n/)), and the theme control needs
+`params.ui.dark_mode` (see
+[Brand and appearance](/docs/customize/brand/#dark-mode)).
+
+### Auto-hide {#autohide}
+
+```yaml {title="hugo.yml"}
+params:
+  ui:
+    navbar_autohide: true
+```
+
+With it on, the navbar leaves the normal flow and rests above the viewport,
+sliding out only when the pointer enters the middle 60% of the area above its
+original position (or keyboard focus arrives), and it overlays the body rather
+than pushing it down. 64px at each side is outside the wake zone, so it does not
+cover the collapsed sidebar and outline restore buttons.
+
+It is disabled automatically below 768px, on a coarse pointer, and on a
+touch-only device, where the navbar stays visible. A top-level
+`navbar_autohide` in page front matter or a section cascade overrides it per
+section.
+
+### Turning the navbar off {#navbar-disable}
+
+For pages that need the whole viewport, such as a full-screen report or an
+embedded application, turn the navbar off for the site:
+
+```yaml {title="hugo.yml"}
+params:
+  ui:
+    navbar_enabled: false
+```
+
+or for one page or section:
+
+```yaml {title="content/docs/_index.md"}
+---
+title: Docs
+cascade:
+  navbar_enabled: false
+---
+```
+
+Without the navbar, the theme moves its essentials elsewhere: a mobile
+subnavigation, a brand and search row at the top of the sidebar, and the
+utility buttons on the outline rail. Readers lose the site menu, though, so
+reserve this for pages that need it rather than using it as a style choice.
+
+## The section switcher {#root-menu}
+
+The row at the top of the sidebar is the section switcher, deciding which tree
+is shown. Its entries are built in order and deduplicated: every top-level
+section → every section anywhere with `sidebar_root_for: self` → the currently
+resolved root.
+
+```yaml {title="hugo.yml"}
+params:
+  ui:
+    sidebar_root_enabled: true
+    sidebar_root_menu: true
+```
+
+To let a large subtree become a root of its own (a versioned API reference, a
+self-contained handbook), in its `_index.md`:
+
+```yaml {title="content/docs/api-v2/_index.md"}
+---
+title: API reference v2
+sidebar_root_for: self
+sidebar_root_link_self: true
+---
+```
+
+`self` makes the section index and all its descendants use the new tree;
+`children` leaves the index in the parent tree and binds only the descendants.
+To keep a top-level section out of the switcher, set `sidebar_root_menu: false`
+in its front matter.
+
+With one entry the switcher degrades to a borderless link; two or more make it a
+dropdown. The tree below it still has the section index as its first link: the
+switcher picks a tree, and the root link picks a document.
+
+## Breadcrumbs and page actions {#breadcrumb}
+
+Above each page title, a breadcrumb shows where the page sits, using the
+localized `linkTitle` of each ancestor in the same hierarchy as the sidebar.
+The page action menu sits at the right end of the same row. A top-level
+section leaves out the one-item breadcrumb that would only repeat its title,
+and the action menu keeps its place. Blog pages show no breadcrumb by default,
+because a post reads as a standalone piece; set `breadcrumb` in front matter or
+a cascade to change that for a page or section, or turn breadcrumbs off for the
+whole site:
+
+```yaml {title="hugo.yml"}
+params:
+  ui:
+    breadcrumb: false
+```
+
+### The page action menu {#page-actions}
+
+The split button at the end of the title row gives readers what they can do
+with the page: take its content elsewhere, or change it at the source. Its left
+half copies the page's Markdown and shows a green check mark when the copy
+succeeds; the arrow opens the full menu. Each entry appears only when the site
+can serve it, and each has a stable action ID that the command palette and
+custom CSS use:
+
+| Entry | Action ID | Appears when |
+| --- | --- | --- |
+| Copy Markdown | `copy_markdown` | The page has the `markdown` output format |
+| Open in ChatGPT | `open_chatgpt` | `page_context_menu.assistant_links: true` |
+| Open in Claude | `open_claude` | `page_context_menu.assistant_links: true` |
+| View markdown | `view_markdown` | The page has the `markdown` output format |
+| View edit history | `view_history` | `params.github_repo` is set and the page's source path resolves |
+| Edit this page | `edit_page` | The same |
+| Create child page | `create_child_page` | The same |
+| Create docs issue | `create_issue` | `params.github_repo` is set |
+| Create project issue | `create_project_issue` | `params.github_project_repo` is set |
+| Print entire section | `print_section` | The section has the [`print` output format](/docs/customize/print/#enable) |
+
+```yaml {title="hugo.yml"}
+params:
+  ui:
+    page_context_menu:
+      enable: true
+      assistant_links: false
+      links: []
+```
+
+`page_context_menu: false`, for the site or in a page's front matter, removes
+the button; the same actions stay in the [command palette](/docs/customize/panel/).
+The assistant entries are off by default because clicking one sends the page's
+full URL, query and fragment included, to that third party. A page can switch
+them off but cannot switch them on when the site has not;
+[AI-agent support](/docs/customize/agents/#page-actions) covers the prompt they
+send and what to put in your privacy statement.
+
+`links` adds your own external actions at the end of the menu. In `url`,
+`{url}` is the page's full address, `{title}` its title and `{markdown_url}`
+the address of its Markdown version, each URL-encoded:
+
+```yaml {title="hugo.yml"}
+params:
+  ui:
+    page_context_menu:
+      links:
+        - name: Ask the internal assistant
+          icon: fa-solid fa-wand-magic-sparkles
+          url: https://assistant.example.com/new?source={markdown_url}&title={title}
+```
+
+On the blog root and its first-level sections the left half is an RSS
+subscription link instead, and Copy Markdown moves into the menu. A page
+without Markdown output has no left half, and the arrow becomes a labeled
+"Actions" button.
+
+## The pager {#pager}
+
+Two text links at the end of the body lead to the previous and next page in
+the order of the visible sidebar tree, from the root page down to the last
+page. The root has no previous link and the last page no next link. When the
+site supplies [`data/docs_nav.json`](/docs/customize/layout/#docs-nav), that
+tree orders the pager and the section indexes it declares, so the sidebar, the
+pager and the index list children in the same order; other sections follow the
+content tree.
+
+```yaml {title="hugo.yml"}
+params:
+  ui:
+    pager_types: [docs, book, blog]
+```
+
+`pager_types` accepts only `docs`, `book` and `blog`; any other value warns and
+is dropped. To remove the pager from one page:
+
+```yaml {title="content/docs/appendix.md"}
+---
+title: Appendix
+pager: false
+---
+```
+
+The same order goes into the page's `<head>` as `<link rel="prev">` and
+`<link rel="next">`, so browsers and crawlers can follow the reading sequence:
+
+```html {title="page source"}
+<link rel="prev" href="/docs/customize/home/">
+<link rel="next" href="/docs/customize/layout/">
+```
+
+Only HTML pages carry the pager and these links; print, Markdown and RSS
+output have neither. The pager is one of the blocks at the end of a page, which
+appear in a fixed order; see [What the page end is made of](/docs/customize/repository/#page-end).
+
+## The footer {#footer}
+
+The `params.ui.footer_style` setting selects `fat` / `slim` / `none`.
+See [Brand and appearance](/docs/customize/brand/#footer). The `fat` link grid
+reads `data/footer/<language>.yaml`. It is not a menu. The theme has no
+`menus.footer`:
+
+```yaml {title="data/footer/en.yaml"}
+brand:
+  name: Product Docs
+  tagline: A short description that **supports Markdown**.
+  slogan: Close to the product, with clear answers.
+columns:
+  - title: Docs
+    links:
+      - { label: Get started, url: /docs/start/ }
+      - { label: Components, url: /docs/components/ }
+  - title: Project
+    links:
+      - { label: GitHub, url: https://github.com/pgsty/oink, external: true }
+      - { label: Releases, url: /blog/release/ }
+```
+
+- If `brand.name` and `brand.logo` are absent, the footer uses the site's brand name, logo, and wordmark. The fields `tagline` and `slogan` render Markdown.
+- An internal `url` resolves against the current language root. The setting `external: true` opens a new tab with `rel="noopener noreferrer"`.
+- The grid has as many columns as the data does.
+- A single-language site can use `data/footer.yaml`.
+- If `fat` is configured without data, the footer automatically falls back to `slim`. You can enable it before content exists.
+
+The `fat` footer's copyright row has a collapse arrow at its right end. It
+hides or restores the link grid above. The grid starts expanded. localStorage
+stores the reader's choice under `td-footer-collapsed` across pages. The styles
+`slim` and `none` have no collapse button. This state is independent of focused
+reading mode.
+
+Every rendered bottom bar ends with an icon dock in this order: version,
+language, theme, then keyboard help. Configured menus open upward. The version
+trigger shows only an icon. Its choices retain full labels. The `fat` footer's
+collapse arrow follows the four controls. The sidebar has no duplicate dock.
+The setting `footer_style: none` removes both the footer and bar.
+
+The copyright row and the centre note are parameters — see
+[Configuration](/docs/customize/config/#identity).
+
+## Verify {#verify}
+
+```bash
+hugo --printPathWarnings --panicOnWarning
+```
+
+After changing navigation, check each of these:
+
+- The build has no `Navbar menu … supports one interactive child level` warning; one means the menu is three levels deep;
+- On the desktop: clicking a parent goes to the parent page, hovering expands the panel, and {{< kbd "Esc" >}} closes it;
+- Narrow the window below `lg`: every top-level entry still has an icon, and one without an icon is blank at this width;
+- Below `md`: Home and Landing navbars keep search and the drawer button on the right; version, language, theme and keyboard help stay in the persistent footer bottom bar;
+- The switcher at the top of the sidebar lists every top-level section, with the current one marked;
+- On any documentation page, {{< kbd "E" >}} / {{< kbd "Q" >}} page in sidebar order, and the page source has matching `rel="prev"` / `rel="next"`;
+- Open the page action menu and confirm what should be there is, and what should not is not (for example "open a project issue" with no `github_project_repo` configured).
+
+## Related {#related}
+
+- [Layouts and page types](/docs/customize/layout/) — sidebar tree, outline and shell types
+- [Configuration](/docs/customize/config/#navbar-footer) — defaults of the navigation parameters
+- [Command palette](/docs/customize/panel/) — page actions and custom commands
+- [Repository links and page info](/docs/customize/repository/) — the edit, history and issue links
+- [Organizing content](/docs/write/organize/) — how the directory structure decides the sidebar
+
+OINK {{< param version >}} · [Source manuscript](https://github.com/pgsty/oink.pgsty.com/blob/{{< param manuscript >}}/content/docs/customize/navigation.md)

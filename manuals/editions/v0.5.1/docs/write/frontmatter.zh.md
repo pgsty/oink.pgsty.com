@@ -1,0 +1,226 @@
+---
+title: 页面参数
+linkTitle: 页面参数
+description: "查阅 OINK 读取的每个 front matter 键及其类型、默认值与效果，用来调整单个页面或整个分区。"
+weight: 30
+search_keywords: [页面参数, front matter, 前置元数据, page parameters, cascade, 页面级覆盖, 参数表]
+---
+
+本页是页面级参数的全表，只列 OINK 主题会读取的键。Hugo 自身的 front matter 字段（`slug`、`url`、`build`、`sitemap`、`expiryDate` 等）照常可用，语义见 [Hugo 文档](https://gohugo.io/content-management/front-matter/)。站点级参数（`hugo.yml` 里的 `params.*`）见[配置总览](/zh/docs/customize/config/)。
+
+## 表格说明 {#how-to-read}
+优先级从高到低：
+
+1. 页面自己的 front matter；
+2. 最近一层 `cascade`（多层 cascade 都设了同一个键时，离页面最近的那一层生效）；
+3. `hugo.yml` 里的站点参数。
+
+「默认」列标「站点值」的键，未写时回落到同名的站点参数。
+
+页面键写在 front matter 顶层。站点的 `params.ui.section_index` 对应页面的 `section_index`。把它放进 `ui:` 段会使构建失败，错误信息会给出正确写法。
+
+```yaml {title="content/docs/wide-reference.zh.md"}
+---
+title: 兼容性矩阵
+weight: 40
+page_width: wide
+footer_style: slim
+image_zoom: true
+section_index: list
+---
+```
+
+放进 `cascade` 时键名不变，多包一层：
+
+```yaml {title="content/docs/reference/_index.zh.md"}
+cascade:
+  pager: false
+  section_index: list
+```
+
+`page_width` 取值不合法、`keyboard_nav` 不是布尔值或上游署名残缺，都会使构建失败。`sidebar_root_for` 取值不合法时会告警并忽略此项。
+
+## 基本 {#basic}
+
+每个页面都会用到其中几个，`title` 是唯一不能省的。
+
+| 键 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `title` | 字符串 | — | 页面大标题、浏览器标题与搜索结果标题。每页必写 |
+| `linkTitle` | 字符串 | `title` | 侧栏、面包屑导航、翻页器与卡片里的短名 |
+| `description` | 字符串 | — | 一句话摘要，用于栏目卡片、搜索摘要与 `meta description`；博客页还会把它渲染成正文上方的导语 |
+| `weight` | 整数 | `0` | 同级排序，建议用 10 的倍数；`0`（不写）排在所有写了 weight 的页面之后，见[组织内容](/zh/docs/write/organize/#weight) |
+| `draft` | 布尔 | `false` | 草稿不会进入构建产物，用 `hugo server -D` 预览，见[编写页面](/zh/docs/write/pages/#drafts) |
+| `date` | 日期 | — | 博客日期与发布页的排序依据。日期在未来的页面默认不构建 |
+| `lastmod` | 日期 | Git 提交时间 | 页尾的「最后修改」时间。站点开启 `enableGitInfo` 后由 Git 提供，不必手写 |
+| `aliases` | 字符串数组 | — | 重定向到本页的旧路径，页面搬家时使用 |
+| `type` | 字符串 | 顶层目录名 | 决定模板与外壳：`docs`、`book`、`blog`、`swagger`，见[组织内容](/zh/docs/write/organize/#type-and-shell) |
+| `layout` | 字符串 | — | 为单个页面指定布局：`landing` 或 `releases` |
+| `cascade` | 映射 | — | 把下面这些键下推给整棵子树 |
+{.fields meta="type default"}
+
+## 侧栏与导航 {#navigation}
+
+指南在[组织内容](/zh/docs/write/organize/)。
+
+| 键 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `icon` | Font Awesome class 对 | — | 侧栏、栏目卡片与搜索结果的图标，例如 `fa-solid fa-rocket` |
+| `toc_hide` | 布尔 | `false` | 不出现在侧栏树里，也不进翻页序列 |
+| `hide_summary` | 布尔 | `false` | 不出现在栏目首页的子页索引里 |
+| `sidebar_divider` | 布尔 | `false` | 这一行渲染成侧栏分组标题：不是链接，也不进翻页序列 |
+| `sidebar_expanded` | 布尔 | blog 栏目 `true`，其余 `false` | 这个栏目在侧栏里默认展开 |
+| `sidebar_root_for` | `self` / `children` | — | 让这个栏目成为侧栏树的根；`self` 连同栏目首页，`children` 只管后代。其它取值告警并忽略 |
+| `sidebar_root_link_self` | 布尔 | `true` | 根那一行链接自身；`false` 改为链接父栏目。非布尔构建失败 |
+| `sidebar_root_menu` | 布尔 | `true` | 顶层栏目是否出现在根切换器里 |
+| `toc_root` | 布尔 | `false` | 侧栏根是站点首页时，把这个顶层栏目整个排除在树与翻页序列之外 |
+| `manual_link` | URL | — | 侧栏与栏目索引里这一行指向别处 |
+| `manual_link_relref` | 内容引用 | — | 同上，但用 `relref` 解析；目标不存在时构建失败 |
+| `manual_link_title` | 字符串 | `title` | 手动链接的悬停标题 |
+| `manual_link_target` | 字符串 | — | 例如 `_blank`，主题自动补 `noopener` |
+| `no_list` | 布尔 | `false` | 栏目首页不生成子页索引 |
+| `simple_list` | 布尔 | `false` | 子页索引渲染成紧凑的项目符号列表 |
+| `section_index` | `list` / `cards` | 站点值（`list`） | 子页索引的样式。非法值会使构建失败 |
+| `section_index_columns` | 整数 | `2` | 卡片样式的列数 |
+| `notoc` | 布尔 | `false` | 不显示右栏页面目录 |
+| `pager` | 布尔 | 由 `params.ui.pager_types` 决定 | `false` 关闭本页的上一页 / 下一页。非法值会使构建失败 |
+| `navbar_enabled` | 布尔 | 站点值（`true`） | 本页是否渲染顶部导航栏 |
+| `navbar_autohide` | 布尔 | 站点值（`false`） | 顶栏在指针设备上自动隐藏 |
+| `breadcrumb` | 布尔 | `true` | 此页是否显示面包屑导航 |
+| `page_context_menu` | 布尔 | 站点值（`true`） | 标题行的页面操作菜单（复制 Markdown、编辑本页、打印……） |
+| `page_context_menu.assistant_links` | 布尔 | 站点值（`false`） | ChatGPT / Claude 交接项，写成 `page_context_menu: { assistant_links: false }`。页面只能收窄站点策略，不能单独开启 |
+{.fields meta="type default"}
+
+## 页面外壳 {#shell}
+
+站点级的默认值与效果说明在[布局与页面类型](/zh/docs/customize/layout/)。
+
+| 键 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `page_width` | `normal` / `wide` / `full` | `normal` | 正文栏宽度。非法值会使构建失败 |
+| `reading_width` | `slim` / `normal` / `wide` | `normal` | Book 页的阅读行宽，只对 `type: book` 生效 |
+| `footer_style` | `fat` / `slim` / `none` | 站点值（`fat`） | 页脚形态。非法值会使构建失败 |
+| `body_class` | 字符串 | — | 追加到 `<body>` 上的 class，供站点自己的 CSS 使用 |
+| `reading_time` | 布尔 | 站点值 | 本页是否显示阅读时长；写 `false` 关掉 |
+| `sidebar_enabled` | 布尔 | `true` | 这一页是否显示左侧栏；写 `false` 关掉 |
+| `scroll_spy` | 布尔 | 站点值 | 控制本页是否加载 Bootstrap ScrollSpy 兼容脚本。两种设置下大纲都会跟随标题。 |
+| `keyboard_nav` | 布尔 | 站点值（`true`） | 单键键盘导航。见[键盘导航](/zh/docs/customize/keyboard/) |
+| `lastmod_commit` | `subject` / `hash` / `none` | `subject` | 「最后修改」后面怎么显示提交。非法值会使构建失败 |
+| `sidebar_expand_levels`、`sidebar_menu_compact`、`sidebar_menu_foldable`、`sidebar_item_overflow` | 同站点参数 | 站点值 | 侧栏行为也可以逐页覆盖；取值见[配置总览](/zh/docs/customize/config/) |
+{.fields meta="type default"}
+
+## 搜索 {#search}
+
+想让某个查询先命中正确的页面，或者把某页完全排除在搜索之外时，用这一组。指南见[全文检索](/zh/docs/customize/search/)。
+
+| 键 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `search_keywords` | 字符串或字符串数组 | — | 附加检索词：同义词、缩写、其它语言的叫法 |
+| `search_boost` | 正数 | `1.0` | 排序乘数，最终得分是文本匹配分乘以该值。非数字、无穷大、零或负值回退为 `1.0` |
+| `search_exclude` | 布尔 | `false` | 不进入本地搜索索引 |
+{.fields meta="type default"}
+
+## 输出格式 {#outputs}
+
+某页不需要 Markdown 副本，或不该进入整章打印时，用这一组。指南见 [Agent 支持](/zh/docs/customize/agents/)（`.md` 与 `llms.txt`）和[打印支持](/zh/docs/customize/print/)。
+
+| 键 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `outputs` | 字符串数组 | 站点 `outputs` | 本页生成哪些输出格式；写 `[HTML]` 就不再生成 `.md` |
+| `no_print` | 布尔 | `false` | 不进入整章、整书的打印视图 |
+{.fields meta="type default"}
+
+## 页尾：评论、反馈与出处 {#page-end}
+
+顺序固定为反馈 → 出处 → 翻页器 → 评论，见[编写页面](/zh/docs/write/pages/#page-end)。
+
+| 键 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `comments` | 布尔 | 站点 `params.comments.enable`（`false`） | 本页是否显示 giscus 评论区，见[启用评论](/zh/docs/admin/comments/) |
+| `feedback` | 布尔或映射 | 站点 `params.ui.feedback`（关） | 映射形态支持 `enable` 与 `reasons`。非法值会使构建失败 |
+| `annotation` | 布尔 | 站点 `params.ui.annotation`（开） | 页尾的「最后修改 / 出处」区块。只接受布尔，非法值会使构建失败 |
+| `translation_notice` | 语言代码或 `false` | 站点 `params.ui.translation_notice`（关） | 权威版本的语言代码，译文据此显示一条指回原文的说明；本页即以本语言原创时写 `false` |
+{.fields meta="type default"}
+
+### 上游出处 {#upstream}
+
+页面改编自他人材料时，声明来源，页尾的出处行就会写明作品、版权人与许可证，并链接到完整声明。取值依次来自站点参数、`upstream_source` 指名的 `data/upstreams` 条目、本页 front matter，越具体的声明越优先。
+
+`upstream_link` 本身只从 front matter 读取（cascade 有效，站点参数无效），因为站点级的值会让每一页都声称同一个来源。
+
+| 键 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `upstream_link` | URL | — | 本页所依据材料的地址。写空字符串可退出经 `cascade` 继承来的值 |
+| `upstream_name` | 字符串 | — | 上游作品名，按署名中显示的写法。设置了 `upstream_link` 即必填 |
+| `upstream_copyright` | 字符串 | — | 版权声明，保留上游原文。必填 |
+| `upstream_license` | SPDX 标识 | — | 必须能在 `data/licenses` 中查到。必填 |
+| `upstream_notice` | 站内路径或 URL | — | 承载完整声明的页面：许可证全文、免责声明、上游 NOTICE、快照版本。必填 |
+| `upstream_ref` | 字符串 | — | 快照对应的 tag 或 commit，显示在作品名后的括号里 |
+| `upstream_source` | 字符串 | 站点参数 | `data/upstreams` 中的条目名，集中存放多页共用的上游信息 |
+| `upstream_modified` | 布尔 | `false` | 把署名改成「改编自」；站点配置了仓库信息时，同一句话里还会带上本页历史的链接。非布尔值会使构建失败 |
+{.fields meta="type default"}
+
+署名要么完整，要么没有，因为残缺的署名比明显的缺失更容易误导读者。有同族键却没有 `upstream_link`、缺任何一个必填键、许可证在 `data/licenses` 中查不到、`upstream_source` 指向不存在的条目，都会使构建失败。主题自带一份 SPDX 表 `data/licenses.yaml`，站点用同名文件补充或覆盖其中的条目。
+
+## 图片缩放 {#image-zoom}
+
+页面里满是截图或图表、读者需要看原尺寸时打开它。
+
+| 键 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `image_zoom` | 布尔 | 站点值（`false`） | 本页图片能否点击放大到原尺寸，见[图片](/zh/docs/components/image/) |
+{.fields meta="type default"}
+
+## 博客与文章 {#blog}
+
+指南在[博客与文章](/zh/docs/write/blog/)。
+
+| 键 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `author` | string | — | 文章署名，支持行内 Markdown。 |
+| `tags` | 字符串数组 | — | 标签，见[分类体系](/zh/docs/customize/taxonomy/) |
+| `categories` | 字符串数组 | — | 分类，同上 |
+| `images` | 字符串数组 | — | 第一项作为文章封面与分享卡片；写进栏目 `_index.md` 的 `cascade` 即为栏目级默认，`images: []` 表示不要封面 |
+| `summary` | 字符串 | — | 标签 / 分类页上文章行的摘要回退来源，`description` 优先 |
+{.fields meta="type default"}
+
+## Book {#book}
+
+一本书通过栏目 `cascade` 设置 `type: book`，再用这一组给章节编号、标记草稿。指南见[书籍出版](/zh/docs/write/book/)。
+
+| 键 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `book_number` | 字符串 | — | 章节编号，显示在页面标题与侧栏条目前 |
+| `book_status` | `draft` | — | 标记尚未完成的章节：在侧栏与目录中带草稿标记；`book-toc` 设 `drafts=false` 时不列出 |
+| `sidebar_headings` | `false` / `true` / 2–4 的整数 | 站点值（`false`） | 在当前页的侧栏条目下列出它的标题，深度到指定级别；`true` 表示 h2 |
+| `book_draft_banner` | 布尔 | 站点值（`false`） | 在草稿章节顶部加一条横幅 |
+{.fields meta="type default"}
+
+## Landing {#landing}
+
+写了 `layout: landing` 的页面从数据文件或自己的 front matter 构建各个分区。指南见[首页与落地页](/zh/docs/customize/home/)。
+
+| 键 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `landing` | 字符串 | — | 从 `data/landing/<key>/<语言>.yaml` 读取分区 |
+| `sections` | 数组 | — | 内联分区定义。写成非空数组，并省略 `landing`。同时设置两个键或传入非数组值会使构建失败 |
+{.fields meta="type default"}
+
+## 发布页 {#releases}
+
+指南在[发布与下载页](/zh/docs/write/releases/)。栏目写 `layout: releases` 后忽略 `weight`，按发布日期与 SemVer 倒序排列。
+
+| 键 | 类型 | 默认 | 说明 |
+| --- | --- | --- | --- |
+| `release` | 字符串或映射 | — | 发布事实。字符串形态是 `https://github.com/<owner>/<repo>/releases/tag/<tag>`；映射形态的键是 `product` `version` `repo` `tag` `date` `prev` `checksums`，`version` 与 `repo` 必填，未知键或类型不符构建失败 |
+| `release_products` | 字符串或字符串数组 | — | 发布列表只保留这些产品。非法过滤条件构建失败 |
+| `release_group_by_product` | 布尔 | `false` | 按产品分组；开启后每一篇被选中的文章都必须写 `release.product` |
+{.fields meta="type default"}
+
+## 相关 {#related}
+
+- [编写页面](/zh/docs/write/pages/) — 每页都要写的那几个键
+- [组织内容](/zh/docs/write/organize/) — 侧栏与导航键组合起来的效果
+- [配置总览](/zh/docs/customize/config/) — `hugo.yml` 里的全部站点参数
+
+OINK {{< param version >}} · [同期原稿](https://github.com/pgsty/oink.pgsty.com/blob/{{< param manuscript >}}/content/docs/write/frontmatter.zh.md)

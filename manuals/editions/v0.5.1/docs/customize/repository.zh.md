@@ -1,0 +1,267 @@
+---
+title: 仓库与页面信息
+linkTitle: 仓库与页面信息
+description: 把「编辑当前页面」「提交文档议题」「查阅编辑历史」接到你的仓库，并在页尾显示最后修改时间、贡献者与反馈组件。
+weight: 120
+search_keywords:
+  [
+    仓库链接,
+    编辑本页,
+    提交议题,
+    最后修改,
+    贡献者,
+    反馈,
+    github_repo,
+    github_subdir,
+    github_url,
+    lastmod,
+    enableGitInfo,
+    contributors,
+    feedback,
+    edit this page,
+  ]
+# 让本页真的渲染出反馈组件（docs 栏目 cascade 里默认是 false）
+feedback: true
+aliases:
+  - /docs/configure/repository/
+---
+
+读者发现错误时，应该一键就能去修正；读者打开一页时，应该看得出它有多新。把 OINK 指向存放内容的 GitHub 仓库后，面包屑行右侧的页面操作菜单会多出「编辑当前页面」「查看编辑历史」和提交议题的入口，每页末尾则显示它最后一次修改的时间和对应的提交。
+
+## 四个键接通全部链接 {#link-configuration}
+
+```yaml {title="hugo.yml"}
+params:
+  github_repo: https://github.com/pgsty/oink.pgsty.com # 文档源码仓库
+  github_project_repo: https://github.com/pgsty/oink # 产品仓库（可选）
+  github_branch: main # 默认 main
+  github_subdir: '' # 仓库根到 Hugo 站点根的路径
+```
+
+按本站的这套配置，本页操作菜单中的条目指向：
+
+| 菜单条目 | 目标 |
+| --- | --- |
+| 编辑当前页面 | `…/edit/main/content/docs/customize/repository.zh.md` |
+| 查看编辑历史 | `…/commits/main/content/docs/customize/repository.zh.md` |
+| 添加子页面 | `…/new/main/content/docs/customize?filename=change-me.md&value=<模板>` |
+| 提交文档议题 | `…/issues/new?title=仓库与页面信息` |
+| 提交项目议题 | `https://github.com/pgsty/oink/issues/new` |
+
+- `github_repo` 是存放内容的仓库，不是主题仓库；指错了，读者提交的修改就会送到错误的地方。不设置它时，上表前四项都不可用。
+- `github_project_repo` 可选，是读者报告产品缺陷（而非文档错误）的第二个仓库。「提交项目议题」只取决于它，顶栏的 GitHub 按钮也指向它。读者分不清该去哪个仓库时，就不要配置它。
+- `github_branch`（默认 `main`）是编辑内容所在的分支，不是部署分支，也不是 Pages 生成的分支。
+- `github_subdir` 是仓库根到 Hugo 站点的路径。站点在仓库根目录时留空；仓库里既有代码、站点放在 `website/` 下时，填 `website`。
+
+每个键都可以在站点、单个语言、分区 cascade 或页面 front matter 中设置，因此一个站点可以汇集来自多个仓库的内容。完整定义见[配置总览](/zh/docs/customize/config/)。
+
+## 内容来自另一个仓库 {#imported-content}
+
+某个分区是从上游仓库复制或挂载过来的时候，它的编辑与历史链接应该指向上游。在该分区的 cascade 里覆盖仓库参数，再用 `path_base_for_github_subdir` 去掉或替换每页源文件路径的前缀，结果接在 `github_subdir` 后面。复制进站点的文件，路径相对站点根目录：
+
+```yaml {title="content/reference/_index.zh.md"}
+---
+title: 上游参考
+cascade:
+  github_repo: https://github.com/OWNER/UPSTREAM
+  github_project_repo: https://github.com/OWNER/UPSTREAM
+  github_subdir: docs
+  path_base_for_github_subdir: content/reference
+---
+```
+
+于是 `content/reference/api/client.md` 映射到上游的 `docs/api/client.md`。
+
+从站点外部挂载的目录，要匹配它的绝对源路径，而不是 Hugo 内部的挂载目标。在所有平台上（包括 Windows）路径都统一用 `/` 分隔后再比较，文件名保留原有大小写：
+
+```yaml {title="外部源码位于 /srv/upstream/docs/"}
+path_base_for_github_subdir: '^/srv/upstream/docs/'
+```
+
+配合 `github_subdir: docs`，`/srv/upstream/docs/api/client.md` 映射为 `docs/api/client.md`。映射结果必须是仓库内的非空路径。外部文件没有匹配任何映射，或者结果是绝对路径、以盘符开头、等于 `.`、用 `..` 跳出仓库时，该页不生成「编辑当前页面」「查看编辑历史」「添加子页面」三项；议题链接仍按各自的仓库配置生成。
+
+`path_base_for_github_subdir` 的值是正则表达式。上游文件与本地文件名字不同时，改用 `from` / `to` 映射，例如把每个分区的 `_index.md` 对应到上游的 `README.md`：
+
+```yaml {title="content/reference/_index.zh.md"}
+path_base_for_github_subdir:
+  from: content/reference/(.*?)/_index.md
+  to: $1/README.md
+```
+
+OINK 把 `.md` 与 `.zh.md` 并排放在同一目录中，两种语言共用同一路径前缀，表达式里不需要语言目录。改完之后，在叶子页面和分区索引页上、每种语言各点一次「编辑当前页面」：表达式去掉的部分过多时，生成的 URL 看上去没问题，打开却是 404。
+
+## 关闭其中几条 {#disable-actions}
+
+菜单里每个条目都带一个稳定的操作 ID：
+
+| 菜单条目 | 操作 ID |
+| --- | --- |
+| 复制 Markdown 文本 | `copy_markdown` |
+| 查阅 Markdown 源码 | `view_markdown` |
+| 在 ChatGPT / Claude 中打开 | `open_chatgpt` / `open_claude` |
+| 查阅编辑历史 | `view_history` |
+| 编辑当前页面 | `edit_page` |
+| 添加子页面 | `create_child_page` |
+| 提交文档议题 | `create_issue` |
+| 提交项目议题 | `create_project_issue` |
+| 打印完整章节 | `print_section` |
+
+托管服务不支持某条时，用 CSS 隐藏：
+
+```scss {title="assets/scss/_styles_project.scss"}
+.td-page-actions__item[data-td-action='create_child_page'] {
+  display: none;
+}
+```
+
+命令面板用的是同一批 ID，隐藏菜单条目不会让它从面板里消失。全站用不上的目标应当从配置里省略对应的键，而不是用 CSS 遮盖：CSS 只能隐藏链接，不能把错误的链接改对。
+
+整个菜单也可以按页面关闭，front matter 写 `page_context_menu: false`，见[页面参数](/zh/docs/write/frontmatter/)。
+
+「添加子页面」预填的新页面模板来自主题的 `assets/stubs/new-page-template.md`；站点在自己的 `assets/stubs/new-page-template.md` 放一份同名文件即可替换成自己的骨架。
+
+## 最后修改时间 {#lastmod}
+
+这一行的数据来自 git，不是文件的 mtime。打开 Hugo 的 git 支持：
+
+```yaml {title="hugo.yml"}
+enableGitInfo: true
+params:
+  github_repo: https://github.com/pgsty/oink.pgsty.com
+  ui:
+    lastmod_commit: subject # subject | hash | none
+```
+
+页尾出现「最后修改 2026年8月17日 · <commit 主题> (a1b2c3d)」，commit 部分链到 `…/commit/<hash>`。`lastmod_commit` 三个取值：
+
+| 取值 | 显示 |
+| --- | --- |
+| `subject`（默认） | commit 主题 + 缩写 hash |
+| `hash` | `commit a1b2c3d` |
+| `none` | 只显示日期，不链接 commit |
+
+写别的值会让构建失败，报 `invalid params.ui.lastmod_commit`。
+
+两点注意：
+
+- CI 必须有足够的 git 历史。浅克隆（`fetch-depth: 1`）取不到文件的最后一次提交，日期会缺失或错误。GitHub Actions 里设 `fetch-depth: 0`。
+- 未提交的文件没有 git 时间。本地预览新写的页面时这一行不出现。
+
+git 历史不可用时不要用构建时间代替「最后修改」，构建时间不是内容的修改时间。
+
+这一行属于 **页面信息（Annotation）** 组件，默认开启，位置在反馈之后、翻页器之前。整页关闭写 `annotation: false`。
+
+这一行不是页面信息区块的全部。同一个区块还会渲染两种来源说明，都由页面 front matter 驱动，不需要覆盖模板：
+
+- **上游署名**：页面改写自别处时写 `upstream_link`，配上 `upstream_name`、`upstream_copyright`、`upstream_license`、`upstream_notice` 四个必填键，页尾出现一条带作品、版权人、许可证与完整声明链接的署名行；再写 `upstream_modified: true` 追加一条「本地已修改」。
+- **译文说明**：`params.ui.translation_notice` 写权威版本的语言代码，译文页就显示一条指回原文的说明；以本语言原创的页面写 `translation_notice: false` 退出。
+
+这两族键的完整定义见[页面参数](/zh/docs/write/frontmatter/#upstream)。
+
+确实需要自定义时，三个覆盖点各管一层：
+
+| 覆盖哪个 partial | 改什么 |
+| --- | --- |
+| `layouts/_partials/annotation-items.html` | 增删或重排这些行，保留主题的标记、图标、打印规则与无障碍标签 |
+| `layouts/_partials/page-meta-lastmod.html` | 换掉这些行的渲染标记 |
+| `layouts/_partials/page-annotation.html` | 换掉整个区块的外层容器 |
+
+## 页尾的组成 {#page-end}
+
+阅读页在正文后依次显示这些内容。
+
+| 顺序 | 组件 | 主题默认 | 页面开关 |
+| --- | --- | --- | --- |
+| 1 | 反馈 Feedback | 关 | `feedback: true` / `false` |
+| 2 | 页面信息 Annotation | 开 | `annotation: false` |
+| 3 | 翻页器 Pager | docs / book / blog 开 | `pager: false` |
+| 4 | 评论 Comments | 配置完整时开 | `comments: false` |
+
+评论服务的配置见[评论](/zh/docs/admin/comments/)。
+
+## 反馈组件 {#feedback}
+
+反馈组件问一句「本页对你有帮助吗？」，给出「是」「否」两个按钮，选「否」后再提供四个可选原因。不用做问卷，你也能知道哪些页面没帮上读者。它默认关闭：
+
+```yaml {title="hugo.yml"}
+params:
+  ui:
+    feedback:
+      enable: true
+      reasons: true # 选「否」后是否追问原因
+```
+
+博客通常只保留评论，所以你可能只想在文档分区开启它，用 cascade：
+
+```yaml {title="content/docs/_index.md"}
+---
+title: 文档
+cascade:
+  feedback: true
+---
+```
+
+- 点一下就完成，没有输入框、没有提交按钮，也不需要登录。
+- 浏览器按「页面 + 语言」把选择存进 `localStorage`，读者回访时能看到并修改自己的选择。
+- 站点已接入 Google Analytics（`gtag`）时，组件发送 `docs_feedback` 事件，字段为 `result`（`solved` / `not_solved`）、`page_path`、`language`；选择原因时再发送一次，多带 `reason` 与 `refinement: true`，避免重复计数。没有 analytics 时组件照常工作，只是不上报；它不需要任何后端。
+- 页面开启了评论时，回答下方会出现「在评论区补充详情」链接。组件不会替读者发表评论。
+
+本页在 front matter 中开启了反馈组件，可以在页尾试用。
+
+## 贡献者墙 {#contributors}
+
+`contributors` shortcode 渲染一面 GitHub 头像墙，数据来自站点 `data/` 目录下的一个文件，**不在构建期访问 GitHub**：
+
+```yaml {title="data/contributors.yaml"}
+items:
+  - github: Vonng
+    name: Ruohang Feng
+    role: 主题作者
+  - github: pgsty
+    name: Pigsty
+    role: 项目组织
+  - github: gohugoio
+    role: 静态站点生成器
+    avatar: /icons/logo.svg
+```
+
+```markdown {title="源码"}
+{{</* contributors */>}}
+```
+
+字段：`github` 必填（校验成合法的 GitHub 用户名，重复会让构建失败）；`name` 缺省等于 `github`；`role` 可选；`url` 缺省是 `https://github.com/<github>`；`avatar` 可选，不填时渲染成首字母占位块，不发任何网络请求，填写时必须是 `http(s)://` 或站内根相对路径。
+
+多套名单写多个数据文件，用 `data=` 指定：
+
+```markdown {title="源码"}
+{{</* contributors data="maintainers" */>}}
+```
+
+在 Markdown 与 RSS 输出里，头像墙降级成一串 `- [@handle](url) — role` 的列表。
+
+> [!NOTE] 本站没有 `data/contributors.yaml`
+> 上面的例子因此不在本页渲染。放一个数据文件进 `data/` 就能看到效果。
+
+## 验证 {#verify}
+
+在自己的站点根目录执行。将示例 `PAGE` 换成实际生成的页面，其源文件应属于配置的仓库：
+
+```bash
+hugo --printPathWarnings
+PAGE=public/zh/docs/getting-started/index.html
+test -f "$PAGE" && grep -o '<a[^>]*data-td-action[^>]*>' "$PAGE"
+```
+
+- 打开该页标题旁的操作菜单。「编辑当前页面」应指向 `github.com/<你的仓库>/edit/<分支>/<源文件路径>`，与实际源文件路径逐段对应。在命令输出中查看带 `data-td-action="edit_page"` 的链接。
+- 从分区首页（`_index.md`）再检查一次，确认其源文件路径也正确。
+- 检查页尾的「最后修改」行；本地新建、尚未提交的页面没有这一行是正常的。
+
+## 相关 {#related}
+
+- [页面参数](/zh/docs/write/frontmatter/) — `annotation` / `feedback` / `pager` / `page_context_menu` 等页面开关
+- [配置总览](/zh/docs/customize/config/) — `github_*`、`ui.lastmod_commit`、`ui.feedback` 的完整定义
+- [启用评论](/zh/docs/admin/comments/) — 页尾最后一块
+- [分析与 SEO](/zh/docs/admin/analytics/) — 反馈事件落在哪里
+- [Agent 支持](/zh/docs/customize/agents/) — 操作菜单里 Markdown 与助手那几条
+
+OINK {{< param version >}} · [同期原稿](https://github.com/pgsty/oink.pgsty.com/blob/{{< param manuscript >}}/content/docs/customize/repository.zh.md)
