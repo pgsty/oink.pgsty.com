@@ -916,7 +916,7 @@ OINK 1.4.0 aligns search/command rows, sidebar corners, and Appearance controls 
 > The archived-version banner predates 1.7.0. OINK v1.7.0 styles it, and warns
 > and omits it when `params.version` is missing.
 
-In an unreleased native version matrix, the shell uses the site's version name. The navbar, footer and palette share page-level version targets and append independently hosted archives. A missing counterpart links to that version's home, marked `data-td-version-home`. A long version list scrolls inside the navbar popover, as it does in the footer menu. Language menus and hreflang stay within the current version. Each version and language publishes its own search data. The default version keeps the existing filenames.
+In an unreleased native version matrix, the shell uses the site's version name. The navbar, footer and palette share page-level version targets and append independently hosted archives. A missing counterpart links to that version's home, marked `data-td-version-home`. A long version list scrolls inside the navbar popover, as it does in the footer menu. Language menus and hreflang stay within the current version, and they list every language of the site whether or not its home page is a translation of this one. Each version and language publishes its own search data. The default version keeps the existing filenames.
 
 A cascaded `version_status: archived` shows the archive notice. Other non-default versions name the current and latest versions. Both notices link to the default version's matching page or its language home. `params.version_home` redirects an older HTML home to a local page when configured. Independently built sites retain the following banner contract.
 
