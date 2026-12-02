@@ -263,6 +263,101 @@ for (const color of ['light', 'dark', 'forced']) {
   });
 }
 
+async function expectStaticSidebarLabel(page, locale, preset) {
+  const divider = page.locator('#td-sidebar-menu .td-shell-tree__heading');
+  const label = divider.locator('.td-shell-tree__heading-label > span');
+  await expect(label).toHaveText(locale ? '数据库工具' : 'Database tools');
+  await expect(label).toHaveCSS('text-transform', 'none');
+  await expect(divider).toHaveCSS('border-block-start-width', '0px');
+
+  for (const width of [1440, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    if (width === 390) await page.locator('[data-td-shell-drawer-open]:visible').click();
+    for (const dir of ['ltr', 'rtl']) {
+      await page.locator('html').evaluate((html, dir) => { html.dir = dir; }, dir);
+      const geometry = await label.evaluate(text => {
+        const item = text.closest('li');
+        const parent = item.parentElement.closest('li').querySelector('.td-shell-tree__link');
+        const [previousItem, nextItem] = [item.previousElementSibling, item.nextElementSibling];
+        const previous = previousItem.querySelector('a');
+        const next = nextItem.querySelector('a');
+        const start = element => {
+          const box = element.getBoundingClientRect();
+          return document.documentElement.dir === 'rtl' ? -box.right : box.left;
+        };
+        const weight = element => Number(getComputedStyle(element).fontWeight);
+        // Each item draws its own length of the rail in ::before.
+        const rail = element => {
+          const style = getComputedStyle(element, '::before');
+          const box = element.getBoundingClientRect();
+          return {
+            drawn: style.content !== 'none',
+            top: box.top + parseFloat(style.top),
+            bottom: box.bottom - parseFloat(style.bottom),
+            end: start(element) + parseFloat(style.insetInlineStart) + parseFloat(style.width),
+          };
+        };
+        const style = getComputedStyle(text);
+        const size = parseFloat(style.fontSize);
+        const itemStyle = getComputedStyle(item);
+        const itemBox = item.getBoundingClientRect();
+        const textBox = text.getBoundingClientRect();
+        return {
+          parent: start(parent), label: start(text), leaf: start(next),
+          rails: [rail(previousItem), rail(item), rail(nextItem)],
+          item: [itemBox.top, itemBox.bottom],
+          above: textBox.top - previous.getBoundingClientRect().bottom,
+          below: next.getBoundingClientRect().top - textBox.bottom,
+          weights: [weight(parent), weight(text), weight(next)],
+          colors: [style.color, getComputedStyle(next).color],
+          labelSize: style.fontSize, leafSize: getComputedStyle(next).fontSize,
+          padding: [parseFloat(itemStyle.paddingBlockStart) / size, parseFloat(itemStyle.paddingBlockEnd) / size],
+          lineHeight: parseFloat(style.lineHeight) / size,
+        };
+      });
+      const [previousRail, labelRail, nextRail] = geometry.rails;
+      expect(geometry.label).toBeGreaterThan(geometry.parent);
+      expect(geometry.label - nextRail.end).toBeGreaterThanOrEqual(4);
+      expect(geometry.label).toBeLessThan(geometry.leaf);
+      // The rail stops above the label and starts again at its first link.
+      expect(labelRail.drawn).toBe(false);
+      expect(previousRail.drawn && nextRail.drawn).toBe(true);
+      expect(previousRail.bottom).toBeLessThan(geometry.item[0]);
+      expect(nextRail.top).toBeGreaterThan(geometry.item[1]);
+      expect(geometry.above).toBeGreaterThan(geometry.below);
+      // A named weight: an in-between one resolves to a different face per script.
+      expect(geometry.weights[1]).toBe(preset === 'terminal' ? 600 : 500);
+      expect(geometry.weights[1]).toBeGreaterThan(geometry.weights[2]);
+      expect(geometry.colors[0]).not.toBe(geometry.colors[1]);
+      expect(geometry.labelSize).toBe(geometry.leafSize);
+      expect(geometry.padding[0]).toBeCloseTo(1.75);
+      // The bottom padding keeps the first link's hover or selected ground off the label.
+      expect(geometry.padding[1]).toBeCloseTo(0.25);
+      expect(geometry.lineHeight).toBeCloseTo(1.4);
+    }
+  }
+}
+
+for (const preset of ['paper', 'slate', 'github', 'ink', 'news', 'terminal']) {
+  for (const mode of ['light', 'dark']) {
+    test(`${preset} ${mode}: static sidebar labels introduce the following links`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: 'reduce' });
+      await page.addInitScript(([preset, mode]) => {
+        localStorage.setItem('td-preset', preset);
+        localStorage.setItem('td-color-theme', mode);
+      }, [preset, mode]);
+      for (const locale of ['', '/zh']) {
+        await page.setViewportSize({ width: 1440, height: 900 });
+        await page.goto(`${locale}/tests/group-demo/group-only/one/`);
+        await page.evaluate(() => window.OinkSidebar.ready);
+        await expect(page.locator('html')).toHaveAttribute('data-td-preset', preset);
+        await expect(page.locator('html')).toHaveAttribute('data-bs-theme', mode);
+        await expectStaticSidebarLabel(page, locale, preset);
+      }
+    });
+  }
+}
+
 for (const locale of ['', '/zh']) {
   test(`${locale || 'en'}: group-only section keeps children, keyboard disclosure and the no-script fallback`, async ({ page, browser }) => {
     const path = `${locale}/tests/group-demo/group-only/one/`;

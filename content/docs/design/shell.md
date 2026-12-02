@@ -74,7 +74,20 @@ section title, followed by the localized prompt to choose a section.
 Every URL keeps language and deployment prefixes.
 Dividers and sections with `build.render: never` cannot be switcher links.
 
-A `sidebar_divider` leaf keeps its static heading.
+A `sidebar_divider` leaf is a static label for the following entries.
+The development version places an indented label between the parent row
+and the child links. At the top level and where deeper rows share an inset,
+it aligns with those rows. The vertical guide of a second-level list stops
+above the label and starts again at the first link below it, so each group
+has its own length of guide. The label uses the navigation font and size at
+weight 500, in a color between those of a top-level row and a leaf.
+Terminal uses weight 600, which its monospace face ships. Ink and News have
+one navigation weight and use the body color. Space above the label replaces
+the horizontal rule. The label has `1.75em` of top padding after another row
+and `0.25em` at the start of a list. Its `0.25em` of bottom padding keeps
+the hover or selected ground of the first link off the label. Wrapped labels
+use a line height of 1.4.
+
 Divider sections keep children in both sidebar walkers. Their label is not a link.
 When folding is enabled, they have a real disclosure button.
 Dividers never become pager targets. Children keep their positions.

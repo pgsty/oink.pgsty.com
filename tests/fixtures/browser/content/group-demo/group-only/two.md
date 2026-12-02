@@ -1,6 +1,6 @@
 ---
 title: Second grouped page
-weight: 2
+weight: 3
 ---
 
 The second page remains reachable through the group and reading sequence.
