@@ -169,7 +169,8 @@ cascade:
     build: {render: never, list: never}
   # Keep edition and language switching visible on every archived manual.
   - target: {sites: *archived_sites}
-    params: {navbar_enabled: true, navbar_autohide: false}
+    # Archived manuscripts link to their original commit. Editing is for the current manual.
+    params: {navbar_enabled: true, navbar_autohide: false, github_repo: ""}
   - target: {sites: {matrix: {versions: [v1.8]}}}
     params:
       version_status: archived
