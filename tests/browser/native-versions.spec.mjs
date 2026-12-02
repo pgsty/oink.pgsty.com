@@ -20,7 +20,7 @@ test('old manual keeps its language, search index and comparison panes', async (
   await expect(page).toHaveURL(/\/v4\.1\/zh\/docs\/customize\/versions\//);
 });
 
-test('version menu and palette switch to the corresponding page', async ({ page }) => {
+test('the version menu, palette and V key switch to the corresponding page', async ({ page }) => {
   await page.goto('/v4.1/docs/customize/versions/');
   const menu = page.locator('.td-nav-version-menu');
   await menu.getByRole('button').click();
@@ -31,6 +31,9 @@ test('version menu and palette switch to the corresponding page', async ({ page 
   await panel.getByRole('option', { name: /Versions/ }).first().click();
   await panel.getByRole('option', { name: /v4\.1/ }).click();
   await expect(page).toHaveURL(/\/v4\.1\/docs\/customize\/versions\/$/);
+  await page.waitForLoadState('load');
+  await page.keyboard.press('v');
+  await expect(page).toHaveURL('/docs/customize/versions/');
   const print = await page.goto('/v4.1/_print/book/');
   expect(print.status()).toBe(200);
   const chapters = page.locator('main .td-book-print-page');

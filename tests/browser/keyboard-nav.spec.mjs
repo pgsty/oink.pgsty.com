@@ -601,17 +601,17 @@ test("' toggles the 29-key shortcut help anywhere and dims what the page cannot 
   expect(await keycaps('page-width')).toEqual(['-', '=']);
   expect(await keycaps('help')).toEqual(["'"]);
 
-  // This docs page has one version, no index layout and no gallery: those
-  // rows stay in place, dimmed and announced as unavailable.
-  expect((await unavailableRows(dialog)).sort()).toEqual(
-    ['gallery', 'image-size', 'layout', 'version'],
-  );
+  // The guide has no gallery or index layout. Its version key follows the menu.
+  const unavailable = ['gallery', 'image-size', 'layout'];
+  const otherVersions = page.locator('.td-nav-version-menu a[href]:not([aria-current="page"])');
+  if (await otherVersions.count() === 0) unavailable.push('version');
+  expect((await unavailableRows(dialog)).sort()).toEqual(unavailable);
   // Dimming keeps AA contrast: secondary text plus dashed keycaps, never opacity.
-  const version = dialog.locator('[data-td-shortcut="version"]');
-  await expect(version).toHaveCSS('opacity', '1');
-  await expect(version.locator('kbd').first()).toHaveCSS('border-top-style', 'dashed');
+  const layoutRow = dialog.locator('[data-td-shortcut="layout"]');
+  await expect(layoutRow).toHaveCSS('opacity', '1');
+  await expect(layoutRow.locator('kbd').first()).toHaveCSS('border-top-style', 'dashed');
   await expect(dialog.locator('[data-td-shortcut="history"] kbd').first()).not.toHaveCSS('border-top-style', 'dashed');
-  await expect(version.locator('[data-td-shortcut-state]')).toHaveText(/unavailable/);
+  await expect(layoutRow.locator('[data-td-shortcut-state]')).toHaveText(/unavailable/);
   await expect(dialog.locator('[data-td-shortcut="history"] [data-td-shortcut-state]')).toHaveCount(0);
 
   // Other shortcuts stand down while the help dialog is open.
@@ -679,7 +679,7 @@ test('the Chinese shortcut help keeps the same grid with localized groups', asyn
   await expect(dialog.locator('[data-td-shortcut="home"]')).toContainText('回到首页');
   await expect(dialog.locator('[data-td-shortcut="gemini"]')).toHaveCount(0);
   await expect(
-    dialog.locator('[data-td-shortcut="version"] [data-td-shortcut-state]'),
+    dialog.locator('[data-td-shortcut="layout"] [data-td-shortcut-state]'),
   ).toHaveText(/暂不可用/);
 });
 
@@ -713,9 +713,7 @@ test('l cycles layout modes on blog and release index pages and ;/,/. control vi
   await expect(gallery).toHaveAttribute('data-td-mode', 'wall');
   await expect(slider).toHaveValue('240');
 
-  // Cycle cards -> table -> gallery with L; V is the version key now.
-  await page.keyboard.press('v');
-  await expect(page.locator('html')).toHaveAttribute('data-td-blog-index', 'cards');
+  // Cycle cards -> table -> gallery with L.
   await page.keyboard.press('l');
   await expect(page.locator('html')).toHaveAttribute('data-td-blog-index', 'table');
   await page.keyboard.press('l');
