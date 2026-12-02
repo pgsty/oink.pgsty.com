@@ -1,7 +1,5 @@
 # Oink project-site guide
 
-`CLAUDE.md` is a symbolic link to this file. Edit `AGENTS.md` only.
-
 Start with `README.md` for this site's build and repository boundary,
 `WRITING.md` for how to write documentation pages, and `TRANSLATION.md` for
 bilingual content rules. Public maintainer contracts,
