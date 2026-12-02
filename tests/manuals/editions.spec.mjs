@@ -106,7 +106,7 @@ test('patch-version bookmarks retain the document, language and fragment', async
 });
 
 test('read the release homepage, open its frozen manual and visit the current case library', async ({ page }) => {
-  for (const [prefix, language] of [['', 'en'], ['/zh', 'zh-CN']]) {
+  for (const [prefix, language] of [['', 'en-US'], ['/zh', 'zh-CN']]) {
     await page.goto(`/v1.8${prefix}/`);
     await expect(page.locator('html')).toHaveAttribute('lang', language);
     const hero = page.locator('.td-landing-hero');
