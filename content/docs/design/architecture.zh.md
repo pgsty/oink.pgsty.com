@@ -138,7 +138,7 @@ Bootstrap 组件拆分：其中带有主题的调色板，与某条 Bootstrap �
 | `main` | 所有主题页面，共 123 层。`head-css.html` 把它发布为 `css/main.css`；生产构建中压缩、加指纹并带完整性属性 |
 | `redoc.css` | 登记了 ReDoc 的页面。它是单独的一个文件 `assets/css/td/redoc.css`，不在各层清单之内，按同样方式发布为 `css/redoc.css` |
 | `chrome` | 不加载 `main` 的站点自有外壳：令牌、排版、六套配色、站点导航栏，以及语言、明暗与外观控件 |
-| `landing` | 站点自有外壳使用的 Landing 区块，在 `chrome` 之后加载。开发版为源码面板附带 Chroma 深色语法配色。视觉预设排在区块规则之后，以便同等优先级的覆盖生效 |
+| `landing` | 站点自有外壳使用的 Landing 区块，在 `chrome` 之后加载，内置源码面板所需的 Chroma 深色语法配色。视觉预设排在区块规则之后，以便同等优先级的覆盖生效 |
 | `search`、`compare` | 站点自有外壳使用的命令面板与本地搜索，以及双列视图 |
 
 四份较小的样式表没有自己的源码：它们列出的每一层 `main` 也都加载。站点布局
@@ -369,21 +369,25 @@ Print 保留操作层，并且只加载渲染打印功能所需的运行时。�
 既有的逐页 Markdown，并记录派生出的页面顺序、标题、编号目标与 xref；主题不会在
 其中猜测出版元数据。
 
-主题仓库提供 `bin/book-epub.py` 与 `bin/book-pdf.py` 作为显式出版步骤，并用
+主题仓库提供 `bin/book-epub.py` 与 `bin/book-pdf.py`（共用同目录的 `bin/book_publication.py`）作为显式出版步骤，并用
 `bin/check-book-epub.py` 与 `bin/check-book-pdf.py` 承担产物门禁。EPUB 打包器组合
-`BookManifest` 与同一份整书 Print HTML，消费站另行传入出版 metadata；PDF runner
-只在临时回环地址提供该 Print 产物，通过 `script-src 'none'` 内容安全策略调用显式指定的
-Chrome/Chromium 二进制，输出带 CSS 页码的 A4 页面。两种工具都会拒绝缺失资源或越出构建树的资源；网络资源
+`BookManifest` 与整书 Print HTML，由消费站另行传入出版元数据；PDF runner
+在临时回环地址托管该 Print 产物，通过 `script-src 'none'` 内容安全策略调用显式指定的
+Chrome/Chromium 二进制，输出带 CSS 页码的 A4 页面。PDF 服务同时启用 CSP sandbox、拒绝
+meta refresh 导航，并拒绝指向构建树以外的符号链接；未显式开启网络时，包括 CSS 与 SVG
+子资源在内的图片和媒体请求仅允许回环同源地址与 data URL。
+
+两种打包器与两种产物检查器均要求 `BookManifest` 声明 `schemaVersion: 1`、带主机名的 HTTP(S)
+基准 URL，以及非空的页面对象列表；EPUB 的打包器与检查器还会共同校验每页的 `path` 与 `aggregateId`
+均为非空字符串。两种工具均支持包含空格或 Unicode 字符的部署前缀（如 `/my%20book/` 与 `/%E4%B9%A6/`）；
+EPUB 嵌入本地媒体时会保留文件名字面的百分号序列，因此以 `literal%2520code.png` 结尾的本地图片链接会准确嵌入名为
+`literal%20code.png` 的文件。
+
+两种工具都会拒绝缺失资源或越出构建树的资源；网络资源
 与覆盖已有输出分别需要独立的显式开关。网络 opt-in 只允许被动 HTTP(S) 媒体，远程脚本与
-本地文件协议仍属非法。EPUB metadata 文件中的相对资源以该文件所在目录为基准，不依赖
+本地文件协议仍属非法。EPUB 元数据文件中的相对资源以该文件所在目录为基准，不依赖
 调用者的工作目录。普通 Hugo 构建不会执行出版工作；PDF 仍从 Print 派生，而不是另一种
 模板输出。
-
-在开发分支中，从主题工作树运行两种打包器，保留同目录的 `bin/book_publication.py`。两者均支持含空格或 Unicode 文字的部署前缀，例如 `/my%20book/` 和 `/%E4%B9%A6/`。EPUB 中，以 `literal%2520code.png` 结尾的本地图片链接会嵌入名为 `literal%20code.png` 的文件。两种打包器和两种产物检查器都要求清单使用 `schemaVersion: 1`。清单需要带主机名的 HTTP(S) 基准 URL 和非空的页面对象列表。EPUB 要求每页的 `path` 和 `aggregateId` 都是非空字符串，打包器和产物检查器校验相同的页面字段。
-
-PDF 服务还会应用 CSP sandbox、拒绝 meta refresh 导航，并拒绝指向构建树以外的
-符号链接。没有网络 opt-in 时，图片与媒体请求仅限回环同源地址和 data URL，
-CSS 或 SVG 发起的请求也受此限制。
 
 性能规则如下：
 

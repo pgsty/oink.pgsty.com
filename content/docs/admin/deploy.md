@@ -187,7 +187,7 @@ an older Hugo). Choose one mode per project, Git integration **or** the
 Direct Upload workflow, and build preview deployments with their own URL and a
 [non-production environment](#preview-builds).
 
-On a custom domain, Cloudflare can mistake `module@version` in an install command for an email address. This documentation site adds `no-transform` to the HTML response's `Cache-Control` header in `static/_headers`. After deploying, open an install example on the production domain with JavaScript disabled and copy the command. [Cloudflare email obfuscation](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/)
+On a custom domain, Cloudflare's Email Address Obfuscation can rewrite `module@version` in an install command into `[email protected]`; disable Email Address Obfuscation for the zone or add `Cache-Control: no-transform` for HTML routes in `static/_headers`, then open an install snippet on the production domain with JavaScript disabled to confirm the command copies intact. See [Cloudflare email obfuscation](https://developers.cloudflare.com/waf/tools/scrape-shield/email-address-obfuscation/).
 
 {{< /tab >}}
 {{< tab label="Others" value="other" >}}

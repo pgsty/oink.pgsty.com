@@ -86,14 +86,13 @@ In interactive HTML, readers can tab to a `capabilities` or `code-plate` code
 panel and use the arrow keys to scroll long lines. In the static Print output
 both panels show the source as plain text and stay out of the tab order.
 
-The development version adds `code` to the `capabilities` code visual alongside
-the `lines` form available in 1.8.0. Choose exactly one. Use
-`lines` for per-line prefixes or a nonblank `code` string for source highlighted
-by Hugo at build time. Both the full theme and the `chrome` plus `landing`
-stylesheets provide the dark syntax palette. The optional `lang` defaults to
-`text`. A non-string language warns and uses plain text. Missing or conflicting
-inputs and blank or non-string source warn and drop the visual. The item keeps
-its title, text and links.
+A `capabilities` visual with `type: code` accepts either `lines` (for per-line
+prompt or status prefixes) or a nonblank `code` string highlighted by Hugo at
+build time, with optional `lang` defaulting to `text`; a non-string `lang`
+warns and falls back to plain text. Both the full `main` stylesheet and the
+`chrome` plus `landing` pair include the dark Chroma syntax palette. Missing or
+conflicting inputs, or a blank or non-string `code` value, warn and omit the
+visual while keeping the item's title, text, and links.
 
 Marquee duplication uses only CSS. The duplicate is `aria-hidden` and `inert`.
 A localized checkbox preserves pause state without JS.

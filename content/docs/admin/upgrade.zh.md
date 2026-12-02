@@ -259,7 +259,7 @@ OINK Landing 的下载标签页上，把 `shown.bs.tab` 换成监听 `td:tab-sho
 
 ## 内容迁移工具 {#migration-toolkit}
 
-如果内容里还在用 `alert`、`tabpane`、`imgproc` 这类 0.4 shortcode，可以用主题仓库的 `oink06.py` 转换。常规迁移只依赖 Python 标准库。开发分支还支持显式选择项目内容挂载，工具会用本机 Hugo 核对源路径。
+如果内容里还在用 `alert`、`tabpane`、`imgproc` 这类 0.4 短代码，可以直接用主题仓库自带的 `oink06.py` 批量转换，不必手工逐篇修改。常规扫描只依赖 Python 标准库；通过 `--paths` 指定默认内容目录以外的项目挂载项或分语言内容目录时，脚本会调用本机 Hugo 核对源路径。
 
 ```bash {title="终端"}
 git clone https://github.com/pgsty/oink

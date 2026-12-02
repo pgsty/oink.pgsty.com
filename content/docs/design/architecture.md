@@ -164,7 +164,7 @@ as `css/<name>.css`. An unknown name warns.
 | `main` | Every theme page; 123 layers. `head-css.html` publishes it as `css/main.css`, or minified, fingerprinted and with an integrity attribute in production |
 | `redoc.css` | Pages that register ReDoc. It is the single file `assets/css/td/redoc.css`, outside the layer lists, published the same way as `css/redoc.css` |
 | `chrome` | A site-owned shell that does not load `main`: tokens, typography, the six palettes, the site navbar, and the language, theme and appearance controls |
-| `landing` | Landing sections for a site-owned shell, loaded after `chrome`. The development version includes the dark Chroma palette for source panels. The visual presets follow the sections so their equal-specificity overrides take effect |
+| `landing` | Landing sections for a site-owned shell, loaded after `chrome`, including the dark Chroma palette for highlighted code panels. The visual presets follow the sections so their equal-specificity overrides take effect |
 | `search`, `compare` | The command palette with local search, and Duo View, for a site-owned shell |
 
 The four smaller stylesheets have no source of their own: each lists layers
@@ -414,21 +414,14 @@ Both outputs default off. Sites that enable neither build byte-identically. `bin
 It references existing per-page Markdown and records derived page order, headings, numbered targets, and xrefs.
 The theme guesses no publication metadata.
 
-The theme repository provides `bin/book-epub.py` and `bin/book-pdf.py` for explicit publication steps.
-`bin/check-book-epub.py` and `bin/check-book-pdf.py` validate their artifacts.
+The theme repository provides `bin/book-epub.py` and `bin/book-pdf.py` (with shared helpers in `bin/book_publication.py`) for explicit publication steps, and `bin/check-book-epub.py` and `bin/check-book-pdf.py` validate their artifacts.
 The EPUB packager combines `BookManifest` with whole-Book Print HTML and accepts consumer metadata separately.
-The PDF runner serves Print output at a temporary loopback address. It invokes an explicit Chrome/Chromium binary with `script-src 'none'` CSP.
-It produces A4 pages with CSS page numbers.
-The PDF server also applies a CSP sandbox, rejects meta-refresh navigation, and refuses symlinks outside the build tree.
-Without network opt-in, image and media requests allow only the loopback origin and data URLs. This includes requests from CSS or SVG.
-On the development branch, run the two packagers from the theme checkout with
-`bin/book_publication.py` beside them. Both accept deployment prefixes containing
-spaces or Unicode text, such as `/my%20book/` or `/%E4%B9%A6/`.
-In EPUB, a local image link ending in `literal%2520code.png` embeds the file
-named `literal%20code.png`. Both packagers and artifact checkers require BookManifest
-`schemaVersion: 1`. A manifest requires an HTTP(S) base URL with a host and a nonempty
-list of page objects. EPUB requires a nonempty string `path` and `aggregateId`
-on each page. Its packager and checker validate the same page fields.
+The PDF runner serves Print output at a temporary loopback address and invokes an explicit Chrome/Chromium binary under `script-src 'none'` CSP to produce A4 pages with CSS page numbers.
+The PDF server also applies a CSP sandbox, rejects meta-refresh navigation, and refuses symlinks outside the build tree; without network opt-in, image and media requests—including CSS and SVG subresources—allow only the loopback origin and data URLs.
+
+Both packagers and both artifact checkers require `BookManifest` `schemaVersion: 1`, an HTTP(S) `baseURL` with a host, and a nonempty list of page objects.
+EPUB additionally requires a nonempty string `path` and `aggregateId` on every page in both the packager and the checker.
+Both tools resolve deployment prefixes containing spaces or Unicode text, such as `/my%20book/` or `/%E4%B9%A6/`; in EPUB, a local image link ending in `literal%2520code.png` embeds the file named `literal%20code.png`.
 
 Both tools refuse missing resources and resources outside the build tree.
 Network resources and output replacement each need a separate explicit flag.

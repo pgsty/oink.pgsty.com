@@ -65,9 +65,9 @@ research_date: 2026-11-30
 
 ## 12 月 1 日补丁复核 {#patch-review}
 
-`pgsty.com` 门户自行组装命令面板脚本，企业页面单独发布键盘导航脚本。两个入口独立加载时都保留对输入焦点的判断。站点可以延后加载可选脚本，并在页尾钩子中调用 `OinkSidebar.ready`。
+由于 `pgsty.com` 门户自行组装命令面板脚本、企业页面又单独发布键盘导航脚本，两个入口改为各自内联输入目标判断，独立加载时仍完整保留焦点让渡行为；核心包与操作包也保持直接同步输出而不再经由 `script-resource.html`，使延后加载可选分片的站点仍能在 `hooks/body-end.html` 中直接调用 `OinkSidebar.ready`。页面显式写入 `keyboard_nav: null` 时同样纳入非布尔告警，不再静默覆盖站点的关闭配置。
 
-迁移夹具核对 Goldmark 将标记绑定到哪个列表，以及 CLI 替换了哪些原文行。EPUB 夹具将两张内容不同的图分别存为 `literal%20code.png` 和 `literal code.png`，按链接检查写入书中的图片字节。部署检查覆盖普通子路径、空格和 Unicode 文字。部署前缀中的字面 `#` 或 `%20` 也会影响 Hugo 写入 Print HTML 的链接，完整支持这类前缀需要单独验证整个出版流程。
+迁移夹具进一步核对 Goldmark 将标记绑定到哪一个列表、CLI 实际替换了哪些原文行，以及 `--paths` 在根目录单文件配置与 `config/_default/` 分目录配置下如何在屏蔽主题导入的同时校验项目内容挂载与分语言目录。EPUB 夹具将两张内容不同的图片分别命名为 `literal%20code.png` 与 `literal code.png`，逐一校验各链接嵌入的字节。部署前缀检查覆盖普通子路径、空格与 Unicode 字符；前缀中若直接包含字面 `#` 或 `%20`，还会影响 Hugo 写入 Print HTML 的链接，需另行做端到端验证。
 
 ## 剩余决策 {#remaining}
 

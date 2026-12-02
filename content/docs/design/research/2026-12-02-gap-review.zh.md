@@ -2,7 +2,7 @@
 title: 缺口排查，2026-12-02
 linkTitle: 缺口排查
 description: 两个站点的构建成本与页面体积、OINK 尚未采用的 Hugo 与 Docsy 能力，以及主题源码中读者、版本、搜索、Agent 与 SEO 方面的缺口。
-weight: 78
+weight: 79
 icon: fa-solid fa-magnifying-glass-chart
 design_kind: research
 design_status: dated-evidence

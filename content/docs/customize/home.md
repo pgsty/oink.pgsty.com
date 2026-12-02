@@ -244,9 +244,9 @@ capabilities:
           - { class: ok, prefix: '✓ ', text: listening on :5433 }
 ```
 
-For a terminal session, use `lines` to colour the prompt or status prefix of
-each line. With the development theme, paste a source snippet into a YAML
-block string and set `lang` to its language. Omit `lang` for plain text.
+Use `lines` when you want colored prompt or status prefixes for a terminal
+session; to display syntax-highlighted source code instead, pass a YAML block
+scalar in `code` and set `lang` to the language (omit `lang` for plain text):
 
 ```yaml {title="data/home/en.yaml"}
       visual:

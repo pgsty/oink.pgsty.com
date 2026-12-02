@@ -2,7 +2,7 @@
 title: Gap review, 2026-12-02
 linkTitle: Gap review
 description: Build cost and page weight on two sites, the Hugo and Docsy capabilities OINK has not adopted, and the reader, version, search, agent and SEO gaps found in the theme source.
-weight: 78
+weight: 79
 icon: fa-solid fa-magnifying-glass-chart
 design_kind: research
 design_status: dated-evidence

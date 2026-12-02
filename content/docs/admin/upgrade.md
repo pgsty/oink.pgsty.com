@@ -421,10 +421,11 @@ with the migration toolkit below.
 ## The content migration toolkit {#migration-toolkit}
 
 If your content still uses 0.4 shortcodes such as `alert`, `tabpane` or
-`imgproc`, convert them with `oink06.py` instead of editing hundreds of files
-by hand. It ships in the theme repository. Ordinary migrations use the Python
-standard library. The development toolkit also accepts explicit project content
-mounts and checks their source paths with the installed Hugo.
+`imgproc`, convert them with `oink06.py` from the theme repository instead of
+editing hundreds of files by hand. Ordinary scans need only Python's standard
+library; when you pass `--paths` to target a project content mount or
+per-language content directory outside `contentDir`, the script uses your
+installed Hugo to verify those source paths.
 
 ```bash {title="Terminal"}
 git clone https://github.com/pgsty/oink
