@@ -352,8 +352,10 @@ Choose **Source** to read the original text or **Diagram** to return to the same
 **Copy source** copies the text with arrows,
 quotes, ampersands and non-Latin text intact. **Download SVG** saves a styled,
 self-contained image; a diagram that depends on external images or styles
-cannot be exported, and a failed copy or export says so. If the viewer is
-unavailable, open the source below the diagram.
+cannot be exported, and a failed copy or export says so. The **Copy source**
+button shows the result of each copy. The page behind the viewer does not
+scroll while it is open. If the viewer is unavailable, open the source below
+the diagram.
 
 ## Loading and output {#outputs}
 

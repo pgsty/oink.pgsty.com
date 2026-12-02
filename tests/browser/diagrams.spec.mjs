@@ -237,6 +237,95 @@ test('closing returns focus to the diagram after an activation that did not focu
   await expect(entry).toBeFocused();
 });
 
+for (const touch of [false, true]) {
+  test(`the open viewer keeps the article where the reader left it (${touch ? 'touch' : 'wheel and keys'})`, async ({ browser, baseURL }) => {
+    const context = await browser.newContext({
+      baseURL, viewport: touch ? { width: 320, height: 640 } : { width: 1280, height: 840 }, hasTouch: touch, isMobile: touch,
+    });
+    const page = await context.newPage();
+    await page.goto('/docs/components/mermaid/');
+    await enlarge(page, figure(page, 'mermaid', 1));
+    const place = await page.evaluate(() => scrollY);
+    expect(place).toBeGreaterThan(0);
+    expect(await page.evaluate(() => document.documentElement.scrollHeight - innerHeight - scrollY)).toBeGreaterThan(1000);
+    // Scrolling is asynchronous: give a leak time to show before measuring.
+    const moved = async () => { await page.waitForTimeout(350); return await page.evaluate(() => scrollY) - place; };
+    const middle = async locator => { const box = await locator.boundingBox(); return [box.x + box.width / 2, box.y + box.height / 2]; };
+    const session = touch ? await context.newCDPSession(page) : null;
+    const push = async locator => {
+      const [x, y] = await middle(locator);
+      if (!touch) { await page.mouse.move(x, y); await page.mouse.wheel(0, 400); return; }
+      await session.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y }] });
+      for (let step = 1; step <= 6; step++) await session.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y - step * 25 }] });
+      await session.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    };
+    await push(page.locator('.td-diagram-zoom__controls'));
+    expect(await moved(), 'the toolbar does not pass scrolling to the article').toBe(0);
+    if (!touch) {
+      await page.locator('[data-td-diagram-zoom-viewport]').focus();
+      for (const key of ['PageDown', 'Space', 'End', 'Home']) await page.keyboard.press(key);
+      expect(await moved(), 'keys the viewer does not use leave the article alone').toBe(0);
+    }
+    await page.getByRole('button', { name: 'Source', exact: true }).click();
+    const source = page.locator('[data-td-diagram-zoom-source]');
+    await push(source);
+    if (!touch) { await source.focus(); await page.keyboard.press('PageDown'); }
+    expect(await moved(), 'reading the source does not scroll the article').toBe(0);
+    await page.keyboard.press('Escape');
+    await expect(page.locator(dialog)).toBeHidden();
+    expect(await page.evaluate(() => scrollY)).toBe(place);
+    await push(page.locator('main').first());
+    await expect.poll(() => page.evaluate(() => scrollY), 'the article scrolls again once the viewer closes').toBeGreaterThan(place);
+    await context.close();
+  });
+}
+
+test('Copy source reports its result on the button, then returns to its label', async ({ page, context }) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.goto(path);
+  const block = figure(page, 'mermaid');
+  await enlarge(page, block);
+  const copy = page.locator('[data-td-diagram-copy]');
+  const label = copy.locator('.td-diagram-zoom__copy-label');
+  const icon = copy.locator('i');
+  await expect(copy).toHaveAccessibleName('Copy source');
+  const idle = await copy.boundingBox();
+  await copy.click();
+  await expect(copy).toHaveAccessibleName('Copied');
+  await expect(copy).toHaveAttribute('data-td-state', 'success');
+  await expect(label).toHaveText('Copied');
+  await expect(icon).toHaveClass(/fa-check/);
+  const confirmed = await copy.boundingBox();
+  expect(confirmed.x, 'a shorter word keeps the button under the pointer').toBeLessThanOrEqual(idle.x + 0.5);
+  await expect(copy).toHaveAccessibleName('Copy source');
+  await expect(label).toHaveText('Copy source');
+  await expect(icon).toHaveClass(/fa-copy/);
+  expect(await copy.getAttribute('data-td-state')).toBeNull();
+  expect((await copy.boundingBox()).width).toBeCloseTo(idle.width, 0);
+
+  // On a narrow phone the label is hidden and the glyph carries the result.
+  await page.setViewportSize({ width: 320, height: 640 });
+  await expect(label).toBeHidden();
+  await copy.click();
+  await expect(icon).toHaveClass(/fa-check/);
+  await expect(copy).toHaveAccessibleName('Copied');
+  await expect(icon).toHaveClass(/fa-copy/);
+
+  await page.evaluate(() => {
+    Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new Error('blocked')) } });
+    document.execCommand = () => false;
+  });
+  await copy.click();
+  await expect(copy).toHaveAccessibleName('Copy failed');
+  await expect(copy).toHaveAttribute('data-td-state', 'error');
+  await expect(icon).toHaveClass(/fa-triangle-exclamation/);
+  await expect(page.locator('[data-td-diagram-status]')).toHaveText('Copy failed');
+  // Closing does not wait for the timer: the next diagram starts from the idle label.
+  await page.keyboard.press('Escape');
+  await expect(copy).toHaveAttribute('aria-label', 'Copy source', { timeout: 500 });
+  await expect(icon).toHaveClass(/fa-copy/, { timeout: 500 });
+});
+
 test('rapid themes preserve the open view, discard stale work and revoke Blob URLs', async ({ page }) => {
   await page.goto(path);
   for (const kind of kinds) {

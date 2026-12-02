@@ -256,7 +256,10 @@ their pannable canvases. Print omits the controls.
 
 When a Mermaid or local PlantUML diagram renders successfully, its viewer
 provides **Diagram**, **Source**, **Copy source** and **Download SVG**.
-Switching back to the diagram restores its pan and zoom. The inline source
+Switching back to the diagram restores its pan and zoom. While the viewer is
+open, the article behind it does not scroll, so closing it returns the reader
+to the same place. **Copy source** shows the result on the button itself,
+success or failure, and then returns to its label. The inline source
 stays readable during the first render, before the Enlarge button appears.
 After a failure, the source stays open. A reader already using
 the source can finish before closing it. An unavailable viewer leaves an
