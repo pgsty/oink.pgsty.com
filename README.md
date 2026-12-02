@@ -135,6 +135,8 @@ The import used the reviewed `OINK-manuals-v0.1-to-v1.7.tar.gz` handoff
 (SHA-256 `8f12a814df9c7583c8fec3e67106fde83fa0abf96e66ffcb1d45dfa1869c26b7`).
 The archive and its verification evidence are stored separately from the site.
 All inputs needed to build the site are in this checkout and the theme.
+Edit the active v1.8 manual in `content/docs/`. The v1.7 and earlier manuals
+are preserved under `manuals/editions/`.
 `manuals/sources.tsv` records the 16 source revisions, install references,
 page-pair counts and digests of the original route-to-source mappings.
 When correcting an archived page, edit its English and Chinese files in the

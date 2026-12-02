@@ -41,7 +41,8 @@ actual tags, module resolution and deployment before making release claims.
 The archive contains the reviewed bilingual user manuals for 16 minor series
 from v0.1 through v1.7. The reader-facing names and routes use `vX.Y`.
 The source directory names and installation references identify the exact
-snapshot used for each manual. Current documents live under `content/`.
+snapshot used for each manual. Edit the active v1.8 manual in `content/docs/`.
+The v1.7 and earlier manuscripts are release archives.
 Preserve release-specific commands, examples, source links and explicit
 heading IDs. `manuals/sources.tsv` identifies the original manuscripts and
 route inventories. See the README for the package checksum and mount layout.
