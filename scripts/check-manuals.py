@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 
 SITE = Path(__file__).resolve().parents[1]
 SOURCE_BASE = "https://github.com/pgsty/oink.pgsty.com/blob/"
+EDIT_ACTION = re.compile(r"""<a\s[^<>]*?\bdata-td-action=(?:"edit_page"|'edit_page'|edit_page)(?=[\s>])""")
 
 
 def require(ok, message):
@@ -43,7 +44,7 @@ def check_archive(public, source, lang):
         require(filename.endswith(".zh.md") == (lang == "zh"), f"{prefix}{route} links to {filename}")
         html = path.with_suffix(".html").read_text()
         require(source_url + filename in html, f"{prefix}{route} HTML manuscript")
-        require(not re.search(r'\bdata-td-action=["\']?edit_page\b', html), f"{prefix}{route} edits a frozen manuscript")
+        require(not EDIT_ACTION.search(html), f"{prefix}{route} edits a frozen manuscript")
         require("td-nav-version-menu" in html and "data-td-navbar-autohide" not in html, f"{prefix}{route} version menu")
         require("fa-box-archive" in html, f"{prefix}{route} archive notice")
         require(f"]({prefix}/llms.txt)" in markdown, f"{prefix}{route} Markdown index")
@@ -113,8 +114,7 @@ def main():
         require(f"/{alias}/* /:splat 301" in redirects, f"{alias} must lead to the default site")
     for locale in ("", "/zh"):
         docs = public / locale.strip("/") / "docs"
-        require(re.search(r'\bdata-td-action=["\']?edit_page\b', (docs / "index.html").read_text()),
-                f"{locale} current manual edit action")
+        require(EDIT_ACTION.search((docs / "index.html").read_text()), f"{locale} current manual edit action")
         catalog = (docs / "editions/index.md").read_text()
         for row in sources:
             series = row["edition"].rsplit(".", 1)[0]
