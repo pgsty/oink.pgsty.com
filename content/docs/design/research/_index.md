@@ -42,6 +42,7 @@ of research records.
 | [Dependency acceptance, 2026-11-11](/docs/design/research/2026-11-11-dependency-acceptance/) | Dependency migration, interaction and failure-path repairs, three-engine acceptance and publication boundaries |
 | [Theme architecture review, 2026-11-30](/docs/design/research/2026-11-30-architecture-review/) | Module and state ownership, refactoring evidence and remaining decisions |
 | [Map basemaps, 2026-12-01](/docs/design/research/2026-12-01-map-basemaps/) | Two published reading pages, regional raster delivery, and vector rendering and failure behavior in PR #61 |
+| [Gap review, 2026-12-02](/docs/design/research/2026-12-02-gap-review/) | Build cost and page weight on two sites, unused Hugo and Docsy capabilities, and reader, version, search, agent and SEO gaps in the theme source |
 
 ## Publication rules {#publication-rules}
 
