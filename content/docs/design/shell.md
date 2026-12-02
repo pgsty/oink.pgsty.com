@@ -816,8 +816,9 @@ note explains why; the two panes remain independently readable. While the owner 
 frame; a single discrete jump eases when motion is allowed. Reduced motion and
 bookmark restoration always position instantly.
 In the development version after 1.8.0, a pane with an open Mermaid or local
-PlantUML viewer keeps its position while the other pane scrolls. Sync resumes
-on the next scroll after the viewer closes.
+PlantUML viewer keeps its position while the other pane scrolls. Closing the
+viewer with Escape or the close button leaves both passages in place. The
+next scroll in either pane resumes synchronization.
 Turning off **Sync Scroll** restores independent scrolling; synchronized
 scrolling aligns sections by heading anchors rather than locking individual
 paragraph rows. Opening resumes the current passage after reflow. Focus starts

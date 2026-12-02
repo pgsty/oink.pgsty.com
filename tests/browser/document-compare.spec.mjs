@@ -139,33 +139,45 @@ test('compare: the Sync choice is remembered for the next opening', async ({ pag
   await expect(page.locator(sync)).not.toBeChecked();
 });
 
-test('compare: a diagram keeps its reading position while the other pane scrolls', async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: 'reduce' });
-  const [left, right] = await open(page, '/docs/components/mermaid/');
-  const diagram = left.locator('.td-diagram--mermaid').nth(1);
-  await diagram.scrollIntoViewIfNeeded();
-  const entry = diagram.locator('[data-td-diagram-expand]');
-  await expect(entry).toBeVisible();
-  await entry.scrollIntoViewIfNeeded();
-  await entry.click();
-  await expect(left.locator('[data-td-diagram-zoom-dialog] img')).toBeVisible();
-  const y = frame => frame.evaluate(() => scrollY);
-  const place = await y(left);
-  const wheel = async () => {
-    const start = await y(right);
-    const box = await page.locator('[data-td-compare-frame]').nth(1).boundingBox();
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    await page.mouse.wheel(0, 520);
-    await expect.poll(() => y(right)).toBeGreaterThan(start);
-    await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
-  };
-  await wheel();
-  expect(await y(left)).toBe(place);
-  await left.locator('[data-td-diagram-zoom-close]').click();
-  expect(await y(left)).toBe(place);
-  await wheel();
-  await expect.poll(() => y(left)).toBeGreaterThan(place);
-});
+for (const closeWith of ['Escape', 'button']) {
+  test(`compare: keep both passages after closing a diagram with ${closeWith} until the next scroll`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    const [left, right] = await open(page, '/docs/components/mermaid/');
+    const diagram = left.locator('.td-diagram--mermaid').nth(1);
+    await diagram.scrollIntoViewIfNeeded();
+    const entry = diagram.locator('[data-td-diagram-expand]');
+    await expect(entry).toBeVisible();
+    await entry.scrollIntoViewIfNeeded();
+    const y = frame => frame.evaluate(() => scrollY);
+    const place = await y(left);
+    await entry.click();
+    const viewer = left.locator('[data-td-diagram-zoom-dialog]');
+    await expect(viewer.locator('img')).toBeVisible();
+    const wheel = async () => {
+      const start = await y(right);
+      const box = await page.locator('[data-td-compare-frame]').nth(1).boundingBox();
+      await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+      await page.mouse.wheel(0, 520);
+      await expect.poll(() => y(right)).toBeGreaterThan(start);
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    };
+    await wheel();
+    expect(await y(left)).toBe(place);
+    const peerPlace = await y(right);
+    if (closeWith === 'Escape') await page.keyboard.press('Escape');
+    else await viewer.getByRole('button', { name: 'Close diagram preview' }).click();
+    await expect(viewer).toBeHidden();
+    // A late layout measurement runs the same sync code as an actual pane resize.
+    await page.evaluate(async () => {
+      dispatchEvent(new Event('resize'));
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    });
+    expect(await y(left)).toBe(place);
+    expect(await y(right)).toBe(peerPlace);
+    await wheel();
+    await expect.poll(() => y(left)).toBeGreaterThan(place);
+  });
+}
 
 test('compare: continuous owner scrolling keeps the follower in step', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });

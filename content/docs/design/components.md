@@ -266,8 +266,12 @@ source text scrolls inside the viewer.
 
 Custom shells keep their existing root scrollbar gutters, including
 `stable both-edges`. A short page gains no gutter when the viewer opens.
+A percentage-width reading column follows the viewport when the window is resized
+with the viewer open.
 A custom element sized to `100vw`, or a fixed bar spanning a styled scrollbar,
 can change width by the scrollbar width until the viewer closes.
+Load custom scrollbar styles with the shell. In WebKit, a scrollbar added by a
+late stylesheet can first take up space when the viewer closes.
 
 **Copy source** shows the latest result for this opening in its text, icon
 and accessible name. The button keeps its width through successive results
