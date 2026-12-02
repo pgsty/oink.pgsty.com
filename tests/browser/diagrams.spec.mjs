@@ -298,7 +298,9 @@ for (const touch of [false, true]) {
     }
     await page.getByRole('button', { name: 'Source', exact: true }).click();
     const source = page.locator('[data-td-diagram-zoom-source]');
-    await source.evaluate(el => { el.style.maxBlockSize = '6rem'; });
+    // At a short viewport height the real sequence diagram's source scrolls.
+    await page.setViewportSize({ width: viewport.width, height: 240 });
+    expect(await source.evaluate(el => el.scrollHeight - el.clientHeight)).toBeGreaterThan(0);
     await push(source, 160);
     await expect.poll(() => source.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
     await source.evaluate(el => { el.scrollTop = el.scrollHeight; });
@@ -308,6 +310,7 @@ for (const touch of [false, true]) {
     await page.keyboard.press('Escape');
     await expect(page.locator(dialog)).toBeHidden();
     await still();
+    await page.setViewportSize(viewport);
     await push(page.locator('main').first(), 160);
     await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(place);
     await context.close();
@@ -351,11 +354,19 @@ test.describe('document geometry under the diagram viewer', () => {
   }
 });
 
-test.describe('Expo diagram with a custom scrollbar', () => {
+test.describe('diagrams in shells with a custom scrollbar', () => {
   const visibleBars = test.extend({ launchOptions: { ignoreDefaultArgs: ['--hide-scrollbars'] } });
+  async function openShell(page, url, css) {
+    // WebKit creates a site-authored scrollbar on first layout.
+    await page.route(url, async route => {
+      const response = await route.fetch();
+      const html = (await response.text()).replace('</head>', `<style>${css}</style></head>`);
+      await route.fulfill({ response, body: html });
+    });
+    await page.goto(url);
+  }
   visibleBars('the album keeps its width when a diagram opens', async ({ page }) => {
-    await page.goto('/tests/expo-runtime/');
-    await page.addStyleTag({ content: 'html::-webkit-scrollbar {width:15px; height:15px}' });
+    await openShell(page, '/tests/expo-runtime/', 'html::-webkit-scrollbar {width:15px; height:15px}');
     const block = figure(page, 'mermaid');
     await ready(block);
     await page.evaluate(() => document.fonts.ready);
@@ -368,6 +379,30 @@ test.describe('Expo diagram with a custom scrollbar', () => {
     await page.keyboard.press('Escape');
     await expect(page.locator(dialog)).toBeHidden();
     expect(await width()).toBe(initial);
+  });
+  visibleBars('a percentage-width shell keeps both edges, including after resizing the viewer', async ({ page }) => {
+    await openShell(page, path, 'html {width:100%} html::-webkit-scrollbar {width:15px}');
+    const block = figure(page, 'mermaid');
+    await ready(block);
+    const edges = () => block.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return [rect.left, rect.right];
+    });
+    await page.setViewportSize({ width: 1100, height: 800 });
+    const narrow = await edges();
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const wide = await edges();
+    expect(wide).not.toEqual(narrow);
+    expect(await page.evaluate(() => innerWidth - document.documentElement.clientWidth)).toBeGreaterThan(0);
+    await enlarge(page, block);
+    expect(await edges()).toEqual(wide);
+    await page.setViewportSize({ width: 1100, height: 800 });
+    await expect.poll(edges).toEqual(narrow);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await expect.poll(edges).toEqual(wide);
+    await page.keyboard.press('Escape');
+    await expect(page.locator(dialog)).toBeHidden();
+    expect(await edges()).toEqual(wide);
   });
 });
 
@@ -414,9 +449,14 @@ test('copy feedback keeps its width until the last result expires', async ({ pag
   await expect(control).toHaveAccessibleName('Copy source');
   expect(await width()).toBe(idleWidth);
   await page.setViewportSize({ width: 320, height: 640 });
-  await page.addStyleTag({ content: '[data-td-diagram-copy] { color: black !important }' });
   await expect(control).toHaveJSProperty('innerText', '');
-  const icon = () => control.screenshot({ animations: 'allow' });
+  const glyph = control.locator('[aria-hidden="true"]');
+  const icon = async () => {
+    await expect(glyph).toBeVisible();
+    const content = await glyph.evaluate(el => getComputedStyle(el, '::before').content);
+    expect(content).not.toMatch(/^(?:none|normal|""|''|)$/);
+    return content;
+  };
   const initialIcon = await icon();
   await control.press('Enter');
   await expect(control).toHaveAccessibleName('Copied');
