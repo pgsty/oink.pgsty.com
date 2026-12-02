@@ -244,6 +244,9 @@ and LLMS keep their existing content boundaries without reader UI/runtime. The
 
 ### Diagram controls {#diagram-controls}
 
+> [!NOTE] Unreleased diagram controls
+> The corner controls and viewer feedback described here are in development after OINK 1.8.0.
+
 Mermaid and local PlantUML share an Enlarge button. Markmap groups Fit and
 Download together. Draw.io offers Edit on editable images. Map zoom uses the
 same corner and button sizing. Article controls sit at the top right in LTR
@@ -256,10 +259,21 @@ their pannable canvases. Print omits the controls.
 
 When a Mermaid or local PlantUML diagram renders successfully, its viewer
 provides **Diagram**, **Source**, **Copy source** and **Download SVG**.
-Switching back to the diagram restores its pan and zoom. While the viewer is
-open, the article behind it does not scroll, so closing it returns the reader
-to the same place. **Copy source** shows the result on the button itself,
-success or failure, and then returns to its label. The inline source
+Switching back to the diagram restores its pan and zoom. Wheel, touch and
+scrolling keys leave the article at its opening position, even when the other
+pane scrolls in Duo View. The theme's reading column keeps its width. Long
+source text scrolls inside the viewer.
+
+Custom shells keep their existing root scrollbar gutters, including
+`stable both-edges`. A short page gains no gutter when the viewer opens.
+A custom element sized to `100vw`, or a fixed bar spanning a styled scrollbar,
+can change width by the scrollbar width until the viewer closes.
+
+**Copy source** shows the latest result for this opening in its text, icon
+and accessible name. The button keeps its width through successive results
+and resets 1.5 seconds after the latest result or when the viewer closes.
+The live status reports a copy result if focus has left the button and a
+newer action has not used the status line. The inline source
 stays readable during the first render, before the Enlarge button appears.
 After a failure, the source stays open. A reader already using
 the source can finish before closing it. An unavailable viewer leaves an
