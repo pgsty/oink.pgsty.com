@@ -398,6 +398,7 @@ Large third-party UMD files stay separate. Unused feature runtimes remain absent
 
 A top-level section enables `LLMSFULL` by listing it in its `_index` front matter `outputs`.
 The theme never adds it to site outputs. One renderer creates per-page Markdown and the bundle.
+In the development version the two outputs reuse the rendered document for the same base URL, language, version, role and logical page path.
 The bundle concatenates the same semantic Markdown, without `td-` component markup, in sidebar and pager reading order.
 Enabling it below the top level warns and emits nothing.
 Builds remain usable; the warning and absence of the disabled output are checked directly.

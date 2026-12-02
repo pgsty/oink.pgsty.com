@@ -324,6 +324,7 @@ Copy returns authored source.
 Mermaid palettes follow light/dark mode, independently of visual preset. The default dark edge-label background is `#404040` for AA contrast with its label text; explicit `params.mermaid.themeVariables` values retain priority.
 
 ECharts uses declarative JSON/YAML. Callbacks use `$fn:<name>` from `window.OinkEchartsFunctions`. Embedded scripts are never executed.
+In the development theme, the lazy loader checks for a callable `window.echarts.init`, so a heading with `id="echarts"` can share the page with a chart.
 
 > [!NOTE] Available since OINK 1.7.0
 > A fence `theme` other than ECharts' built-in `dark` names an entry of
