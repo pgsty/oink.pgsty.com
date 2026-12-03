@@ -32,6 +32,7 @@ design_status: active
 | [视觉预设与外观切换](/zh/docs/design/proposals/visual-presets/) | Paper/Slate 随 v1.2.0 发布，全部六套预设（`paper`、`slate`、`github`、`ink`、`news`、`terminal`）随 v1.8.0 交付（见 [Ink 与 Terminal 稳定化](/zh/docs/design/proposals/ink-terminal-stabilization/)）；GitHub、Ink、News 与 Terminal 仍为显式启用项；当前行为与证据见已接受决策和带日期验收记录 |
 | [Ink 与 News：写本与印本](/zh/docs/design/proposals/ink-news-presets/) | 2026-11-28 起草，主体随 OINK v1.8.0 实现并发布。Ink 为书写风格（楷体与仿宋、Palatino、正文字重的标题、墨与朱两种墨），News 为出版风格（新闻纸、规线、一种专色），暗色为绀纸金字与暗房；日文与韩文字体栈、眉题与 Blog 列表分栏仍未实现 |
 | [oink：预览与多版本服务](/zh/docs/design/proposals/oink-serve/) | PRD 草案（v2 重构版），2026-11-28。轻量化 `oink` 二进制调度官方 Hugo，提供本地预览、前置 Cloudflare CDN 的 Git 感知多版本服务（含 `oink freeze` 跨代归档、客户端 `versions.json`、HTTP SEO 头、分范围 SQLite FTS5 与面向 Crib 的 Brotli `.oink` 离线包）；ACL/账号/评论暂缓；被接受时取代 CLI 契约；尚未实现 |
+| [角色：受众空间、角色切换与版本对照](/zh/docs/design/proposals/roles/) | PRD 草案，2026-12-03。把 Hugo 原生角色作为受众空间，其语言和版本由内容决定：矩阵中的空站点退出所有菜单，`params.ui.roles` 提供名称、是否列出与是否收录，`C` 循环切换角色，链接回退到默认角色，配置条目可用 `roles` 过滤，角色生成的文件留在其前缀之内。`V` 在双栏视图中打开另一个版本，提供联动的版本与语言菜单。九项待定决策已由负责人按提议确定；尚未实现 |
 
 组件精修、统一图表阅读与本地搜索改进已随 1.4.0 发布，现归入[已接受决策](/zh/docs/design/decisions/)。译文对照随 1.5.0 发布，记录为[已接受决策](/zh/docs/design/decisions/document-comparison/)，草案已退役。
 
