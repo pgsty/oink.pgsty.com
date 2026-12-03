@@ -400,7 +400,8 @@ A top-level section enables `LLMSFULL` by listing it in its `_index` front matte
 The theme never adds it to site outputs. One renderer creates per-page Markdown and the bundle.
 In the development version the two outputs reuse the rendered document for the same base URL, language, version, role and logical page path.
 The bundle concatenates the same semantic Markdown, without `td-` component markup, in sidebar and pager reading order.
-Enabling it below the top level warns and emits nothing.
+In the development version `llms.txt` and full-text bundles skip link-only documents. NAVJSON keeps their navigation URL and omits the unwritten Markdown URL. The AGENTS entry uses its published Markdown output or its page URL.
+Enabling `LLMSFULL` below the top level warns and emits nothing.
 Builds remain usable; the warning and absence of the disabled output are checked directly.
 
 Site `outputs.home` enables `NAVJSON`. It publishes one `navigation.json` per language at the language root.
@@ -409,6 +410,8 @@ Array order is the contract. `weight` is never serialized. The output is `notAlt
 The manually maintained `schema/nav.v1.schema.json` versions the format.
 Edit it with its templates and checker. It is outside the generated configuration schema drift gate.
 Both outputs default off. Sites that enable neither build byte-identically. `bin/check-agent-indexes.py` owns their checks.
+
+Hugo owns the sitemap index. In the development version each site sitemap lists rendered pages, keeps Hugo’s last modification date, change frequency, priority and per-page opt-out, and names indexable HTML translations in the same edition. A published Markdown-only page keeps its own URL.
 
 `BookManifest` is disabled unless a Book root explicitly lists it in `outputs`.
 It references existing per-page Markdown and records derived page order, headings, numbered targets, and xrefs.
@@ -454,7 +457,7 @@ A page URL comes from a Hugo page permalink or `content/site-link.html`. The res
 
 A destination can name a published address instead of a content path. Such a link keeps its address. The resolver places it under the root of the site that publishes it and never replaces it with another page, so the page, redirect or file that serves the address still answers. A relative destination that is not a content path becomes the address a browser would request from the page's own URL. An alias stays the alias, and a version's own alias comes before a page of the default version. `content/site-route.html` also finds an output published under a path of its own, such as `/_print/docs/`, through its page and by its whole address.
 
-`content/link-output.html` keeps a route written from the root, such as `/docs/install/index.md`, on that page's Markdown output when the whole address matches. A relative `.md` path and a leaf bundle's own `index.md` stay source references and resolve to the HTML page. Other file names, such as `/llms.txt` and `/docs/index.xml`, remain shared static destinations. These lookups know the aliases of listed pages and the outputs a page declares. A site whose home has no HTML output has no known root and skips them.
+`content/link-output.html` keeps a route written from the root, such as `/docs/install/index.md`, on that page's Markdown output when the whole address matches. A relative `.md` path and a leaf bundle's own `index.md` stay source references and resolve to the HTML page. Other file names, such as `/llms.txt` and `/docs/index.xml`, remain shared static destinations. The site indexes the actual HTML, Markdown and path-prefixed output addresses of listed pages alongside aliases. A translated slug can therefore be written as Unicode or percent-encoded text, including in links to another language host. A site whose home has no HTML output has no known root and skips these lookups.
 
 The resolver reports the states `page`, `self`, `language`, `latest`, `version`, `resource`, `file`, `missing` and `external`. In a native matrix, `latest`, `version` and `missing` appear as `data-td-link` on rendered links. A missing target keeps its authored URL. A site can choose `warn` (default), `error` or `ignore` through `params.links.missing`. Hugo logs one message once. The diagnostic names a content file only when that file's own source holds the destination. Markdown from site parameters or data is rendered inside every page and is reported once per site without a file. The site menu, `params.ui.command_palette.commands` and `params.ui.page_context_menu.links` name themselves, and a URL template is reported as configured. The version and the language follow in brackets when the site has more than one, and the role when it is not the default. Single-version sites can still configure menu and component URLs for routes served outside Hugo's page tree. The HTML hook uses `.PageInner`. Raw HTML remains the author's responsibility.
 

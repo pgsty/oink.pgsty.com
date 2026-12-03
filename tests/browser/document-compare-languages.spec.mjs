@@ -1,5 +1,24 @@
 import { test, expect } from '@playwright/test';
 
+for (const [width, selector] of [[1024, '.td-site-header'], [390, '.td-shell-footline']]) {
+  test(`the ${width}px language picker scrolls to the last translation`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 256 });
+    await page.goto('/tests/compare-reader/');
+    const menu = page.locator(`${selector} .td-language-selector--menu`);
+    await menu.locator('.td-language-selector__trigger').focus();
+    const list = menu.getByRole('list');
+    await expect(list).toBeVisible();
+    await expect(list.getByRole('listitem')).toHaveCount(8);
+    expect(await list.evaluate(el => el.scrollHeight > el.clientHeight)).toBe(true);
+    const last = list.getByRole('link', { name: 'العربية' });
+    await last.scrollIntoViewIfNeeded();
+    await expect(last).toBeInViewport({ ratio: 1 });
+    await last.click();
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    await expect(page).toHaveURL(/\/ar\/tests\/compare-reader\/$/);
+  });
+}
+
 test('eight languages: seven targets, language menu, target replacement, RTL and one Back to exit', async ({ page }) => {
   await page.goto('/tests/compare-reader/');
   await page.locator('[data-td-compare-open]').click();

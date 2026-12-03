@@ -234,6 +234,7 @@ HTML search appears on Home, shell pages, and Landing pages with `landing_search
 Other non-shell pages and Print omit the dialog and Palette.
 
 Search metadata uses `search_keywords`, `search_boost`, default 1, and `search_exclude`.
+The development version indexes published HTML documents. A translated page that only publishes Markdown remains available to agents.
 The index includes URL, title, taxonomies, excerpt, headings, description, body/summary, root, section, type, keywords, boost, breadcrumb, and icon.
 The fixture budget is 2 MiB raw / 512 KiB gzip.
 Sites may return extra strings from `hooks/search-keywords-extra.html`.
@@ -920,7 +921,7 @@ OINK 1.4.0 aligns search/command rows, sidebar corners, and Appearance controls 
 > The archived-version banner predates 1.7.0. OINK v1.7.0 styles it, and warns
 > and omits it when `params.version` is missing.
 
-In an unreleased native version matrix, the shell uses the site's version name. The navbar, footer and palette share page-level version targets and append independently hosted archives. A missing counterpart links to that version's home, marked `data-td-version-home`. A long version list scrolls inside the navbar popover, as it does in the footer menu. Language menus and hreflang stay within the current version, and they list every language of the site whether or not its home page is a translation of this one. Each version and language publishes its own search data. The default version keeps the existing filenames.
+In an unreleased native version matrix, the shell uses the site's version name. The navbar, footer and palette share page-level version targets and append independently hosted archives. A missing counterpart links to that version's home, marked `data-td-version-home`. Language menus list every language in the current version, including languages with a separately authored home. A peer that publishes only machine output or uses `build.render: link` takes the same home fallback when the home publishes HTML. The picker omits a destination with neither an HTML peer nor an HTML home. Hreflang and source-language notices link only to published HTML peers. Long language and version lists scroll within their navbar and footer menus. The version menu defaults to the localized label and accepts a site override through `params.version_menu`. Each version and language publishes its own search data. The default version keeps the existing filenames.
 
 A cascaded `version_status: archived` shows the archive notice. Other non-default versions name the current and latest versions. Both notices link to the default version's matching page or its language home. `params.version_home` redirects an older HTML home to a local page when configured. Independently built sites retain the following banner contract.
 

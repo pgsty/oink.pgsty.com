@@ -358,6 +358,8 @@ Print 保留操作层，并且只加载渲染打印功能所需的运行时。�
 `td-` 组件标记）按侧栏与 pager 的阅读顺序拼接。在顶层
 之下启用会告警且不产出任何文件，普通构建仍然可用，检查器直接验证告警与已禁用的输出。
 
+开发版的 `llms.txt` 和全文合集只引用实际生成的文档。对于只生成链接的页面，NAVJSON 保留导航 URL，省略未生成的 Markdown 地址。AGENTS 条目优先使用实际生成的 Markdown，其次使用页面地址。
+
 站点在 `outputs.home` 中启用 `NAVJSON`，为每种语言在语言根下发布一份 `navigation.json`。
 它序列化侧栏与 pager 所读的同一条权威链：存在显式 `data/docs_nav.json` 树时用它，否则用
 带 weight 的内容树。数组顺序就是契约，`weight` 绝不序列化，该输出标记为 `notAlternative`。
@@ -371,6 +373,9 @@ Print 保留操作层，并且只加载渲染打印功能所需的运行时。�
 
 主题仓库提供 `bin/book-epub.py` 与 `bin/book-pdf.py`（共用同目录的 `bin/book_publication.py`）作为显式出版步骤，并用
 `bin/check-book-epub.py` 与 `bin/check-book-pdf.py` 承担产物门禁。EPUB 打包器组合
+
+站点地图索引由 Hugo 生成。开发版中，各站点地图列出实际渲染的页面，保留 Hugo 的最后修改时间、更新频率、优先级和页面排除设置。备用语言链接只列出同一版次中可索引的 HTML 译文。仅发布 Markdown 的页面保留自己的 URL。
+
 `BookManifest` 与整书 Print HTML，由消费站另行传入出版元数据；PDF runner
 在临时回环地址托管该 Print 产物，通过 `script-src 'none'` 内容安全策略调用显式指定的
 Chrome/Chromium 二进制，输出带 CSS 页码的 A4 页面。PDF 服务同时启用 CSP sandbox、拒绝
@@ -414,7 +419,7 @@ EPUB 嵌入本地媒体时会保留文件名字面的百分号序列，因此以
 
 链接目标也可以是已发布的地址，而不是内容路径。这类链接保持原地址：解析器只把它放到发布它的站点根路径下，不会换成另一个页面，实际响应该地址的页面、重定向或文件照常生效。不是内容路径的相对地址，会成为浏览器从页面自身 URL 出发所请求的地址。别名仍是别名，本版本的别名优先于默认版本的页面。`content/site-route.html` 还会通过页面、按完整地址查找发布在独立路径下的输出，例如 `/_print/docs/`。
 
-`content/link-output.html` 让从根路径写起的路由（如 `/docs/install/index.md`）在完整地址相符时指向该页面的 Markdown 输出。相对的 `.md` 路径和页面包自己的 `index.md` 仍视为源文件引用，解析到 HTML 页面。`/llms.txt`、`/docs/index.xml` 等其他文件名仍按共享静态文件处理。这些查找只了解已列出页面的别名和页面声明的输出。首页没有 HTML 输出的站点没有已知的根路径，会跳过这些查找。
+`content/link-output.html` 让从根路径写起的路由（如 `/docs/install/index.md`）在完整地址相符时指向该页面的 Markdown 输出。相对的 `.md` 路径和页面包自己的 `index.md` 仍视为源文件引用，解析到 HTML 页面。`/llms.txt`、`/docs/index.xml` 等其他文件名仍按共享静态文件处理。站点为已列出页面的别名及其实际发布的 HTML、Markdown 和带路径前缀的输出建立索引。链接里的译文 slug 可以直接写 Unicode 字符，也可以使用百分号编码，跨语言域名时同样有效。首页没有 HTML 输出的站点没有已知的根路径，会跳过这些查找。
 
 解析器返回 `page`、`self`、`language`、`latest`、`version`、`resource`、`file`、`missing` 或 `external`。在原生版本矩阵中，`latest`、`version` 和 `missing` 会写入链接的 `data-td-link` 属性。缺页保留原地址，站点可以用 `params.links.missing` 选择 `warn`（默认）、`error` 或 `ignore`。Hugo 对相同的消息只记录一次。只有内容文件自身的源码包含该目标时，诊断才写明这个文件。来自站点参数或数据的 Markdown 会渲染进每个页面，每个站点只报告一次，不带文件。站点菜单、`params.ui.command_palette.commands` 和 `params.ui.page_context_menu.links` 写明各自的配置来源，URL 模板按配置的原样报告。站点有多个版本或多种语言时，方括号里列出当前的版本和语言；角色不是默认角色时也会列出。单版本站点仍可为菜单和组件配置由 Hugo 页面树以外的服务提供的地址。HTML 钩子使用 `.PageInner`。裸 HTML 由作者维护。
 

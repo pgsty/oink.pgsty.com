@@ -204,8 +204,7 @@ the output above has no image tags.
 
 ## Sitemap {#sitemap}
 
-Hugo writes the sitemap itself; on a multilingual site it writes an index
-that points at one sitemap per language:
+Hugo writes a sitemap index pointing to each language’s sitemap. In the development version, each language sitemap lists published pages and links to the published HTML versions of its translations.
 
 ```text {title="the structure under public/" copy=false}
 sitemap.xml        ← the index, pointing at the two below
