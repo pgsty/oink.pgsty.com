@@ -19,7 +19,7 @@ OINK v1.8.0 connects independently built sites with a version menu. The upcoming
 
 ## Publish several versions in one build {#native-versions}
 
-The key under `versions` supplies both the menu label and the URL prefix of an archived edition. Use `v4.1` for a manual that covers the whole minor series. Installation commands can still specify an exact tag such as `v4.1.2`.
+The key under `versions` supplies both the menu label and the URL prefix of an archived edition. Use `v4.1` for a manual that covers the whole minor series. Installation commands can still specify an exact tag such as `v4.1.2`. When a download has no explicit version or tag, the edition `v4.1` gives both `${version}` and `${tag}` the value `v4.1`. Use `manual-${tag}.zip` for an asset named `manual-v4.1.zip`.
 
 The following configuration publishes two manuals. Put shared English and Chinese pages in `manual/v4/docs/`, for example `install.md` and `install.zh.md`. Put files introduced or changed in v4.2 at the same paths beneath `manual/v4.2/`. Hugo picks the first matching mount. Keep the blog in `content/blog/` so only the default version publishes it.
 
@@ -49,7 +49,7 @@ cascade:
 
 Write `[Install](/docs/install/)` in both languages. On the older Chinese site it opens `/v4.1/zh/docs/install/`. An explicit language such as `/en/docs/install/` keeps the version. An explicit version such as `/v4.2/docs/install/` keeps the language. You can specify both prefixes in either order. With separate domains for each language, a language switch points to the corresponding host.
 
-A link to `/blog/` in the older manual opens the default version's blog in the same language. An explicit version binds the link to that release. If the target is missing, the build names the content file that holds the link and keeps the authored address. Set `params.links.missing` to `error` for a failing build or `ignore` for silent output. A link to an alias keeps the alias address in the reader's version, and that version's redirect leads on. A relative URL such as `../install/`, a Print address such as `/_print/book/` and a Markdown output such as `/docs/install/index.md` also stay in that version. A directory served from `static/` is not a page and still reports a missing target. Markdown exports use the same destinations and preserve local fragments and code examples.
+A link to `/blog/` in the older manual opens the default version's blog in the same language. An explicit version binds the link to that release. If the target is missing, the build names the content file that holds the link and keeps the authored address. Set `params.links.missing` to `error` for a failing build or `ignore` for silent output. A link to an alias keeps the alias address in the reader's version, and that version's redirect leads on. With `disableAliases: true`, configure the redirect on your host. A relative URL such as `../install/`, a Print address such as `/_print/book/` and a Markdown output such as `/docs/install/index.md` also stay in that version. Use relative `.md` paths for source pages. To link a Markdown download in `static/`, start at the site root, for example `/downloads/guide.md`. The published-output check below verifies that file exists. A directory served from `static/` still reports a missing page. Markdown exports use the same destinations and preserve local fragments and code examples.
 
 The navbar, footer and command palette switch to the matching page, or to the target version's home when that page is absent. Each version searches its own pages. With `version_home: /docs`, opening an older home takes the reader to its local documentation root. Omit the setting to keep the Landing page. Older pages show a link to the latest version. Mark a release or a section with `version_status: archived` to show the archive notice.
 
@@ -195,10 +195,10 @@ keeps its old menu. Archived sites carry the same list plus
 
 ## Verify {#verify}
 
-For a native build, scan its published HTML for links that leave an older version. With the theme checked out in `../oink`, run the following from the site root. Supply your deployment base URL and repeat `--version` for each older version. For separate language domains, use each domain’s own publish directory and URL.
+From the site root, scan the published HTML and the page actions in its command manifest. Pass your deployment URL, including any path prefix. With no `--version`, the scanner includes the default edition and recognizes other editions by their Hugo site outputs. Repeat the option to select particular editions, or use `--version editor/v4.1` to select one role. For separate language domains, run it once per publish directory and URL. It checks edition boundaries, local page and machine-output links, and the published files behind shared Markdown, HTML and XML links. It also checks the generated entries in `llms.txt`. Within each `llms-full.txt`, it compares records with their page Markdown up to the first HTML-only source. An explicitly host-qualified service or a separately deployed archive can live outside the build.
 
 ```bash
-python3 ../oink/bin/check-version-links.py --public public --version v4.1 --base-url https://docs.example.com/
+python3 ../oink/bin/check-version-links.py --public public --base-url https://docs.example.com/
 ```
 
 For independently built sites, check the menu after a production build. Replace

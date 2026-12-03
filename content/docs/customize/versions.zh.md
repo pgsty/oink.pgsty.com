@@ -14,7 +14,7 @@ OINK v1.8.0 通过版本菜单连接独立构建的站点。v1.9 开发版还支
 
 ## 一次构建发布多个版本 {#native-versions}
 
-`versions` 下的键同时决定菜单里的版本名和历史手册的网址前缀。一份手册覆盖整个次版本时，可以用 `v4.1` 命名。安装命令仍可指定 `v4.1.2` 这样的精确标签。
+`versions` 下的键同时决定菜单里的版本名和历史手册的网址前缀。一份手册覆盖整个次版本时，可以用 `v4.1` 命名。安装命令仍可指定 `v4.1.2` 这样的精确标签。下载项省略 `version` 和 `tag` 时，版本名 `v4.1` 会让 `${version}` 和 `${tag}` 都取值 `v4.1`。资产名为 `manual-v4.1.zip` 时，模板写作 `manual-${tag}.zip`。
 
 下面的配置发布两版手册。把共用的中英文页面放进 `manual/v4/docs/`，例如 `install.md` 和 `install.zh.md`。v4.2 新增或修改的文件按相同路径放进 `manual/v4.2/`。同一路径优先使用先挂载的文件。博客留在 `content/blog/`，由默认版本发布。
 
@@ -44,7 +44,7 @@ cascade:
 
 中英文都写 `[安装](/docs/install/)`。读者在旧版中文手册里打开它，会到 `/v4.1/zh/docs/install/`。写 `/en/docs/install/` 可切到同版本英文页，写 `/v4.2/docs/install/` 可切到 v4.2 的同语言页面。版本和语言前缀可以同时指定，顺序不限。每种语言使用独立域名时，切换语言会转到对应域名。
 
-旧版手册里的 `/blog/` 会打开默认版本的同语言博客。显式指定版本后，主题只查指定版本。找不到页面时，构建默认告警，写明链接所在的内容文件，并保留原地址。将 `params.links.missing` 设为 `error` 可以让构建失败，设为 `ignore` 可以静默输出。指向别名的链接保持别名地址并留在读者所在的版本，由该版本的重定向带往目标页。`../install/` 这类相对 URL、`/_print/book/` 这类打印地址和 `/docs/install/index.md` 这类 Markdown 输出同样留在该版本。由 `static/` 提供的目录不是页面，仍会报告缺页。Markdown 导出使用相同的目标地址，并保留本页片段和代码示例。
+旧版手册里的 `/blog/` 会打开默认版本的同语言博客。显式指定版本后，主题只查指定版本。找不到页面时，构建默认告警，写明链接所在的内容文件，并保留原地址。将 `params.links.missing` 设为 `error` 可以让构建失败，设为 `ignore` 可以静默输出。指向别名的链接保持别名地址并留在读者所在的版本，由该版本的重定向带往目标页。设置 `disableAliases: true` 时，需要在部署端配置重定向。`../install/` 这类相对 URL、`/_print/book/` 这类打印地址和 `/docs/install/index.md` 这类 Markdown 输出同样留在该版本。引用源页面时可以使用相对的 `.md` 路径。引用 `static/` 中的 Markdown 下载文件时，从站点根路径写起，例如 `/downloads/guide.md`。下方的发布产物检查会确认这个文件已经落盘。仅由 `static/` 提供的目录仍会报告缺页。Markdown 导出使用相同的目标地址，并保留本页片段和代码示例。
 
 顶栏、页脚和命令面板都能切到另一版本的对应页。目标版本没有这一页时，读者会到该版本首页。搜索仅返回当前版本的页面。设置 `version_home: /docs` 后，打开旧版首页会跳到该版本、该语言的文档根页。省略它即可保留落地页。旧版页面会提示最新版本；通过 `version_status: archived` 可以给整版手册或单个栏目显示归档横幅。
 
@@ -150,10 +150,10 @@ params:
 
 ## 验证 {#verify}
 
-原生多版本站点可以扫描生成的 HTML，找出意外跳出旧版本的链接。若主题源码位于 `../oink`，可在站点根目录运行下面的命令。将 `--base-url` 换成实际部署地址，每个旧版本各加一个 `--version`。各语言使用独立域名时，分别传入每个域名的输出目录和部署地址。
+在站点根目录运行下面的命令，扫描生成的 HTML 和命令面板中的页面操作。将 `--base-url` 换成包含部署子路径的实际地址。省略 `--version` 时，扫描器包含默认版本，并根据 Hugo 的站点输出识别其他版本。可重复传入这个选项以筛选版本，也可用 `--version editor/v4.1` 精确指定角色。各语言使用独立域名时，分别传入对应的发布目录和地址。检查项包括版本边界、本地页面和机器输出的链接，以及共享 Markdown、HTML 和 XML 文件的落盘位置。它还检查 `llms.txt` 中生成的索引条目，并用单页 Markdown 逐条核对每个 `llms-full.txt` 的正文，直到遇到只发布 HTML 的来源。显式带域名的服务和独立部署的归档可以位于本次构建之外。
 
 ```bash
-python3 ../oink/bin/check-version-links.py --public public --version v4.1 --base-url https://docs.example.com/
+python3 ../oink/bin/check-version-links.py --public public --base-url https://docs.example.com/
 ```
 
 独立构建的站点可以在生产构建后检查菜单。把 `public/zh/docs/getting-started/index.html` 换成你的站点实际生成的某个文档页，并按语言配置调整路径前缀。
