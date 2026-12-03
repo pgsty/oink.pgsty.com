@@ -95,7 +95,7 @@ Use `build.render: never` to omit the divider section's outputs without hiding d
 Breadcrumbs show its label without a link. Search omits it. Navigation JSON promotes its children. Print keeps child documents.
 Book TOCs keep the group label and child links, but omit headings from the unpublished group body.
 `toc_hide` still hides the whole subtree. It is not a grouping option.
-Explicit navigation keys are independent of language and deployment paths. Rendered links retain both prefixes.
+Explicit navigation keys and `children_by_url` use paths relative to the site root. In a native matrix each role, edition and language uses the same keys for the same routes. Rendered links retain their published prefixes.
 The sidebar, pager, and navigation JSON select explicit sections by the resolved
 `page` identity. A node belongs to a root when it is that root, a content
 descendant, or a Docs/Book page that resolves to the same sidebar root. This
@@ -923,7 +923,7 @@ OINK 1.4.0 aligns search/command rows, sidebar corners, and Appearance controls 
 
 In an unreleased native version matrix, the shell uses the site's version name. The navbar, footer and palette share page-level version targets and append independently hosted archives. A missing counterpart links to that version's home, marked `data-td-version-home`. Language menus list every language in the current version, including languages with a separately authored home. A peer that publishes only machine output or uses `build.render: link` takes the same home fallback when the home publishes HTML. The picker omits a destination with neither an HTML peer nor an HTML home. Hreflang and source-language notices link only to published HTML peers. Long language and version lists scroll within their navbar and footer menus. The version menu defaults to the localized label and accepts a site override through `params.version_menu`. Each version and language publishes its own search data. The default version keeps the existing filenames.
 
-A cascaded `version_status: archived` shows the archive notice. Other non-default versions name the current and latest versions. Both notices link to the default version's matching page or its language home. `params.version_home` redirects an older HTML home to a local page when configured. Independently built sites retain the following banner contract.
+A cascaded `version_status: archived` shows the archive notice. Other non-default versions name the current and latest versions. When available, both notices link to the default edition’s matching HTML page or its HTML home in that language. If neither exists, the archive notice keeps its warning and an ordinary version notice prints the latest version name as text. For page links to an external archive, OINK appends the role, language and page path to the archive URL, stripping the local deployment and edition directories. `params.version_home` redirects an older HTML home to a local page when configured. Independently built sites retain the following banner contract.
 
 With `params.archived_version: true`, every HTML shell and Landing page opens
 with `version-banner.html`: a `td-page-notice td-page-notice--primary` element

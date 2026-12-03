@@ -19,10 +19,10 @@ def require(ok, message):
         raise SystemExit(f"Manual check failed: {message}")
 
 
-def navigation_routes(node):
-    yield urlsplit(node["url"]).path
+def navigation_nodes(node):
+    yield node
     for child in node.get("children", []):
-        yield from navigation_routes(child)
+        yield from navigation_nodes(child)
 
 
 def check_archive(public, source, lang):
@@ -63,7 +63,12 @@ def check_archive(public, source, lang):
     require(indexed == expected - excluded, f"{prefix} search coverage: {indexed ^ (expected - excluded)}")
 
     nav = json.loads((root / "navigation.json").read_text())
-    require(nav["language"] == lang and set(navigation_routes(nav["root"])) == expected | {prefix + "/"}, f"{prefix} navigation tree")
+    nodes = list(navigation_nodes(nav["root"]))
+    require(nav["language"] == lang and {urlsplit(node["url"]).path for node in nodes} == expected | {prefix + "/"},
+            f"{prefix} navigation tree")
+    for node in nodes:
+        route = urlsplit(node["url"]).path.removeprefix(prefix)
+        require(node.get("id") == route, f"{prefix}{route} navigation id: {node.get('id')}")
     full = (root / "docs/llms-full.txt").read_text()
     exported = {urlsplit(url).path.removesuffix("index.md") for url in re.findall(r"^Source: (\S+)$", full, re.M)}
     # The manuscripts also quote sample exports in fenced code. Require every real

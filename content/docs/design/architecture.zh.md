@@ -358,7 +358,7 @@ Print 保留操作层，并且只加载渲染打印功能所需的运行时。�
 `td-` 组件标记）按侧栏与 pager 的阅读顺序拼接。在顶层
 之下启用会告警且不产出任何文件，普通构建仍然可用，检查器直接验证告警与已禁用的输出。
 
-开发版的 `llms.txt` 和全文合集只引用实际生成的文档。对于只生成链接的页面，NAVJSON 保留导航 URL，省略未生成的 Markdown 地址。AGENTS 条目优先使用实际生成的 Markdown，其次使用页面地址。
+开发版中，章节 Markdown 的子页列表、`llms.txt` 和全文合集只引用实际生成的文档。遇到不生成文档的分组时，NAVJSON 将已发布的子节点提升一层，保留原顺序，显式导航树也按此处理。AGENTS 条目优先使用实际生成的 Markdown，其次使用页面地址。
 
 站点在 `outputs.home` 中启用 `NAVJSON`，为每种语言在语言根下发布一份 `navigation.json`。
 它序列化侧栏与 pager 所读的同一条权威链：存在显式 `data/docs_nav.json` 树时用它，否则用
@@ -367,15 +367,14 @@ Print 保留操作层，并且只加载渲染打印功能所需的运行时。�
 不受生成式配置 Schema 漂移门禁管辖。两种输出默认关闭，都不启用的站点构建结果逐字节不变；
 `bin/check-agent-indexes.py` 是它们的归属检查器。
 
+站点地图索引由 Hugo 生成。开发版中，各站点地图列出实际渲染的页面，保留 Hugo 的最后修改时间、更新频率、优先级和页面排除设置。备用语言链接只列出同一版次中可索引的 HTML 译文。仅发布 Markdown 的页面保留自己的 URL。
+
 只有 Book 根在 `outputs` 中明确列出 `BookManifest` 时才会生成它。它引用该 Book
 既有的逐页 Markdown，并记录派生出的页面顺序、标题、编号目标与 xref；主题不会在
 其中猜测出版元数据。
 
 主题仓库提供 `bin/book-epub.py` 与 `bin/book-pdf.py`（共用同目录的 `bin/book_publication.py`）作为显式出版步骤，并用
 `bin/check-book-epub.py` 与 `bin/check-book-pdf.py` 承担产物门禁。EPUB 打包器组合
-
-站点地图索引由 Hugo 生成。开发版中，各站点地图列出实际渲染的页面，保留 Hugo 的最后修改时间、更新频率、优先级和页面排除设置。备用语言链接只列出同一版次中可索引的 HTML 译文。仅发布 Markdown 的页面保留自己的 URL。
-
 `BookManifest` 与整书 Print HTML，由消费站另行传入出版元数据；PDF runner
 在临时回环地址托管该 Print 产物，通过 `script-src 'none'` 内容安全策略调用显式指定的
 Chrome/Chromium 二进制，输出带 CSS 页码的 A4 页面。PDF 服务同时启用 CSP sandbox、拒绝
@@ -415,17 +414,17 @@ EPUB 嵌入本地媒体时会保留文件名字面的百分号序列，因此以
 
 ## 原生多版本链接（开发版） {#version-links}
 
-页面地址取自 Hugo 页面的永久链接或 `content/site-link.html`。解析器接受 `page`、`value` 和可选的 `quiet`。第一次查找直接调用源页面的 `GetPage`，落空后才读取按语言、版本和角色缓存的查找表。显式版本和语言段用于选择同一角色下的目标站点。省略版本且当前版本缺页时，可回退到所选语言的默认版本。随后查找页面资源和全局资源，带文件扩展名的路径按共享静态文件处理。地址保留查询参数和片段，跨域语言链接带上目标站点的域名。
+页面地址取自 Hugo 页面的永久链接或 `content/site-link.html`。解析器接受 `page`、`value` 和可选的 `quiet`。第一次查找调用源页面的 `GetPage`。设置 `build.render: link` 或 `never` 的目标按缺页处理，只发布 Markdown 的页面使用实际文档地址。显式版本和语言段用于选择同一角色下的目标站点。省略版本且当前版本缺页时，可回退到所选语言的默认版本。已发布的页面输出和别名优先于共享静态文件。地址保留查询参数和片段，跨域语言链接带上目标站点的域名。
 
 链接目标也可以是已发布的地址，而不是内容路径。这类链接保持原地址：解析器只把它放到发布它的站点根路径下，不会换成另一个页面，实际响应该地址的页面、重定向或文件照常生效。不是内容路径的相对地址，会成为浏览器从页面自身 URL 出发所请求的地址。别名仍是别名，本版本的别名优先于默认版本的页面。`content/site-route.html` 还会通过页面、按完整地址查找发布在独立路径下的输出，例如 `/_print/docs/`。
 
-`content/link-output.html` 让从根路径写起的路由（如 `/docs/install/index.md`）在完整地址相符时指向该页面的 Markdown 输出。相对的 `.md` 路径和页面包自己的 `index.md` 仍视为源文件引用，解析到 HTML 页面。`/llms.txt`、`/docs/index.xml` 等其他文件名仍按共享静态文件处理。站点为已列出页面的别名及其实际发布的 HTML、Markdown 和带路径前缀的输出建立索引。链接里的译文 slug 可以直接写 Unicode 字符，也可以使用百分号编码，跨语言域名时同样有效。首页没有 HTML 输出的站点没有已知的根路径，会跳过这些查找。
+`content/link-output.html` 让从根路径写起的路由（如 `/docs/install/index.md`）在完整地址相符时指向该页面的 Markdown 输出。相对的 `.md` 路径和页面包自己的 `index.md` 仍视为源文件引用，解析到 HTML 页面。Hugo 生成的 `/llms.txt`、`/navigation.json` 和分区 RSS `/docs/index.xml` 归发布它们的版本所有。`/favicon.svg` 等共享资源沿用部署路径。站点为已发布的输出地址和 HTML 别名建立索引。链接里的译文 slug 可以直接写 Unicode 字符，也可以使用百分号编码，跨语言域名时同样有效。首页的任一输出都可以确定站点发布根目录，包括带自定义路径的 Markdown 输出。导出到 Markdown 时，部署前缀中的空格按 `%20` 编码。
 
 解析器返回 `page`、`self`、`language`、`latest`、`version`、`resource`、`file`、`missing` 或 `external`。在原生版本矩阵中，`latest`、`version` 和 `missing` 会写入链接的 `data-td-link` 属性。缺页保留原地址，站点可以用 `params.links.missing` 选择 `warn`（默认）、`error` 或 `ignore`。Hugo 对相同的消息只记录一次。只有内容文件自身的源码包含该目标时，诊断才写明这个文件。来自站点参数或数据的 Markdown 会渲染进每个页面，每个站点只报告一次，不带文件。站点菜单、`params.ui.command_palette.commands` 和 `params.ui.page_context_menu.links` 写明各自的配置来源，URL 模板按配置的原样报告。站点有多个版本或多种语言时，方括号里列出当前的版本和语言；角色不是默认角色时也会列出。单版本站点仍可为菜单和组件配置由 Hugo 页面树以外的服务提供的地址。HTML 钩子使用 `.PageInner`。裸 HTML 由作者维护。
 
 语义 Markdown 静默使用同一个解析器，改写行内链接目标和引用式链接定义，不改动其他任何字节，保留围栏代码、行内代码、缩进代码、脚注和本页片段。围栏和缩进代码按所在的列表项或定义计算：比其内容再缩进四列才是代码，制表符前进到下一个四的倍数，缩进代码在第一个未缩进的行结束。引用式链接定义只在块的开头改写，可以位于任意层的引用块或列表项内，被图片使用的标签不改写。没有任何目标需要改写时，正文原样返回。
 
-`content/site-peers.html` 每次沿一个维度枚举站点。LLMS 分别列出语言与版本，NAVJSON v1 沿用封闭模式。版本检查器以差异层和基线构建三版本、双语言夹具，验证域名根路径、部署子路径和各语言独立域名，并检查旧版本中未经标记的跨版本链接。对夹具页面上的每个链接，它把导出结果与 Goldmark 渲染出的 HTML 逐一对照。它还构建几个单版本站点：一个让别名、slug 和相对 URL 争用同一地址，一个让各语言发布不同的版次，一个把 Markdown 发布在独立路径下。
+`content/site-peers.html` 每次沿一个维度枚举站点。LLMS 分别列出语言与版本，NAVJSON v1 的逻辑 ID 相对于当前角色、版本和语言的根目录，URL 保留完整部署路径。版本检查器以差异层和基线构建三版本、双语言夹具，验证域名根路径、部署子路径和各语言独立域名，并检查旧版本中未经标记的跨版本链接。对夹具页面上的每个链接，它把导出结果与 Goldmark 渲染出的 HTML 逐一对照。其他夹具覆盖别名与 slug 冲突、各语言发布不同版次、两个角色各自带版本与语言目录，以及自定义输出路径。
 
 ## 信任边界、CSS 与无障碍 {#trust-css-and-accessibility}
 
