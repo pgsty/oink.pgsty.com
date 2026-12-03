@@ -48,7 +48,7 @@ cascade:
 
 顶栏、页脚和命令面板都能切到另一版本的对应页。目标版本没有这一页时，读者会到该版本首页。搜索仅返回当前版本的页面。设置 `version_home: /docs` 后，打开旧版首页会跳到该版本、该语言的文档根页。省略它即可保留落地页。旧版页面会提示最新版本；通过 `version_status: archived` 可以给整版手册或单个栏目显示归档横幅。
 
-独立部署的旧站可以继续追加在 `params.versions` 中，`version_menu_pagelinks` 控制这些外部条目。若要关闭旧版分类页，可增加一条级联规则，目标写成 `target: {kind: '{taxonomy,term}', sites: {matrix: {versions: ['v3.*']}}}`，并设 `build: {render: never, list: never}`。
+独立部署的旧站可以追加在 `params.versions` 中。归档地址若为 `/manual/classic/`，写 `/manual/classic/install/` 就会打开归档，即使当前手册里有同路径的安装页。要打开同目录里的本地源页面，可以写相对的 `.md` 路径。写完整网址（如 `https://docs.example.org/status/`）则直接打开指定地址。`version_menu_pagelinks` 控制归档的菜单条目。若要关闭旧版分类页，可增加一条级联规则，目标写成 `target: {kind: '{taxonomy,term}', sites: {matrix: {versions: ['v3.*']}}}`，并设 `build: {render: never, list: never}`。
 
 ## 在菜单中加入独立构建的版本 {#version-menu}
 

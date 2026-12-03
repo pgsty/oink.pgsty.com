@@ -53,7 +53,7 @@ A link to `/blog/` in the older manual opens the default version's blog in the s
 
 The navbar, footer and command palette switch to the matching page, or to the target version's home when that page is absent. Each version searches its own pages. With `version_home: /docs`, opening an older home takes the reader to its local documentation root. Omit the setting to keep the Landing page. Older pages show a link to the latest version. Mark a release or a section with `version_status: archived` to show the archive notice.
 
-You can append a separately hosted archive under `params.versions`. The `version_menu_pagelinks` setting controls those external entries. To omit taxonomy pages from an old release, add a cascade entry with `target: {kind: '{taxonomy,term}', sites: {matrix: {versions: ['v3.*']}}}` and `build: {render: never, list: never}`.
+You can append a separately hosted archive under `params.versions`. If its URL is `/manual/classic/`, a link to `/manual/classic/install/` opens the archive even when the current manual has an installation page at the same content path. Use a relative `.md` source link to reach the local page in the same directory. A full URL such as `https://docs.example.org/status/` always opens the address you specify. The `version_menu_pagelinks` setting controls the archive’s menu entry. To omit taxonomy pages from an old release, add a cascade entry with `target: {kind: '{taxonomy,term}', sites: {matrix: {versions: ['v3.*']}}}` and `build: {render: never, list: never}`.
 
 ## Add independently built versions to the menu {#version-menu}
 
