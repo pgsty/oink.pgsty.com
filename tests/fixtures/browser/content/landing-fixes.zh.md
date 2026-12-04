@@ -14,6 +14,8 @@ sections:
     data:
       title: 第一段 Markdown
       body: |
+        参阅[第二段](#second-markdown)。
+
         ```text {title="first.txt" collapse="3"}
         first 01
         first 02
