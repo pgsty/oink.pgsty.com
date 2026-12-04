@@ -44,6 +44,7 @@ of research records.
 | [Map basemaps, 2026-12-01](/docs/design/research/2026-12-01-map-basemaps/) | Two published reading pages, regional raster delivery, and vector rendering and failure behavior in PR #61 |
 | [Gap review, 2026-12-02](/docs/design/research/2026-12-02-gap-review/) | Build cost and page weight on two sites, unused Hugo and Docsy capabilities, and reader, version, search, agent and SEO gaps in the theme source |
 | [Search indexing for versioned manuals, 2026-12-04](/docs/design/research/2026-12-04-versioned-documentation-seo/) | Indexing signals across 17 archives, three publishers’ practices and criteria for choosing a canonical |
+| [OINK 1.9.0 candidate acceptance, 2026-12-05](/docs/design/research/2026-12-05-v1-9-0-acceptance/) | Fixes since v1.8.0, cross-platform checks, whole-site build costs and release gates |
 
 ## Publication rules {#publication-rules}
 
