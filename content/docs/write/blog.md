@@ -407,12 +407,12 @@ the order you want them:
 ```yaml {title="hugo.yml"}
 params:
   ui:
-    share: [x, bluesky, mastodon, reddit, hackernews, email, copy]
+    share: [x, bluesky, mastodon, reddit, hackernews, email, qr, copy]
 ```
 
-Sixteen targets are available: `x`, `bluesky`, `mastodon`, `facebook`,
+The available targets are `x`, `bluesky`, `mastodon`, `facebook`,
 `linkedin`, `reddit`, `hackernews`, `telegram`, `whatsapp`, `line`,
-`pinterest`, `weibo`, `chatgpt`, `claude`, `email` and `copy`. An unknown name
+`pinterest`, `weibo`, `chatgpt`, `claude`, `email`, `qr` and `copy`. An unknown name
 warns and is dropped. There is no `discord`, because Discord offers no public
 share link to build one from; `copy` covers it.
 
@@ -426,10 +426,12 @@ cascade:
 ```
 
 Only regular pages show the bar; lists, term pages and the home page have no
-single item to share, and print, Markdown and RSS output leave it out. Each
-target is a plain link carrying the page's permalink and title, plus a local
-copy button. The bar loads no third-party scripts or stylesheets, and a
-service hears about the page only when a reader clicks its link.
+single item to share, and print, Markdown and RSS output leave it out.
+Sharing services receive the page address only when a reader follows their link.
+
+Add `qr` to let someone reading on a computer open the same post on a phone.
+Select the QR icon and scan the code with the phone camera, WeChat, or another scanner.
+Click the address beneath the code to copy it. A check briefly confirms the copy. Hugo generates the code at build time, so use a `baseURL` that the phone can reach.
 
 `chatgpt` and `claude` hand that same permalink to an assistant with a prompt
 asking it to read the page. They are separate from the "Open in ChatGPT" and

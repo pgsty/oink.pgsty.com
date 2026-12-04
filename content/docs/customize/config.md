@@ -347,7 +347,7 @@ Backlinks sit in the right rail beside the outline.
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| `params.ui.share` | list | [] | Share targets at the page end, in the order listed, chosen from `x` `bluesky` `mastodon` `facebook` `linkedin` `reddit` `hackernews` `telegram` `whatsapp` `line` `pinterest` `weibo` `chatgpt` `claude` `email` `copy`. An empty list hides the bar. Each target is a plain link, with no SDK, iframe, third-party script or share count. An unknown target warns and is dropped. See [Writing a blog](/docs/write/blog/#share) |
+| `params.ui.share` | list | [] | Page-end share targets in display order. Choose from `x` `bluesky` `mastodon` `facebook` `linkedin` `reddit` `hackernews` `telegram` `whatsapp` `line` `pinterest` `weibo` `chatgpt` `claude` `email` `qr` `copy`. `qr` displays a code for the page permalink. An empty list hides the bar. An unknown target warns and is dropped. See [Writing a blog](/docs/write/blog/#share) |
 | `params.ui.pager_types` | list | [docs, book, blog] | Types that show previous and next links. Turn them off on one page with `pager: false`. An unknown type warns and is dropped |
 | `params.ui.annotation` | boolean | true | The "last modified" and provenance block at the end of the body. Upstream attribution comes from the page's `upstream_link` keys; see [Page parameters](/docs/write/frontmatter/#upstream) |
 | `params.ui.backlinks` | boolean | false | A "Backlinks" group in the right rail listing the pages that link here, worked out at build time from ordinary links. See [Navigation and menus](/docs/customize/navigation/#backlinks) |

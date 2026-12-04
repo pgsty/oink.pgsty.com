@@ -483,19 +483,23 @@ OINK 复制并冻结这些字段，把显示字符串当作文本渲染。描述
 
 ## 分享 {#share}
 
-`params.ui.share` 默认为空，可接受 16 个目标的任意有序子集：`x`、`bluesky`、
+`params.ui.share` 默认为空。17 个可选目标按配置顺序显示，包括 `x`、`bluesky`、
 `mastodon`、`facebook`、`linkedin`、`reddit`、`hackernews`、`telegram`、
-`whatsapp`、`line`、`pinterest`、`weibo`、`chatgpt`、`claude`、`email`、`copy`。
+`whatsapp`、`line`、`pinterest`、`weibo`、`chatgpt`、`claude`、`email`、`qr`、`copy`。
 页面列表会替换继承列表；`share: false` 退出。未知项会警告并丢弃。只有普通页面
 渲染分享栏；Print、Markdown 与 RSS 省略它。
 
-目标是携带页面永久链接与标题的普通 intent 链接，外加本地 `copy_link` 按钮。
+分享服务通过普通 intent 链接接收页面的永久链接和标题。`copy` 按钮执行本地 `copy_link` 操作。
 Pinterest 图片来自共享特色图片解析器。ChatGPT 与 Claude 接收构建期生成的永久
 链接提示，与页面菜单里的助理操作相互独立。Discord 没有公共 intent 目标，因此
 有意不提供。
 
-分享栏不加载平台 SDK、iframe、脚本、样式表、计数器或 campaign 参数；只有读者
-主动点击链接时才产生请求。它是一行带无障碍标签的字形。
+配置 `qr` 后，Hugo 在构建时用 `images.QR` 编码普通 HTML 页面的绝对永久链接。
+原生浮层显示本站提供的黑白 PNG。码下方的网址题注与图片等宽，采用预设的代码字体和次要文字颜色，优先按路径分段换行，过长的单段也可折行。共享的 `copy_link` 操作就绪后，点击网址文字即可复制永久链接。悬停或键盘聚焦时，文字背后淡入主题强调色渐变。复制成功后，对勾在原位短暂替换文字，分享栏向读屏器播报结果。关闭 JavaScript 时，读者仍可扫码或选取网址。
+键盘和触屏均可用按钮展开或收起浮层，按 Esc 或点击浮层外也能关闭。
+较早的浏览器若不支持原生浮层，会直接在分享栏显示二维码。站点使用相对地址、协议不是 HTTP(S)，或链接超过二维码容量时，解析器会告警并略过该按钮。
+
+分享栏不加载平台 SDK、iframe、脚本、样式表、计数器或 campaign 参数。各按钮排成一行，每个图标都有无障碍名称。只有读者主动打开对应服务的链接时，该服务才会收到请求。
 `share/items.html` 解析目标，`share/bar.html` 负责渲染。
 
 ## 注记 {#annotation}

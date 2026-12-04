@@ -32,10 +32,8 @@ cascade:
   footer_style: fat
   comments: true
   reading_time: true
-  # The page-end share bar, scoped to the blog. Every entry is a plain intent
-  # link carrying only this page's permalink and title -- no SDK, no iframe, no
-  # third-party script, no share counts -- plus one local copy button.
-  share: [x, bluesky, mastodon, reddit, hackernews, email, copy]
+  # At the end of each post, readers can also scan or copy its permalink.
+  share: [x, bluesky, mastodon, reddit, hackernews, email, qr, copy]
   feedback: false
   search_boost: 0.9
   sidebar_menu_compact: false

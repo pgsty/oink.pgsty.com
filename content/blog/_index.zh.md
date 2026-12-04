@@ -31,9 +31,8 @@ cascade:
   footer_style: fat
   comments: true
   reading_time: true
-  # 博客栏目的文末分享条：每项都是普通分享链接，只携带本页地址与标题，
-  # 不引入第三方 SDK、iframe、脚本或计数，外加一个本地复制链接按钮。
-  share: [x, bluesky, mastodon, reddit, hackernews, email, copy]
+  # 读者也可以在文章末尾扫码打开本文，或复制永久链接。
+  share: [x, bluesky, mastodon, reddit, hackernews, email, qr, copy]
   feedback: false
   search_boost: 0.9
   sidebar_menu_compact: false

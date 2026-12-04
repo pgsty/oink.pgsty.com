@@ -255,6 +255,99 @@ test('share controls are centered full-size touch targets', async ({ page }) => 
   }
 });
 
+test('the QR address copies the article permalink in place and returns keyboard focus', async ({ page, baseURL, browserName }) => {
+  const path = '/blog/immersive-reading/';
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'clipboard', {
+      configurable: true,
+      value: { writeText: async value => { window.qrCopiedAddress = value; } },
+    });
+  });
+  await openCleanBlog(page, 1280, path + '?ref=preview#share');
+  const trigger = page.getByRole('button', { name: 'Share via QR code' });
+  const panel = page.locator('.td-share__qr-panel');
+  await expect(panel).toBeHidden();
+  await trigger.focus();
+  await trigger.press('Enter');
+  await expect(panel).toBeVisible();
+  await expect(panel.locator('figcaption')).toHaveText('Scan to open this page');
+  const address = new URL(path, baseURL).href;
+  const copy = panel.getByRole('button', { name: `Copy link ${address}` });
+  const url = copy.locator('.td-share__qr-url');
+  const check = copy.locator('.td-shell-icon--check');
+  const image = panel.locator('img');
+  await expect(panel.getByRole('button')).toHaveCount(1);
+  await expect(panel.getByRole('link')).toHaveCount(0);
+  await expect(url).toHaveText(address);
+  await expect(check).toHaveCSS('opacity', '0');
+  await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+  const imageURL = await image.evaluate(img => img.currentSrc);
+  expect(new URL(imageURL).origin).toBe(new URL(address).origin);
+  // macOS WebKit visits links with Option+Tab under its default keyboard settings.
+  const nextControl = browserName === 'webkit' && process.platform === 'darwin' ? 'Alt+Tab' : 'Tab';
+  await page.keyboard.press(nextControl);
+  await expect(copy).toBeFocused();
+  // Measure the image and caption in the same frame while the page scrolls to focus.
+  const layout = () => panel.evaluate(figure => {
+    const qr = figure.querySelector('img').getBoundingClientRect();
+    const caption = figure.querySelector('button').getBoundingClientRect();
+    return {
+      left: caption.left - qr.left,
+      right: caption.right - qr.right,
+      gap: caption.top - qr.bottom,
+      captionHeight: caption.height,
+      cardHeight: figure.offsetHeight,
+    };
+  });
+  const resting = await layout();
+  expect(resting.left).toBeCloseTo(0, 0);
+  expect(resting.right).toBeCloseTo(0, 0);
+  await copy.press('Enter');
+  await expect.poll(() => page.evaluate(() => window.qrCopiedAddress)).toBe(address);
+  await expect(check).toHaveCSS('opacity', '1');
+  await expect(url).toHaveCSS('opacity', '0');
+  expect(await layout()).toEqual(resting);
+  await expect(page.locator('.td-share [role="status"]')).toHaveText('Link copied');
+  await expect(panel).toBeVisible();
+  await expect(page).toHaveURL(address + '?ref=preview#share');
+  await expect(url).toHaveCSS('opacity', '1');
+  await expect(check).toHaveCSS('opacity', '0');
+  await expect(copy).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(panel).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await trigger.press('Space');
+  await expect(panel).toBeVisible();
+  await page.mouse.click(2, 300);
+  await expect(panel).toBeHidden();
+});
+
+test.describe('touch sharing without JavaScript', () => {
+  test.use({ hasTouch: true, javaScriptEnabled: false });
+  test('the QR panel fits a narrow viewport and stays out of print', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto('/zh/blog/immersive-reading/');
+    const trigger = page.getByRole('button', { name: '二维码分享' });
+    const panel = page.locator('.td-share__qr-panel');
+    await trigger.tap();
+    await expect(panel.locator('figcaption')).toHaveText('扫码打开此页');
+    await expect(panel).toBeInViewport({ ratio: 1 });
+    const url = panel.locator('.td-share__qr-url');
+    await expect(url).toHaveText(page.url());
+    await expect(panel.getByRole('button')).toHaveCount(0);
+    await expect(panel.getByRole('link')).toHaveCount(0);
+    await url.tap();
+    await expect(panel).toBeVisible();
+    await expect.poll(() => panel.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    await trigger.tap();
+    await expect(panel).toBeHidden();
+    await trigger.tap();
+    await expect(panel).toBeVisible();
+    await page.emulateMedia({ media: 'print' });
+    await expect(panel).toBeHidden();
+  });
+});
+
 test('a banner heading takes the full phone measure in both languages', async ({
   page,
 }) => {

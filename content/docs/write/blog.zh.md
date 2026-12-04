@@ -291,10 +291,10 @@ disableKinds: [RSS]
 ```yaml {title="hugo.yml"}
 params:
   ui:
-    share: [x, bluesky, mastodon, reddit, hackernews, email, copy]
+    share: [x, bluesky, mastodon, reddit, hackernews, email, qr, copy]
 ```
 
-可选的目标共十六个：`x`、`bluesky`、`mastodon`、`facebook`、`linkedin`、`reddit`、`hackernews`、`telegram`、`whatsapp`、`line`、`pinterest`、`weibo`、`chatgpt`、`claude`、`email`、`copy`。未知的名字会告警并被丢弃。没有 `discord`，因为 Discord 不提供可以拼出分享地址的公开链接，用 `copy` 代替即可。
+可选目标有 `x`、`bluesky`、`mastodon`、`facebook`、`linkedin`、`reddit`、`hackernews`、`telegram`、`whatsapp`、`line`、`pinterest`、`weibo`、`chatgpt`、`claude`、`email`、`qr`、`copy`。未知的名字会告警并被丢弃。没有 `discord`，因为 Discord 不提供可以拼出分享地址的公开链接，用 `copy` 代替即可。
 
 页面键同样叫 `share`，所以 `cascade` 可以把分享栏限定在一棵树里，页面自己的列表会整体替换继承来的列表，`share: false` 则让单个页面不显示分享栏：
 
@@ -303,7 +303,9 @@ cascade:
   share: [x, bluesky, email, copy]
 ```
 
-只有普通页面显示分享栏：列表页、term 页和首页没有一个具体可分享的对象；打印、Markdown 与 RSS 输出也都不带它。每个目标都是携带页面永久链接与标题的普通链接，外加一个本地复制按钮。分享栏不加载任何第三方脚本或样式表，只有读者点击某个链接时，对应的服务才会知道这个页面。
+只有普通页面显示分享栏。列表页、term 页和首页没有一个具体可分享的对象，打印、Markdown 与 RSS 输出也都不带分享栏。读者主动打开某个分享服务的链接时，该服务才会收到页面地址。
+
+如果读者常在电脑上阅读，想用手机接着看，可以加上 `qr`。点击二维码图标，用手机相机、微信「扫一扫」或其他扫码应用扫描，就能打开同一篇文章。点码下方的网址文字即可复制链接，原处会短暂显示一个对勾。Hugo 在构建时生成二维码，所以试扫时要把 `baseURL` 设为手机能访问的地址。
 
 `chatgpt` 与 `claude` 把同一个永久链接交给 AI 助手，并附一句请它阅读这一页的提示。它们与页面操作菜单里的「在 ChatGPT 中打开」「在 Claude 中打开」是两回事：后两项在点击时发送浏览器里的实时 URL，因此由 `page_context_menu.assistant_links` 单独控制。
 

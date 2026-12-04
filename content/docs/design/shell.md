@@ -582,19 +582,23 @@ Choosing a visual preset in the Palette keeps it open for the next action.
 
 ## Share {#share}
 
-`params.ui.share` defaults to empty and accepts any ordered subset of 16 targets:
-`x`, `bluesky`, `mastodon`, `facebook`, `linkedin`, `reddit`, `hackernews`, `telegram`, `whatsapp`, `line`, `pinterest`, `weibo`, `chatgpt`, `claude`, `email`, and `copy`.
+`params.ui.share` defaults to empty. Its 17 targets are `x`, `bluesky`, `mastodon`, `facebook`, `linkedin`, `reddit`, `hackernews`, `telegram`, `whatsapp`, `line`, `pinterest`, `weibo`, `chatgpt`, `claude`, `email`, `qr`, and `copy`. The list determines their display order.
 Page lists replace inherited lists. `share: false` disables the share bar for that page.
 Unknown entries warn and are removed. Only regular pages display the bar.
 Print, Markdown, and RSS omit it.
 
-Targets are plain intent links containing the page permalink/title, plus a local `copy_link` button.
+Sharing services receive the page permalink/title through plain intent links. The `copy` control runs the local `copy_link` action.
 Pinterest media uses the shared featured-image resolver.
 ChatGPT and Claude receive build-time permalink prompts independently of page-menu assistant actions.
 Discord has no public intent target and is deliberately absent.
 
+For `qr`, Hugo encodes the regular HTML page's absolute permalink with `images.QR` at build time.
+Its native popover displays the site's own black-on-white PNG. The address beneath it spans the width of the image and wraps at path separators or within long segments. It uses the preset's code font and secondary text color. Once the shared `copy_link` action is ready, the address itself copies the permalink. A subtle accent gradient fades in on hover or focus. On success a check briefly replaces the text in place, and the share bar announces the result. With JavaScript disabled, the address remains selectable and the code can still be scanned.
+Keyboard and touch users can toggle the button. Escape or a press outside dismisses the panel.
+Browsers without popover support display the figure inline. A relative base URL, a scheme other than HTTP(S), or a permalink beyond QR capacity produces a warning and omits that control.
+
 The bar loads no platform SDK, iframe, script, stylesheet, counter, or campaign parameter.
-It sends no request until a reader activates a link. It displays one accessible labeled glyph row.
+Each control has an accessible name in the same row of glyphs. A sharing service receives a request only when the reader follows its link.
 `share/items.html` resolves targets. `share/bar.html` renders them.
 
 ## Annotation {#annotation}

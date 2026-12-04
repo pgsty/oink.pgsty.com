@@ -280,7 +280,7 @@ favicon 没有参数：主题按约定文件名在 `static/` 里查找（`favico
 
 | 参数 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `params.ui.share` | list | [] | 页尾的分享目标，按列出的顺序显示，可选 `x` `bluesky` `mastodon` `facebook` `linkedin` `reddit` `hackernews` `telegram` `whatsapp` `line` `pinterest` `weibo` `chatgpt` `claude` `email` `copy`。为空则不显示分享栏。每一项都是普通链接，没有 SDK、iframe、第三方脚本，也没有分享计数。未知目标告警并丢弃。见[写博客](/zh/docs/write/blog/#share) |
+| `params.ui.share` | list | [] | 页尾分享目标，按列出的顺序显示。可选 `x` `bluesky` `mastodon` `facebook` `linkedin` `reddit` `hackernews` `telegram` `whatsapp` `line` `pinterest` `weibo` `chatgpt` `claude` `email` `qr` `copy`。`qr` 显示本页永久链接的二维码。空列表隐藏分享栏。未知目标告警并丢弃。见[写博客](/zh/docs/write/blog/#share) |
 | `params.ui.pager_types` | list | [docs, book, blog] | 显示上一页、下一页链接的 type；单页用 `pager: false` 关闭。未知 type 告警并丢弃 |
 | `params.ui.annotation` | boolean | true | 正文末尾的「最后修改」与出处区块；上游署名由页面的 `upstream_link` 一族键决定，见[页面参数](/zh/docs/write/frontmatter/#upstream) |
 | `params.ui.backlinks` | boolean | false | 在右栏以「反链」分组列出链接到本页的页面，构建时从普通链接推算，见[导航与菜单](/zh/docs/customize/navigation/#backlinks) |
