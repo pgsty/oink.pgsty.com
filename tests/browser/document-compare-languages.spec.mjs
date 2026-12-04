@@ -224,3 +224,41 @@ for (const locale of ['', '/ar']) {
     });
   }
 }
+
+test('a stable-only translation borrows the host palette inside Duo View', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'light' });
+  const palette = 'link[data-td-experimental-presets]';
+  const requests = [];
+  page.on('request', request => {
+    if (new URL(request.url()).pathname.includes('/css/experimental-presets.')) requests.push(request.url());
+  });
+
+  await page.goto('/zh/tests/compare-reader/');
+  await page.evaluate(() => localStorage.setItem('td-preset', 'ink'));
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-td-preset', 'paper');
+  expect(await page.evaluate(() => localStorage.getItem('td-preset'))).toBeNull();
+  await expect(page.locator(palette)).toHaveCount(0);
+  expect(requests).toHaveLength(0);
+
+  await page.evaluate(() => localStorage.setItem('td-preset', 'ink'));
+  await page.goto('/tests/compare-reader/');
+  const attributes = link => [link.href, link.integrity, link.crossOrigin];
+  const hostLink = await page.locator(palette).evaluate(attributes);
+  await page.locator('[data-td-compare-open]').click();
+  await expect(page.locator('[data-td-compare-sync]')).toBeEnabled();
+  for (const side of [0, 1]) {
+    const pane = page.frameLocator(`iframe[data-td-compare-frame="${side}"]`);
+    await expect(pane.locator('html')).toHaveAttribute('lang', side ? /^zh/ : /^en/);
+    await expect(pane.locator('html')).toHaveAttribute('data-td-preset', 'ink');
+    await expect(pane.locator('body')).toHaveCSS('background-color', 'rgb(243, 234, 215)');
+    await expect(pane.locator('html')).toHaveCSS('background-color', 'rgb(243, 234, 215)');
+    await expect(pane.locator(palette)).toHaveCount(1);
+    expect(await pane.locator(palette).evaluate(attributes)).toEqual(hostLink);
+    const names = await pane.locator('link[rel="stylesheet"]').evaluateAll(links =>
+      links.map(link => new URL(link.href).pathname.split('/').pop().split('.')[0]));
+    expect(names.filter(name => ['main', 'experimental-presets', 'compare', 'project'].includes(name)))
+      .toEqual(['main', 'experimental-presets', 'compare', 'project']);
+  }
+  expect(await page.evaluate(() => localStorage.getItem('td-preset'))).toBe('ink');
+});

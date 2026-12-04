@@ -181,3 +181,36 @@ test('Chinese release pagination is a localized navigation landmark', async ({ p
   await expect(pager.getByRole('link', { name: '下一页', exact: true })).toBeVisible();
   await expect(pager.getByRole('button')).toHaveCount(0);
 });
+
+test('desktop Expo keeps the article width for its introduction', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/expo/');
+  await expect(page.locator('.td-expo-content > .lead')).toHaveCSS('max-width', '100%');
+});
+
+test('Landing heading interactions and printed body links keep their decoration', async ({ page }) => {
+  for (const [path, focusedDecoration] of [
+    ['/tests/landing-code-focus/', 'none'],
+    ['/tests/landing-code-shell/', 'underline'],
+  ]) {
+    await page.goto(path);
+    const heading = page.locator('#plain-lines .td-landing-section__head a');
+    await expect(heading).toHaveCSS('text-decoration-line', 'underline');
+    await heading.hover();
+    await expect(heading).toHaveCSS('text-decoration-line', focusedDecoration);
+    await heading.focus();
+    await expect(heading).toHaveCSS('text-decoration-line', focusedDecoration);
+    await page.locator('html').evaluate(root => root.setAttribute('data-bs-theme', 'dark'));
+    expect(await page.locator('.td-landing-landing').evaluate(el =>
+      getComputedStyle(el).getPropertyValue('--td-terminal').trim())).toBe('#121110');
+  }
+  await page.emulateMedia({ media: 'print' });
+  // A shell may supply a document-wide print rule after chrome and landing.
+  await page.addStyleTag({ content: '@media print { a { text-decoration: underline } }' });
+  await expect(page.locator('#capability-code a').first()).toHaveCSS('text-decoration-line', 'none');
+  await expect(page.locator('#plain-lines .td-landing-section__head a')).toHaveCSS('text-decoration-line', 'underline');
+  for (const path of ['/tests/landing-fixes/', '/_print/tests/landing-fixes/']) {
+    await page.goto(path);
+    await expect(page.locator('#first-markdown .td-content p a')).toHaveCSS('text-decoration-line', 'underline');
+  }
+});
