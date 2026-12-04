@@ -351,6 +351,7 @@ Backlinks sit in the right rail beside the outline.
 | `params.ui.pager_types` | list | [docs, book, blog] | Types that show previous and next links. Turn them off on one page with `pager: false`. An unknown type warns and is dropped |
 | `params.ui.annotation` | boolean | true | The "last modified" and provenance block at the end of the body. Upstream attribution comes from the page's `upstream_link` keys; see [Page parameters](/docs/write/frontmatter/#upstream) |
 | `params.ui.backlinks` | boolean | false | A "Backlinks" group in the right rail listing the pages that link here, worked out at build time from ordinary links. See [Navigation and menus](/docs/customize/navigation/#backlinks) |
+| `params.ui.language_suggest` | boolean | true | Offer a real translation in the reader’s preferred language. [Language suggestions](/docs/customize/i18n/#language-suggestion) |
 | `params.ui.compare` | boolean | false | Duo View: two panes side by side on Docs, Book and blog pages that have an HTML translation on the same site. A language can set it to `false` to opt out. See [Duo view](/docs/customize/i18n/#bilingual-view) |
 | `params.ui.translation_notice` | language code or false | false | The language code of the authoritative version, so that a translated page shows a line pointing back to it. A page opts out with `translation_notice: false` |
 | `params.ui.reading_time` | boolean | false | Reading time under the page title |

@@ -284,6 +284,7 @@ favicon 没有参数：主题按约定文件名在 `static/` 里查找（`favico
 | `params.ui.pager_types` | list | [docs, book, blog] | 显示上一页、下一页链接的 type；单页用 `pager: false` 关闭。未知 type 告警并丢弃 |
 | `params.ui.annotation` | boolean | true | 正文末尾的「最后修改」与出处区块；上游署名由页面的 `upstream_link` 一族键决定，见[页面参数](/zh/docs/write/frontmatter/#upstream) |
 | `params.ui.backlinks` | boolean | false | 在右栏以「反链」分组列出链接到本页的页面，构建时从普通链接推算，见[导航与菜单](/zh/docs/customize/navigation/#backlinks) |
+| `params.ui.language_suggest` | boolean | true | 按读者偏好提示本页已有的译文。见[语言建议条](/zh/docs/customize/i18n/#language-suggestion)。 |
 | `params.ui.compare` | boolean | false | 双列视图：为同站内有 HTML 译文的 Docs、Book 与博客页面并排显示两种语言；单个语言可设为 `false` 退出，见[双列视图](/zh/docs/customize/i18n/#bilingual-view) |
 | `params.ui.translation_notice` | 语言代码或 false | false | 权威版本的语言代码，译文页据此显示一行指回原文的说明；页面写 `translation_notice: false` 退出 |
 | `params.ui.reading_time` | boolean | false | 在页面标题下显示阅读时长 |

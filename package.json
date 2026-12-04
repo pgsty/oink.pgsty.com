@@ -37,7 +37,7 @@
     "test:extra": "npm run seq -- test:hugo-build test:alt-site test:md-output test:favicons test:rendered-links test:release-pin-contract",
     "test:favicons": "node --test 'tests/favicons/**/*.test.mjs'",
     "test:hugo-build": "node --test 'tests/hugo-build/**/*.test.mjs'",
-    "test:keyboard-nav": "playwright test tests/browser/keyboard-nav.spec.mjs",
+    "test:keyboard-nav": "playwright test tests/browser/keyboard-nav.spec.mjs tests/browser/language-suggestion.spec.mjs",
     "test:md-output": "node --test 'tests/md-output/**/*.test.mjs'",
     "test:prd5": "playwright test tests/browser/prd5-scenarios.spec.mjs",
     "test:theme-color": "playwright test tests/browser/theme-color.spec.mjs",
