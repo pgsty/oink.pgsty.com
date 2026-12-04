@@ -14,6 +14,8 @@ sections:
     data:
       title: First Markdown section
       body: |
+        Read the [second section](#second-markdown).
+
         ```text {title="first.txt" collapse="3"}
         first 01
         first 02

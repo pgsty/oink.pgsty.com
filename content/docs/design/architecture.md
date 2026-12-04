@@ -162,16 +162,45 @@ as `css/<name>.css`. An unknown name warns.
 | Stylesheet | Consumer |
 | --- | --- |
 | `main` | Every theme page; 118 core layers (123 in the single-bundle v1.8.0 baseline). `head-css.html` publishes it as `css/main.css`, or preloaded, minified, fingerprinted and with an integrity attribute in production |
-| `expo` | Optional static bundle (`expo` and `shell/blog-gallery`): HTML pages with `type: expo` and HTML Blog section list pages (excluding `layout: releases`), because Blog's gallery index shares Expo's toolbar controls |
-| `landing-page` | Optional static bundle (`landing`, ending with Paper's two screen-only Landing overrides): Home pages and `layout: landing` pages (HTML and Print) |
-| `experimental-presets` | Optional static bundle (`experimental-presets`): sites whose resolved `preset-config.html` offers any of `github`, `ink`, `news`, or `terminal`, loaded synchronously in `<head>`; sites offering only `paper` and/or `slate` neither publish nor request it |
+| `expo` | HTML Expo layouts and nonempty Blog lists that render a gallery. A fixed gallery and a switchable index both use the Expo toolbar. A fixed list, cards or table index, the releases layout and Print omit it |
+| `landing-page` | Home and the Landing layout in HTML and Print. Layout lookup is case-insensitive. The bundle includes the two Paper screen overrides |
+| `experimental-presets` | The resolved preset or menu offers GitHub, Ink, News or Terminal. An ordinary page offering only Paper or Slate makes no request for this bundle |
 | `compare` | Duo View (`document-compare`). Loaded on HTML pages when `params.ui.compare: true` (omitted on Print and when disabled), and also available by name to site-owned shells |
 | `redoc.css` | Pages that register ReDoc. It is the single file `assets/css/td/redoc.css`, outside the layer lists, published the same way as `css/redoc.css` |
 | `chrome` | A site-owned shell that does not load `main`: tokens, typography, the six palettes, the site navbar, and the language, theme and appearance controls |
 | `landing` | Landing sections for a site-owned shell, loaded after `chrome`, including the dark Chroma palette for highlighted code panels. The visual presets follow the sections so their equal-specificity overrides take effect |
 | `search` | The command palette with local search for a site-owned shell |
 
-`head-css.html` emits `<link rel="stylesheet">` tags in a fixed cascade order: `fontawesome.css` → `main.css` → `expo.css` (when needed) → `landing-page.css` (when needed) → `experimental-presets.css` (when enabled) → `compare.css` (when enabled) → `project.css` → the RTL artifact, followed by inline `font-roles.html` and `theme-color.html`. The theme deliberately avoids per-page shortcode recombination via `templates.Defer`, which would fragment browser caches and multiply bundle combinations. Static layout and site-switch boundaries add zero extra HTTP requests on default reading pages, preserve site-wide cache reuse, and keep live preset and color-mode switches flicker-free without deferred stylesheet fetches. To preserve equal-specificity cascade order after splitting, Paper's `.td-landing-landing` and `.td-landing-hero__title` screen rules sit at the end of `landing.css` after `[data-bs-theme='dark'] .td-landing-landing`, and `.td-landing-landing a { text-decoration: none; }` is scoped to `@media screen` so Print keeps underlined `.td-content a` links inside Landing Markdown and Preview sections.
+The stylesheet order is `fontawesome → main → expo → landing-page →
+experimental-presets → compare → project → RTL`, followed by the inline font
+roles and theme color. Each optional file has a stable cache identity across
+pages. The theme chooses files by layout and site configuration before the
+body renders, without per-page shortcode assembly through `templates.Defer`.
+The link cache includes the base URL, language, direction, version, role and
+ordered bundle names.
+
+A custom HTML layout that embeds Landing can set
+`{{ .Store.Set "tdStyleLayout/html" "landing" }}` before calling
+`{{ partial "head-css.html" . }}` or `head.html`. In its Print template, set
+`tdStyleLayout/print` to `landing`. The theme Blog list declares `blog` in
+a block before the head, so a custom type using the generic or Blog base selects
+the gallery stylesheet when the list renders gallery controls. A custom layout
+that embeds those controls directly can declare `expo` for HTML.
+A standalone Print template can call `head-css.html` with its Page alone.
+
+Duo View panes inherit the host preset. When a stable-only translation opens
+inside a host offering experiments, the pane copies the host's experimental
+stylesheet URL and integrity attributes into the same position before
+`compare` and `project`. Top-level pages use their own menu and saved choice.
+
+Paper's screen overrides follow Landing's dark-mode rules. The wide Expo
+introduction takes the article width from `brand` at 992px and above. The
+core accessibility rules control focused, hovered and active Landing heading
+links. Printed Landing Markdown and Preview body links retain their underline
+both from ordinary HTML and from the dedicated Print output. The core print
+rule sets `--td-landing-print-link-decoration` on content links. Its fallback
+keeps the Landing reset in a site-owned shell, including when that site sets
+a document-wide print decoration on `a`.
 
 The four stylesheets for site-owned shells (`chrome`, `landing`, `search`, `compare`) have no source of their own: each reuses layers from the theme's layer set and keeps its existing name and semantics. A site layout asks for one by name and applies its own minification and fingerprint:
 
@@ -183,7 +212,7 @@ There is no compiler, no build step and no generated file in Git; editing a
 layer is the whole change. A layer is flat CSS that concatenates: no `@import`,
 no `//` comment, and every value written out. A value that was a Sass variable,
 such as the 50px navbar height, is repeated where it is used, so change every
-occurrence together. No layout may call `toCSS`, `css.Sass` or PostCSS.
+occurrence together. Layout code must use plain CSS and avoid `toCSS`, `css.Sass`, `css.Build` and PostCSS.
 
 The layers reference fonts as `../webfonts/…`, so every stylesheet is published
 under `css/`, one directory below the site root. Font Awesome's stylesheet is
@@ -201,18 +230,16 @@ each present file warns once per build and the page keeps the theme's styles.
 Consumer Sass variables no longer reach Bootstrap, the font roles or any other
 theme rule.
 
-`bin/check-stylesheets.py` owns this contract. It fails when a `.scss` file
-exists under `assets/`, when a layout calls a stylesheet compiler, or when the
-layer lists and the layer files disagree: every listed layer must exist, every
-layer file must be listed in a theme bundle, and optional bundles may not
-duplicate layers already in `main` (other than `charset`). It then builds probe
-sites with an empty `PATH` and checks that core and optional bundles publish in
-listed order, that ordinary reading pages omit unrelated optional bundles, that
-cascade and RTL order hold, that production output is minified, fingerprinted
-and carries an integrity attribute, that `main` and each optional bundle resolve
-every bare `var(--td-*)` custom property without depending on another optional
-bundle, that each retired SCSS hook warns and reaches no output, and that the
-four site-owned shell stylesheets remain published by name.
+`bin/check-stylesheets.py` builds probes with Hugo and an empty executable
+search path. It reads the layer manifest rendered by Hugo, checks all 52
+Bootstrap sources in the 118 core layers, verifies the ordered members of
+each optional bundle, and compares the concatenated bytes with the sources.
+It checks compiled-style invocations in layouts, retired-hook diagnostics,
+custom shells, HTML and Print selection, project/RTL order and the SHA-256
+integrity of production links. It shares the custom-property check with
+`bin/check-shell.py`. Each bare `var(--td-*)` must have a definition in the
+same bundle, in core, or in a template or runtime writer. Core must satisfy
+its own references without an optional bundle.
 
 The conversion changed no rule. On 2026-11-23, with Hugo 0.170.1, the
 production `main` stylesheet was byte-identical (556,437 bytes) to the last one
@@ -223,11 +250,11 @@ and `.mark` class variants, and a few `.td-content` ones); no rule or
 declaration changed. With the static split of `expo`, `landing-page`,
 `experimental-presets`, and `compare` (measured 2026-12-04 on Hugo 0.171.0),
 theme CSS on a default Paper reading page with comparison off drops from
-655,253 bytes (99,583 bytes gzip) to 528,699 bytes (78,928 bytes gzip)—a 19.3%
+655,253 bytes (99,583 bytes gzip) to 528,859 bytes (78,969 bytes gzip)—a 19.3%
 minified and 20.7% gzip reduction with zero extra HTTP requests; on the full
 documentation site (all six presets and comparison enabled), theme CSS
 including `project.css` on a Docs page drops from 659,946 bytes (100,891 bytes
-gzip) to 596,082 bytes (91,839 bytes gzip). Published v1.5.1 fails on Hugo 0.170, because Hugo then
+gzip) to 596,304 bytes (91,886 bytes gzip). These totals exclude Font Awesome and sum each linked file compressed separately at gzip level 9. Published v1.5.1 fails on Hugo 0.170, because Hugo then
 requires Dart Sass. The [upgrade guide](/docs/admin/upgrade/#sass-hooks)
 describes how to convert existing hooks.
 
@@ -564,7 +591,7 @@ Mode remains independent: `data-bs-theme`, `td-color-theme`, and
 resolved mode and preset. Without JavaScript, the site default light palette
 renders; appearance controls require JavaScript.
 
-All six presets are part of the one stylesheet. Slate retains the v1.1.0 base
+Core contains Paper and Slate. The other four palettes share `experimental-presets.css`. The site-owned `chrome` bundle includes all six. Slate retains the v1.1.0 base
 palette selectors and values. Paper changes palette and selected component
 rules without changing shell columns, breakpoints, or global spacing. Paper's
 canvas is warm `#f7f6f3` with ink `#21201c`; its blue links (`#2b5f8c`, dark

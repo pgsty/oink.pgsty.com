@@ -11,6 +11,11 @@ module:
     - source: tests/fixtures/browser/layouts
       target: layouts
 languages:
+  zh:
+    params:
+      ui:
+        preset: paper
+        preset_menu: true
   de:
     label: Deutsch
     locale: de-DE
