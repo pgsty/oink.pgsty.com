@@ -16,6 +16,24 @@ checkout, while `make build` and `make serve` use the published version pinned
 in `go.mod`. `content/docs/cli{,.zh}.md` introduces the separate, unreleased
 OINK CLI.
 
+## Preview Design as a Space
+
+Run `make spec` with the sibling theme checkout. The preview uses Chinese as
+its default language. Open `/spec/` for the Design working copy, or
+`/spec/architecture/` for its architecture contract. The SPEC mount selects
+the Chinese manuscripts from `content/docs/design/`; it has one language
+and one edition. Bookmarks under `/spec/zh/` and the old Design section
+forward to the corresponding Chinese page.
+
+Docs has three bilingual editions. Open `/docs/start/from-scratch/` or
+`/en/docs/start/from-scratch/`. The version menu opens the same guide in
+v1.7 or v1.6, and **V** compares editions side by side. Both archives use the
+official manuscripts recorded in `manuals/sources.tsv`. The public manual and
+full archive builds keep their own language defaults.
+
+Run `make spec-check` for the static output in `tmp/spaces/public/`, and
+`make spec-browser` for desktop and mobile interaction checks.
+
 ## OINK 1.8.0
 
 [OINK v1.8.0](https://github.com/pgsty/oink/releases/tag/v1.8.0) is dated

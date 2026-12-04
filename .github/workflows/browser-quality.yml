@@ -80,6 +80,9 @@ jobs:
           - name: Native versions
             target: test:versions
             artifact: native-versions
+          - name: Audience spaces and version comparison
+            target: test:spaces
+            artifact: spaces
     steps:
       - uses: actions/checkout@v7
         with:

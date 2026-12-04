@@ -1,0 +1,136 @@
+# Working-language preview. Hugo omits the default language and version from URLs.
+defaultContentLanguage: zh
+defaultContentVersion: v1.9
+versions:
+  v1.9: {weight: 1}
+  v1.7: {weight: 2}
+  v1.6: {weight: 3}
+resourceDir: tmp/spaces/resources
+defaultContentRole: public
+roles:
+  public: {weight: 1}
+  spec: {weight: 2}
+
+params:
+  version: v1.9
+  versions: []
+  # Destination for bookmarks from this site's former docs/design section.
+  design_role: spec
+
+module:
+  imports:
+    - path: github.com/pgsty/oink
+      mounts:
+        - {source: assets, target: assets}
+        - {source: data, target: data}
+        - {source: i18n, target: i18n}
+        - {source: layouts, target: layouts}
+        - {source: static, target: static}
+        - {source: layouts/_partials/content/site-link.html, target: layouts/_partials/manuals/theme-link.html}
+        - {source: layouts/_partials/landing/home-data.html, target: layouts/_partials/manuals/theme-home-data.html}
+        - {source: layouts/_partials/content/markdown-document.md, target: layouts/_partials/manuals/theme-document.md}
+        - {source: layouts/_partials/page-annotation.html, target: layouts/_partials/manuals/theme-annotation.html}
+        - {source: layouts/_shortcodes/include.html, target: layouts/_partials/manuals/theme-include.html}
+        - {source: layouts/sitemap.xml, target: layouts/_partials/spaces/theme-sitemap.xml}
+        - {source: layouts/_partials/content/rss.html, target: layouts/_partials/spaces/theme-rss.html}
+        - {source: layouts/docs/list.html, target: layouts/docs/space-home.html}
+        - {source: layouts/docs/list.print.html, target: layouts/docs/space-home.print.html}
+  mounts:
+    - {source: spaces/layouts, target: layouts}
+    - {source: manuals/layouts/_partials/content/site-link.html, target: layouts/_partials/spaces/manual-link.html}
+    - {source: manuals/layouts, target: layouts}
+    - {source: layouts, target: layouts}
+    # Untagged public manuscripts are English. Hugo assigns *.zh.md to Chinese.
+    - {source: content, target: content, files: ["! /docs/design/**"], sites: {matrix: {roles: [public], versions: [v1.9], languages: [en]}}}
+    - {source: content/docs/design, target: content, files: ["*.zh.md", "**/*.zh.md"], sites: &work {matrix: {roles: [spec]}}}
+    # The archive is stored as shared page bundles. Select the same sources as manuals/hugo.yml.
+    - {source: manuals/home-data, target: data/editionhomes}
+    - {source: data, target: data}
+    - {source: manuals/homes/v1.7, target: content, sites: &old17 {matrix: {roles: [public], versions: [v1.7], languages: [en]}}}
+    - {source: manuals/homes/v1.6, target: content, sites: &old16 {matrix: {roles: [public], versions: [v1.6], languages: [en]}}}
+    - {source: manuals/editions/v0.5.1--v1.6.0, target: content, sites: *old16}
+    - {source: manuals/editions/v0.6.1--v1.6.0, target: content, sites: *old16}
+    - {source: manuals/editions/v0.7.1--v1.6.0, target: content, sites: *old16}
+    - {source: manuals/editions/v0.8.2--v1.6.0, target: content, sites: *old16}
+    - {source: manuals/editions/v1.2.0--v1.6.0, target: content, sites: *old16}
+    - {source: manuals/editions/v1.3.2--v1.6.0, target: content, sites: *old16}
+    - {source: manuals/editions/v1.3.2--v1.7.0, target: content, sites: &oldboth {matrix: {roles: [public], versions: [v1.6, v1.7], languages: [en]}}}
+    - {source: manuals/editions/v1.4.0--v1.6.0, target: content, sites: *old16}
+    - {source: manuals/editions/v1.5.1--v1.6.0, target: content, sites: *old16}
+    - {source: manuals/editions/v1.6.0, target: content, sites: *old16}
+    - {source: manuals/editions/v1.6.0--v1.7.0, target: content, sites: *oldboth}
+    - {source: manuals/editions/v1.7.0, target: content, sites: *old17}
+    - {source: content/docs/components, target: content/docs/components, files: ["drawio/*.png", "drawio/*.svg", "image/*.webp"], sites: *oldboth}
+    - {source: content/docs/components, target: content/docs/components, files: ["audio/*.mp3", "map/*.webp", "video/*.jpg", "video/*.mp4", "video/*.vtt"], sites: *old17}
+    - {source: manuals/includes, target: assets/manuals}
+    - {source: manuals/static, target: static, files: ["images/**", "v1.6/**", "v1.7/**"]}
+    - {source: assets, target: assets}
+    - {source: static, target: static}
+
+cascade:
+  - target: {sites: {matrix: {roles: [spec], languages: [en]}}}
+    build: {render: never, list: never}
+  - target: {sites: {matrix: {roles: [spec], versions: [v1.6, v1.7]}}}
+    build: {render: never, list: never}
+  - target: {kind: "{taxonomy,term}", sites: &archived {matrix: {roles: [public], versions: [v1.6, v1.7]}}}
+    build: {render: never, list: never}
+  - target: {sites: *archived}
+    params: {navbar_enabled: true, navbar_autohide: false, github_repo: ""}
+  - target: {sites: {matrix: {roles: [public], versions: [v1.7]}}}
+    params:
+      version_status: archived
+      version: v1.7
+      manuscript: 50819366af2cfd54f5ac672b3d799f178822d5a1
+      tdVersion:
+        latest: v1.7.0
+      hugoMinVersion: 0.169.0
+  - target: {sites: {matrix: {roles: [public], versions: [v1.6]}}}
+    params:
+      version_status: archived
+      version: v1.6
+      manuscript: 53ffb8ad82453a313473df3b807020df7e73b0a8
+      tdVersion:
+        latest: v1.6.0
+      hugoMinVersion: 0.169.0
+  - type: docs
+    layout: space-home
+    outputs: [HTML, markdown, LLMS, NAVJSON, RSS, print]
+    target: {kind: home, sites: *work}
+  - type: docs
+    target: {kind: '{page,section}', sites: *work}
+
+languages:
+  en:
+    params:
+      version_menu: Documentation versions
+      ui:
+        roles:
+          public: {label: Docs, icon: fa-solid fa-book}
+          spec: {label: SPEC, icon: fa-solid fa-compass-drafting}
+    menus:
+      main:
+        - {identifier: docs, name: Docs, pageRef: /docs, weight: 10, params: {roles: [public]}}
+        - {identifier: book, name: Book, pageRef: /book, weight: 20, params: {roles: [public]}}
+        - {identifier: blog, name: Blog, pageRef: /blog, weight: 30, params: {roles: [public]}}
+        - {identifier: design, name: Design, url: /spec/, weight: 40, params: {roles: [public]}}
+        - {identifier: contracts, name: Contracts, pageRef: /, weight: 10, params: {roles: [spec], icon: fa-solid fa-book-open}}
+        - {identifier: decisions, name: Decisions, pageRef: /decisions, weight: 20, params: {roles: [spec]}}
+        - {identifier: research, name: Research, pageRef: /research, weight: 30, params: {roles: [spec]}}
+        - {identifier: proposals, name: Proposals, pageRef: /proposals, weight: 40, params: {roles: [spec], icon: fa-solid fa-file-pen}}
+  zh:
+    params:
+      version_menu: 文档版本
+      ui:
+        roles:
+          public: {label: 文档, icon: fa-solid fa-book}
+          spec: {label: SPEC, icon: fa-solid fa-compass-drafting}
+    menus:
+      main:
+        - {identifier: docs, name: 文档, pageRef: /docs, weight: 10, params: {roles: [public]}}
+        - {identifier: book, name: 教程, pageRef: /book, weight: 20, params: {roles: [public]}}
+        - {identifier: blog, name: 博客, pageRef: /blog, weight: 30, params: {roles: [public]}}
+        - {identifier: design, name: 设计, url: /spec/, weight: 40, params: {roles: [public]}}
+        - {identifier: contracts, name: 契约, pageRef: /, weight: 10, params: {roles: [spec], icon: fa-solid fa-book-open}}
+        - {identifier: decisions, name: 决策, pageRef: /decisions, weight: 20, params: {roles: [spec]}}
+        - {identifier: research, name: 研究, pageRef: /research, weight: 30, params: {roles: [spec]}}
+        - {identifier: proposals, name: 提案, pageRef: /proposals, weight: 40, params: {roles: [spec], icon: fa-solid fa-file-pen}}

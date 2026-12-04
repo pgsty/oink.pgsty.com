@@ -9,7 +9,7 @@ const moduleWorkspace =
 
 export default defineConfig({
   testDir: './tests/browser',
-  testIgnore: ['document-compare-languages.spec.mjs', 'dependency-services.spec.mjs', 'native-versions.spec.mjs'],
+  testIgnore: ['document-compare-languages.spec.mjs', 'dependency-services.spec.mjs', 'native-versions.spec.mjs', 'spaces.spec.mjs'],
   timeout: 60_000,
   expect: {
     timeout: 10_000,

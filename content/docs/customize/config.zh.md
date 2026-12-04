@@ -307,13 +307,13 @@ favicon 没有参数：主题按约定文件名在 `static/` 里查找（`favico
 | `params.search.algolia` | map | | Algolia DocSearch；`appId`、`apiKey`、`indexName` 三项都必填 |
 {.fields meta="type default"}
 
-自定义命令只接受 `id`、`title`、`description`、`icon`、`keywords`、`url`、`action` 七个键。`id` 必须匹配 `^[a-z][a-z0-9_-]*$`，且不能与内置动作 ID 重名。分语言的标题写在 `languages.<lang>.params.ui.command_palette.commands`。
+自定义命令接受 `id`、`title`、`description`、`icon`、`keywords`、`url`、`action` 及可选的 `roles`。`id` 必须匹配 `^[a-z][a-z0-9_-]*$`，且不能与内置动作 ID 重名。分语言的标题写在 `languages.<lang>.params.ui.command_palette.commands`。
 
 ## 键盘 {#keyboard}
 
 | 参数 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `params.ui.keyboard_nav` | boolean | true | 导航、页面操作与样式三组共二十九个单键快捷键，以及浏览历史和读者设定的正文宽度。设为 `false` 后页面不加载这部分运行时，不绑定按键、不记录历史，也不恢复宽度，见[键盘导航](/zh/docs/customize/keyboard/) |
+| `params.ui.keyboard_nav` | boolean | true | 导航、页面操作与样式三组共三十个单键快捷键，以及浏览历史和读者设定的正文宽度。设为 `false` 后页面不加载这部分运行时，不绑定按键、不记录历史，也不恢复宽度，见[键盘导航](/zh/docs/customize/keyboard/) |
 {.fields meta="type default"}
 
 ## 图片缩放 {#image-zoom}
@@ -478,6 +478,8 @@ outputs:
 | `params.version_home` | 逻辑路径 | `""` | 开发版。将旧版首页跳转到同版本、同语言的指定页面 |
 | `params.links.missing` | `warn`、`error`、`ignore` | `warn` | 开发版。控制缺页链接的构建诊断 |
 | `params.version_menu` | string | Version | 版本菜单的标题 |
+| `params.ui.role_menu` | string | `""` | 可选的空间切换菜单标题；留空使用本地化的「空间」，见[受众空间](/zh/docs/customize/roles/) |
+| `params.ui.roles` | map | | 以 Hugo 角色名为键配置各空间的 `label`、`icon`、`listed` 与 `index` |
 | `params.version_menu_pagelinks` | boolean | | 切换版本时先尝试目标站点上的同一路径 |
 | `params.versions` | list | | 版本条目，含 `version`、`url`、`kind`；`name: '---'` 是分隔线 |
 | `params.archived_version` | boolean | | 在顶部显示「这是归档版本」横幅 |

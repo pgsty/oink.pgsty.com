@@ -8,8 +8,8 @@ search_keywords: [OINK 外壳, 导航契约, 搜索, 操作, 博客展示, 作�
 contract_status: v1.8.0
 ---
 
-> [!NOTE] OINK 1.8.0 契约
-> 本契约描述 OINK v1.8.0。
+> [!NOTE] 发布基线与开发版
+> 已发布的主题基线是 v1.8.0。下文标明开发版的章节记录本地候选行为，包含原生多版本与受众空间。
 
 ## 权威来源与导航 {#authorities-and-navigation}
 
@@ -27,8 +27,8 @@ contract_status: v1.8.0
 
 顶部导航栏的桌面视图与抽屉视图投影同一棵树，每个下拉面板都是一列宽度适中的
 "图标 + 标题"行——mega 面板与其 `columns` 菜单参数已退役，配置 `columns`
-会发出警告并保持单列。菜单描述只是配置数据，不再渲染。顶栏菜单项始终单行排列、不允许换行，并在空间足够时保持居中。lg 以上空间充裕时显示图标与文字；当水平空间不足以同时容纳全部条目与品牌、桌面固定侧栏及右侧工具区时，定义了图标的条目自动缩略为图标模式（`data-td-nav-compact="icons"`），未定义图标（如设置 `params.icon: false` 或 `"none"`）的条目保留单行文字。lg 以下带图标条目默认以图标展示，手机宽度先为品牌与工具按钮保留实际宽度，避免较长菜单与搜索按钮重叠。在任意宽度下，若缩略为图标后仍放不下全部条目，超出项按序收拢到尾部的 `…` 展开按钮（`ui_nav_more`）中，在下拉面板里以完整图标、标题与子项展示。lg 与 md 之间，右端保留搜索、版本、
-语言、主题与 GitHub，没有菜单按钮；md 以下外观入口保留在搜索与抽屉入口旁，版本、语言与 GitHub 移入底栏工具组，此时首页
+会发出警告并保持单列。菜单描述只是配置数据，不再渲染。顶栏菜单项始终单行排列、不允许换行，并在空间足够时保持居中。lg 以上空间充裕时显示图标与文字；当水平空间不足以同时容纳全部条目与品牌、桌面固定侧栏及右侧工具区时，定义了图标的条目自动缩略为图标模式（`data-td-nav-compact="icons"`），未定义图标（如设置 `params.icon: false` 或 `"none"`）的条目保留单行文字。lg 以下带图标条目默认以图标展示，手机宽度先为品牌与工具按钮保留实际宽度，避免较长菜单与搜索按钮重叠。在任意宽度下，若缩略为图标后仍放不下全部条目，超出项按序收拢到尾部的 `…` 展开按钮（`ui_nav_more`）中，在下拉面板里以完整图标、标题与子项展示。lg 与 md 之间，右端保留搜索、空间、
+语言、版本、主题与 GitHub，没有菜单按钮；md 以下外观入口保留在搜索与抽屉入口旁，语言、版本与 GitHub 移入底栏工具组，此时首页
 与显式 Landing 页在搜索旁增加一枚抽屉入口，展开完整的带标签菜单树。带侧栏的外壳页面
 在这个位置打开自己的侧栏抽屉。显式 Landing 布局只使用 Landing 抽屉，即使内容类型
 为 Book 或 Docs；同一页不会同时输出两个抽屉按钮。导航栏负责加载抽屉脚本，即使
@@ -284,9 +284,9 @@ BM25 以小节为单位，`k1` 为 1.2，`b` 为 0.5，长度按字符数计。
 条目像小节一样参与打分和跳转，它的标题按小节标题计。
 设计依据与评估证据见[提案](/zh/docs/design/proposals/local-search-engine/)。
 
-内置操作 ID 包括 `compare_translations`、`copy_markdown`、`copy_link`、`open_chatgpt`、`open_claude`、
+内置操作 ID 包括 `compare_translations`、`compare_versions`、`copy_markdown`、`copy_link`、`open_chatgpt`、`open_claude`、
 `view_markdown`、`view_history`、`edit_page`、`create_child_page`、`create_issue`、
-`create_project_issue`、`print_section`、`print`、`switch_preset`、`switch_theme`、
+`create_project_issue`、`print_section`、`print`、`switch_role`、`switch_preset`、`switch_theme`、
 `switch_language`、`switch_version`、`open_github` 与 `browse_history`。分享栏之外的 `copy_link`
 只出现在命令面板中。站点通过
 `languages.<lang>.params.ui.command_palette.commands` 配置的命令可以打开安全
@@ -342,14 +342,14 @@ HTML 页面加入稳定的 `js/chunks/keyboard.js`，依次包含 `history.js` �
 浏览历史，也不恢复阅读宽度。取值为非布尔类型（含页面显式写入 `null`）时，构建会发出一次告警
 （列出无效值；若来自页面覆盖，还会标明页面路径与语言），并在键盘脚本、快捷键提示和浏览历史中统一回退为启用。
 
-焦点位于开放 Shadow DOM 内的文本框时，单键快捷键会让出输入；焦点位于单选框或滑杆时，对照阅读窗格的关闭快捷键照常可用。站点自建的脚本包独立加载 `keyboard-nav.js` 或 `command-palette.js` 时，同样保留这套输入目标判断。键位表共二十九个快捷键，分为导航、操作、样式三组，热键说明按以下顺序
+焦点位于开放 Shadow DOM 内的文本框时，单键快捷键会让出输入；焦点位于单选框或滑杆时，对照阅读窗格的关闭快捷键照常可用。站点自建的脚本包独立加载 `keyboard-nav.js` 或 `command-palette.js` 时，同样保留这套输入目标判断。键位表共三十个快捷键，分为导航、操作、样式三组，热键说明按以下顺序
 列出：
 
 | 分组 | 按键（帮助中的顺序） |
 | --- | --- |
-| 导航 | `w`/`s` 侧栏移动，`a`/`d` 收起/展开，`Enter`/`Space` 打开侧栏焦点项，`q`/`e` 翻页，`k`/`j` 锚点，`x` 语言，`r` 栏目，`v` 版本，`h` 历史，`g` 首页 |
-| 操作 | `/` 与 `f` 搜索，`\` 与 `c` 命令，`u` 编辑，`n` 子页面，`i` 文档议题，`o` 全部展开/折叠，`p` 打印，`[` ChatGPT，`]` Claude |
-| 样式 | `b` 双列视图，`z` 禅意模式，`m` Markdown 源码，`t` 视觉预设，`y` 明暗模式，`l` 索引布局，`;` 画廊布局，`,`/`.` 画廊尺寸（也可用 `<`/`>`），`-`/`=` 阅读宽度（也可用 `+`），`'` 帮助 |
+| 导航 | `w`/`s` 侧栏移动，`a`/`d` 收起/展开，`Enter`/`Space` 打开侧栏焦点项，`q`/`e` 翻页，`k`/`j` 锚点，`x` 语言，`c` 空间（角色），`r` 栏目，`h` 历史，`g` 首页 |
+| 操作 | `/` 与 `f` 搜索，`\` 命令，`u` 编辑，`n` 子页面，`i` 文档议题，`o` 全部展开/折叠，`p` 打印，`[` ChatGPT，`]` Claude |
+| 样式 | `b` 双列视图（语言），`v` 双列视图（版本），`z` 禅意模式，`m` Markdown 源码，`t` 视觉预设，`y` 明暗模式，`l` 索引布局，`;` 画廊布局，`,`/`.` 画廊尺寸（也可用 `<`/`>`），`-`/`=` 阅读宽度（也可用 `+`），`'` 帮助 |
 
 读者可以在快捷键帮助中关闭全局字符快捷键，也可以在「跳转到主要内容」后的焦点位置操作，
 即使页面没有页脚，或只启用了本地搜索，也能找到这个开关。它同时控制命令面板使用的单个标点键。
@@ -368,28 +368,30 @@ URL 编码后的站点基路径保存偏好。存储不可用时，开关在当�
   翻页器，再其次是 `rel` 链接。`k`/`j` 与 `z` 在外壳页面和首页生效；首页上 `k`/`j`
   在 `[data-td-landing] > section[id]` 之间移动。其余按键在所有交互式页面上生效，
   目标存在时执行，否则什么也不做。
-- `/` 与 `\` 属于命令面板，`keyboard_nav` 为 `false` 时依然可用。`f` 与 `c`
-  打开同一个面板实例；独立首页没有面板时，转到
-  `[data-td-keyboard-search-route]` 并在那里恢复所请求的状态。
+- `/` 与 `\` 属于命令面板，`keyboard_nav` 为 `false` 时依然可用。`f`
+  打开同一个搜索实例；独立首页没有面板时，转到
+  `[data-td-keyboard-search-route]` 并在那里恢复搜索状态。
 - `u`、`n`、`i`、`p`、`m`、`[` 与 `]` 通过操作注册表分别执行 `edit_page`、
   `create_child_page`、`create_issue`、`print`、`view_markdown`、`open_chatgpt`
   与 `open_claude`，只在描述符可用时执行（未注册 `print` 描述符时，
-  `p` 回退到 `window.print()`）。`x` 与 `v` 分别跳到
-  `switch_language` 与 `switch_version` 中下一个可用、非当前且带 URL 的选项，到末尾
-  后回到开头；`x` 回退到 `[data-td-language-route]`。`g` 打开清单中的 `home`
+  `p` 回退到 `window.print()`）。`x` 与 `c` 分别跳到
+  `switch_language` 与 `switch_role` 中下一个可用、非当前且带 URL 的选项，到末尾
+  后回到开头；`x` 回退到 `[data-td-language-route]`，`c` 回退到 `[data-td-role-route]`
+  或 `[data-td-role-menu]`。版本切换继续通过版本菜单和命令面板的 `switch_version` 提供。`g` 打开清单中的 `home`
   （`Site.Home.RelPermalink`），缺失时回退到品牌链接；在首页上则滑回顶部。
-- `?` 与数字键保持不绑定。1.6.0 的键位中，`h` 切换禅意模式（现为 `z`）、`l` 与 `y`
-  切换语言（现为 `x`）、`g` 作为侧栏激活键（`Enter` 与 `Space` 保留，`g` 改为回到首页）
+- `?` 与数字键保持不绑定。早期键位中，`h` 切换禅意模式（现为 `z`）、`l` 与 `y`
+  切换语言（现为 `x`）、`g` 作为侧栏激活键（`Enter` 与 `Space` 保留，`g` 改为回到首页）、
+  `c` 打开命令面板（`\` 保留，`c` 改为切换角色）、`v` 循环切换版本（`v` 改为打开版本双列视图）
   以及首页的 `n` 别名均已退役。
 
 热键说明是一份按语言缓存的完整面板（`.td-shell-keyboard-help`），直接渲染在页脚悬停菜单中；
 `footer_style: none` 时由 `scripts.html` 包裹在 `<template data-td-keyboard-help-source>` 中渲染。它在
 `.td-shell-keyboard-help__body` 内包含三个 `.td-shell-keyboard-help__section` 分组（`td-shell-shortcuts-navigation`、
-`-actions`、`-view`），共二十九个 `.td-shell-keyboard-help__row[data-td-shortcut]`
-行（导航十行、操作九行、样式十行）。行 ID 依次为 `tree-move`、`tree-toggle`、`tree-open`、`page-move`、
-`heading-move`、`language`、`route`、`version`、`history`、`home`；`search`、
+`-actions`、`-view`），共三十个 `.td-shell-keyboard-help__row[data-td-shortcut]`
+行（导航十行、操作九行、样式十一行）。行 ID 依次为 `tree-move`、`tree-toggle`、`tree-open`、`page-move`、
+`heading-move`、`language`、`role`、`route`、`history`、`home`；`search`、
 `commands`、`edit`、`new-page`、`issue`、`expand-all`、`print`、`chatgpt`、
-`claude`；`duo`、`zen`、`markdown`、`style`、`theme`、`layout`、
+`claude`；`duo`、`duo-version`、`zen`、`markdown`、`style`、`theme`、`layout`、
 `gallery`、`image-size`、`page-width`、`help`。`'` 或点击页脚 `?` 按钮切换一个从这张表克隆的模态
 `<dialog data-td-keyboard-dialog>`，克隆出的 ID 带 `-dialog` 后缀，底部附带默认开启的「启用快捷键」复选框（`ui_single_key_shortcuts`）。每次悬停预览和打开弹窗都按当前
 页面判断每一行，表格打开期间随阅读区域的宽度变化刷新。浮层高度随滚动调整，以按钮上方可用空间为限。无法执行的行留在原位，带 `td-is-unavailable` 类与视觉隐藏的
@@ -405,8 +407,8 @@ URL 编码后的站点基路径保存偏好。存储不可用时，开关在当�
 
 浏览历史只保存在本地。`history.js` 把除 404 页以外的每次 HTML 页面加载记录为
 `{url, title, time}`：不含片段的路径与查询串、`og:title` 或文档标题，以及访问时间。
-记录存放在 `localStorage` 中，键为 `td-history:` 加`Site.BaseURL` 中经过 URL 编码、保留末尾斜杠的路径（例如，挂载到 `/manual/` 的站点各语言共用 `td-history:/manual/`），
-按时间倒序、按 URL 去重，最多 100 条；基础路径之外的记录与格式错误的记录直接丢弃，
+记录存放在 `localStorage` 中，键为 `td-history:` 加 `Site.BaseURL` 中经过 URL 编码、保留末尾斜杠的路径。带前缀且未列出的角色使用自己的目录，例如 `td-history:/manual/spec/`。若未列出的默认角色占用站点根目录，它的键追加 `#unlisted`，公开角色的键追加 `#listed`。两边各自启用新列表，并按实际的站点路径校验 URL。
+历史按时间倒序、按 URL 去重，最多 100 条。基础路径之外的记录与格式错误的记录直接丢弃，
 不做修补。历史从不外发。`h` 或仅出现在命令面板中的 `browse_history` 操作（开启
 `keyboard_nav` 时可用）打开 `#td-shell-history[data-td-history]`，它复用命令面板的
 界面样式类。列表不含当前页面，按输入的每个词同时匹配标题和路径，支持上下键、
@@ -631,10 +633,10 @@ cascade 可为每个分区覆盖站点模式。无论是否开启切换器，`ta
 `pager: false` 退出。静态输出省略翻页 UI。
 翻页链接的无障碍名称包含翻页方向和读者所见的目标页 `linkTitle`。
 
-每一种实际渲染的页脚形态，都会在最底层栏右侧保留纯图标工具组，顺序为版本、
-语言、主题、快捷键帮助。各菜单向上展开；悬停或聚焦快捷键帮助触发器在启用 `keyboard_nav` 时显示完整速查表，点击则打开[键盘快捷键](#keyboard-shortcuts)一节所述的三组热键对话框。版本触发器不直接显示当前分支或版本名。
+每一种实际渲染的页脚形态，都会在最底层栏右侧保留纯图标工具组，顺序为空间、
+语言、版本、外观、快捷键帮助。各菜单向上展开；悬停或聚焦快捷键帮助触发器在启用 `keyboard_nav` 时显示完整速查表，点击则打开[键盘快捷键](#keyboard-shortcuts)一节所述的三组热键对话框。版本触发器不直接显示当前分支或版本名。
 胖页脚的折叠箭头排在工具组之后。低于 `lg` 时，底层栏放弃版权/居中/工具组的
-三列布局，改为三行全宽居中堆叠，工具组在最后一行。这些全局控件不再出现在
+三列布局，改为三行全宽居中堆叠，工具组在最后一行。空间、语言和版本菜单在这一行的中央向上展开。这些全局控件不再出现在
 侧栏底部；`footer_style: none` 会移除整条底栏。
 
 OINK 没有归档外壳、任意深度飞出菜单、第二个导航权威、查询上传，也没有针对已
@@ -647,29 +649,28 @@ OINK 没有归档外壳、任意深度飞出菜单、第二个导航权威、查
 
 ## 译文对照 {#translation-comparison}
 
-`params.ui.compare: true` 为存在同源 HTML 译文的 Docs、Book 和博客页面，在页面动作旁
-增加纯图标的「打开双列视图」入口（图标与外壳中任何控件都不相同），并在命令面板中增加本地化的「双列视图」动作
-（`compare_translations`）。阅读器标题、同步滚动开关、关闭图标和同步说明使用同一套
-语言目录。图标入口通过悬停提示和无障碍名称提供标签。启用键盘导航时，`B` 在两种状态间
-切换：在页面上按下打开阅读器，在工具栏或任一窗格中再按一次关闭，并沿用页面快捷键的
-限制（不带修饰键、不在输入法组字中、焦点不在可编辑区域）。入口和关闭按钮声明
-`aria-keyshortcuts`；当前页面没有真实目标译文时，热键说明把双列视图那一行变暗显示。
+`params.ui.compare: true` 为在同一角色内存在同源已发布 HTML 译文或原生版本对应页的 Docs、Book 和博客页面，在页面动作旁
+增加纯图标的「打开双列视图」入口（图标与外壳中任何控件都不相同），并在命令面板中增加本地化的「双列视图」（`compare_translations`）与「对照版本」（`compare_versions`）动作。候选目标在当前角色内对 `.Rotate "version"` 与 `.AllTranslations` 取传递闭包，并按 `(version, language)` 去重。阅读器标题、同步滚动开关、关闭图标和同步说明使用同一套
+语言目录。图标入口通过悬停提示和无障碍名称提供标签（存在同版本译文时绑定 `B`，仅有跨版本对应页时绑定 `V`）。启用键盘导航时，`B` 打开语言对照、`V` 打开版本对照；在已打开的阅读器中，按 `Escape` 或当前开启维度的快捷键即可关闭，仅单一维度不同且另一维度存在对应页时，按另一键可就地切换对比维度。当候选集跨越多个版本或多种语言时，目标窗格标题按 `language → version` 顺序渲染联动的版本与语言菜单；单一选项的维度不挂载菜单。最近选择的 `language` 与 `version` 偏好看作独立维度分别保存在 `td-compare-reader` 中。入口和关闭按钮声明
+`aria-keyshortcuts`；当前页面在某一维度没有真实目标时，热键说明分别将 `duo` 或 `duo-version` 行变暗显示。
 默认关闭。这是唯一站点参数，无需页面配对数据、新布局或新输出格式。把它设为
 `false` 的语言既不提供入口，也不会成为目标。语言导航使用的首页回退不会成为对照目标；构建策略不输出 HTML 的译文（`build.render: link` 或
 `never`，包括经 cascade 继承的设置）也不会。博客归档第二页及之后的分页没有对应页，因此不提供
 入口、命令面板动作或快捷键。
 
 阅读面占满窗口，两栏显示原有页面。当前页面固定在阅读起始一侧，因此从右到左的宿主页
-会镜像窗格顺序。目标语言沿用既有语言顺序；选择器复用顶栏语言栏的图标、圆角触发器、
-浮层菜单样式以及选项的选中与悬停状态，并支持鼠标与键盘选择。只加载选中的译文，更换目标保留同步开关状态。
+会镜像窗格顺序。语言菜单沿用站点配置的顺序，展开的按钮与列表在窗格标题栏的下沿相接。
+两个窗格和控件都沿用宿主页的预设与明暗模式，强制颜色下仍能用勾号辨认当前项。
+列表的操作提示使用宿主页语言，每个语言名称带有自己的语言标签和书写方向。
+方向键、Home 和 End 移动焦点，也可以输入名称前缀或语言代码定位选项。
+Enter 选中，Escape 收起列表并将焦点还给按钮，Tab 移到下一个控件。
+只加载选中的对应页，更换目标保留同步开关状态。
 每栏保留自己的语言、方向、脚注和正文组件。在窗格中取消输入法组字的 Escape 交给输入法处理，规则见[本地搜索引擎](#search-engine)；之后再按 Escape 可关闭阅读器。
 
 小于 900 CSS 像素时，一行工具栏加一行切换栏，每次显示一个保留的窗格。标题可截断，
-同步滚动和关闭按钮固定在行尾。切换栏放置语言按钮；有多个目标语言时再放一个纯图标的
-目标语言菜单，不再重复窗格标题。只有一个目标时，窗格标题和切换栏都只显示语言名称，
-不会出现只有一个选项的菜单。矮视口会进一步压缩两行：在 320 × 256 CSS 像素（400% 缩放）下仍保留至少
-160 像素正文。强制颜色模式用边框标出当前窗格。跨越宽度断点时，语言菜单随布局
-搬移，同时保留键盘焦点、菜单开闭状态和当前选中的窗格。
+同步滚动和关闭按钮固定在行尾。切换栏先放两个以窗格标题命名的标签，再依次放语言和版本图标。
+每个维度有多个可选项时才显示相应图标。矮视口会进一步压缩两行，在 320 × 256 CSS 像素（400% 缩放）下仍保留至少
+160 像素正文。强制颜色模式用边框标出当前窗格。跨越宽度断点时，菜单随布局移动，保留键盘焦点、菜单开闭状态和当前选中的窗格。
 
 同步滚动按共同的可见标题 ID 匹配位置，并在相邻标题之间插值。未匹配的标题会跳过。
 「同步滚动」是带标签的开关（`role="switch"`）：窗格加载期间保留读者的选择并暂时禁用，
@@ -773,6 +774,12 @@ OINK 1.4.0 统一搜索／命令行、侧栏圆角与外观控件的尺寸规则
 宽度并留出 1rem 边距。强制颜色模式使用系统颜色；浏览器打印时横幅以墨色呈现，
 去掉淡铺。Print 输出的「可打印分区」提示共用这个类，只在屏幕上显示；专用 Print
 输出不渲染归档横幅。
+
+### 受众空间（角色） {#roles}
+
+声明了 Hugo 原生 `roles` 的项目中，每个角色都是一个自治的受众空间（`content/role-index.html`）。不包含任何已发布 `.File` 页面（`Site.Home == $site.Home`）的非默认角色站点视为空站点：自动退出语言菜单、版本菜单、`hreflang` 与本地搜索，输出 `noindex, nofollow` 与空的 `<urlset>` `sitemap.xml`，并在 `version_home` 之前将 HTML 首页（包括启用 `defaultContentLanguageInSubdir` 时的裸 `/<role>/` 目录）重定向到该角色的入口页。每个角色仅由自身的非空站点推导版本集合、语言集合、默认版本、默认语言与入口页。语言和原生版本按各自的可选项独立显示。只有一个已发布槽位的角色，两种选择器都省略。挂载只指定角色时，普通源稿继承项目默认语言与版本。单域名部署中，只有对应的项目默认值且未启用默认子目录，才省略该维度的 URL 前缀。
+
+`params.ui.role_menu` 覆盖本地化的 `ui_role` 菜单名，`params.ui.roles.<role>` 配置 `label`（字符串）、`icon`（一对 Font Awesome 类名）、`listed`（布尔值，默认 `true`）与 `index`（布尔值，默认 `true`；设为 `false` 会为该角色的所有站点加上 `noindex, nofollow` 并清空 `sitemap.xml`）。非法配置告警一次并安全回退。在顶栏、紧凑副栏、移动端抽屉、页脚微件（`iconOnly`）与命令面板偏好组（`switch_role`）中，控件顺序固定为 `role → language → version`。公开角色切换器仅列出非空且 `listed: true` 的角色（正在浏览未公开角色时还会包含当前角色自身）；顶栏与页脚使用圆规图标，悬停、键盘聚焦或轻触可展开菜单。菜单项显示配置的角色图标，当前项标明所在空间。手机顶栏保留非默认空间的圆规，无其他可选空间时显示静态图标。目标解析（`content/role-targets.html`）依次查找 `.Rotate "role"` 精确同页、按当前语言、角色默认语言及 Hugo 顺序中的其余语言寻找同路径或已知译文。每种语言内先试当前版本、角色默认版本，再试剩余版本。跨域目标使用绝对 URL。首页兜底依次尝试 `(R, V, L)` 首页、`R.entryByLanguage[L]` 与 `R.entry`（首页回退带 `data-td-role-home`）。菜单项（`params.roles`）、命令面板命令、页面标题菜单链接与 `params.versions` 条目支持在 URL 解析前按 `roles` 白名单过滤。显式无效的白名单会跳过该条目。`build.list: never` 的已发布文件仍计入空间，版本与语言分别沿用 Hugo 的维度顺序。省略 `roles` 的 `params.versions` 条目在原生多版本项目中默认仅对多版本角色显示，在单版本项目中默认对 `listed: true` 的角色显示，并自动清理孤立的 `"---"` 分隔线。
 
 ## v1.5.1 审查修正 {#unreleased-review-corrections}
 

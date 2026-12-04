@@ -25,11 +25,11 @@ def navigation_nodes(node):
         yield from navigation_nodes(child)
 
 
-def check_archive(public, source, lang):
+def check_archive(public, source, lang, default_language="en"):
     version = source["edition"].rsplit(".", 1)[0]
     root = public / version
-    if lang == "zh":
-        root /= "zh"
+    if lang != default_language:
+        root /= lang
     prefix = "/" + root.relative_to(public).as_posix()
     note = "同期原稿" if lang == "zh" else "Source manuscript"
     source_url = f"{SOURCE_BASE}{source['manuscript']}/content/docs/"
@@ -97,10 +97,21 @@ def check_archive(public, source, lang):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("public", type=Path)
-    public = parser.parse_args().public.resolve()
+    parser.add_argument("--archives", nargs="+", help="verify these snapshots without the full-edition catalog")
+    parser.add_argument("--default-language", choices=("en", "zh"), default="en",
+                        help="language published without a URL prefix")
+    args = parser.parse_args()
+    public = args.public.resolve()
     with (SITE / "manuals/sources.tsv").open() as stream:
         sources = list(csv.DictReader(stream, delimiter="\t"))
-    pages = sum(check_archive(public, row, lang) for row in sources for lang in ("en", "zh"))
+    if args.archives:
+        selected = set(args.archives)
+        sources = [row for row in sources if row["edition"] in selected]
+        require(len(sources) == len(selected), f"unknown archive in {args.archives}")
+    pages = sum(check_archive(public, row, lang, args.default_language) for row in sources for lang in ("en", "zh"))
+    if args.archives:
+        print(f"{', '.join(args.archives)}: {pages} archived HTML/Markdown pairs, sources, search, navigation and installation pins.")
+        return
     edition = re.search(r"^defaultContentVersion: (v\d+\.\d+)$", (SITE / "manuals/hugo.yml").read_text(), re.M)
     latest = re.search(r"^    latest: (?:&[\w-]+ )?(v\d+\.\d+\.\d+)\b", (SITE / "hugo.yml").read_text(), re.M)
     require(edition and latest, "expected a vX.Y manual and an exact tdVersion.latest installation tag")
@@ -117,7 +128,8 @@ def main():
         require(not (public / patch).exists(), f"{patch} should redirect instead of publishing duplicate files")
     for alias in (current, current + ".0"):
         require(f"/{alias}/* /:splat 301" in redirects, f"{alias} must lead to the default site")
-    for locale in ("", "/zh"):
+    for lang in ("en", "zh"):
+        locale = "" if lang == args.default_language else f"/{lang}"
         docs = public / locale.strip("/") / "docs"
         require(EDIT_ACTION.search((docs / "index.html").read_text()), f"{locale} current manual edit action")
         catalog = (docs / "editions/index.md").read_text()

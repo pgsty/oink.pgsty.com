@@ -133,6 +133,42 @@ test('rtl host: the current page sits on the reading-start side', async ({ page 
   await expect(page.locator('dialog[data-td-compare]')).toHaveCount(0);
 });
 
+test('the picker speaks its prompt in the host language and finds translations by native name or code', async ({ page }) => {
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.goto('/ar/tests/compare-reader/');
+  await page.locator('[data-td-compare-open]').click();
+  const reader = page.locator('dialog[data-td-compare]');
+  const language = reader.locator('[data-td-compare-language]');
+  await expect(reader.getByRole('switch')).toBeEnabled();
+  await language.focus();
+  await page.keyboard.press('ArrowDown');
+  await page.keyboard.type('de');
+  await expect(reader.getByRole('option', { name: 'Deutsch' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(language).toHaveAccessibleName('اختر اللغة Deutsch');
+  await expect(language.locator('bdi')).toHaveAttribute('lang', 'de-DE');
+  await expect(language.locator('bdi')).toHaveAttribute('dir', 'ltr');
+  expect(await language.evaluate(el => el.closest('[lang]').lang)).toBe('ar');
+  await expect(reader.locator('[data-td-compare-frame="1"]')).toHaveAttribute('lang', 'de-DE');
+  await language.press('ArrowUp');
+  // A composing key must leave both focus and the pending query alone.
+  const last = reader.getByRole('option').last();
+  await expect(last).toBeFocused();
+  for (const key of ['f', 'ArrowDown', 'Enter', 'Escape']) {
+    await last.dispatchEvent('keydown', { key, isComposing: true, bubbles: true });
+  }
+  await expect(last).toBeFocused();
+  await last.dispatchEvent('keydown', { key: 'Р', bubbles: true });
+  await expect(reader.getByRole('option', { name: 'Русский' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await language.press('Enter');
+  await page.keyboard.type('zh');
+  await expect(reader.getByRole('option', { name: '简体中文' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(language).toBeFocused();
+  await expect(reader.getByRole('listbox')).toBeHidden();
+});
+
 for (const locale of ['', '/ar']) {
   for (const side of [0, 1]) {
     test(`${locale || 'en'} compare: resizing preserves menu focus and visible pane ${side}`, async ({ page }) => {

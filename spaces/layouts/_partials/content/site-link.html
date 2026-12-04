@@ -1,0 +1,10 @@
+{{- /* The shared manuscripts use the public manual's Design URLs. In this
+       build both languages link to the one working copy, including its anchors. */ -}}
+{{- $args := . -}}
+{{- $role := .page.Site.Params.design_role -}}
+{{- if and $role (findRE "^/(?:en/|zh/)?docs/design(?:/|[?#]|$)" .value 1) -}}
+  {{- $path := replaceRE "[?#].*$" "" .value -}}
+  {{- $path = replaceRE "^/(?:en/|zh/)?docs/design/?" "" $path -}}
+  {{- $args = merge . (dict "value" (print "/" $role "/" $path (replaceRE "^[^?#]*" "" .value)) "lookupMiss" false) -}}
+{{- end -}}
+{{- return partial "spaces/manual-link.html" $args -}}

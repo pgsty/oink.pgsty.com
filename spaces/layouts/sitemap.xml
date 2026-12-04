@@ -1,0 +1,16 @@
+{{- /* Expose a single-slot space's sitemap beside its home. Hugo can place
+       the native sitemap in a language directory even at an unprefixed home. */ -}}
+{{- $sitemap := partial "spaces/theme-sitemap.xml" . -}}
+{{- if not .Site.Role.IsDefault -}}
+  {{- $index := partialCached "content/role-index.html" .Site .Site.BaseURL .Language.Lang -}}
+  {{- $role := index $index.byName .Site.Role.Name -}}
+  {{- if and (eq (len $role.sites) 1) (eq (index $role.sites 0).Home .Site.Home) -}}
+    {{- with .Site.Home.OutputFormats.Get "html" -}}
+      {{- $target := print .Permalink "sitemap.xml" -}}
+      {{- if ne $target $.Permalink -}}
+        {{- (resources.FromString (strings.TrimPrefix $.Site.BaseURL $target) $sitemap).Publish -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $sitemap | safeHTML -}}

@@ -86,6 +86,8 @@ Use the smallest relevant command from `package.json`. The Make targets select t
 | `make browser` | Sibling `../oink`; current-site and fixture Playwright/axe suites|
 | `make dev`     | Sibling `../oink`; all manual editions in a memory-rendered preview |
 | `make dev EDITION=v1.4` | Bilingual preview of one edition at its usual URLs |
+| `make spec` | Sibling theme; three bilingual Docs editions and the Chinese Design Space at `/spec/` |
+| `make spec-check` / `make spec-browser` | Verify the SPEC build, legacy HTML redirects and reader interactions |
 | `make manuals-build` | Sibling `../oink`; minified matrix at `tmp/manuals/public/` |
 | `make manuals-build EDITION=v1.4` | One edition at `tmp/manuals/edition/` |
 | `make manuals-check` | Full matrix build, manuscript/route inventory and link checks |

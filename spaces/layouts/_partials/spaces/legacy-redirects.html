@@ -1,0 +1,29 @@
+{{- /* Publish bookmarks from the canonical manuscript. Redirects are files,
+       so Hugo never registers them as public articles or taxonomy members. */ -}}
+{{- $page := . -}}
+{{- $html := .OutputFormats.Get "html" -}}
+{{- $home := .Site.Home.OutputFormats.Get "html" -}}
+{{- $path := strings.TrimPrefix $home.RelPermalink $html.RelPermalink -}}
+{{- $old := partial "spaces/design-bookmarks.html" .Site -}}
+{{- $redirect := partial "spaces/redirect-document.html" (dict "page" . "output" $html) -}}
+{{- range $old -}}
+  {{- (resources.FromString (path.Join .base .section $path "index.html") $redirect).Publish -}}
+{{- end -}}
+{{- range .Params.aliases -}}
+  {{- $alias := strings.TrimPrefix "/" . -}}
+  {{- if hasPrefix $alias "docs/design/" -}}
+    {{- range $old -}}
+      {{- (resources.FromString (path.Join .base $alias "index.html") $redirect).Publish -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- with .OutputFormats.Get "markdown" -}}
+  {{- $link := printf "[%s](%s)\n" ($page.Title | plainify | replaceRE `([\\\[\]])` `\$1`) .Permalink -}}
+  {{- range $old }}{{ (resources.FromString (path.Join .base .section $path "index.md") $link).Publish }}{{ end -}}
+{{- end -}}
+{{- with .OutputFormats.Get "print" -}}
+  {{- $print := partial "spaces/redirect-document.html" (dict "page" $page "output" .) -}}
+  {{- range $old -}}
+    {{- (resources.FromString (path.Join .base "_print" .section $path "index.html") $print).Publish -}}
+  {{- end -}}
+{{- end -}}

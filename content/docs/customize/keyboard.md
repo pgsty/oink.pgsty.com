@@ -9,9 +9,9 @@ aliases:
 ---
 
 Your readers can work through your documentation without reaching for the
-mouse: every interactive OINK page answers twenty-nine single-key shortcuts, ten
-for moving around, nine for acting on the page and ten for changing the view.
-Press {{< kbd "'" >}} on any page to see all twenty-nine; keys the current page
+mouse: every interactive OINK page answers thirty single-key shortcuts, ten
+for moving around, nine for acting on the page and eleven for changing the view.
+Press {{< kbd "'" >}} on any page to see all thirty; keys the current page
 cannot use are dimmed. Shortcuts are on by default, step aside whenever the
 reader is typing, and can be [turned off](#disable) for a site or a page.
 
@@ -25,8 +25,8 @@ reader is typing, and can be [turned off](#disable) for a site or a page.
 | {{< kbd "Q" >}} {{< kbd "E" >}} | Previous / next page in sidebar order |
 | {{< kbd "K" >}} {{< kbd "J" >}} | Previous / next heading of the page outline |
 | {{< kbd "X" >}} | Switch to the next language |
+| {{< kbd "C" >}} | Switch to the next space (role) |
 | {{< kbd "R" >}} | Switch to the next top-level section |
-| {{< kbd "V" >}} | Switch to the next version |
 | {{< kbd "H" >}} | Open the browsing history |
 | {{< kbd "G" >}} | Go to the home page |
 
@@ -68,7 +68,7 @@ from the last post of one section to the next section's index, then to its
 first post. Without a sidebar tree, paging uses the page-end pager, then the
 `rel="prev"` and `rel="next"` links in `<head>`.
 
-### Language, section and version {#switching}
+### Language, space and section {#switching}
 
 These keys work on every interactive page and do nothing when there is no
 other choice:
@@ -76,10 +76,10 @@ other choice:
 - {{< kbd "X" >}} switches to the next language, wrapping after the last one.
   It opens this page's translation, or that language's home page when the page
   has none.
+- {{< kbd "C" >}} switches to the next listed [space (role)](/docs/customize/roles/),
+  preferring the matching page and falling back to the target space's entry.
 - {{< kbd "R" >}} cycles through the same-origin top-level navbar entries. It
   skips external links and the navbar's utility controls.
-- {{< kbd "V" >}} opens the next version listed in `params.versions` that has a
-  URL, wrapping after the last one.
 
 ### Browsing history {#history}
 
@@ -99,8 +99,8 @@ site, newest first. The page you are on is left out, so {{< kbd "H" >}} then
 a **Browsing history** command that opens the same list.
 
 History keeps the last 100 pages in this browser's `localStorage`, under a key
-named after the site's base path, such as `td-history:/`. Every language of the
-site shares one list, and two sites on the same domain keep separate ones. OINK
+named after the site's base path, such as `td-history:/`. Languages share a
+list. Unlisted spaces keep their own history, as do separate sites on the same domain. OINK
 never sends it anywhere. It is recorded only on pages where keyboard navigation
 is on, and there is no separate switch for it.
 
@@ -112,7 +112,7 @@ itself it scrolls back to the top.
 | Key | Action |
 | --- | --- |
 | {{< kbd "/" >}} {{< kbd "F" >}} | Search |
-| {{< kbd `\` >}} {{< kbd "C" >}} | Open the command palette with commands only |
+| {{< kbd `\` >}} | Open the command palette with commands only |
 | {{< kbd "U" >}} | Edit this page |
 | {{< kbd "N" >}} | Create a child page |
 | {{< kbd "I" >}} | Create a docs issue |
@@ -126,14 +126,14 @@ itself it scrolls back to the top.
 {{< kbd "/" >}} opens the [command palette](/docs/customize/panel/) ready to
 search, and {{< kbd `\` >}} opens it with commands only.
 Both keys belong to the palette, so they keep working when keyboard
-navigation is off; {{< kbd "F" >}} and {{< kbd "C" >}} are the keyboard
-navigation equivalents. {{< kbd "⌘" "K" >}} on macOS and {{< kbd "Ctrl" "K" >}}
+navigation is off; {{< kbd "F" >}} is the keyboard navigation equivalent for
+search. {{< kbd "⌘" "K" >}} on macOS and {{< kbd "Ctrl" "K" >}}
 elsewhere open the palette from anywhere, even a text field, and close it
-again. On layouts where {{< kbd `\` >}} is hard to reach, press {{< kbd "C" >}}
-or type `>` at the start of the search box.
+again. On layouts where {{< kbd `\` >}} is hard to reach, open search and type
+`>` at the start of the search box.
 
 The palette needs local search (`params.offline_search: true`); without it
-these four keys do nothing.
+these three keys do nothing.
 
 ### Page actions {#page-actions}
 
@@ -164,7 +164,8 @@ closed. Collapsed rails stay collapsed; restore them with their own buttons.
 
 | Key | Action |
 | --- | --- |
-| {{< kbd "B" >}} | Open or close the Duo View |
+| {{< kbd "B" >}} | Open or close the translation Duo View |
+| {{< kbd "V" >}} | Open or close the version Duo View |
 | {{< kbd "Z" >}} | Turn Zen Mode on or off |
 | {{< kbd "M" >}} | View the page's Markdown source |
 | {{< kbd "T" >}} | Switch to the next visual style |
@@ -185,9 +186,11 @@ restored before the first frame, so paging with {{< kbd "Q" >}}
 because it is the only way back to the navigation. While the shell is hidden,
 the tree keys do nothing.
 
-{{< kbd "B" >}} opens the [Duo View](/docs/customize/i18n/#bilingual-view) when
-the site sets `params.ui.compare: true` and the page has a translation, and
-closes it again from either pane.
+When the site sets `params.ui.compare: true`, {{< kbd "B" >}} opens the
+[Duo View](/docs/customize/i18n/#bilingual-view) on another translation of the
+page and {{< kbd "V" >}} opens it on another native version. Pressing the same
+key again closes the reader; pressing the other key switches comparison axes in
+place.
 
 {{< kbd "M" >}} opens the page's Markdown output in a new tab on sites that
 publish it.
@@ -246,8 +249,8 @@ keys work even when `keyboard_nav` is off.
 
 ## Shortcut help {#help}
 
-{{< kbd "'" >}} opens all twenty-nine shortcuts in a centered dialog: navigation,
-actions and view side by side (ten, nine and ten rows). Rows the current page cannot run
+{{< kbd "'" >}} opens all thirty shortcuts in a centered dialog: navigation,
+actions and view side by side (ten, nine and eleven rows). Rows the current page cannot run
 stay in place but are dimmed, and screen readers hear them as unavailable, so
 the grid keeps the same shape everywhere. The dialog opens from anywhere: in
 the middle of a long page, in Zen Mode, or on pages without a footer
@@ -255,7 +258,7 @@ the middle of a long page, in Zen Mode, or on pages without a footer
 a click outside the dialog closes it.
 
 The question-mark button at the end of the footer's bottom bar offers the same
-sheet. Hovering or focusing it previews all twenty-nine shortcuts directly
+sheet. Hovering or focusing it previews all thirty shortcuts directly
 above the footer (three columns side by side on wide screens, wrapping cleanly
 on narrower screens), with unavailable rows already dimmed; clicking it opens
 the centered modal dialog with the **Enable shortcuts** toggle, and closing the

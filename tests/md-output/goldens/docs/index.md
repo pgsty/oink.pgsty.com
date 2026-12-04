@@ -53,5 +53,5 @@ Section pages:
 - [Components](/docs/components/): Pick the component that fits what you are writing and look up its shortest syntax, its form and whether it loads a script.
 - [Customization](/docs/customize/): Configure the site brand, navigation, layout, search, languages, versions, print output, and agent output.
 - [Operations](/docs/admin/): Take a finished site from your machine to a live address and keep it running there.
-- [Design and development](/docs/design/): OINK's contracts, accepted decisions, dated research, and active proposals in one bilingual section.
+- [Design and development](/docs/design/): Find OINK architecture and component contracts, accepted design decisions, research notes, and proposals.
 - [OINK CLI](/docs/cli/): Learn what the optional OINK command-line tool does and how to build its unreleased local candidate.

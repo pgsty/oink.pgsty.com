@@ -458,12 +458,19 @@ test('compare: unmatched headings and failed loads retain independent reading or
   await page.mouse.move(1, 400);
   await warning.click();
   await expect(tip).toBeVisible();
+  await page.setViewportSize({ width: 320, height: 256 });
+  await expect(tip).toBeInViewport({ ratio: 1 });
   await page.locator('[data-td-compare-close]').click();
   await closed(page);
   await page.goto('/tests/compare-reader/');
   await page.route('**/zh/tests/compare-reader/?oink_compare_pane=1', route => route.fulfill({ status: 404, contentType: 'text/html', body: '<p>Missing translation</p>' }));
   await page.locator('[data-td-compare-open]').click();
+  await expect(page.locator('[data-td-compare-side="0"]')).toBeVisible();
+  await expect(page.locator('[data-td-compare-side="1"]')).toBeHidden();
+  await page.locator('.td-compare__tab').nth(1).click();
+  await expect(page.locator('.td-compare__retry')).toBeVisible();
   await expect(page.locator('.td-compare__failure a')).toHaveAttribute('href', /\/zh\/tests\/compare-reader\/$/);
+  await expect(page.locator('.td-compare__failure a bdi')).toHaveAttribute('lang', 'zh-CN');
   await expect(page.locator(sync)).toBeDisabled();
   await expect(page.locator(sync)).not.toBeChecked();
   // Retry reloads the pane in place once the page is reachable again.

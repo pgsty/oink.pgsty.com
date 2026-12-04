@@ -1,7 +1,7 @@
 ---
 title: Design and development
 linkTitle: Design
-description: OINK's contracts, accepted decisions, dated research, and active proposals in one bilingual section.
+description: Find OINK architecture and component contracts, accepted design decisions, research notes, and proposals.
 weight: 70
 icon: fa-solid fa-compass-drafting
 no_list: true
@@ -17,13 +17,13 @@ search_keywords:
   ]
 contract_status: v1.8.0
 cascade:
+  target: {kind: '{home,section,page}'}
   search_boost: 0.6
   categories: [Design]
 ---
 
-> [!NOTE] OINK 1.8.0 contract
-> These contracts describe OINK v1.8.0. Release acceptance checks the published
-> module with replacements and workspaces disabled.
+> [!NOTE] Release baseline and development features
+> The published baseline is v1.8.0. Native versions and audience spaces are development features available in the sibling theme checkout. Release acceptance uses the published module with local replacements and workspaces disabled.
 
 This section explains how OINK works and why it has its present shape. It brings
 together current contracts, the reasoning behind accepted decisions, evidence

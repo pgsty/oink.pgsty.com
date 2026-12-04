@@ -64,6 +64,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: node scripts/check-vendor-docs.mjs "$RUNNER_TEMP/oink/VENDOR.json"
       - run: npm test
+      - name: Check the Space sample and Design bookmarks
+        run: make spec-check theme_dir="$RUNNER_TEMP/oink"
 
   # What readers get: the module pinned in go.mod, with no replacement. These
   # gates used to live in the GitHub Pages deploy workflow, the site's second,

@@ -382,7 +382,7 @@ for (const [locale, path] of [
   ['zh', '/zh/docs/customize/config/'],
 ]) {
   for (const theme of ['light', 'dark']) {
-    test(`${locale} ${theme} shortcut help shows the full sheet on hover and opens the 29-key dialog on click`, async ({
+    test(`${locale} ${theme} shortcut help shows the full sheet on hover and opens the 30-key dialog on click`, async ({
       page,
     }) => {
       await page.addInitScript((colorTheme) => {
@@ -402,11 +402,11 @@ for (const [locale, path] of [
         await trigger.scrollIntoViewIfNeeded();
 
         if (width >= 768) {
-          // Hovering ? previews the full 29-row three-group cheat sheet above the footer.
+          // Hovering ? previews the full 30-row three-group cheat sheet above the footer.
           await trigger.hover();
           await expect(hoverSheet).toBeVisible();
           await expect(hoverSheet.locator('.td-shell-keyboard-help__section')).toHaveCount(3);
-          await expect(hoverSheet.locator('[data-td-shortcut]')).toHaveCount(29);
+          await expect(hoverSheet.locator('[data-td-shortcut]')).toHaveCount(30);
           await expect(hoverSheet.locator('kbd', { hasText: /^'$/ })).toHaveCount(1);
           await expect(hoverSheet.locator('kbd', { hasText: /^H$/ })).toHaveCount(1);
           await expect(hoverSheet.locator('pre, code')).toHaveCount(0);
@@ -429,7 +429,7 @@ for (const [locale, path] of [
           // Clicking ? opens the centered dialog with Enable shortcuts and hides the hover sheet.
           await trigger.click();
           await expect(dialog).toBeVisible();
-          await expect(dialog.locator('[data-td-shortcut]')).toHaveCount(29);
+          await expect(dialog.locator('[data-td-shortcut]')).toHaveCount(30);
           await expect(dialog.locator('[data-td-shortcut-preference] input[type="checkbox"]')).toBeChecked();
           await expect(hoverSheet).toBeHidden();
           await page.keyboard.press('Escape');
@@ -487,7 +487,7 @@ test('bottom bar utilities keep their order and open upward', async ({ page }) =
         return 'unknown';
       }),
     ),
-  ).toEqual(['version', 'language', 'theme', 'help', 'collapse']);
+  ).toEqual(['language', 'version', 'theme', 'help', 'collapse']);
 
   for (const [triggerSelector, menuSelector] of [
     ['.td-version-menu__title', '.td-version-menu__list'],

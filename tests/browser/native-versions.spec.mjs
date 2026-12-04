@@ -20,7 +20,7 @@ test('old manual keeps its language, search index and comparison panes', async (
   await expect(page).toHaveURL(/\/v4\.1\/zh\/docs\/customize\/versions\//);
 });
 
-test('the version menu, palette and V key switch to the corresponding page', async ({ page }) => {
+test('the version menu and palette switch versions and V opens version Duo View', async ({ page }) => {
   await page.goto('/v4.1/docs/customize/versions/');
   const menu = page.locator('.td-nav-version-menu');
   await menu.getByRole('button').click();
@@ -33,7 +33,17 @@ test('the version menu, palette and V key switch to the corresponding page', asy
   await expect(page).toHaveURL(/\/v4\.1\/docs\/customize\/versions\/$/);
   await page.waitForLoadState('load');
   await page.keyboard.press('v');
-  await expect(page).toHaveURL('/docs/customize/versions/');
+  const compareDialog = page.locator('dialog[data-td-compare]');
+  await expect(compareDialog).toBeVisible();
+  await expect(compareDialog.locator('[data-td-compare-sync]')).toBeEnabled();
+  await expect(compareDialog.locator('[data-td-compare-version]')).toBeVisible();
+  await expect(compareDialog.locator('[data-td-compare-language]')).toBeVisible();
+  const versionPanes = page.frames().filter(frame => frame.url().includes('oink_compare_pane=1'));
+  expect(versionPanes.map(frame => new URL(frame.url()).pathname).sort()).toEqual([
+    '/docs/customize/versions/', '/v4.1/docs/customize/versions/',
+  ]);
+  await page.keyboard.press('v');
+  await expect(compareDialog).toBeHidden();
   const print = await page.goto('/v4.1/_print/book/');
   expect(print.status()).toBe(200);
   const chapters = page.locator('main .td-book-print-page');
@@ -41,4 +51,33 @@ test('the version menu, palette and V key switch to the corresponding page', asy
     .toContainText('Start the preview');
   await expect(chapters.filter({ has: page.getByRole('heading', { name: /Front matter patterns/ }) }))
     .toContainText('book_number');
+});
+
+test('audience spaces switch with C, keep the role compass on mobile, and confine unlisted spec space', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/v4.1/docs/customize/config/');
+  const roleMenu = page.locator('.td-nav-role-menu');
+  await roleMenu.getByRole('button').click();
+  await expect(roleMenu.getByRole('link')).toHaveText(['Docs', 'Enterprise']);
+  await page.keyboard.press('Escape');
+  await page.keyboard.press('c');
+  await expect(page).toHaveURL('/enterprise/docs/customize/config/');
+  await expect(page.locator('.td-nav-role-trigger .fa-compass-drafting')).toBeVisible();
+  await expect(page.locator('.td-nav-version-menu')).toHaveCount(0);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator('.td-nav-role-menu .td-nav-role-trigger')).toBeVisible();
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/spec/');
+  await expect(page).toHaveURL('/spec/zh/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow');
+  await expect(page.locator('#td-shell-history')).toHaveAttribute('data-td-history-scope', '/spec/');
+  await expect(page.locator('.td-nav-version-menu')).toHaveCount(0);
+  await expect(page.locator('nav .td-language-selector')).toHaveCount(0);
+  const specRoleMenu = page.locator('.td-nav-role-menu');
+  await expect(specRoleMenu.getByRole('button')).toHaveAccessibleName(/Spec/);
+  await specRoleMenu.getByRole('button').click();
+  await expect(specRoleMenu.getByRole('link')).toHaveText(['Docs', 'Enterprise', 'Spec']);
+  await expect(specRoleMenu.locator('[aria-current="page"]')).toHaveText('Spec');
 });

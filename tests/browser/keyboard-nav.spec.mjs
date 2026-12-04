@@ -2,13 +2,13 @@ import { expect, test } from '@playwright/test';
 
 const docsPath = '/docs/customize/config/';
 
-// The 29-key shortcut sheet (10 / 9 / 10), in help order.
+// The 30-key shortcut sheet (10 / 9 / 11), in help order.
 const SHORTCUT_ROWS = [
   ['tree-move', 'tree-toggle', 'tree-open', 'page-move', 'heading-move',
-    'language', 'route', 'version', 'history', 'home'],
+    'language', 'role', 'route', 'history', 'home'],
   ['search', 'commands', 'edit', 'new-page', 'issue', 'expand-all', 'print',
     'chatgpt', 'claude'],
-  ['duo', 'zen', 'markdown', 'style', 'theme', 'layout', 'gallery',
+  ['duo', 'duo-version', 'zen', 'markdown', 'style', 'theme', 'layout', 'gallery',
     'image-size', 'page-width', 'help'],
 ];
 
@@ -546,7 +546,7 @@ test('t steps the visual style, y cycles light/dark/system, and x switches the l
   await page.waitForURL((url) => url.pathname === docsPath);
 });
 
-test("' toggles the 29-key shortcut help anywhere and dims what the page cannot run", async ({
+test("' toggles the 30-key shortcut help anywhere and dims what the page cannot run", async ({
   page,
 }) => {
   await openDocs(page, { width: 1280, height: 720 });
@@ -562,7 +562,7 @@ test("' toggles the 29-key shortcut help anywhere and dims what the page cannot 
     "Escape '",
   );
 
-  // Twenty-nine keys in three groups, in help order, side by side on desktop without duplicate IDs.
+  // Thirty keys in three groups, in help order, side by side on desktop without duplicate IDs.
   const layout = await page.evaluate(() => {
     const el = document.querySelector('[data-td-keyboard-dialog]');
     const sections = Array.from(el.querySelectorAll('.td-shell-keyboard-help__section'));
@@ -590,9 +590,11 @@ test("' toggles the 29-key shortcut help anywhere and dims what the page cannot 
 
   // Keycaps follow the new map.
   const keycaps = (id) => dialog.locator(`[data-td-shortcut="${id}"] kbd`).allTextContents();
+  expect(await keycaps('role')).toEqual(['C']);
   expect(await keycaps('history')).toEqual(['H']);
   expect(await keycaps('home')).toEqual(['G']);
-  expect(await keycaps('commands')).toEqual(['\\', 'C']);
+  expect(await keycaps('commands')).toEqual(['\\']);
+  expect(await keycaps('duo-version')).toEqual(['V']);
   expect(await keycaps('chatgpt')).toEqual(['[']);
   expect(await keycaps('claude')).toEqual([']']);
   await expect(dialog.locator('[data-td-shortcut="gemini"]')).toHaveCount(0);
@@ -601,11 +603,18 @@ test("' toggles the 29-key shortcut help anywhere and dims what the page cannot 
   expect(await keycaps('page-width')).toEqual(['-', '=']);
   expect(await keycaps('help')).toEqual(["'"]);
 
-  // The guide has no gallery or index layout. Its version key follows the menu.
+  // The guide has no gallery or index layout. Its role and version Duo View keys follow page targets.
   const unavailable = ['gallery', 'image-size', 'layout'];
-  const otherVersions = page.locator('.td-nav-version-menu a[href]:not([aria-current="page"])');
-  if (await otherVersions.count() === 0) unavailable.push('version');
-  expect((await unavailableRows(dialog)).sort()).toEqual(unavailable);
+  const otherRoles = page.locator('.td-nav-role-menu a[href]:not([aria-current="page"])');
+  if (await otherRoles.count() === 0) unavailable.push('role');
+  const hasNativeVersionPeer = await page.evaluate(() => {
+    const el = document.getElementById('td-compare-config');
+    if (!el) return false;
+    const cfg = JSON.parse(el.textContent);
+    return (cfg.targets || []).some((t) => (t.version || '') !== (cfg.current?.version || ''));
+  });
+  if (!hasNativeVersionPeer) unavailable.push('duo-version');
+  expect((await unavailableRows(dialog)).sort()).toEqual(unavailable.sort());
   // Dimming keeps AA contrast: secondary text plus dashed keycaps, never opacity.
   const layoutRow = dialog.locator('[data-td-shortcut="layout"]');
   await expect(layoutRow).toHaveCSS('opacity', '1');
@@ -674,7 +683,7 @@ test('the Chinese shortcut help keeps the same grid with localized groups', asyn
   const dialog = await openHelp(page);
   const titles = await dialog.locator('.td-shell-keyboard-help__section-title').allTextContents();
   expect(titles.map((title) => title.trim())).toEqual(['导航', '操作', '样式']);
-  await expect(dialog.locator('[data-td-shortcut]')).toHaveCount(29);
+  await expect(dialog.locator('[data-td-shortcut]')).toHaveCount(30);
   await expect(dialog.locator('[data-td-shortcut="history"]')).toContainText('浏览历史');
   await expect(dialog.locator('[data-td-shortcut="home"]')).toContainText('回到首页');
   await expect(dialog.locator('[data-td-shortcut="gemini"]')).toHaveCount(0);
@@ -785,21 +794,21 @@ test('l cycles layout modes on blog and release index pages and ;/,/. control vi
   await expect(page.locator('html')).toHaveAttribute('data-td-blog-index', 'cards');
 });
 
-test('f and c open the palette in search and command mode', async ({
+test('f and \\ open the palette in search and command mode', async ({
   page,
 }) => {
   await openDocs(page);
   const dialog = page.locator('#td-shell-search');
   const input = dialog.locator('.td-shell-search__input');
 
-  for (const [key, value] of [['f', ''], ['/', ''], ['c', '>'], ['\\', '>']]) {
+  for (const [key, value] of [['f', ''], ['/', ''], ['\\', '>']]) {
     await page.keyboard.press(key);
     await expect(dialog).toBeVisible();
     await expect(input).toHaveValue(value);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
   }
-  for (const unbound of ['`', '~']) {
+  for (const unbound of ['`', '~', 'c']) {
     await page.keyboard.press(unbound);
     await expect(dialog).toBeHidden();
   }
@@ -820,7 +829,7 @@ test('closing the palette or history over the footer ? leaves its hover sheet cl
   await page.mouse.move(10, 10);
   await page.keyboard.press('Escape');
   await expect(trigger).toBeFocused();
-  for (const [key, surface] of [['c', '#td-shell-search'], ['/', '#td-shell-search'], ['h', '#td-shell-history']]) {
+  for (const [key, surface] of [['\\', '#td-shell-search'], ['/', '#td-shell-search'], ['h', '#td-shell-history']]) {
     await page.keyboard.press(key);
     await expect(page.locator(surface)).toBeVisible();
     await page.keyboard.press('Escape');

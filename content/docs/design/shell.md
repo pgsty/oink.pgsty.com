@@ -8,8 +8,8 @@ search_keywords: [OINK shell, navigation contract, search, actions, blog present
 contract_status: v1.8.0
 ---
 
-> [!NOTE] OINK 1.8.0 contract
-> This contract describes OINK v1.8.0.
+> [!NOTE] Release baseline and development features
+> The published baseline is v1.8.0. Sections marked as development describe the local candidate, including native versions and audience spaces.
 
 ## Authorities and navigation {#authorities-and-navigation}
 
@@ -33,8 +33,8 @@ From lg upward, entries show icons and labels while horizontal space permits.
 When the row cannot fit every entry beside the brand, fixed desktop sidebar, and utility controls, entries that define an icon automatically collapse to icon-only mode (`data-td-nav-compact="icons"`), while entries that opt out of icons (`params.icon: false` or `"none"`) keep their single-line labels.
 Below lg, icon-bearing entries use icon mode by default, and at phone widths the bar reserves the brand and utility controls' widths before centering, so a longer menu cannot overlap the search control.
 At any width where even collapsed entries do not fit, trailing entries fold into a `…` overflow disclosure (`ui_nav_more`) whose panel restores their full icon, label, and child hierarchy.
-Between lg and md, the end edge keeps search, version, language, theme, and GitHub controls without a menu button.
-Below md, appearance stays beside search and the drawer entry; version, language, and GitHub move to the footer dock.
+Between lg and md, the end edge keeps search, Space, language, version, theme, and GitHub controls without a menu button.
+Below md, appearance stays beside search and the drawer entry; language, version, and GitHub move to the footer dock.
 Home and explicit Landing pages add a drawer control beside search, opening the complete labeled tree.
 Shell pages with sidebars use the sidebar drawer control in that position.
 Explicit Landing layouts use only the Landing drawer, including pages whose
@@ -332,8 +332,8 @@ An entry without an id or a title warns and is skipped.
 An entry is scored and opened like a section, and its title counts as a heading.
 The [proposal](/docs/design/proposals/local-search-engine/) records the design rationale and evaluation evidence.
 
-Built-in action IDs are `compare_translations`, `copy_markdown`, `copy_link`, `open_chatgpt`, `open_claude`, `view_markdown`, `view_history`, `edit_page`,
-`create_child_page`, `create_issue`, `create_project_issue`, `print_section`, `print`, `switch_preset`, `switch_theme`, `switch_language`, `switch_version`, `open_github`, and `browse_history`.
+Built-in action IDs are `compare_translations`, `compare_versions`, `copy_markdown`, `copy_link`, `open_chatgpt`, `open_claude`, `view_markdown`, `view_history`, `edit_page`,
+`create_child_page`, `create_issue`, `create_project_issue`, `print_section`, `print`, `switch_role`, `switch_preset`, `switch_theme`, `switch_language`, `switch_version`, `open_github`, and `browse_history`.
 Outside the share bar, `copy_link` appears only in the Palette.
 Site commands under `languages.<lang>.params.ui.command_palette.commands` may open safe URLs or invoke built-in IDs. They never inject JavaScript.
 The legacy clipboard fallback restores previous focus and selection, including selection direction.
@@ -399,14 +399,14 @@ invalid value and, for a page override, its path and language) and falls back to
 Single-key shortcuts yield to text fields inside open shadow roots, while radio
 buttons and range sliders keep the comparison reader's close shortcut; site-owned
 bundles that load `keyboard-nav.js` or `command-palette.js` independently share
-the same input guards. The shortcut map has twenty-nine bindings in three groups
+the same input guards. The shortcut map has thirty bindings in three groups
 (Navigation, Actions, View), listed in help order:
 
 | Group | Keys, in help order |
 | --- | --- |
-| Navigation | `w`/`s` tree move, `a`/`d` collapse/expand, `Enter`/`Space` open the focused tree item, `q`/`e` page, `k`/`j` heading, `x` language, `r` section, `v` version, `h` history, `g` home |
-| Actions | `/` and `f` search, `\` and `c` commands, `u` edit, `n` child page, `i` docs issue, `o` fold all, `p` print, `[` ChatGPT, `]` Claude |
-| View | `b` Duo View, `z` Zen Mode, `m` Markdown source, `t` preset, `y` color mode, `l` index layout, `;` gallery layout, `,`/`.` gallery size (`<`/`>` too), `-`/`=` reading width (`+` too), `'` help |
+| Navigation | `w`/`s` tree move, `a`/`d` collapse/expand, `Enter`/`Space` open the focused tree item, `q`/`e` page, `k`/`j` heading, `x` language, `c` space (role), `r` section, `h` history, `g` home |
+| Actions | `/` and `f` search, `\` commands, `u` edit, `n` child page, `i` docs issue, `o` fold all, `p` print, `[` ChatGPT, `]` Claude |
+| View | `b` Duo View (translation), `v` Duo View (version), `z` Zen Mode, `m` Markdown source, `t` preset, `y` color mode, `l` index layout, `;` gallery layout, `,`/`.` gallery size (`<`/`>` too), `-`/`=` reading width (`+` too), `'` help |
 
 Readers can disable global character shortcuts in the help dialog or at the
 focus stop following the skip link. The latter also serves footerless pages
@@ -431,34 +431,38 @@ Scopes:
   `[data-td-landing] > section[id]`. Every other key works on every
   interactive page when its target exists and does nothing otherwise.
 - `/` and `\` belong to the Command Palette and keep working when
-  `keyboard_nav` is `false`. `f` and `c` open the same instance, or on a
-  standalone home page without a palette move to
-  `[data-td-keyboard-search-route]` and resume the requested mode there.
+  `keyboard_nav` is `false`. `f` opens the same search instance, or on a
+  standalone home page without a palette moves to
+  `[data-td-keyboard-search-route]` and resumes search there.
 - `u`, `n`, `i`, `p`, `m`, `[` and `]` run `edit_page`,
   `create_child_page`, `create_issue`, `print`, `view_markdown`,
   `open_chatgpt` and `open_claude` through the action registry,
   only while the descriptor is available (`p` falls back to `window.print()`
-  when no `print` descriptor is registered). `x` and `v` move to the next
+  when no `print` descriptor is registered). `x` and `c` move to the next
   available, non-active option with a URL of `switch_language` and
-  `switch_version`, wrapping at the end; `x` falls back to
-  `[data-td-language-route]`. `g` opens the manifest's `home`
+  `switch_role`, wrapping at the end; `x` falls back to
+  `[data-td-language-route]` and `c` falls back to `[data-td-role-route]` or
+  `[data-td-role-menu]`. Version switching remains in the version menu and
+  Command Palette `switch_version`. `g` opens the manifest's `home`
   (`Site.Home.RelPermalink`), falling back to the brand link; on the home page
   it glides to the top.
-- `?` and the digits stay unbound. Of the 1.6.0 bindings, `h` for Zen Mode (now
+- `?` and the digits stay unbound. Of earlier bindings, `h` for Zen Mode (now
   `z`), `l` and `y` for languages (now `x`), `g` as tree activation (`Enter`
-  and `Space` remain; `g` goes home) and the home page's `n` alias are retired.
+  and `Space` remain; `g` goes home), `c` for commands (`\` remains; `c` cycles
+  roles), `v` for version switching (`v` opens version Duo View), and the home
+  page's `n` alias are retired.
 
 The shortcut help is one per-language cached sheet (`.td-shell-keyboard-help`),
 rendered directly inside the footer hover menu or, under `footer_style: none`,
 inside `<template data-td-keyboard-help-source>` by `scripts.html`.
 It holds three `.td-shell-keyboard-help__section` groups
 (`td-shell-shortcuts-navigation`, `-actions`, `-view`) inside
-`.td-shell-keyboard-help__body`, totaling twenty-nine
-`.td-shell-keyboard-help__row[data-td-shortcut]` rows (ten, nine, and ten). The
+`.td-shell-keyboard-help__body`, totaling thirty
+`.td-shell-keyboard-help__row[data-td-shortcut]` rows (ten, nine, and eleven). The
 row IDs, in order, are `tree-move`, `tree-toggle`, `tree-open`, `page-move`,
-`heading-move`, `language`, `route`, `version`, `history`, `home`; `search`,
+`heading-move`, `language`, `role`, `route`, `history`, `home`; `search`,
 `commands`, `edit`, `new-page`, `issue`, `expand-all`, `print`, `chatgpt`,
-`claude`; `duo`, `zen`, `markdown`, `style`, `theme`, `layout`, `gallery`,
+`claude`; `duo`, `duo-version`, `zen`, `markdown`, `style`, `theme`, `layout`, `gallery`,
 `image-size`, `page-width`, `help`. `'` or clicking the footer `?` trigger
 toggles a modal `<dialog data-td-keyboard-dialog>` cloned from the sheet with
 `-dialog` ID suffixes and the **Enable shortcuts** preference checkbox
@@ -486,8 +490,8 @@ compact `.td-shell-keyboard-help--compact` variant keeping only the `/` and
 Browsing history is local. `history.js` records each HTML page load except the
 404 page as `{url, title, time}`: the path and query without the fragment, the
 `og:title` or document title, and the visit time. Entries live in
-`localStorage` under `td-history:` plus the URL-encoded path of `Site.BaseURL` with its trailing slash (for example, `td-history:/manual/` for every language of that site),
-newest first, including visits restored from the back/forward cache, unique by URL and capped at 100; entries outside the base path
+`localStorage` under `td-history:` plus the URL-encoded path of `Site.BaseURL` with its trailing slash. A prefixed unlisted role uses its own directory, such as `td-history:/manual/spec/`. When the default role is unlisted and occupies the root, append `#unlisted` for that role and `#listed` for listed roles. Both start with separate lists and validate URLs against the real base path.
+Entries are ordered newest first, including visits restored from the back/forward cache, unique by URL and capped at 100. Entries outside the base path
 or malformed ones are dropped, never repaired. The list is never transmitted.
 `h` or the palette-only `browse_history` action, available when
 `keyboard_nav` is on, opens `#td-shell-history[data-td-history]`, which
@@ -743,11 +747,11 @@ Each link announces its direction and the visible `linkTitle` of the destination
 `pager: false` disables the pager. Static outputs omit pager controls.
 
 Every rendered footer has an icon-only utility dock at the end of its bottom line.
-Dock order is version, language, theme, then keyboard help. Menus open upward.
+The dock orders its controls Space, language, version, appearance, then keyboard help. Menus open upward.
 Hovering or focusing the keyboard-help trigger shows the full three-group shortcut sheet; clicking it when `keyboard_nav` is enabled opens the three-group shortcut dialog described in [keyboard shortcuts](#keyboard-shortcuts).
 The version control never shows the current branch or release label.
 The fat footer's collapse chevron follows the dock.
-Below `lg`, copyright, center content, and dock become three centered full-width rows, with the dock last.
+Below `lg`, copyright, center content, and dock become three centered full-width rows, with the dock last. The Space, language and version menus open above the center of that row.
 These global controls do not appear in sidebar footers.
 `footer_style: none` removes the whole bottom line.
 
@@ -763,15 +767,26 @@ the defaults. Invalid `sidebar_root_link_self` values warn and keep the document
 
 `params.ui.compare: true` adds an icon-only **Open duo view** entry, whose glyph
 differs from every shell control's, beside
-the page actions and a localized **Duo View** action (`compare_translations`)
-in the Command Palette on Docs, Book, and blog pages that have an actual HTML
-translation on the same origin. The reader title, its Sync Scroll switch, close
+the page actions and localized **Duo View** (`compare_translations`) and
+**Compare versions** (`compare_versions`) actions in the Command Palette on Docs,
+Book, and blog pages that have an actual published HTML counterpart in another
+language or native version within the same role on the same origin. Counterpart
+discovery computes the transitive closure of `.Rotate "version"` and
+`.AllTranslations` inside the current role, deduplicated by `(version, language)`.
+The reader title, its Sync Scroll switch, close
 icon and sync notes use the same catalog. The entry exposes its label as its
-tooltip and accessible name. When keyboard navigation is enabled, `B` toggles the
-reader: it opens it from the page and closes it from the toolbar or either pane,
-under the page shortcut's guards (no modifier, composition or editable target).
+tooltip and accessible name (`B` when same-version translations exist, else `V`
+when cross-version counterparts exist). When keyboard navigation is enabled, `B`
+opens translation comparison and `V` opens version comparison; inside an open
+reader, pressing `Escape` or the active axis's key closes it, while pressing the
+other axis's key (when only one axis differs and the other has counterparts)
+retargets the comparison pane in place. When counterparts span multiple versions
+or languages, the target pane heading renders linked language and version menus
+in `language → version` order; single-option axes stay unmounted. Last chosen
+`language` and `version` preferences are stored independently under
+`td-compare-reader`.
 The entry and Close declare `aria-keyshortcuts`, and the shortcut help dims the
-Duo View row on pages without a real target. The default is `false`. This is one
+`duo` and `duo-version` rows independently when their axis has no target. The default is `false`. This is one
 site setting; there is no page-pair data, new layout, or output format. A
 language that sets it to `false` offers no entry and is never a target.
 Navigation's language-home fallback is never a comparison target, nor is a
@@ -781,9 +796,14 @@ palette action or shortcut, because they have no counterpart.
 
 The reader fills the viewport with two ordinary pages. The current page is fixed
 on the reading-start side, so a right-to-left host mirrors the pane order. The
-target selector uses existing language order and the same icon, rounded trigger,
-floating menu style and selected and hover option states as the site's language bar. Its menu supports pointer and
-keyboard selection. Only the selected sibling is loaded, and replacing it
+language menu follows the site's language order. The open trigger meets its
+list at the pane divider. Both panes and controls follow the host preset and
+color mode. A check identifies the current choice even in forced colors.
+Each listbox takes its prompt from the host catalog and marks each language
+name with its own language tag and direction. Arrow keys, Home and End move
+focus. Typing a name prefix or language tag finds a choice. Enter selects it,
+Escape returns focus to the trigger, and Tab continues to the next control.
+Only the selected sibling is loaded, and replacing it
 preserves the synchronization preference. Each pane keeps its language,
 direction, footnotes and content components. In a pane, an Escape that cancels
 an input-method composition stays with the input method under the rule in
@@ -791,13 +811,12 @@ an input-method composition stays with the input method under the rule in
 
 Below 900 CSS pixels, one toolbar row and one switcher row show one retained pane
 at a time. The title truncates while Sync Scroll and Close stay at the end. The
-switcher row holds the language buttons and, with more than one target, an
-icon-only target-language menu, so pane headings are not repeated. A single
-target is a plain label in the pane heading and the switcher, never a
-one-option menu. Short viewports tighten both rows: at
+switcher row holds both pane tabs, followed by icon-only language and version
+controls for dimensions with multiple choices. The tabs carry the pane headings.
+Short viewports tighten both rows. At
 320 × 256 CSS pixels (400% zoom) at least 160 pixels of text remain. Forced-colors
 mode marks the selected pane with a border. Crossing the breakpoint moves the
-language menu while preserving its keyboard focus, open state and selected pane.
+menus while preserving keyboard focus, the open menu and the selected pane.
 
 Shared visible heading IDs determine linked scrolling, using interpolation
 between matched headings. Unmatched headings are skipped. **Sync Scroll** is a
@@ -941,6 +960,46 @@ with a 1rem gutter. Forced colors use system colors, and browser print keeps
 the banner in ink without the tint. The Print output's printable-section
 notice shares the class and stays screen-only; the dedicated Print output does
 not render the archive banner.
+
+### Audience spaces (roles) {#roles}
+
+In a project that declares native Hugo `roles`, each role is an autonomous
+audience space (`content/role-index.html`). Non-default role sites that own no
+published `.File` page (`Site.Home == $site.Home`) are empty sites; they drop
+out of language and version menus, `hreflang`, and local search, emit
+`noindex, nofollow` and an empty `<urlset>` in `sitemap.xml`, and redirect their
+HTML homes (including bare `/<role>/` directories when
+`defaultContentLanguageInSubdir` is enabled) to the role's entry page before
+`version_home` runs. Every role derives its own versions, languages, default
+version, default language, and entry pages by filtering Hugo’s configured axis order to its non-empty sites. A published file with `build.list: never` still counts.
+Language and native version choices are independent. A role with one published
+slot offers neither choice. A mount can specify just the role for an unqualified
+manuscript to inherit the project defaults. On a single host Hugo omits a language or version
+URL prefix only for the corresponding project default with its subdirectory
+option off.
+
+`params.ui.role_menu` overrides the localized `ui_role` menu name, and
+`params.ui.roles.<role>` configures `label` (string), `icon` (one Font Awesome
+class pair), `listed` (boolean, default `true`), and `index` (boolean, default
+`true`; `false` adds `noindex, nofollow` and empties `sitemap.xml` for every
+site of the role). Invalid values warn once and fall back safely. Across the
+navbar, compact subnav, mobile drawer, footer dock (`iconOnly`), and Command
+Palette Preferences (`switch_role`), controls follow `role → language → version`
+order. Public role switchers list only non-empty roles with `listed: true` (plus
+the current role when viewing an unlisted role). The navbar and footer use a compass button with the current space in its
+accessible name. Hover, focus or tap opens the choices. Entries use each role's
+configured icon and mark the current space. Non-default roles retain the
+compass in the phone bar, using a static icon when no other role is listed. Peer resolution (`content/role-targets.html`) checks
+exact `(R, V, L)` peers via `.Rotate "role"`, then the matching content or translation path in the current language,
+the role default language, and remaining languages in Hugo order. Each language
+tries the current edition, the role default edition, then remaining editions.
+Cross-origin choices use absolute URLs. Home fallbacks are `(R, V, L)` home,
+`R.entryByLanguage[L]`, and `R.entry` (home fallbacks carry `data-td-role-home`).
+Menu entries (`params.roles`), Command Palette commands, page context links, and
+`params.versions` entries accept a `roles` allowlist evaluated before URL
+resolution. An explicit invalid allowlist skips the item. `params.versions` entries without `roles` default to `versioned`
+roles in native multi-version builds and `listed` roles in single-version builds,
+trimming orphaned `"---"` dividers.
 
 ## v1.5.1 review corrections {#unreleased-review-corrections}
 

@@ -1,0 +1,7 @@
+{{- $feed := partial "spaces/theme-rss.html" . -}}
+{{- if and (eq .Site.Role.Name .Site.Params.design_role) .File (or .IsHome .IsSection) -}}
+  {{- range partial "spaces/design-bookmarks.html" .Site -}}
+    {{- (resources.FromString (path.Join .base .section $.Path "index.xml") $feed).Publish -}}
+  {{- end -}}
+{{- end -}}
+{{- $feed | safeHTML -}}

@@ -376,8 +376,8 @@ and `\`.
 | `params.search.algolia` | map | | Algolia DocSearch. `appId`, `apiKey` and `indexName` are all required |
 {.fields meta="type default"}
 
-A custom command takes only seven keys: `id`, `title`, `description`, `icon`,
-`keywords`, `url` and `action`. The `id` must match `^[a-z][a-z0-9_-]*$` and
+A custom command takes `id`, `title`, `description`, `icon`, `keywords`, `url`,
+`action` and optional `roles`. The `id` must match `^[a-z][a-z0-9_-]*$` and
 must not repeat a built-in action ID. Put per-language titles under
 `languages.<lang>.params.ui.command_palette.commands`.
 
@@ -385,7 +385,7 @@ must not repeat a built-in action ID. Put per-language titles under
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| `params.ui.keyboard_nav` | boolean | true | Twenty-nine single-key shortcuts for navigation, page actions and the view, plus the browsing history and the reader's column width. With `false`, the runtime is left out of the page, so nothing is bound, recorded or restored. See [Keyboard navigation](/docs/customize/keyboard/) |
+| `params.ui.keyboard_nav` | boolean | true | Thirty single-key shortcuts for navigation, page actions and the view, plus the browsing history and the reader's column width. With `false`, the runtime is left out of the page, so nothing is bound, recorded or restored. See [Keyboard navigation](/docs/customize/keyboard/) |
 {.fields meta="type default"}
 
 ## Image zoom {#image-zoom}
@@ -568,7 +568,9 @@ Version keys:
 | `params.links.missing` | `warn`, `error`, `ignore` | `warn` | Development version. Build diagnostic for an unresolved page link |
 | `params.version_menu` | string | Version | Title of the version menu |
 | `params.version_menu_pagelinks` | boolean | | When switching version, try the same path on the target site first |
-| `params.versions` | list | | Version entries with `version`, `url` and `kind`; `name: '---'` is a divider |
+| `params.versions` | list | | Version entries with `version`, `url`, `kind` and optional `roles`; `name: '---'` is a divider |
+| `params.ui.role_menu` | string | `""` | Optional title for the role switcher menu; empty uses localized `Space`. See [Spaces](/docs/customize/roles/) |
+| `params.ui.roles` | map | | Per-role `label`, `icon`, `listed` and `index` settings keyed by Hugo role name |
 | `params.archived_version` | boolean | | Shows the "this is an archived version" banner at the top |
 | `params.url_latest_version` | string | | Link to the current version inside that banner |
 | `params.time_format_blog` | string | 2006-01-02 | Blog date format, overridable per language |

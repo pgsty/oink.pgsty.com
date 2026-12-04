@@ -1,0 +1,12 @@
+{{- /* Historical addresses for the Design migration. Hugo owns a former
+       address when it is also the working copy's current publication root. */ -}}
+{{- $roots := slice
+  (dict "base" ""   "section" "docs/design")
+  (dict "base" "en" "section" "docs/design")
+  (dict "base" "zh" "section" "docs/design") -}}
+{{- $home := .Home.OutputFormats.Get "html" -}}
+{{- $published := strings.Trim (strings.TrimPrefix .BaseURL $home.Permalink) "/" -}}
+{{- if ne $published "spec/zh" -}}
+  {{- $roots = $roots | append (dict "base" "spec/zh" "section" "") -}}
+{{- end -}}
+{{- return $roots -}}

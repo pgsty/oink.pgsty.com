@@ -1,0 +1,3 @@
+{{- if and (eq .Site.Role.Name .Site.Params.design_role) .File (or .IsHome .IsSection .IsPage) -}}
+  {{- partial "spaces/legacy-redirects.html" . -}}
+{{- end -}}

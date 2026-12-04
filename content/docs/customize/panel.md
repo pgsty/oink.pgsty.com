@@ -54,7 +54,7 @@ Copy Markdown, Open in ChatGPT / Claude, view Markdown source, view history, edi
 **Decided by:** repository configuration, `assistant_links`, whether this page has a Markdown output, and for the duo view `params.ui.compare` plus a same-origin translation.
 {{< /card >}}
 {{< card title="Preferences" icon="fa-solid fa-sliders" badge="3" >}}
-Switch version → switch language → switch style → switch theme.
+Switch Space (on multi-role sites) → switch language → switch version → switch style → switch theme.
 
 **Decided by:** whether the site configures versions, languages, the preset menu (`preset_menu`), and the light/dark menu.
 {{< /card >}}
@@ -65,7 +65,7 @@ Copy link (`copy_link`), open the GitHub repository, open the [browsing history]
 {{< /card >}}
 {{< /cards >}}
 
-The four preferences follow the navbar order: version, language, style, theme.
+Preferences follow the order of the available navbar controls.
 Selecting a preference such as "switch language" does not navigate immediately.
 The palette expands its options in place. Select an option in a second action.
 
