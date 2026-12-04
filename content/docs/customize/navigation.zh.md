@@ -49,7 +49,7 @@ menu:
 ---
 ```
 
-顶栏右端的仓库按钮不是菜单项，identifier 为 `github` 的菜单项会被跳过。这个按钮指向 `params.repo.project_url`（或 `params.github_project_repo`），未设置时指向 `params.repo.url`（或 `params.github_repo`），并自动匹配对应平台的图标与名称（GitHub、GitLab、Gitea、Forgejo、Gitee、GitCode 或自定义 `repo.label`），见[仓库与页面信息](/zh/docs/customize/repository/)。
+顶栏右端的仓库按钮不是菜单项，identifier 为 `github` 的菜单项会被跳过。这个按钮指向 `params.repo.project_url`（或 `params.github_project_repo`），未设置时指向 `params.repo` 或 `params.repo.url`（或 `params.github_repo`），并自动匹配对应平台的图标与名称（GitHub、GitLab、Gitea、Forgejo、Gitee、GitCode 或自定义 `repo.label`），见[仓库与页面信息](/zh/docs/customize/repository/)。
 
 ### 下拉菜单 {#dropdown}
 
@@ -114,7 +114,7 @@ menus:
 
 | 视口 | 状态 |
 | --- | --- |
-| `lg` 及以上 | 品牌、菜单文字，以及搜索、版本、语言、外观与 GitHub 控件；没有抽屉按钮 |
+| `lg` 及以上 | 品牌、菜单文字，以及搜索、版本、语言、外观与仓库控件；没有抽屉按钮 |
 | `md` 至小于 `lg` | 中间显示菜单图标，末端是工具控件；没有抽屉按钮 |
 | 小于 `md` | 中间显示菜单图标，末端只有搜索与抽屉按钮；版本、语言、外观与快捷键帮助移到页脚最底层栏 |
 
@@ -342,7 +342,7 @@ hugo --printPathWarnings
 - 侧栏顶部的切换器列出所有顶层分区，并标出当前分区。
 - 在文档页上用 {{< kbd "E" >}} / {{< kbd "Q" >}} 翻页，顺序与侧栏一致，页面源码中有对应的 `rel="prev"` / `rel="next"`。
 - 开启反向链接后，`grep td-backlinks public/<某个被链接的页面>/index.html` 能找到该区块，没有页面链入的页面则完全没有。
-- 页面操作菜单里该出现的条目都在，不该出现的都不在；例如没有配置 `github_project_repo` 时，没有「提交项目议题」。
+- 页面操作菜单里该出现的条目都在，不该出现的都不在；例如没有配置 `repo.project_url` 或 `github_project_repo` 时，没有「提交项目议题」。
 
 ## 相关 {#related}
 

@@ -32,87 +32,85 @@ aliases:
   - /docs/configure/repository/
 ---
 
-读者发现错误时，应该一键就能去修正；读者打开一页时，应该看得出它有多新。把 OINK 指向存放内容的 Git 仓库——无论是 GitHub、GitLab、Gitea、Forgejo、Gitee、GitCode 还是自建代码托管平台——面包屑行右侧的页面操作菜单就会出现「编辑当前页面」「查看编辑历史」和提交议题的入口，每页末尾则显示它最后一次修改的时间和对应的提交。
+把存放内容的 Git 仓库地址告诉 OINK，读者就能从页面直接编辑源文件、报告文档问题。
 
 ## 配置仓库链接 {#link-configuration}
 
-使用中立的 `params.repo` 即可适配任意代码平台：
+内容放在公共代码平台的 `main` 分支时，在 `hugo.yml` 填一个地址即可。
+
+```yaml {title="hugo.yml"}
+params:
+  repo: https://github.com/pgsty/oink.pgsty.com
+```
+
+顶栏和命令面板都能打开仓库。以上面的 GitHub 仓库为例，本页操作菜单可以编辑
+`content/docs/customize/repository.zh.md`、查看文件历史、在同目录创建文件，
+也可以用本页标题提交文档议题。构建时会离线生成这些链接。
+
+如果内容在其他分支，改用映射写法。
 
 ```yaml {title="hugo.yml"}
 params:
   repo:
-    url: https://github.com/pgsty/oink.pgsty.com # 文档源码仓库
-    project_url: https://github.com/pgsty/oink # 产品仓库（可选）
-    platform: auto # auto | github | gitlab | gitea | forgejo | gitee | gitcode | custom
-    branch: main # 默认 main
-    subdir: '' # 仓库根到 Hugo 站点根的路径
+    url: https://gitlab.com/example/docs
+    branch: release/1.8
 ```
 
-原有的 Docsy 风格键 `github_repo`、`github_project_repo`、`github_branch`、`github_subdir` 与 `path_base_for_github_subdir` 继续完全可用，当 `params.repo` 中对应字段留空时自动回退读取它们。常见公共域名（`github.com`、`gitlab.com`、`jihulab.com`、`gitea.com`、`codeberg.org`、`gitee.com`、`gitcode.com`）无论使用哪种写法都会自动推断平台；自建域名只需显式指定 `params.repo.platform`。
+如果 Hugo 站点放在仓库的 `website/` 目录，再加 `subdir: website`。如果产品缺陷由另一个仓库受理，
+用 `project_url` 指定它。「提交项目议题」随之启用，顶栏和命令面板也会打开产品仓库。
+`label` 可以修改这两处显示的名称。
 
-按上面的 GitHub 配置，本页操作菜单中的条目指向：
-
-| 菜单条目 | 目标 |
-| --- | --- |
-| 编辑当前页面 | `…/edit/main/content/docs/customize/repository.zh.md` |
-| 查看编辑历史 | `…/commits/main/content/docs/customize/repository.zh.md` |
-| 添加子页面 | `…/new/main/content/docs/customize?filename=change-me.md&value=<模板>` |
-| 提交文档议题 | `…/issues/new?title=仓库与页面信息` |
-| 提交项目议题 | `https://github.com/pgsty/oink/issues/new` |
-
-- `repo.url`（或 `github_repo`）是存放内容的仓库，不是主题仓库；指错了，读者提交的修改就会送到错误的地方。不设置它时，上表前四项都不可用。
-- `repo.project_url`（或 `github_project_repo`）可选，是读者报告产品缺陷（而非文档错误）的第二个仓库。「提交项目议题」只取决于它，顶栏的仓库按钮也指向它。读者分不清该去哪个仓库时，就不要配置它。当 `project_url` 与 `url` 位于同一自建域名时会自动继承 `platform`；若分属两个不同的自建平台，另设 `project_platform`。
-- `repo.branch`（或 `github_branch`，默认 `main`）是编辑内容所在的分支，不是部署分支，也不是 Pages 生成的分支。
-- `repo.subdir`（或 `github_subdir`）是仓库根到 Hugo 站点的路径。站点在仓库根目录时留空；仓库里既有代码、站点放在 `website/` 下时，填 `website`。
-- `repo.label` 可选，用于覆盖顶栏仓库按钮与命令面板中显示的平台名称（例如「内部 GitLab」或「Codeberg」）。
-
-`repo` 下的每个字段（以及所有旧 `github_*` 键）都可以在站点、单个语言、分区或原生版本 `cascade`、页面 front matter 中按字段覆盖，因此版本级联只需覆写 `branch` 或 `subdir`。完整定义见[配置总览](/zh/docs/customize/config/)。
+沿用 Docsy 配置的站点可以保留 `github_repo`、`github_project_repo`、`github_branch`、
+`github_subdir` 和 `path_base_for_github_subdir`。旧地址沿用 GitHub 路由，也适用于 GitHub Enterprise。
+改用 `repo` 即可按域名识别平台。
 
 ## 支持的代码平台与自建实例 {#platforms}
 
-不同代码平台在线编辑、文件历史、预填议题与提交详情的路由各不相同。平台不支持的动作会自动省略，绝不生成 404 死链：
+| 平台 | 自动识别域名 | 添加子页面 |
+| --- | --- | --- |
+| GitHub | `github.com` | 打开预填模板的新建文件表单 |
+| GitLab | `gitlab.com`、`jihulab.com` | 默认省略 |
+| Gitea | `gitea.com` | 在源文件所在目录打开新建文件表单 |
+| Forgejo | `codeberg.org` | 在源文件所在目录打开新建文件表单 |
+| Gitee | `gitee.com` | 默认省略 |
+| GitCode | `gitcode.com` | 默认省略 |
 
-| 平台 | 自动识别域名 | 编辑 / 提交历史 | 添加子页面 | 文档议题 / 项目议题 | 提交详情 |
-| --- | --- | --- | --- | --- | --- |
-| `github` | `github.com` | `/edit/{branch}/{path}` · `/commits/{branch}/{path}` | `/new/{branch_dir}?filename=change-me.md&value={template}` | `/issues/new?title={title}` · `/issues/new` | `/commit/{hash}` |
-| `gitlab` | `gitlab.com`、`jihulab.com` | `/-/edit/{branch}/{path}` · `/-/commits/{branch}/{path}` | 默认省略（`/-/new/` 对匿名读者返回 404） | `/-/issues/new?issue[title]={title}` · `/-/issues/new` | `/-/commit/{hash}` |
-| `gitea` | `gitea.com` | `/_edit/{branch}/{path}` · `/commits/branch/{branch}/{path}` | `/_new/{branch_dir}`（目录新建页，不预填模板） | `/issues/new?title={title}` · `/issues/new` | `/commit/{hash}` |
-| `forgejo` | `codeberg.org` | `/_edit/{branch}/{path}` · `/commits/branch/{branch}/{path}` | `/_new/{branch_dir}`（目录新建页，不预填模板） | `/issues/new?title={title}` · `/issues/new` | `/commit/{hash}` |
-| `gitee` | `gitee.com` | `/edit/{branch}/{path}` · `/commits/{branch}/{path}` | 默认省略 | `/issues/new?issue[title]={title}` · `/issues/new` | `/commit/{hash}` |
-| `gitcode` | `gitcode.com` | `/edit/{branch}/{path}` · `/commits/{branch}/{path}` | 默认省略 | `/issues/new?title={title}` · `/issues/new` | `/commit/{hash}` |
-| `custom` | 需显式指定 | 仅输出 `params.repo.urls` 配置项 | 仅在配置 `urls.create_child` 时输出 | 仅在配置 `urls.create_issue` / `create_project_issue` 时输出 | 仅在配置 `urls.commit` 时输出 |
+在 GitLab 上，`release/1.8` 这样的分支名在编辑和历史链接中写作 `release%2F1.8`。
+Gitee 打开新建议题表单，标题由读者填写。
 
-自建 GitLab、Gitea 或 Forgejo 实例只需指定 `platform`：
+自建实例只需多填一个平台名。
 
-```yaml {title="hugo.yml（自建 GitLab）"}
+```yaml {title="hugo.yml"}
 params:
   repo:
     url: https://git.corp.example/team/docs
-    project_url: https://git.corp.example/team/product
     platform: gitlab
-    branch: main
-    label: 企业 GitLab
 ```
 
-对于 Bitbucket 等其他托管平台，或者希望微调某个内置平台的路由，可在 `params.repo.urls` 中填写 URL 模板（支持占位符 `{repo}`、`{project_repo}`、`{branch}`、`{path}`、`{dir}`、`{branch_path}`、`{branch_dir}`、`{title}`、`{filename}`、`{template}`、`{hash}`）：
+产品仓库在同一主机时会沿用内容仓库的平台。产品仓库在另一台自建主机时，用 `project_platform` 指定平台。
+遇到未配置的未知主机，构建会给出提示，页面仍然提供仓库主页链接。
 
-```yaml {title="hugo.yml（自定义 URL 模板）"}
+其他平台可以只填写其支持的动作。
+
+```yaml {title="hugo.yml"}
 params:
   repo:
     url: https://bitbucket.org/acme/docs
     platform: custom
-    branch: main
     urls:
       edit: '{repo}/src/{branch}/{path}?mode=edit'
       history: '{repo}/history-node/{branch}/{path}'
       commit: '{repo}/commits/{hash}'
 ```
 
-所有仓库基址、自定义模板与最终拼接出的外链都经过 OINK 共享 URL 安全策略校验（必须是带主机名的 `http://` 或 `https://` 地址，基础仓库地址不能带 query、fragment 或内嵌凭据）。`params.repo.url` 指向未识别的自建域名且未指定 `platform` 或 `urls` 时，构建会输出清晰告警、保留顶栏仓库主页链接，并自动省略猜测的子动作。
+模板以固定的 HTTP(S) 主机或该动作支持的仓库占位符开头，参数按所在的路径或查询位置编码。
+每项动作仍需具备相应输入，例如编辑需要能映射到仓库的文件，提交详情需要可确认归属的提交。
+路由与占位符见[页面外壳契约](/zh/docs/design/shell/#search-actions-and-runtime)。
 
-在原生多版本站点中，可在各版本的 `cascade` 中单独覆写 `branch`（各版本挂载不同目录时还可一并覆写 `subdir` 或 `path_base`）：
+页面、分区或版本 `cascade` 可以按字段覆盖站点设置。Hugo 为页面选定一份 `repo`，多级级联共用的字段宜放在站点配置。
+需要按语言覆盖个别字段时，站级和语言级都用映射写法。例如，下面只改一个版本的分支。
 
-```yaml {title="hugo.yml（按版本覆写分支）"}
+```yaml {title="hugo.yml"}
 cascade:
   - target:
       sites:
@@ -133,7 +131,6 @@ title: 上游参考
 cascade:
   repo:
     url: https://github.com/OWNER/UPSTREAM
-    project_url: https://github.com/OWNER/UPSTREAM
     subdir: docs
     path_base: '^content/reference/'
 ---
@@ -153,10 +150,11 @@ repo:
 `path_base`（以及 `path_base_for_github_subdir`）的值是正则表达式。上游文件与本地文件名字不同时，改用 `from` / `to` 映射，例如把每个分区的 `_index.md` 对应到上游的 `README.md`：
 
 ```yaml {title="content/reference/_index.zh.md"}
-repo:
-  path_base:
-    from: content/reference/(.*?)/_index.md
-    to: $1/README.md
+cascade:
+  repo:
+    path_base:
+      from: '^content/reference/(.*/)?_index(\.zh)?\.md$'
+      to: '${1}README${2}.md'
 ```
 
 OINK 把 `.md` 与 `.zh.md` 并排放在同一目录中，两种语言共用同一路径前缀，表达式里不需要语言目录。改完之后，在叶子页面和分区索引页上、每种语言各点一次「编辑当前页面」：表达式去掉的部分过多时，生成的 URL 看上去没问题，打开却是 404。
@@ -184,13 +182,14 @@ params:
 ```yaml {title="hugo.yml"}
 enableGitInfo: true
 params:
-  repo:
-    url: https://github.com/pgsty/oink.pgsty.com
+  repo: https://github.com/pgsty/oink.pgsty.com
   ui:
     lastmod_commit: subject # subject | hash | none
 ```
 
-页尾随之显示「最后修改 2026年8月17日 · <commit 主题> (a1b2c3d)」，提交部分链接到对应平台的提交详情页（GitHub / Gitea / Forgejo / Gitee / GitCode 为 `…/commit/<hash>`，GitLab 为 `…/-/commit/<hash>`，或自定义的 `repo.urls.commit` 模板）。`lastmod_commit` 决定提交部分的样子：
+页尾随之显示「最后修改 2026年8月17日 · <commit 主题> (a1b2c3d)」，提交部分链接到对应平台的提交详情页（GitHub / Gitea / Forgejo / Gitee / GitCode 为 `…/commit/<hash>`，GitLab 为 `…/-/commit/<hash>`，或自定义的 `repo.urls.commit` 模板）。复制到本站的页面可以将编辑链接指向上游，其本地提交和下游修改历史仍指向本站的内容仓库。对无法确认本地提交归属的外部挂载，有日期时只显示日期。
+
+`lastmod_commit` 决定提交文字。
 
 | 取值 | 显示 |
 | --- | --- |
@@ -309,7 +308,7 @@ test -f "$PAGE" && grep -o '<a[^>]*data-td-action[^>]*>' "$PAGE"
 - 带 `data-td-action="edit_page"` 的链接指向对应平台的编辑路由（GitHub / Gitee / GitCode 为 `…/edit/<分支>/<源文件路径>`，GitLab 为 `…/-/edit/…`，Gitea / Forgejo 为 `…/_edit/…`），源文件路径与实际文件逐段一致。
 - 默认省略添加子页面的平台（如 GitLab、Gitee、GitCode）不输出 `data-td-action="create_child_page"`。
 - 分区索引页（`_index.md`）的源文件路径同样正确。
-- 页尾有「最后修改」一行，其提交详情链接与所配平台一致；尚未提交的新页面没有这一行属于正常情况。
+- 页尾有「最后修改」一行，对有 Git 记录的本站文件，提交详情链接应指向本站内容仓库。
 
 ## 相关 {#related}
 

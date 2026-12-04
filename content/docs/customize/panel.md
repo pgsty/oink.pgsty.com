@@ -59,9 +59,9 @@ Switch Space (on multi-role sites) → switch language → switch version → sw
 **Decided by:** whether the site configures versions, languages, the preset menu (`preset_menu`), and the light/dark menu.
 {{< /card >}}
 {{< card title="Commands" icon="fa-solid fa-terminal" badge="4" >}}
-Copy link (`copy_link`), open the project repository (`open_github`), open the [browsing history](/docs/customize/keyboard/#history), then the site's own commands.
+Copy link (`copy_link`), open the repository (`open_github`), open the [browsing history](/docs/customize/keyboard/#history), then the site's own commands.
 
-**Decided by:** always available for `copy_link`, `params.repo.project_url` / `github_project_repo` (falling back to `repo.url` / `github_repo`), whether keyboard navigation is on, and `ui.command_palette.commands`.
+**Decided by:** always available for `copy_link`, `params.repo.project_url` / `github_project_repo` (falling back to the content repository in `params.repo` or `github_repo`), whether keyboard navigation is on, and `ui.command_palette.commands`.
 {{< /card >}}
 {{< /cards >}}
 
@@ -271,7 +271,7 @@ page in your site (including a language prefix if needed).
 
 2. Open the site. Press <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>K</kbd> without typing. Confirm this order: quick links, page actions, preferences, commands.
 
-3. Type `>`. Confirm that only commands and actions remain. A new command should appear after "open the GitHub repository".
+3. Type `>`. Confirm that only commands and actions remain. A new command should appear after the repository action.
 
 4. Repeat step 3 in another language. Confirm that command titles change and order remains the same.
 

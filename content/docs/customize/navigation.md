@@ -66,7 +66,7 @@ menu:
 The repository button at the right end of the navbar is not a menu entry, and a
 menu entry with the identifier `github` is skipped. The button links to
 `params.repo.project_url` (or `params.github_project_repo`), falling back to
-`params.repo.url` (or `params.github_repo`), and automatically matches the
+`params.repo` or `params.repo.url` (or `params.github_repo`), and automatically matches the
 resolved platform's icon and label (GitHub, GitLab, Gitea, Forgejo, Gitee,
 GitCode, or custom `repo.label`); see
 [Repository links and page info](/docs/customize/repository/).
@@ -155,7 +155,7 @@ tiers:
 
 | Viewport | State |
 | --- | --- |
-| `lg` and above | Brand, menu labels, and the search, version, language, appearance and GitHub controls. No drawer button |
+| `lg` and above | Brand, menu labels, and the search, version, language, appearance and repository controls. No drawer button |
 | `md` to below `lg` | Menu icons in the middle, utility controls at the end. No drawer button |
 | Below `md` | Menu icons in the middle; only search and a drawer button at the end. Version, language, appearance and keyboard help move to the footer's bottom bar |
 
@@ -486,7 +486,7 @@ hugo --printPathWarnings
 - The switcher at the top of the sidebar lists every top-level section and marks the current one.
 - On a documentation page, {{< kbd "E" >}} / {{< kbd "Q" >}} page through the sidebar order, and the page source has the matching `rel="prev"` / `rel="next"`.
 - With backlinks on, `grep td-backlinks public/<a page that is linked to>/index.html` finds the block, and a page nothing links to has none.
-- The page action menu shows the entries you expect and nothing else; for example, Create project issue is absent without `github_project_repo`.
+- The page action menu shows the entries you expect and nothing else; for example, Create project issue is absent without `repo.project_url` or `github_project_repo`.
 
 ## Related {#related}
 

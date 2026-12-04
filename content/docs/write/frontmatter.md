@@ -110,7 +110,7 @@ or when a section index should list its children differently.
 | `theme_color_dark` | string | derived | The dark-mode accent. A page that overrides only `theme_color` under a cascade that sets this key inherits the cascade's dark value, so override both. `theme_color: false` opts the page out of an inherited section color |
 | `page_context_menu` | boolean | site value (`true`) | The page action menu on the title row: copy Markdown, edit this page, print and so on |
 | `page_context_menu.assistant_links` | boolean | site value (`false`) | The ChatGPT and Claude items, written `page_context_menu: { assistant_links: false }`. A page can only turn them off; it cannot turn them on when the site has not |
-| `repo` | map or `false` | site `params.repo` | Overrides repository fields (`url`, `project_url`, `platform`, `branch`, `subdir`, `path_base`, `urls`) for this page or cascade; `repo: false` drops all repository links on the page. See [Repository links](/docs/customize/repository/) |
+| `repo` | URL, map or `false` | site `params.repo` | Overrides repository fields (`url`, `project_url`, `platform`, `project_platform`, `branch`, `subdir`, `path_base`, `label`, `urls`) for this page or cascade; `repo: false` drops all repository links on the page. See [Repository links](/docs/customize/repository/) |
 {.fields meta="type default"}
 
 ## Page shell {#shell}

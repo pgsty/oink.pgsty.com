@@ -30,7 +30,7 @@ behavior is documented:
 | Layer | Examples | Who defines it |
 | --- | --- | --- |
 | Hugo's own top-level keys | `baseURL` `title` `languages` `markup` `outputs` `taxonomies` `module` | Hugo itself. See [gohugo.io](https://gohugo.io/configuration/) for behavior |
-| Top-level `params` | `logo` `offline_search` `github_repo` `version` `page_width` `comments` | Site-level options the theme reads |
+| Top-level `params` | `logo` `offline_search` `repo` `version` `page_width` `comments` | Site-level options the theme reads |
 | `params.ui.*` | `navbar_enabled` `sidebar_width_min` `typography` `pager_types` | The shell, navigation and reading interface |
 | `params.<runtime>` | `mermaid` `plantuml` `drawio` `markmap` | Each content runtime's own switch and endpoint |
 
@@ -60,7 +60,7 @@ module:
 
 params:
   offline_search: true
-  github_repo: https://github.com/example/product-docs
+  repo: https://github.com/example/product-docs
 ```
 
 ## When a value is wrong {#principles}
@@ -455,8 +455,9 @@ Links from each page back to its source, and the information block at its end:
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
+| `params.repo` | string or map | | Set the content repository URL for a public forge. Use the map fields below for a branch, platform or custom routes |
 | `params.repo.url` | string | | Content repository `http(s)://` URL. Drives edit, history, create-child, docs issue and commit links across supported Git platforms; overrides `params.github_repo`. See [Repository links and page info](/docs/customize/repository/) |
-| `params.repo.project_url` | string | `repo.url` | Optional product repository `http(s)://` URL for "Create project issue" and the navbar repository button; overrides `params.github_project_repo` |
+| `params.repo.project_url` | string | | Optional product repository `http(s)://` URL for "Create project issue" and the navbar repository button; overrides `params.github_project_repo` |
 | `params.repo.platform` | enum | `auto` | Forge type for `repo.url`: `auto`, `github`, `gitlab`, `gitea`, `forgejo`, `gitee`, `gitcode`, `custom`. `auto` infers public hosts (`github.com`, `gitlab.com`, `jihulab.com`, `gitea.com`, `codeberg.org`, `gitee.com`, `gitcode.com`) |
 | `params.repo.project_platform` | enum | `auto` | Optional forge override for `repo.project_url` when it lives on a different self-hosted domain from `repo.url` |
 | `params.repo.branch` | string | `main` | Branch for edit, history and new-page links; overrides `params.github_branch` |
@@ -464,8 +465,8 @@ Links from each page back to its source, and the information block at its end:
 | `params.repo.path_base` | string or map | | Rewrites normalized `/` source paths before appending to `subdir` (string regex or `{from, to}` map); overrides `params.path_base_for_github_subdir` |
 | `params.repo.label` | string | platform name | Optional display label for the navbar repository button and Command Palette repository action |
 | `params.repo.urls` | map | | Optional per-action overrides (`edit`, `history`, `create_child`, `create_issue`, `create_project_issue`, `commit`): an `http(s)://` template string or `false` to disable the action |
-| `params.github_repo` | string | | Legacy alias for `params.repo.url` (unrecognized hosts stay GitHub-compatible). See [Repository links and page info](/docs/customize/repository/) |
-| `params.github_project_repo` | string | `github_repo` | Legacy alias for `params.repo.project_url` |
+| `params.github_repo` | string | | Legacy alias for `params.repo.url` (uses GitHub routes). See [Repository links and page info](/docs/customize/repository/) |
+| `params.github_project_repo` | string | | Legacy alias for `params.repo.project_url` |
 | `params.github_branch` | string | `main` | Legacy alias for `params.repo.branch` |
 | `params.github_subdir` | string | | Legacy alias for `params.repo.subdir` |
 | `params.path_base_for_github_subdir` | string or map | | Legacy alias for `params.repo.path_base`. Content mounted from outside the repository needs an explicit mapping to a repository-relative path. See [repository links](/docs/customize/repository/#imported-content) |

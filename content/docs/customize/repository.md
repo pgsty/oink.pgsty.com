@@ -29,113 +29,94 @@ aliases:
   - /docs/configure/repository/
 ---
 
-A reader who spots a mistake should be one click away from fixing it, and a
-reader who lands on a page should be able to tell how current it is. Point
-OINK at the Git repository that holds your content — on GitHub, GitLab, Gitea,
-Forgejo, Gitee, GitCode, or a self-hosted forge — and the page action menu at
-the right of the breadcrumb row gains Edit this page, View edit history and
-issue links, while the end of each page shows when it last changed and in which
-commit.
+Point OINK at the Git repository that holds your content to give readers an
+edit link and a way to report documentation problems.
 
 ## Configure repository links {#link-configuration}
 
-Use `params.repo` for any Git platform:
+For a public forge whose content is on `main`, set one value in `hugo.yml`.
+
+```yaml {title="hugo.yml"}
+params:
+  repo: https://github.com/pgsty/oink.pgsty.com
+```
+
+The navbar and Command Palette open the repository. On this GitHub page the
+action menu opens the editor for `content/docs/customize/repository.md`, its
+file history, the new-file form in the same directory, and a docs issue with the
+page title. OINK builds these links offline.
+
+If your site needs a different branch, use the map form.
 
 ```yaml {title="hugo.yml"}
 params:
   repo:
-    url: https://github.com/pgsty/oink.pgsty.com # the documentation source repository
-    project_url: https://github.com/pgsty/oink # the product repository (optional)
-    platform: auto # auto | github | gitlab | gitea | forgejo | gitee | gitcode | custom
-    branch: main # defaults to main
-    subdir: '' # path from the repository root to the Hugo site root
+    url: https://gitlab.com/example/docs
+    branch: release/1.8
 ```
 
-Existing Docsy-style `github_repo`, `github_project_repo`, `github_branch`,
-`github_subdir` and `path_base_for_github_subdir` keys continue to work
-unchanged and act as fallbacks whenever the matching field under `params.repo`
-is blank. Public hosts (`github.com`, `gitlab.com`, `jihulab.com`, `gitea.com`,
-`codeberg.org`, `gitee.com`, `gitcode.com`) infer their platform automatically
-under both forms; self-hosted domains set `params.repo.platform` explicitly.
+Add `subdir: website` if your Hugo site lives in `website/`. Add `project_url`
+only if product bugs belong in a separate repository. This enables **Create
+project issue** and makes the navbar and Palette open the product repository.
+`label` sets the name on both controls.
 
-With the GitHub settings above, this page's action menu points to:
-
-| Menu entry | Target |
-| --- | --- |
-| Edit this page | `…/edit/main/content/docs/customize/repository.md` |
-| View edit history | `…/commits/main/content/docs/customize/repository.md` |
-| Create child page | `…/new/main/content/docs/customize?filename=change-me.md&value=<template>` |
-| Create docs issue | `…/issues/new?title=Repository links and page info` |
-| Create project issue | `https://github.com/pgsty/oink/issues/new` |
-
-- `repo.url` (or `github_repo`) is the repository that holds your content, not the theme's; pointing it elsewhere sends readers' fixes to the wrong place. Without it, the first four entries above are unavailable.
-- `repo.project_url` (or `github_project_repo`) is optional: a second repository where readers report bugs in the product rather than in the documentation. It alone controls Create project issue, and it is also where the navbar repository button points. Leave it out if your readers would not know which repository to choose. When `project_url` sits on the same self-hosted domain as `url`, it inherits `platform`; if it lives on a different self-hosted forge, set `project_platform`.
-- `repo.branch` (or `github_branch`, default `main`) is the branch your content is edited on, not a deployment or Pages branch.
-- `repo.subdir` (or `github_subdir`) is the path from the repository root to the Hugo site. Leave it empty when the site is at the root; set it to `website` when the repository holds code with the site in `website/`.
-- `repo.label` optionally overrides the platform name shown on the navbar repository button and in the command palette (for example `Internal Git` or `Codeberg`).
-
-Each field under `repo` (and each legacy `github_*` key) can be set for the
-site, for one language, in a section or native-version `cascade`, or in a
-page's front matter, merging field-by-field so a version cascade can override
-only `branch` or `subdir`. The full definitions are in
-[Configuration](/docs/customize/config/).
+Existing Docsy sites can keep `github_repo`, `github_project_repo`, `github_branch`,
+`github_subdir` and `path_base_for_github_subdir`. These URLs use GitHub routes,
+including on GitHub Enterprise. Set `repo` to opt into host detection.
 
 ## Supported platforms and self-hosted forges {#platforms}
 
-Different Git platforms route file editing, commit history, issue prefill and
-commits differently. Unsupported actions are omitted automatically so readers
-never hit 404 links:
+| Platform | Recognized hosts | Create child page |
+| --- | --- | --- |
+| GitHub | `github.com` | Prefilled new-file form |
+| GitLab | `gitlab.com`, `jihulab.com` | Omitted by default |
+| Gitea | `gitea.com` | New-file form in the source directory |
+| Forgejo | `codeberg.org` | New-file form in the source directory |
+| Gitee | `gitee.com` | Omitted by default |
+| GitCode | `gitcode.com` | Omitted by default |
 
-| Platform | Auto-inferred hosts | Edit / History | Create child page | Docs issue / Project issue | Commit link |
-| --- | --- | --- | --- | --- | --- |
-| `github` | `github.com` | `/edit/{branch}/{path}` · `/commits/{branch}/{path}` | `/new/{branch_dir}?filename=change-me.md&value={template}` | `/issues/new?title={title}` · `/issues/new` | `/commit/{hash}` |
-| `gitlab` | `gitlab.com`, `jihulab.com` | `/-/edit/{branch}/{path}` · `/-/commits/{branch}/{path}` | Omitted by default (`/-/new/` returns 404 to anonymous readers) | `/-/issues/new?issue[title]={title}` · `/-/issues/new` | `/-/commit/{hash}` |
-| `gitea` | `gitea.com` | `/_edit/{branch}/{path}` · `/commits/branch/{branch}/{path}` | `/_new/{branch_dir}` (directory editor, no template prefill) | `/issues/new?title={title}` · `/issues/new` | `/commit/{hash}` |
-| `forgejo` | `codeberg.org` | `/_edit/{branch}/{path}` · `/commits/branch/{branch}/{path}` | `/_new/{branch_dir}` (directory editor, no template prefill) | `/issues/new?title={title}` · `/issues/new` | `/commit/{hash}` |
-| `gitee` | `gitee.com` | `/edit/{branch}/{path}` · `/commits/{branch}/{path}` | Omitted by default | `/issues/new?issue[title]={title}` · `/issues/new` | `/commit/{hash}` |
-| `gitcode` | `gitcode.com` | `/edit/{branch}/{path}` · `/commits/{branch}/{path}` | Omitted by default | `/issues/new?title={title}` · `/issues/new` | `/commit/{hash}` |
-| `custom` | Explicit only | Only routes configured in `params.repo.urls` | Only when `urls.create_child` is set | Only when `urls.create_issue` / `create_project_issue` is set | Only when `urls.commit` is set |
+On GitLab, a branch such as `release/1.8` is encoded as `release%2F1.8` in edit
+and history links. Gitee opens the issue form without prefilling its title.
 
-For a self-hosted GitLab, Gitea or Forgejo instance, name the platform:
+For a self-hosted instance, add just the platform name.
 
-```yaml {title="hugo.yml (self-hosted GitLab)"}
+```yaml {title="hugo.yml"}
 params:
   repo:
     url: https://git.corp.example/team/docs
-    project_url: https://git.corp.example/team/product
     platform: gitlab
-    branch: main
-    label: Corp GitLab
 ```
 
-For another forge such as Bitbucket, or to override individual routes on a
-supported platform, use `params.repo.urls` with placeholders (`{repo}`,
-`{project_repo}`, `{branch}`, `{path}`, `{dir}`, `{branch_path}`,
-`{branch_dir}`, `{title}`, `{filename}`, `{template}`, `{hash}`):
+A product on the same host shares the platform. For a different self-hosted
+product, set `project_platform`. An unknown host with no matching configuration
+gets a build warning and a working repository home link.
 
-```yaml {title="hugo.yml (custom URL templates)"}
+For a forge with different routes, specify only the actions it supports.
+
+```yaml {title="hugo.yml"}
 params:
   repo:
     url: https://bitbucket.org/acme/docs
     platform: custom
-    branch: main
     urls:
       edit: '{repo}/src/{branch}/{path}?mode=edit'
       history: '{repo}/history-node/{branch}/{path}'
       commit: '{repo}/commits/{hash}'
 ```
 
-Every repository base URL, custom template and assembled link passes OINK's
-shared URL security policy (`http://` or `https://` with a host; no query
-string, fragment or embedded credentials on the base repository URL). Unrecognized self-hosted
-domains under `params.repo.url` without `platform` or `urls` warn at build
-time, keep the navbar repository home link, and omit guessed sub-routes.
+Templates start with a fixed HTTP(S) host or the action's repository placeholder.
+Path and query values are escaped in place. An action still needs its normal
+inputs, such as a mapped file for Edit or a known commit for the last-modified
+link. The [shell contract](/docs/design/shell/#search-actions-and-runtime)
+lists the routes and placeholders.
 
-In a native multi-version project, override only the branch (and `subdir` or
-`path_base` when versions mount separate directories) in each version's
-`cascade`:
+A page or a matching section or version `cascade` can override individual site
+fields. Hugo selects one page-level `repo` value, so put fields shared across
+nested cascades in the site configuration. For per-language site overrides,
+use the same map form at both levels. For example, this version only changes
+the branch.
 
-```yaml {title="hugo.yml (per-version branch override)"}
+```yaml {title="hugo.yml"}
 cascade:
   - target:
       sites:
@@ -162,7 +143,6 @@ title: Upstream reference
 cascade:
   repo:
     url: https://github.com/OWNER/UPSTREAM
-    project_url: https://github.com/OWNER/UPSTREAM
     subdir: docs
     path_base: '^content/reference/'
 ---
@@ -191,10 +171,11 @@ upstream files have different names from the local ones, give a `from` / `to`
 pair instead; this maps each section's `_index.md` to the upstream `README.md`:
 
 ```yaml {title="content/reference/_index.md"}
-repo:
-  path_base:
-    from: content/reference/(.*?)/_index.md
-    to: $1/README.md
+cascade:
+  repo:
+    path_base:
+      from: '^content/reference/(.*/)?_index(\.zh)?\.md$'
+      to: '${1}README${2}.md'
 ```
 
 OINK keeps `.md` and `.zh.md` side by side in one directory, so both languages
@@ -233,8 +214,7 @@ which a checkout resets. Turn on Hugo's Git support:
 ```yaml {title="hugo.yml"}
 enableGitInfo: true
 params:
-  repo:
-    url: https://github.com/pgsty/oink.pgsty.com
+  repo: https://github.com/pgsty/oink.pgsty.com
   ui:
     lastmod_commit: subject # subject | hash | none
 ```
@@ -242,7 +222,11 @@ params:
 The end of the page then reads "Last modified August 17, 2026 · <commit
 subject> (a1b2c3d)", and the commit part links to the platform's commit page
 (`…/commit/<hash>`, `…/-/commit/<hash>` on GitLab, or your `repo.urls.commit`
-template). `lastmod_commit` chooses that commit part:
+template). A copied page can point its editor upstream while its commit and
+downstream change history point to the site's content repository. An external
+mount with no verified local commit shows just the date when available.
+
+`lastmod_commit` controls the commit text.
 
 | Value | What is shown |
 | --- | --- |
@@ -389,7 +373,7 @@ test -f "$PAGE" && grep -o '<a[^>]*data-td-action[^>]*>' "$PAGE"
 - The link with `data-td-action="edit_page"` points to your platform's edit route (`…/edit/<branch>/<source path>`, `…/-/edit/…` on GitLab, or `…/_edit/…` on Gitea/Forgejo), and every segment of the source path matches the real file.
 - Platforms that omit child-page creation (such as GitLab, Gitee and GitCode) emit no `data-td-action="create_child_page"` link.
 - A section index (`_index.md`) gets a correct source path too.
-- The page end shows a last-modified line whose commit link follows the configured platform, except on a new page that is not committed yet.
+- The page end shows a last-modified line whose commit link opens the site's content repository when Hugo has Git information for the file.
 
 ## Related {#related}
 
