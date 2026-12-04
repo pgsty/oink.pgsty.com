@@ -309,16 +309,15 @@ The excerpt is the 160-character passage of the best section that shows the most
 A result carries the strings found, so inflections and corrections are highlighted as the page writes them.
 `OinkSearchEngine.create` takes `(documents, maxResults)`.
 
-The index template writes every document with its body. Output up to 2 MiB is published as the index, unchanged.
-Larger output is split: the index keeps every field except `body`, and `offline-search-body.<lang>.json` holds a list of `{ref, body}` entries.
+Hugo measures the complete serialized array in bytes, including JSON escaping, commas and brackets. Output up to and including 2 MiB is published as one index.
+Above that size, a document with a truthy `ref` and `body` triggers the split. The index then omits every `body` field, and `offline-search-body.<lang>.json` contains the qualifying `{ref, body}` pairs in document order. An array with no qualifying pair stays in one file.
 Section `start` offsets stay in the index and address the separated text.
 The dialog then carries `data-td-body-src` and `data-td-body-bytes`.
 The 2 MiB / 512 KiB budget applies to the index that is fetched first.
-In the development version, `shell/search-dialog.html` defers index resource resolution with a keyed `templates.Defer` block (keyed by base URL, language, version, role, and section scope, and never wrapped in `partialCached`) so multi-core HTML rendering completes before site-wide index assembly runs.
-When local search is active, `content/render.html` pre-extracts each eligible HTML page's search record (`search/page-entry.html`) in parallel into `Page.Store`, while `search/build-index.html` falls back to on-demand extraction for any page that bypasses `content/render.html`.
-`search/sections.html` pre-screens `<script>`/`<style>`, heading, and `data-td-search-entry` tags from a single lowercased copy, scans headings directly for non-`content` scopes without entries, relies on Hugo's `plainify` block spacing with boundary guards, and accumulates body text linearly via slice join.
-For the stock `assets/json/offline-search-index.json`, `search/index-resources.html` assembles and splits output above 2 MiB directly from pre-serialized records without JSON re-parsing; a consumer override of `assets/json/offline-search-index.json` keeps the `ExecuteAsTemplate` and JSON split fallback.
-Published filenames, production MD5 fingerprinting, empty-site skipping, and prefixed-role confinement remain unchanged.
+The ordinary HTML layout calls `scripts.html` after `content/render.html`. For the stock index, workers then prepare records for pages listed in their own site's `.Site.Pages`. One worker assembles the index while its site is current. The other workers can finish rendering. A keyed `templates.Defer` shares the finished dialog within a base URL, language, version, role and first section. Hugo inserts this fragment after HTML minification, so its whitespace can differ.
+A direct call to `shell/search-dialog.html` takes a Page. The Page selects the index, section and result limit, and the calling language supplies the interface translations. Cached and deferred callers can include the partial. The theme evaluates custom index assets synchronously in the caller’s site context. HTML build statistics also use this path so Hugo sees the dialog's classes and IDs.
+Hugo server and watched builds resolve records on demand, so a shortcode that reads another page can update the index when its source changes. The fallback also covers independently rendered pages and pages outside the render segment. It reuses normal HTML markup so stateful shortcodes keep their IDs. When another output is active, a dedicated HTML markup scope supplies content, summary and plain text. The `search/sections.html` override receives `page`, `scope` and rendered `content`.
+The stock writer preserves the order of pages and JSON keys. In `content` scope, rendered text supplies `body`. In other scopes, a `body` supplied by `search/metadata.html` participates in the same byte count and split. An overridden index asset uses Hugo's `ExecuteAsTemplate` and the JSON split fallback.
 The palette requests the index on the first search keystroke and shows its results at once.
 Page text up to 8 MiB follows by itself. Larger text, or any size under Save-Data, waits for the "Search page text" row, which shows its size.
 While the text loads, the status says so, and an empty result reads as loading.
@@ -330,6 +329,7 @@ Every anchored [field](/docs/design/components/#steps-cards-fields-and-tables) i
 The entry title accepts both quoted and unquoted HTML attribute values.
 A heading that contains an entry keeps its full visible title. Both anchors appear
 in document order and share a byte offset when their text starts at the same place.
+A block boundary before an inline entry contributes a space to the body and to the next UTF-8 offset. An entry inside a word, such as the `_catalog` in `pg_catalog`, keeps the word together.
 Entries join `sections` in document order with the same `id`, `title`, and `start`.
 The page text is divided among headings and entries in that order, so text inside an entry opens that entry.
 The `headings` field lists headings only.

@@ -261,16 +261,15 @@ BM25 以小节为单位，`k1` 为 1.2，`b` 为 0.5，长度按字符数计。
 结果带有实际找到的字符串，所以词形变化和纠错结果按页面里的写法高亮。
 `OinkSearchEngine.create` 的参数是 `(documents, maxResults)`。
 
-索引模板写出带正文的全部文档。输出不超过 2 MiB 时原样发布为索引。
-超过时拆成两份：索引保留除 `body` 之外的全部字段，`offline-search-body.<lang>.json` 是一组 `{ref, body}` 条目。
+Hugo 按整个序列化数组的字节数判断大小，包括 JSON 转义、逗号与方括号。输出小于或等于 2 MiB 时发布为单个索引。
+超过阈值时，只要一条记录的 `ref` 和 `body` 均为真值，就会拆分。此时索引移除所有记录的 `body` 字段，`offline-search-body.<lang>.json` 按原顺序收录满足条件的 `{ref, body}`。没有满足条件的记录时仍发布单文件。
 小节的 `start` 偏移留在索引里，指向分离出去的正文。
 此时对话框带有 `data-td-body-src` 和 `data-td-body-bytes`。
 2 MiB / 512 KiB 的预算约束的是最先获取的那份索引。
-开发版中，`shell/search-dialog.html` 通过带键的 `templates.Defer` 块（以基址 URL、语言、版本、角色与栏目范围为键，绝不包在 `partialCached` 内）推迟索引资源解析，使多核 HTML 页面渲染先并行完成，不再阻塞在全站索引锁上。
-开启本地搜索时，`content/render.html` 在各页面渲染线程中并行预提取每页搜索记录（`search/page-entry.html`）并写入 `Page.Store`，`search/build-index.html` 对绕过 `content/render.html` 的自定义布局保留按需提取回退。
-`search/sections.html` 基于单次小写副本预筛 `<script>`/`<style>`、标题与 `data-td-search-entry` 标记，在无条目的非 `content` 范围直接扫描标题，借助 Hugo 原生 `plainify` 块间距与边界判定避免冗余整页标签正则，并改用切片线性拼接正文。
-使用主题内置 `assets/json/offline-search-index.json` 时，`search/index-resources.html` 直接由预序列化记录汇总并完成超过 2 MiB 的拆分，跳过二次 JSON 反序列化与重排；站点覆盖该资产文件时保留 `ExecuteAsTemplate` 与 JSON 拆分回退。
-产物命名、生产环境 MD5 指纹、空站点跳过与带前缀角色的目录隔离均保持不变。
+普通 HTML 布局先调用 `content/render.html`，再调用 `scripts.html`。使用内置索引时，各渲染线程会为本站 `.Site.Pages` 收录的页面准备记录。其中一个线程在该站点仍是当前站点时汇总索引，其余线程可继续渲染。带键的 `templates.Defer` 按基址 URL、语言、版本、角色和顶级栏目共享组装好的对话框。Hugo 在 HTML 压缩之后插入片段，因此其中的空白可以与周围 HTML 不同。
+直接调用 `shell/search-dialog.html` 时传入 Page。索引、栏目和结果上限取自该 Page，界面翻译使用调用方语言。缓存 partial 和外层延迟块均可调用此入口。主题在调用方的站点上下文中同步执行自定义索引资产。启用 HTML 构建统计时也走同步路径，Hugo 能收集对话框的类名和 ID。
+`hugo server` 和监听文件变化的构建按需提取记录。若 shortcode 引用另一页，修改被引用页也能更新索引。回退路径也覆盖自行渲染正文的布局和构建片段排除的页面。普通 HTML 复用已有渲染，让带状态的 shortcode 保持原有 ID。当其他输出格式处于活动状态时，则在独立 HTML markup scope 内读取正文、摘要和纯文本。`search/sections.html` 的覆盖模板可读取 `page`、`scope` 与已渲染的 `content`。
+内置写入器保留页面顺序与 JSON 键顺序。`content` 范围使用渲染正文作为 `body`，其他范围则保留 `search/metadata.html` 提供的 `body`，按相同字节规则计数和拆分。覆写索引资产时使用 Hugo 的 `ExecuteAsTemplate` 和 JSON 拆分回退。
 命令面板在第一次搜索按键时请求索引，并立即显示它的结果。
 不超过 8 MiB 的正文随后自动获取。更大的正文，或浏览器要求节省流量时，等读者选择标有大小的“搜索正文”一行。
 正文加载期间状态行会说明，此时没有结果显示为正在加载。
@@ -281,6 +280,7 @@ BM25 以小节为单位，`k1` 为 1.2，`b` 为 0.5，长度按字符数计。
 每个带锚点的[参数](/zh/docs/design/components/#steps-cards-fields-and-tables)都是一个条目。
 条目标题支持带引号和不带引号的 HTML 属性值。标题内嵌条目时保留完整的可见标题。
 两个锚点按文档顺序收录；两者的文字从同一处开始时，字节偏移相同。
+若块边界紧邻行内条目，正文会保留一个空格，下一条目的 UTF-8 偏移包含这个空格。若条目位于词内，例如 `pg_catalog` 里的 `_catalog`，则保持单词连续。
 条目按文档顺序加入 `sections`，字段同样是 `id`、`title` 和 `start`。
 正文按这个顺序在标题和条目之间划分，所以条目内部的文字命中时打开的是这个条目。
 `headings` 字段只列标题。
