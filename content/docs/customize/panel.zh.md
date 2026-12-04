@@ -48,9 +48,9 @@ search_keywords: [命令面板, command palette, Cmd+K, Ctrl+K, 快捷键, 页�
 **由以下配置决定**：站点是否配了多版本、多语言、视觉预设菜单（`preset_menu`）与深浅色菜单。
 {{< /card >}}
 {{< card title="命令" icon="fa-solid fa-terminal" badge="4" >}}
-复制链接（`copy_link`）、打开 GitHub 仓库、打开[浏览历史](/zh/docs/customize/keyboard/#history)，之后是站点自定义命令。
+复制链接（`copy_link`）、打开项目仓库（`open_github`）、打开[浏览历史](/zh/docs/customize/keyboard/#history)，之后是站点自定义命令。
 
-**由以下配置决定**：`copy_link` 始终可用；其余取决于 `params.github_project_repo`（缺省回退到 `github_repo`）、是否开启键盘导航，以及 `ui.command_palette.commands`。
+**由以下配置决定**：`copy_link` 始终可用；其余取决于 `params.repo.project_url` / `github_project_repo`（缺省回退到 `repo.url` / `github_repo`）、是否开启键盘导航，以及 `ui.command_palette.commands`。
 {{< /card >}}
 {{< /cards >}}
 

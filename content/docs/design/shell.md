@@ -358,13 +358,29 @@ bounded by the viewport and retains keyboard focus and dismissal behavior at
 
 Edit, history, and create-child actions require repository-relative source files.
 Normalize physical filenames and the site working directory to `/` separators before containment checks.
-`path_base_for_github_subdir` matches this normalized path.
+`params.repo.path_base` (or legacy `path_base_for_github_subdir`) matches this normalized path.
 For local content, it matches relative to the working directory. For external mounts, it matches the absolute path.
-A string regex removes matches. A `{from, to}` map may replace them.
+A string regex removes matches. A `{from, to}` map may replace them. Malformed regular expressions warn and suppress path-derived actions instead of stopping the build.
 External sources need an explicit match.
 After mapping and cleanup, empty paths, `.`, absolute paths, drive-qualified paths, and paths starting with a `..` segment suppress these three actions.
-Docs and project issue actions remain available under their existing repository settings.
+Docs and project issue actions remain available under their own repository settings.
 Windows mappings must match `/`, not `\`. Normalization preserves filename case.
+
+In the unreleased development baseline, `actions/repo-resolve.html` and `actions/page-urls.html` resolve repository links across GitHub, GitLab (including JiHuLab), Gitea, Forgejo (including Codeberg), Gitee, GitCode, and custom forges from `params.repo` (`url`, `project_url`, `platform`, `project_platform`, `branch`, `subdir`, `path_base`, `label`, `urls`) with full backward-compatible fallback to `github_repo`, `github_project_repo`, `github_branch`, `github_subdir`, and `path_base_for_github_subdir`.
+Page front matter and section or native-version cascades merge field-by-field over site settings (so a version cascade may override only `branch`, `subdir`, or `path_base`), and `repo: false` opts a page out. Switching `url` to a different host resets inherited platform overrides to `auto` unless the page sets `platform` explicitly.
+`platform` and `project_platform` default to `auto`: well-known public hosts (`github.com`, `gitlab.com`, `jihulab.com`, `gitea.com`, `codeberg.org`, `gitee.com`, `gitcode.com`) infer their platform automatically; a `project_url` sharing the same host as `url` inherits its platform; unrecognized hosts configured under legacy `github_repo` / `github_project_repo` retain GitHub routes for backward compatibility, whereas unrecognized hosts under neutral `params.repo.url` / `project_url` without an explicit `platform` or matching `urls` template warn once, keep the repository home link, and omit guessed sub-routes to avoid 404 links.
+Platform route rules:
+- `github`: `/edit/{branch}/{path}`, `/commits/{branch}/{path}`, `/new/{branch_dir}?filename=change-me.md&value={template}`, `/issues/new?title={title}`, project `/issues/new`, commit `/commit/{hash}`.
+- `gitlab`: `/-/edit/{branch}/{path}`, `/-/commits/{branch}/{path}`, `create_child` omitted (GitLab's `/-/new/` returns 404 to anonymous and non-maintainer readers unless explicitly opted in via `urls.create_child`), `/-/issues/new?issue%5Btitle%5D={title}`, project `/-/issues/new`, commit `/-/commit/{hash}`.
+- `gitea` / `forgejo`: `/_edit/{branch}/{path}`, `/commits/branch/{branch}/{path}`, `/_new/{branch_dir}` (directory editor without template prefill), `/issues/new?title={title}`, project `/issues/new`, commit `/commit/{hash}`.
+- `gitee`: `/edit/{branch}/{path}`, `/commits/{branch}/{path}`, `create_child` omitted, `/issues/new?issue%5Btitle%5D={title}`, project `/issues/new`, commit `/commit/{hash}`.
+- `gitcode`: `/edit/{branch}/{path}`, `/commits/{branch}/{path}`, `create_child` omitted, `/issues/new?title={title}`, project `/issues/new`, commit `/commit/{hash}`.
+- `custom`: omits all derived actions unless configured under `params.repo.urls`.
+
+Each `params.repo.urls.<action>` entry (`edit`, `history`, `create_child`, `create_issue`, `create_project_issue`, `commit`) accepts either `false` to disable that action across the title menu, Command Palette, and keyboard shortcuts, or an `http(s)://` template string using only that action's allowed placeholders (`{repo}`, `{project_repo}`, `{branch}`, `{path}`, `{dir}`, `{branch_path}`, `{branch_dir}`, `{title}`, `{filename}`, `{template}`, `{hash}`), rejecting unknown placeholders, unmatched braces, and embedded credentials.
+Path segments in `branch`, `subdir`, and `sourcePath` reject traversal and control characters and are percent-encoded per segment; every base repository URL (rejecting query strings, fragments, and embedded credentials), custom template probe, and final assembled external URL must pass `content/url.html` (`kind: web`, `external: true`) or it warns and is dropped.
+The navbar repository button and the `open_github` Command Palette action keep their stable CSS class and action ID while displaying the resolved project platform's icon and label (or `params.repo.label`, or localized `ui_repository` for `custom`).
+Page-end last-modified commit links in `annotation-items.html` consume the same validated `commit` URL from `actions/page-urls.html` rather than hardcoding `/commit/`.
 
 The Palette has empty, text-search, and `>` command modes. Quick links come from navigation.
 It keeps no query history and provides no semantic search, personalization, or remote fallback.

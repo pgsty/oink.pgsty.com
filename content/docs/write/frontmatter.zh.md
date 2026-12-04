@@ -90,6 +90,7 @@ cascade:
 | `theme_color_dark` | 字符串 | 派生 | 暗色模式下的强调色。上层 cascade 设了这个键时，只覆盖 `theme_color` 的页面会继承 cascade 的暗色，所以两个要一起写。`theme_color: false` 让页面不再继承分区色 |
 | `page_context_menu` | 布尔 | 站点值（`true`） | 标题行的页面操作菜单：复制 Markdown、编辑本页、打印等 |
 | `page_context_menu.assistant_links` | 布尔 | 站点值（`false`） | ChatGPT 与 Claude 两项，写成 `page_context_menu: { assistant_links: false }`。页面只能关掉它们，站点没开时页面无法单独开启 |
+| `repo` | map 或 `false` | 站点 `params.repo` | 按字段覆写本页或级联的仓库配置（`url`、`project_url`、`platform`、`branch`、`subdir`、`path_base`、`urls`）；`repo: false` 关闭本页全部仓库链接，见[仓库与页面信息](/zh/docs/customize/repository/) |
 {.fields meta="type default"}
 
 ## 页面外壳 {#shell}

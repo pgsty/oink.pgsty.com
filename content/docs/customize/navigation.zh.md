@@ -49,7 +49,7 @@ menu:
 ---
 ```
 
-顶栏右端的 GitHub 按钮不是菜单项，identifier 为 `github` 的菜单项会被跳过。这个按钮指向 `params.github_project_repo`，未设置时指向 `params.github_repo`，要改它就改这两个参数，见[仓库与页面信息](/zh/docs/customize/repository/)。
+顶栏右端的仓库按钮不是菜单项，identifier 为 `github` 的菜单项会被跳过。这个按钮指向 `params.repo.project_url`（或 `params.github_project_repo`），未设置时指向 `params.repo.url`（或 `params.github_repo`），并自动匹配对应平台的图标与名称（GitHub、GitLab、Gitea、Forgejo、Gitee、GitCode 或自定义 `repo.label`），见[仓库与页面信息](/zh/docs/customize/repository/)。
 
 ### 下拉菜单 {#dropdown}
 
@@ -207,11 +207,11 @@ params:
 | 在 ChatGPT 中打开 | `open_chatgpt` | `page_context_menu.assistant_links: true` |
 | 在 Claude 中打开 | `open_claude` | `page_context_menu.assistant_links: true` |
 | 查看 Markdown 源码 | `view_markdown` | 页面启用了 `markdown` 输出格式 |
-| 查看编辑历史 | `view_history` | 设置了 `params.github_repo`，且能解析出本页源文件路径 |
+| 查看编辑历史 | `view_history` | 配置了内容仓库（`params.repo.url` / `github_repo`）、平台支持（或设置了 `repo.urls.history`），且能解析出本页源文件路径 |
 | 编辑当前页面 | `edit_page` | 同上 |
-| 添加子页面 | `create_child_page` | 同上 |
-| 提交文档议题 | `create_issue` | 设置了 `params.github_repo` |
-| 提交项目议题 | `create_project_issue` | 设置了 `params.github_project_repo` |
+| 添加子页面 | `create_child_page` | 同上，且平台支持目录新建页（`github`、`gitea`、`forgejo`）或设置了 `repo.urls.create_child` |
+| 提交文档议题 | `create_issue` | 配置了内容仓库且平台支持（或设置了 `repo.urls.create_issue`） |
+| 提交项目议题 | `create_project_issue` | 设置了 `params.repo.project_url`（或 `github_project_repo`）且平台支持（或设置了 `repo.urls.create_project_issue`） |
 | 打印完整章节 | `print_section` | 分区启用了 [`print` 输出格式](/zh/docs/customize/print/#enable) |
 
 ```yaml {title="hugo.yml"}

@@ -59,9 +59,9 @@ Switch Space (on multi-role sites) → switch language → switch version → sw
 **Decided by:** whether the site configures versions, languages, the preset menu (`preset_menu`), and the light/dark menu.
 {{< /card >}}
 {{< card title="Commands" icon="fa-solid fa-terminal" badge="4" >}}
-Copy link (`copy_link`), open the GitHub repository, open the [browsing history](/docs/customize/keyboard/#history), then the site's own commands.
+Copy link (`copy_link`), open the project repository (`open_github`), open the [browsing history](/docs/customize/keyboard/#history), then the site's own commands.
 
-**Decided by:** always available for `copy_link`, `params.github_project_repo` (falling back to `github_repo`), whether keyboard navigation is on, and `ui.command_palette.commands`.
+**Decided by:** always available for `copy_link`, `params.repo.project_url` / `github_project_repo` (falling back to `repo.url` / `github_repo`), whether keyboard navigation is on, and `ui.command_palette.commands`.
 {{< /card >}}
 {{< /cards >}}
 

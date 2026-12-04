@@ -455,11 +455,20 @@ Links from each page back to its source, and the information block at its end:
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| `params.github_repo` | string | | URL of the repository that holds the content. Drives "Edit this page", "View edit history", "Create child page" and "Create docs issue". See [Repository links and page info](/docs/customize/repository/) |
-| `params.github_project_repo` | string | github_repo | URL of the product repository, for "Create project issue" and the navbar GitHub entry |
-| `params.github_branch` | string | main | The branch that edit links point at |
-| `params.github_subdir` | string | | The content site's subdirectory inside a monorepo |
-| `params.path_base_for_github_subdir` | string or map | | Rewrites source paths (normalized to `/`) before they become repository links. A map takes `from` and `to`. Content mounted from outside the repository needs an explicit mapping to a repository-relative path. See [repository links](/docs/customize/repository/#imported-content) |
+| `params.repo.url` | string | | Content repository `http(s)://` URL. Drives edit, history, create-child, docs issue and commit links across supported Git platforms; overrides `params.github_repo`. See [Repository links and page info](/docs/customize/repository/) |
+| `params.repo.project_url` | string | `repo.url` | Optional product repository `http(s)://` URL for "Create project issue" and the navbar repository button; overrides `params.github_project_repo` |
+| `params.repo.platform` | enum | `auto` | Forge type for `repo.url`: `auto`, `github`, `gitlab`, `gitea`, `forgejo`, `gitee`, `gitcode`, `custom`. `auto` infers public hosts (`github.com`, `gitlab.com`, `jihulab.com`, `gitea.com`, `codeberg.org`, `gitee.com`, `gitcode.com`) |
+| `params.repo.project_platform` | enum | `auto` | Optional forge override for `repo.project_url` when it lives on a different self-hosted domain from `repo.url` |
+| `params.repo.branch` | string | `main` | Branch for edit, history and new-page links; overrides `params.github_branch` |
+| `params.repo.subdir` | string | | Content site subdirectory inside a monorepo; overrides `params.github_subdir` |
+| `params.repo.path_base` | string or map | | Rewrites normalized `/` source paths before appending to `subdir` (string regex or `{from, to}` map); overrides `params.path_base_for_github_subdir` |
+| `params.repo.label` | string | platform name | Optional display label for the navbar repository button and Command Palette repository action |
+| `params.repo.urls` | map | | Optional per-action overrides (`edit`, `history`, `create_child`, `create_issue`, `create_project_issue`, `commit`): an `http(s)://` template string or `false` to disable the action |
+| `params.github_repo` | string | | Legacy alias for `params.repo.url` (unrecognized hosts stay GitHub-compatible). See [Repository links and page info](/docs/customize/repository/) |
+| `params.github_project_repo` | string | `github_repo` | Legacy alias for `params.repo.project_url` |
+| `params.github_branch` | string | `main` | Legacy alias for `params.repo.branch` |
+| `params.github_subdir` | string | | Legacy alias for `params.repo.subdir` |
+| `params.path_base_for_github_subdir` | string or map | | Legacy alias for `params.repo.path_base`. Content mounted from outside the repository needs an explicit mapping to a repository-relative path. See [repository links](/docs/customize/repository/#imported-content) |
 | `params.github_url` | — | — | Removed and ignored. Use `params.github_repo` |
 | `params.ui.lastmod_commit` | enum | subject | What follows "last modified": `subject` the commit subject, `hash` the short hash, `none` nothing |
 | `params.images` | string array | — | Site-wide social card: supplies `og:image` for pages without their own image. Metadata only; never shown as a list thumbnail |

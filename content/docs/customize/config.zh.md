@@ -378,11 +378,20 @@ favicon 没有参数：主题按约定文件名在 `static/` 里查找（`favico
 
 | 参数 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `params.github_repo` | string | | 存放内容的仓库 URL，驱动「编辑当前页面」「查看编辑历史」「添加子页面」「提交文档议题」，见[仓库与页面信息](/zh/docs/customize/repository/) |
-| `params.github_project_repo` | string | github_repo | 产品仓库 URL，用于「提交项目议题」与顶栏 GitHub 入口 |
-| `params.github_branch` | string | main | 编辑链接指向的分支 |
-| `params.github_subdir` | string | | 内容站在 monorepo 中的子目录 |
-| `params.path_base_for_github_subdir` | string 或 map | | 在源码路径（统一为 `/` 分隔）变成仓库链接之前重写它；map 接受 `from` 与 `to`。从仓库外挂载的内容必须显式映射为仓库内的相对路径，见[仓库链接](/zh/docs/customize/repository/#imported-content) |
+| `params.repo.url` | string | | 存放内容的仓库 `http(s)://` 地址，跨平台驱动编辑、历史、添加子页面、文档议题与提交详情链接；优先于 `params.github_repo`，见[仓库与页面信息](/zh/docs/customize/repository/) |
+| `params.repo.project_url` | string | `repo.url` | 可选的产品仓库 `http(s)://` 地址，用于「提交项目议题」与顶栏仓库按钮；优先于 `params.github_project_repo` |
+| `params.repo.platform` | enum | `auto` | `repo.url` 的代码平台：`auto`、`github`、`gitlab`、`gitea`、`forgejo`、`gitee`、`gitcode`、`custom`；`auto` 自动识别常见公共域名（`github.com`、`gitlab.com`、`jihulab.com`、`gitea.com`、`codeberg.org`、`gitee.com`、`gitcode.com`） |
+| `params.repo.project_platform` | enum | `auto` | 可选，`repo.project_url` 位于另一自建平台域名时显式指定其平台类型 |
+| `params.repo.branch` | string | `main` | 编辑、历史与新建页面链接指向的分支；优先于 `params.github_branch` |
+| `params.repo.subdir` | string | | 内容站在 monorepo 中的子目录；优先于 `params.github_subdir` |
+| `params.repo.path_base` | string 或 map | | 在归一化为 `/` 的源路径接入 `subdir` 之前重写它（正则字符串或 `{from, to}` map）；优先于 `params.path_base_for_github_subdir` |
+| `params.repo.label` | string | 平台名称 | 可选，覆盖顶栏仓库按钮与命令面板仓库项的显示名称 |
+| `params.repo.urls` | map | | 可选，按动作覆写或关闭路由（`edit`、`history`、`create_child`、`create_issue`、`create_project_issue`、`commit`）：填 `http(s)://` 模板字符串或 `false` 禁用 |
+| `params.github_repo` | string | | `params.repo.url` 的兼容键（未识别域名保持 GitHub 兼容），见[仓库与页面信息](/zh/docs/customize/repository/) |
+| `params.github_project_repo` | string | `github_repo` | `params.repo.project_url` 的兼容键 |
+| `params.github_branch` | string | `main` | `params.repo.branch` 的兼容键 |
+| `params.github_subdir` | string | | `params.repo.subdir` 的兼容键 |
+| `params.path_base_for_github_subdir` | string 或 map | | `params.repo.path_base` 的兼容键。从仓库外挂载的内容必须显式映射为仓库内的相对路径，见[仓库链接](/zh/docs/customize/repository/#imported-content) |
 | `params.github_url` | — | — | 已移除，主题不再读取；改用 `params.github_repo` |
 | `params.ui.lastmod_commit` | enum | subject | 「最后修改」后面附什么：`subject` 为 commit 标题，`hash` 为短哈希，`none` 不附 |
 | `params.images` | string 数组 | — | 站点级社交卡片：页面自己没有图片时用来填 `og:image`；只进元数据，不会显示为列表缩略图 |

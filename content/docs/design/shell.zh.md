@@ -308,12 +308,27 @@ OINK 1.4.0 中，阅读列变窄或文字放大时，面包屑与页面操作会
 > 在关闭的菜单按钮上按下向下方向键，会展开菜单并立即聚焦第一项操作。
 
 编辑、历史与新建子页操作要求源文件具有仓库相对路径。物理文件名和站点工作目录
-先统一为 `/` 分隔符，再判断包含关系。`path_base_for_github_subdir` 匹配归一化后的
+先统一为 `/` 分隔符，再判断包含关系。`params.repo.path_base`（或旧键 `path_base_for_github_subdir`）匹配归一化后的
 路径：站点内内容使用相对工作目录的路径，外部挂载使用绝对路径。字符串正则可以
-移除匹配的内容，`{from, to}` 映射可以替换它；外部来源必须显式匹配规则。
+移除匹配的内容，`{from, to}` 映射可以替换它；非法正则表达式会告警并隐藏路径推导的三项操作，不中断构建；外部来源必须显式匹配规则。
 映射并整理路径后，空路径、`.`、绝对路径、带盘符的路径以及以 `..` 路径段开头的
 结果都会隐藏这三项操作。文档 issue 与项目 issue 操作仍按各自的仓库配置提供。
 Windows 映射应匹配 `/` 而不是 `\`；归一化不会改变文件名大小写。
+
+在当前开发版中，`actions/repo-resolve.html` 与 `actions/page-urls.html` 统一解析 GitHub、GitLab（含极狐 GitLab）、Gitea、Forgejo（含 Codeberg）、Gitee、GitCode 与自定义代码托管平台的仓库链接。配置支持中立结构 `params.repo`（`url`、`project_url`、`platform`、`project_platform`、`branch`、`subdir`、`path_base`、`label`、`urls`），并对旧键 `github_repo`、`github_project_repo`、`github_branch`、`github_subdir`、`path_base_for_github_subdir` 保持完全向后兼容，现有 GitHub 站点输出逐字节不变。
+页面 front matter 以及分区或原生版本的 `cascade` 按字段覆盖站点配置（版本级联只需覆写 `branch`、`subdir` 或 `path_base`），`repo: false` 可关闭单页的全部仓库链接。当页面把 `url` 切到另一台主机且未显式指定 `platform` 时，平台重设为 `auto` 重新推断，不把自建平台错误套用到上游仓库。
+`platform` 与 `project_platform` 默认为 `auto`：常见公共域名（`github.com`、`gitlab.com`、`jihulab.com`、`gitea.com`、`codeberg.org`、`gitee.com`、`gitcode.com`）自动推断平台；与 `url` 同主机的 `project_url` 自动继承其平台；旧键 `github_repo` / `github_project_repo` 指向未识别主机时沿用 GitHub 路由以兼容 GitHub Enterprise；中立键 `params.repo.url` / `project_url` 指向未识别主机且未显式设置平台或对应 `urls` 模板时告警一次，保留仓库主页链接并省略猜测的子路由，绝不生成 404 死链。
+各平台内置路由规则如下：
+- `github`：`/edit/{branch}/{path}`、`/commits/{branch}/{path}`、`/new/{branch_dir}?filename=change-me.md&value={template}`、`/issues/new?title={title}`、项目 `/issues/new`、提交 `/commit/{hash}`。
+- `gitlab`：`/-/edit/{branch}/{path}`、`/-/commits/{branch}/{path}`、默认省略 `create_child`（GitLab 的 `/-/new/` 对未登录与无写权限读者直接返回 404；内部站点可通过 `urls.create_child` 显式启用）、`/-/issues/new?issue%5Btitle%5D={title}`、项目 `/-/issues/new`、提交 `/-/commit/{hash}`。
+- `gitea` / `forgejo`：`/_edit/{branch}/{path}`、`/commits/branch/{branch}/{path}`、`/_new/{branch_dir}`（打开目录新建页，不带模板预填参数）、`/issues/new?title={title}`、项目 `/issues/new`、提交 `/commit/{hash}`。
+- `gitee`：`/edit/{branch}/{path}`、`/commits/{branch}/{path}`、默认省略 `create_child`、`/issues/new?issue%5Btitle%5D={title}`、项目 `/issues/new`、提交 `/commit/{hash}`。
+- `gitcode`：`/edit/{branch}/{path}`、`/commits/{branch}/{path}`、默认省略 `create_child`、`/issues/new?title={title}`、项目 `/issues/new`、提交 `/commit/{hash}`。
+- `custom`：默认省略全部派生动作，只输出在 `params.repo.urls` 中显式配置的条目。
+
+`params.repo.urls.<action>`（允许键：`edit`、`history`、`create_child`、`create_issue`、`create_project_issue`、`commit`）接受 `false`（在标题菜单、命令面板和快捷键中一并关闭该动作）或仅包含该动作合法占位符（`{repo}`、`{project_repo}`、`{branch}`、`{path}`、`{dir}`、`{branch_path}`、`{branch_dir}`、`{title}`、`{filename}`、`{template}`、`{hash}`）的 `http(s)://` 模板字符串，并拒绝未知占位符、未闭合花括号与内嵌凭据。
+`branch`、`subdir` 与源文件路径拒绝目录穿越及控制字符，并按路径段做百分号编码；所有基础仓库 URL（拒绝携带 query、fragment 与内嵌凭据）、自定义模板探针以及最终拼接出的外部 URL 均必须通过 `content/url.html`（`kind: web` 且 `external: true`）校验，不合规则告警并丢弃。
+顶栏仓库按钮与命令面板 `open_github` 保持原有类名与操作 ID，图标与标签随解析出的项目平台自动切换（可通过 `params.repo.label` 覆盖，`custom` 使用本地化 `ui_repository`）。页尾注记（`annotation-items.html`）的最后修改提交链接直接复用 `actions/page-urls.html` 校验后的 `commit` 地址，不再硬编码 `/commit/`。
 
 命令面板有空状态、文本搜索状态与 `>` 命令状态；快捷链接来自导航。它不保存查询历史，
 也没有语义搜索、个性化或远程回退；其中的 `browse_history` 命令打开的是[键盘快捷键](#keyboard-shortcuts)

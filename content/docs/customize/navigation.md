@@ -63,10 +63,12 @@ menu:
 ---
 ```
 
-The GitHub button at the right end of the navbar is not a menu entry, and a
+The repository button at the right end of the navbar is not a menu entry, and a
 menu entry with the identifier `github` is skipped. The button links to
-`params.github_project_repo`, or to `params.github_repo` when that is unset, so
-change those to change it; see
+`params.repo.project_url` (or `params.github_project_repo`), falling back to
+`params.repo.url` (or `params.github_repo`), and automatically matches the
+resolved platform's icon and label (GitHub, GitLab, Gitea, Forgejo, Gitee,
+GitCode, or custom `repo.label`); see
 [Repository links and page info](/docs/customize/repository/).
 
 ### Dropdowns {#dropdown}
@@ -295,11 +297,11 @@ custom CSS use:
 | Open in ChatGPT | `open_chatgpt` | `page_context_menu.assistant_links: true` |
 | Open in Claude | `open_claude` | `page_context_menu.assistant_links: true` |
 | View markdown | `view_markdown` | The page has the `markdown` output format |
-| View edit history | `view_history` | `params.github_repo` is set and the page's source path resolves |
+| View edit history | `view_history` | A content repository (`params.repo.url` / `github_repo`) is configured, the platform supports it (or `repo.urls.history` is set), and the source path resolves |
 | Edit this page | `edit_page` | The same |
-| Create child page | `create_child_page` | The same |
-| Create docs issue | `create_issue` | `params.github_repo` is set |
-| Create project issue | `create_project_issue` | `params.github_project_repo` is set |
+| Create child page | `create_child_page` | The same, on platforms that support directory creation (`github`, `gitea`, `forgejo`) or with `repo.urls.create_child` |
+| Create docs issue | `create_issue` | A content repository is configured and the platform supports it (or `repo.urls.create_issue` is set) |
+| Create project issue | `create_project_issue` | `params.repo.project_url` (or `github_project_repo`) is set and the platform supports it (or `repo.urls.create_project_issue` is set) |
 | Print entire section | `print_section` | The section has the [`print` output format](/docs/customize/print/#enable) |
 
 ```yaml {title="hugo.yml"}
