@@ -149,6 +149,7 @@ of search entirely. The guide is [Search](/docs/customize/search/).
 | `search_keywords` | string or string array | — | Extra search terms: synonyms, abbreviations, other languages |
 | `search_boost` | positive number | `1.0` | Ranking multiplier: the final score is the text match score times this value. A non-numeric, infinite, zero or negative value falls back to `1.0` |
 | `search_exclude` | boolean | `false` | Keeps the page out of the local index |
+| `noindex` | boolean | site value (`false`) | Emits `noindex, follow` in production HTML and omits the page from `sitemap.xml` and `hreflang`. `false` opts a child page back in beneath a `noindex: true` cascade. See [Analytics and SEO](/docs/admin/analytics/#robots) |
 {.fields meta="type default"}
 
 ## Output formats {#outputs}

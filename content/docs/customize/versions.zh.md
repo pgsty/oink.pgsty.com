@@ -46,7 +46,7 @@ cascade:
 
 旧版手册里的 `/blog/` 会打开默认版本的同语言博客。显式指定版本后，主题只查指定版本。找不到页面时，构建默认告警，写明链接所在的内容文件，并保留原地址。将 `params.links.missing` 设为 `error` 可以让构建失败，设为 `ignore` 可以静默输出。指向别名的链接保持别名地址并留在读者所在的版本，由该版本的重定向带往目标页。设置 `disableAliases: true` 时，需要在部署端配置重定向。`../install/` 这类相对 URL、`/_print/book/` 这类打印地址和 `/docs/install/index.md` 这类 Markdown 输出同样留在该版本。引用源页面时可以使用相对的 `.md` 路径。引用 `static/` 中的 Markdown 下载文件时，从站点根路径写起，例如 `/downloads/guide.md`。下方的发布产物检查会确认这个文件已经落盘。仅由 `static/` 提供的目录仍会报告缺页。Markdown 导出使用相同的目标地址，并保留本页片段和代码示例。
 
-顶栏、页脚和命令面板都能切到另一版本的对应页。目标版本没有这一页时，读者会到该版本首页。开启 `params.ui.compare: true` 后，按 {{< kbd "V" >}} 可在双列视图中与同一页面的另一原生版本并排对照（附带联动的版本与语言菜单）。搜索仅返回当前版本的页面。设置 `version_home: /docs` 后，打开旧版首页会跳到该版本、该语言的文档根页。省略它即可保留落地页。旧版页面会提示最新版本；通过 `version_status: archived` 可以给整版手册或单个栏目显示归档横幅。项目同时定义了[受众空间（角色）](/zh/docs/customize/roles/)时，`params.versions` 条目支持用 `roles` 按空间过滤。
+顶栏、页脚和命令面板都能切到另一版本的对应页。目标版本没有这一页时，读者会到该版本首页。开启 `params.ui.compare: true` 后，按 {{< kbd "V" >}} 可在双列视图中与同一页面的另一原生版本并排对照（附带联动的版本与语言菜单）。搜索仅返回当前版本的页面。设置 `version_home: /docs` 后，打开旧版首页会跳到该版本、该语言的文档根页。省略它即可保留落地页。旧版页面会提示最新版本，并默认将 `<link rel="canonical">` 归并至默认版本的同源对应页（若新版已删除该页，则自动回退到其间保留该页的最新版本或本页自身，并在向前归并时自动退出旧版 `sitemap.xml` 与 `hreflang` 列表）。通过 `version_status: archived` 可以给整版手册或单个栏目显示归档横幅；若希望搜索引擎彻底不再收录某个退役版本，可在同一条 `cascade` 中一并加上 `noindex: true`。项目同时定义了[受众空间（角色）](/zh/docs/customize/roles/)时，`params.versions` 条目支持用 `roles` 按空间过滤。
 
 独立部署的旧站可以追加在 `params.versions` 中。归档地址若为 `/manual/classic/`，写 `/manual/classic/install/` 就会打开归档，即使当前手册里有同路径的安装页。要打开同目录里的本地源页面，可以写相对的 `.md` 路径。写完整网址（如 `https://docs.example.org/status/`）则直接打开指定地址。`version_menu_pagelinks` 控制归档的菜单条目。若要关闭旧版分类页，可增加一条级联规则，目标写成 `target: {kind: '{taxonomy,term}', sites: {matrix: {versions: ['v3.*']}}}`，并设 `build: {render: never, list: never}`。
 
@@ -117,7 +117,7 @@ params:
   url_latest_version: https://docs.example.com
 ```
 
-`archived_version: true` 时，站点的每个页面（包括博客和落地页）顶部都会出现一条横幅，说明 v1.9 版本已不再积极维护、当前浏览的是一份归档快照，并给出指向 `url_latest_version` 的链接。文案随站点语言显示，无需自己编写。横幅里的版本号取自 `params.version`，没有设置它时构建会告警并且不显示横幅，所以两项都要写。`url_latest_version` 没有通过主题的 URL 检查时会告警，横幅照常显示，只是没有链接。
+`archived_version: true` 时，站点的每个页面（包括博客和落地页）顶部都会出现一条横幅，说明 v1.9 版本已不再积极维护、当前浏览的是一份归档快照，并给出指向 `url_latest_version` 的链接；独立构建的归档站若不希望继续被搜索引擎收录，可一并加上 `params.ui.noindex: true`（输出 `noindex, follow` 并清空 `sitemap.xml`）。文案随站点语言显示，无需自己编写。横幅里的版本号取自 `params.version`，没有设置它时构建会告警并且不显示横幅，所以两项都要写。`url_latest_version` 没有通过主题的 URL 检查时会告警，横幅照常显示，只是没有链接。
 
 ## `params.version` 与 `params.versions` 的区别 {#site-version}
 

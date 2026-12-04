@@ -10,7 +10,7 @@ aliases:
 
 在你接入统计服务之前，OINK 站点不会向任何人上报数据：Google Analytics 用 Hugo 的一项配置接入，其它服务用一个钩子文件接入。主题本身不加载任何分析、表单或广告脚本，接不接、隐私说明里怎么写，都由你决定。
 
-搜索引擎需要的元数据则不用配置。每个页面都自动带有 canonical 链接、指向各个译文的 `hreflang` 链接、`robots` meta 标签，以及 Open Graph 与 Twitter 卡片；你要做的只是把 `baseURL` 配对，并给每页写好 `description`。
+搜索引擎需要的元数据则不用配置。每个页面都自动带有 canonical 链接、指向各个译文的 `hreflang` 链接（含 `x-default`）、`robots` meta 标签、Schema.org JSON-LD 结构化数据，以及 Open Graph 与 Twitter 卡片；你要做的只是把 `baseURL` 配对，并给每页写好 `description`。
 
 ## 接 Google Analytics {#google-analytics}
 
@@ -109,17 +109,20 @@ languages:
 
 ## canonical 与 hreflang {#canonical-hreflang}
 
-每个页面输出一条 canonical 链接，并为每个实际存在的译文输出一条 `hreflang` 备用链接，不需要任何配置：
+每个可索引页面都会输出一条 canonical 链接，并为同一空间与版本内可索引、自指向 canonical 的实际译文输出 `hreflang` 备用链接。当这类译文不少于两种时，额外输出 `hreflang="x-default"`，优先指向当前空间的默认语言（包括开启 `defaultContentLanguageInSubdir: true` 时的 `/en/...` 真实地址），缺失时回退到按语言权重排序的首个可用译文：
 
 ```html {title="渲染结果（本页）" copy=false}
 <link rel="canonical" href="https://oink.pgsty.com/zh/docs/admin/analytics/">
-<link rel="alternate" hreflang="zh-CN" href="https://oink.pgsty.com/zh/docs/admin/analytics/">
 <link rel="alternate" hreflang="en-US" href="https://oink.pgsty.com/docs/admin/analytics/">
+<link rel="alternate" hreflang="zh-CN" href="https://oink.pgsty.com/zh/docs/admin/analytics/">
+<link rel="alternate" hreflang="x-default" href="https://oink.pgsty.com/docs/admin/analytics/">
 ```
 
-`hreflang` 的语言代码来自各语言的 `locale`（本站是 `en-US` 与 `zh-CN`），链接依据 Hugo 的译文配对生成。页面缺少某种语言的译文时，不会输出该语言的 `hreflang` 与 `og:locale:alternate`，尽管语言切换器仍会提供那种语言的首页。
+`hreflang` 的语言代码来自各语言的 `locale`（本站是 `en-US` 与 `zh-CN`），链接依据 Hugo 的译文配对生成。页面缺少某种语言的译文时，不会输出该语言的 `hreflang`、`x-default` 与 `og:locale:alternate`，尽管语言切换器仍会提供那种语言的首页。
 
-博客索引分页后，每一页都有自己的 canonical URL。从第 2 页起不输出 `hreflang` 备用链接，因为各语言的文章数量可能不同，分页边界对不上。
+在[原生多版本构建](/zh/docs/customize/versions/#native-versions)中，非默认版本的页面会自动将 `<link rel="canonical">` 指向当前空间默认版本中的同源对应页，避免历史手册与最新版在搜索结果中同质化竞争；若最新版已删除该页，则自动回退至其间仍保留该页的最新版本，无更新版本时保留本页自身的 canonical URL，绝不盲目回退到首页。
+
+博客索引分页后，每一页都有自己的 canonical URL。从第 2 页起不输出 `hreflang` 备用链接与 `x-default`，因为各语言的文章数量可能不同，分页边界对不上。
 
 canonical 由 `baseURL` 拼出。`baseURL` 配错时，搜索引擎会被引向不存在的地址，这比构建失败更难察觉，所以上线前请按[验收清单](/zh/docs/admin/deploy/#checklist)检查一遍。语言本身的配置见[多语言](/zh/docs/customize/i18n/)。
 
@@ -154,9 +157,20 @@ params:
 
 有图时，`twitter:card` 变为 `summary_large_image`，输出里也会多出 `og:image` 与 `twitter:image`。本站两处都没有设置，所以上面的输出里没有图片标签。
 
+## 结构化数据 {#structured-data}
+
+每个可交互的 HTML 页面都会在 `<head>` 中输出一段 `<script type="application/ld+json">` `@graph` 结构化数据，替代旧式微数据标签：
+
+- 首页输出 `WebSite`。
+- 文档、书籍与 Swagger 页面输出 `TechArticle`；博客文章输出 `BlogPosting`，并从 `authors` 分类法或 front matter `author` 解析 `Person` 作者信息。
+- 作者主页输出包含 `Person` `mainEntity` 的 `ProfilePage`；落地页输出 `WebPage`；栏目与分类索引页输出 `CollectionPage`。
+- 显示面包屑且至少存在两级有效链接时，自动附带 `BreadcrumbList`。
+
+打印视图、Markdown、`llms.txt`、RSS 与 `404.html` 不输出结构化数据脚本。
+
 ## 站点地图 {#sitemap}
 
-Hugo 生成的站点地图索引指向各语言的站点地图。开发版的每份站点地图列出实际发布的页面，备用语言链接指向已发布的 HTML 译文。
+Hugo 生成的站点地图索引指向各站点的站点地图。每份站点地图仅列出可索引且自指向 canonical 的页面，并链接到其可索引的 HTML 译文（存在两种及以上译文时包含 `hreflang="x-default"`）；设置 `noindex: true` 的页面、关闭收录的受众空间，以及已将 canonical 归并到新版的旧版页面都会自动从站点地图中剔除。
 
 ```text {title="public/ 下的结构" copy=false}
 sitemap.xml        ← 索引，指向下面两个
@@ -205,9 +219,19 @@ User-agent: *
 Disallow: /
 ```
 
-页面上的 `robots` meta 标签遵循同一规则：生产构建中是 `index, follow`，其它环境以及任何环境下的打印输出都是 `noindex, nofollow`。
+页面上的 `robots` meta 标签在生产构建中默认输出 `index, follow`；非生产构建、打印输出、`404.html`、空角色站点，以及配置了 `params.ui.roles.<role>.index: false` 的空间统一输出 `noindex, nofollow`。
 
-主题没有按页设置 `noindex` 的开关。要可靠地让某页不被收录，就不要发布它：用 `draft: true` 或 Hugo 的 `build` 选项。页面必须发布却又不想被收录时，在 `head-end.html` 钩子里自己输出一条标签；这样页面上会有两条 `robots` 标签，如何合并由各家搜索引擎决定。
+需要让某个已发布页面、分区或退役版本不被搜索引擎收录，但仍允许爬虫跟进其中的站内链接时，可在页面 front matter、分区 `cascade` 或站点 `params.ui.noindex` 中设置 `noindex: true`：
+
+```yaml {title="content/internal/_index.zh.md"}
+---
+title: 内部备忘
+cascade:
+  noindex: true
+---
+```
+
+生产环境 HTML 中，`noindex: true` 输出 `<meta name="robots" content="noindex, follow">`，保留指向自身的 canonical URL，并自动将页面从 `sitemap.xml` 及所有语言的 `hreflang` 列表中移除（面向读者的语言切换菜单仍可正常跳转）。位于 `noindex: true` 级联之下的子页可通过 `noindex: false` 单独恢复收录。如果根本不需要发布页面，请使用 `draft: true` 或 Hugo 的 `build` 选项。
 
 ## 收录检查 {#indexing}
 

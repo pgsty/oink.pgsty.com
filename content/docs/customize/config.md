@@ -580,6 +580,7 @@ Version keys:
 | `params.versions` | list | | Version entries with `version`, `url`, `kind` and optional `roles`; `name: '---'` is a divider |
 | `params.ui.role_menu` | string | `""` | Optional title for the role switcher menu; empty uses localized `Space`. See [Spaces](/docs/customize/roles/) |
 | `params.ui.roles` | map | | Per-role `label`, `icon`, `listed` and `index` settings keyed by Hugo role name |
+| `params.ui.noindex` | boolean | false | Emits `noindex, follow` in production HTML and omits pages from `sitemap.xml` and `hreflang`; overridable per page or `cascade` as `noindex`. See [Analytics and SEO](/docs/admin/analytics/#robots) |
 | `params.archived_version` | boolean | | Shows the "this is an archived version" banner at the top |
 | `params.url_latest_version` | string | | Link to the current version inside that banner |
 | `params.time_format_blog` | string | 2006-01-02 | Blog date format, overridable per language |

@@ -126,6 +126,7 @@ cascade:
 | `search_keywords` | 字符串或字符串数组 | — | 附加检索词：同义词、缩写、其它语言的叫法 |
 | `search_boost` | 正数 | `1.0` | 排序乘数，最终得分是文本匹配分乘以该值。非数字、无穷大、零或负值回退为 `1.0` |
 | `search_exclude` | 布尔 | `false` | 不进入本地搜索索引 |
+| `noindex` | 布尔 | 站点值（`false`） | 在生产环境 HTML 中输出 `noindex, follow` 并将页面移出 `sitemap.xml` 与 `hreflang`；在 `noindex: true` 级联之下写 `false` 可单独恢复收录，见[分析与 SEO](/zh/docs/admin/analytics/#robots) |
 {.fields meta="type default"}
 
 ## 输出形态 {#outputs}

@@ -14,9 +14,10 @@ one-file hook. The theme loads no analytics, form or advertising script of
 its own, so the decision, and the line in your privacy statement, are yours.
 
 Search-engine metadata, by contrast, needs no setup. Every page gets a
-canonical link, `hreflang` links to its translations, a `robots` meta tag and
-Open Graph and Twitter cards; your part is a correct `baseURL` and a
-`description` on each page.
+canonical link, `hreflang` links to its translations (with `x-default`), a
+`robots` meta tag, Schema.org JSON-LD structured data, and Open Graph and
+Twitter cards; your part is a correct `baseURL` and a `description` on each
+page.
 
 ## Connecting Google Analytics {#google-analytics}
 
@@ -142,24 +143,38 @@ languages:
 
 ## canonical and hreflang {#canonical-hreflang}
 
-Every page gets one canonical link, plus an `hreflang` alternate for each
-translation that actually exists. Nothing needs configuring:
+Every indexable page gets one canonical link, plus `hreflang` alternates for
+its indexable, self-canonical translations in the same space and version. When
+two or more such translations exist, `hreflang="x-default"` points to the
+space's default language (including `/en/...` when
+`defaultContentLanguageInSubdir: true`), or to the first available translation
+in Hugo language order when that page has no translation in the default
+language:
 
 ```html {title="rendered output (this page)" copy=false}
 <link rel="canonical" href="https://oink.pgsty.com/docs/admin/analytics/">
 <link rel="alternate" hreflang="en-US" href="https://oink.pgsty.com/docs/admin/analytics/">
 <link rel="alternate" hreflang="zh-CN" href="https://oink.pgsty.com/zh/docs/admin/analytics/">
+<link rel="alternate" hreflang="x-default" href="https://oink.pgsty.com/docs/admin/analytics/">
 ```
 
 The `hreflang` codes come from each language's `locale` (`en-US` and `zh-CN`
 on this site), and the links follow Hugo's translation pairing. A page
-without a translation gets no `hreflang` or `og:locale:alternate` for the
-missing language, even though the language switcher still offers that
+without a translation gets no `hreflang`, `x-default` or `og:locale:alternate`
+for the missing language, even though the language switcher still offers that
 language's home page.
 
+In a [native multi-version build](/docs/customize/versions/#native-versions),
+older versions automatically point their `<link rel="canonical">` at the
+matching page in the space's default version so older manuals do not compete
+with the latest release in search results. If a page was removed in the
+latest release, it falls back to the newest intermediate version that still
+carries it, or keeps its own canonical URL when no newer version has it—never
+to the home page.
+
 Each page of a paginated blog index has its own canonical URL. From page 2
-on, it carries no `hreflang` alternates, because the languages can have
-different numbers of posts and their page boundaries do not line up.
+on, it carries no `hreflang` alternates or `x-default`, because the languages
+can have different numbers of posts and their page boundaries do not line up.
 
 Canonical links are built from `baseURL`. A wrong `baseURL` sends search
 engines to addresses that do not exist, which is harder to notice than a
@@ -202,9 +217,21 @@ With an image, `twitter:card` becomes `summary_large_image` and the output
 gains `og:image` and `twitter:image`. This site sets neither key, which is why
 the output above has no image tags.
 
+## Structured data {#structured-data}
+
+Every interactive HTML page emits one `<script type="application/ld+json">`
+ `@graph` block in `<head>` instead of legacy microdata tags:
+
+- Home pages emit `WebSite`.
+- Documentation, Book and Swagger pages emit `TechArticle`; Blog posts emit `BlogPosting` with `Person` authors resolved from the `authors` taxonomy or `author` front matter.
+- Author profile pages emit `ProfilePage` with a `Person` `mainEntity`; Landing pages emit `WebPage`; section and taxonomy indexes emit `CollectionPage`.
+- Pages with visible breadcrumbs append a `BreadcrumbList` when at least two linked crumbs exist.
+
+Print, Markdown, `llms.txt`, RSS and `404.html` emit no structured-data script.
+
 ## Sitemap {#sitemap}
 
-Hugo writes a sitemap index pointing to each language’s sitemap. In the development version, each language sitemap lists published pages and links to the published HTML versions of its translations.
+Hugo writes a sitemap index pointing to each site's sitemap. Each sitemap lists only indexable, self-canonical pages and links to their indexable HTML translations (including `hreflang="x-default"` when two or more translations exist); pages excluded via `noindex: true`, non-indexed spaces, and older-version pages that canonicalize to a newer release are omitted automatically.
 
 ```text {title="the structure under public/" copy=false}
 sitemap.xml        ← the index, pointing at the two below
@@ -257,14 +284,23 @@ User-agent: *
 Disallow: /
 ```
 
-The page's `robots` meta tag follows the same rule: `index, follow` in a
-production build, `noindex, nofollow` otherwise and always in print output.
+The page's `robots` meta tag emits `index, follow` in a production build, and
+`noindex, nofollow` in non-production builds, print output, `404.html`, empty
+role sites, and spaces configured with `params.ui.roles.<role>.index: false`.
 
-The theme has no per-page `noindex` switch. To keep a page out of search
-engines reliably, do not publish it: use `draft: true` or Hugo's `build`
-options. If the page must be published yet unindexed, write your own tag in
-the `head-end.html` hook; the page then carries two `robots` tags, and each
-search engine decides how to combine them.
+To keep a published page, section or retired version out of search engines
+while still letting crawlers follow its outgoing links, set `noindex: true` in
+the page's front matter, a section `cascade`, or `params.ui.noindex`:
+
+```yaml {title="content/internal/_index.md"}
+---
+title: Internal notes
+cascade:
+  noindex: true
+---
+```
+
+In production HTML, `noindex: true` emits `<meta name="robots" content="noindex, follow">`, keeps a self-referential canonical URL, and omits the page from `sitemap.xml` and every `hreflang` cluster (reader language switchers still link to it). A child page beneath a `noindex: true` cascade can opt back in with `noindex: false`. To avoid publishing a page altogether, use `draft: true` or Hugo's `build` options.
 
 ## Checking indexing {#indexing}
 
