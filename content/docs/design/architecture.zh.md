@@ -135,14 +135,19 @@ Bootstrap 组件拆分：其中带有主题的调色板，与某条 Bootstrap �
 
 | 样式表 | 使用方 |
 | --- | --- |
-| `main` | 所有主题页面，共 123 层。`head-css.html` 把它发布为 `css/main.css`；生产构建中压缩、加指纹并带完整性属性 |
+| `main` | 所有主题页面，共 118 层核心样式（v1.8.0 为单包 123 层）。`head-css.html` 把它发布为 `css/main.css`；生产构建中压缩、加指纹、带完整性属性并输出 preload |
+| `expo` | 按需静态包（`expo` 与 `shell/blog-gallery`）：仅在 `type: expo` HTML 页面以及使用博客图库控件栏的 Blog 分区列表 HTML 页（不含 `layout: releases`）加载 |
+| `landing-page` | 按需静态包（`landing`，末尾含 Paper 对 Landing 的两条屏幕覆盖规则）：仅在首页与 `layout: landing` 页面（含 HTML 与 Print）加载 |
+| `experimental-presets` | 按需静态包（`experimental-presets`）：仅在 `preset-config.html` 解析出的可选集合包含 `github`、`ink`、`news` 或 `terminal` 时，随 `<head>` 同步加载；仅使用 `paper` / `slate` 的站点不发布也不下载该文件 |
+| `compare` | 双列视图（`document-compare`）。站点开启 `params.ui.compare: true` 时在 HTML 页面按需加载（Print 与默认关闭时不加载）；同时也供站点自有外壳按名称取用 |
 | `redoc.css` | 登记了 ReDoc 的页面。它是单独的一个文件 `assets/css/td/redoc.css`，不在各层清单之内，按同样方式发布为 `css/redoc.css` |
 | `chrome` | 不加载 `main` 的站点自有外壳：令牌、排版、六套配色、站点导航栏，以及语言、明暗与外观控件 |
 | `landing` | 站点自有外壳使用的 Landing 区块，在 `chrome` 之后加载，内置源码面板所需的 Chroma 深色语法配色。视觉预设排在区块规则之后，以便同等优先级的覆盖生效 |
-| `search`、`compare` | 站点自有外壳使用的命令面板与本地搜索，以及双列视图 |
+| `search` | 站点自有外壳使用的命令面板与本地搜索 |
 
-四份较小的样式表没有自己的源码：它们列出的每一层 `main` 也都加载。站点布局
-按名称取用，并自行压缩、加指纹：
+`head-css.html` 固定按 `fontawesome.css` → `main.css` → `expo.css`（若需要）→ `landing-page.css`（若需要）→ `experimental-presets.css`（若启用）→ `compare.css`（若启用）→ `project.css` → RTL 产物 的顺序输出 `<link rel="stylesheet">`，随后再渲染内联 `font-roles.html` 与 `theme-color.html`。主题有意不采用按页面 shortcode 动态重组的 `templates.Defer` 拆包，以避免破坏全站跨页缓存命中率或制造组合爆炸；按页面布局与站点开关静态切分，既让默认阅读页零额外请求、保持高缓存复用，也让启用六套预设的站点在首屏与实时切换明暗/预设时不产生闪烁或延迟请求。为保证拆分后同等优先级层叠不变，Paper 对 `.td-landing-landing` 与 `.td-landing-hero__title` 的屏幕覆盖随 `landing.css` 置于 `[data-bs-theme='dark'] .td-landing-landing` 之后，`.td-landing-landing a` 的无下划线规则限定在 `@media screen`，使打印时 Landing 内 `.td-content a` 仍保留下划线。
+
+站点自有外壳使用的四份样式表（`chrome`、`landing`、`search`、`compare`）没有自己的独立源码：它们列出的每一层均复用主题样式层集合，且名称与语义保持不变。站点布局按名称取用，并自行压缩、加指纹：
 
 ```go-html-template
 {{ with partial "css/bundle.html" "chrome" }}<link rel="stylesheet" href="{{ (. | minify | fingerprint).RelPermalink }}">{{ end }}
@@ -160,24 +165,28 @@ Bootstrap 组件拆分：其中带有主题的调色板，与某条 Bootstrap �
 
 站点自己的规则是纯 CSS：先是 `assets/css/project.css`，再按路径顺序接上每个
 `assets/css/project/*.css`。主题把它们拼接为一份样式表，发布为
-`css/project.css`，位于 `main.css` 之后、RTL 产物之前；生产构建中压缩并加指纹。
+`css/project.css`，位于 `main.css` 与全部主题按需样式包之后、RTL 产物之前；生产构建中压缩并加指纹。
 Hugo 不对它做转换。三个 SCSS 钩子 `_variables_project.scss`、
 `_variables_project_after_bs.scss` 与 `_styles_project.scss` 会被忽略；每个仍
 存在的文件在一次构建中告警一次，页面保留主题样式。消费站的 Sass 变量不再进入
 Bootstrap、字体角色或任何其他主题规则。
 
 这份契约由 `bin/check-stylesheets.py` 负责。出现以下情况时它会失败：`assets/`
-下存在 `.scss` 文件；布局调用了样式表编译器；各层清单与分层文件不一致，即清单
-中的每一层都必须存在，每个分层文件也都必须列入清单。随后它在 `PATH` 为空的
-环境下构建探测站点，并检查：各层按清单顺序发布；生产产物经过压缩、带指纹和
-完整性属性；每个已退役的 SCSS 钩子都会告警且不进入产物；四份较小的样式表能为
-站点自有外壳发布。
+下存在 `.scss` 文件；布局调用了样式表编译器；各层清单与分层文件不一致（清单中的每一层都必须存在，每个分层文件也都必须被主题样式包收录，且按需样式包不得重复包含 `main` 已有层，除 `charset` 外）。随后它在 `PATH` 为空的
+环境下构建探测站点，并检查：核心与按需样式包按清单顺序发布，普通阅读页不加载无关样式包，各页面与 RTL 的层叠顺序正确；生产产物经过压缩、带指纹和
+完整性属性；`main` 与每个按需样式包均能独立解析全部无回退 `var(--td-*)` 自定义属性（不依赖其它按需包）；每个已退役的 SCSS 钩子都会告警且不进入产物；四份站点自有外壳样式表保持按名称发布。
 
 这次转换没有改动任何规则。2026-11-23 在 Hugo 0.170.1 上验证：生产环境的 `main`
 样式表与最后一次由 Sass 编译的结果逐字节相同（556,437 字节），回归夹具的 683 个
-产物文件除样式表路径外完全一致。四份较小的样式表现在复用 `main` 的各层，因此
+产物文件除样式表路径外完全一致。四份较小的样式表现在复用主题各层，因此
 多出了一些选择器（Bootstrap 标题、`.small` 与 `.mark` 的类变体，以及少量
-`.td-content` 选择器），但没有任何规则或声明发生变化。已发布的 v1.5.1 在
+`.td-content` 选择器），但没有任何规则或声明发生变化。按布局与站点开关静态
+拆出 `expo`、`landing-page`、`experimental-presets` 与 `compare` 后（2026-12-04
+于 Hugo 0.171.0 实测）：默认 Paper 且关闭对照的普通阅读页，主题 CSS 从 655,253 字节
+（gzip 99,583 字节）降至 528,699 字节（gzip 78,928 字节），减少 19.3% 压缩前体积与
+20.7% gzip 体积且不增加 HTTP 请求；开启全部六套预设与对照阅读的文档站普通文档页，
+主题 CSS（含 `project.css`）从 659,946 字节（gzip 100,891 字节）降至 596,082 字节
+（gzip 91,839 字节）。已发布的 v1.5.1 在
 Hugo 0.170 上构建失败，因为 Hugo 此时要求安装 Dart Sass。已有钩子的转换方法见
 [升级指南](/zh/docs/admin/upgrade/#sass-hooks)。
 

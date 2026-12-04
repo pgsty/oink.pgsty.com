@@ -161,15 +161,19 @@ as `css/<name>.css`. An unknown name warns.
 
 | Stylesheet | Consumer |
 | --- | --- |
-| `main` | Every theme page; 123 layers. `head-css.html` publishes it as `css/main.css`, or minified, fingerprinted and with an integrity attribute in production |
+| `main` | Every theme page; 118 core layers (123 in the single-bundle v1.8.0 baseline). `head-css.html` publishes it as `css/main.css`, or preloaded, minified, fingerprinted and with an integrity attribute in production |
+| `expo` | Optional static bundle (`expo` and `shell/blog-gallery`): HTML pages with `type: expo` and HTML Blog section list pages (excluding `layout: releases`), because Blog's gallery index shares Expo's toolbar controls |
+| `landing-page` | Optional static bundle (`landing`, ending with Paper's two screen-only Landing overrides): Home pages and `layout: landing` pages (HTML and Print) |
+| `experimental-presets` | Optional static bundle (`experimental-presets`): sites whose resolved `preset-config.html` offers any of `github`, `ink`, `news`, or `terminal`, loaded synchronously in `<head>`; sites offering only `paper` and/or `slate` neither publish nor request it |
+| `compare` | Duo View (`document-compare`). Loaded on HTML pages when `params.ui.compare: true` (omitted on Print and when disabled), and also available by name to site-owned shells |
 | `redoc.css` | Pages that register ReDoc. It is the single file `assets/css/td/redoc.css`, outside the layer lists, published the same way as `css/redoc.css` |
 | `chrome` | A site-owned shell that does not load `main`: tokens, typography, the six palettes, the site navbar, and the language, theme and appearance controls |
 | `landing` | Landing sections for a site-owned shell, loaded after `chrome`, including the dark Chroma palette for highlighted code panels. The visual presets follow the sections so their equal-specificity overrides take effect |
-| `search`, `compare` | The command palette with local search, and Duo View, for a site-owned shell |
+| `search` | The command palette with local search for a site-owned shell |
 
-The four smaller stylesheets have no source of their own: each lists layers
-that `main` also loads. A site layout asks for one by name and applies its own
-minification and fingerprint:
+`head-css.html` emits `<link rel="stylesheet">` tags in a fixed cascade order: `fontawesome.css` → `main.css` → `expo.css` (when needed) → `landing-page.css` (when needed) → `experimental-presets.css` (when enabled) → `compare.css` (when enabled) → `project.css` → the RTL artifact, followed by inline `font-roles.html` and `theme-color.html`. The theme deliberately avoids per-page shortcode recombination via `templates.Defer`, which would fragment browser caches and multiply bundle combinations. Static layout and site-switch boundaries add zero extra HTTP requests on default reading pages, preserve site-wide cache reuse, and keep live preset and color-mode switches flicker-free without deferred stylesheet fetches. To preserve equal-specificity cascade order after splitting, Paper's `.td-landing-landing` and `.td-landing-hero__title` screen rules sit at the end of `landing.css` after `[data-bs-theme='dark'] .td-landing-landing`, and `.td-landing-landing a { text-decoration: none; }` is scoped to `@media screen` so Print keeps underlined `.td-content a` links inside Landing Markdown and Preview sections.
+
+The four stylesheets for site-owned shells (`chrome`, `landing`, `search`, `compare`) have no source of their own: each reuses layers from the theme's layer set and keeps its existing name and semantics. A site layout asks for one by name and applies its own minification and fingerprint:
 
 ```go-html-template
 {{ with partial "css/bundle.html" "chrome" }}<link rel="stylesheet" href="{{ (. | minify | fingerprint).RelPermalink }}">{{ end }}
@@ -189,7 +193,7 @@ that names those paths must follow.
 
 A site's own rules are plain CSS: `assets/css/project.css`, then every
 `assets/css/project/*.css` in path order. The theme concatenates them into one
-stylesheet, published as `css/project.css` after `main.css` and before the RTL
+stylesheet, published as `css/project.css` after `main.css` and all optional theme bundles and before the RTL
 artifact, and minified and fingerprinted in production. Hugo does not transform
 it. The three SCSS hooks, `_variables_project.scss`,
 `_variables_project_after_bs.scss` and `_styles_project.scss`, are ignored;
@@ -199,20 +203,31 @@ theme rule.
 
 `bin/check-stylesheets.py` owns this contract. It fails when a `.scss` file
 exists under `assets/`, when a layout calls a stylesheet compiler, or when the
-layer lists and the layer files disagree: every listed layer must exist, and
-every layer file must be listed. It then builds probe sites with an empty
-`PATH` and checks that they publish the layers in their listed order, that
-production output is minified, fingerprinted and carries an integrity
-attribute, that each retired SCSS hook warns and reaches no output, and that
-the four smaller stylesheets are published for a site-owned shell.
+layer lists and the layer files disagree: every listed layer must exist, every
+layer file must be listed in a theme bundle, and optional bundles may not
+duplicate layers already in `main` (other than `charset`). It then builds probe
+sites with an empty `PATH` and checks that core and optional bundles publish in
+listed order, that ordinary reading pages omit unrelated optional bundles, that
+cascade and RTL order hold, that production output is minified, fingerprinted
+and carries an integrity attribute, that `main` and each optional bundle resolve
+every bare `var(--td-*)` custom property without depending on another optional
+bundle, that each retired SCSS hook warns and reaches no output, and that the
+four site-owned shell stylesheets remain published by name.
 
 The conversion changed no rule. On 2026-11-23, with Hugo 0.170.1, the
 production `main` stylesheet was byte-identical (556,437 bytes) to the last one
 compiled from Sass, and the regression fixture's 683 output files were
 identical apart from the stylesheet path. The four smaller stylesheets now
-reuse `main`'s layers, so they gained selectors (Bootstrap's heading, `.small`
+reuse the theme's layers, so they gained selectors (Bootstrap's heading, `.small`
 and `.mark` class variants, and a few `.td-content` ones); no rule or
-declaration changed. Published v1.5.1 fails on Hugo 0.170, because Hugo then
+declaration changed. With the static split of `expo`, `landing-page`,
+`experimental-presets`, and `compare` (measured 2026-12-04 on Hugo 0.171.0),
+theme CSS on a default Paper reading page with comparison off drops from
+655,253 bytes (99,583 bytes gzip) to 528,699 bytes (78,928 bytes gzip)—a 19.3%
+minified and 20.7% gzip reduction with zero extra HTTP requests; on the full
+documentation site (all six presets and comparison enabled), theme CSS
+including `project.css` on a Docs page drops from 659,946 bytes (100,891 bytes
+gzip) to 596,082 bytes (91,839 bytes gzip). Published v1.5.1 fails on Hugo 0.170, because Hugo then
 requires Dart Sass. The [upgrade guide](/docs/admin/upgrade/#sass-hooks)
 describes how to convert existing hooks.
 
