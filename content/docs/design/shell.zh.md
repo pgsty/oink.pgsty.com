@@ -268,7 +268,7 @@ Hugo 按整个序列化数组的字节数判断大小，包括 JSON 转义、逗
 2 MiB / 512 KiB 的预算约束的是最先获取的那份索引。
 普通 HTML 布局先调用 `content/render.html`，再调用 `scripts.html`。使用内置索引时，各渲染线程会为本站 `.Site.Pages` 收录的页面准备记录。其中一个线程在该站点仍是当前站点时汇总索引，其余线程可继续渲染。带键的 `templates.Defer` 按基址 URL、语言、版本、角色和顶级栏目共享组装好的对话框。Hugo 在 HTML 压缩之后插入片段，因此其中的空白可以与周围 HTML 不同。
 直接调用 `shell/search-dialog.html` 时传入 Page。索引、栏目和结果上限取自该 Page，界面翻译使用调用方语言。缓存 partial 和外层延迟块均可调用此入口。主题在调用方的站点上下文中同步执行自定义索引资产。启用 HTML 构建统计时也走同步路径，Hugo 能收集对话框的类名和 ID。
-`hugo server` 和监听文件变化的构建按需提取记录。若 shortcode 引用另一页，修改被引用页也能更新索引。回退路径也覆盖自行渲染正文的布局和构建片段排除的页面。普通 HTML 复用已有渲染，让带状态的 shortcode 保持原有 ID。当其他输出格式处于活动状态时，则在独立 HTML markup scope 内读取正文、摘要和纯文本。`search/sections.html` 的覆盖模板可读取 `page`、`scope` 与已渲染的 `content`。
+`hugo server` 和监听文件变化的构建按需提取记录。若 shortcode 引用另一页，修改被引用页也能更新索引。回退路径也覆盖自行渲染正文的布局和构建片段排除的页面。普通 HTML 复用已有渲染，让带状态的 shortcode 保持原有 ID。索引线程若在发布 HTML 时先为另一页设置了 HTML 格式，该标记由阅读布局持有，直到下一种输出开始。当其他输出格式处于活动状态时，则在独立 HTML markup scope 内读取正文、摘要和纯文本。`search/sections.html` 的覆盖模板可读取 `page`、`scope` 与已渲染的 `content`。
 内置写入器保留页面顺序与 JSON 键顺序。`content` 范围使用渲染正文作为 `body`，其他范围则保留 `search/metadata.html` 提供的 `body`，按相同字节规则计数和拆分。覆写索引资产时使用 Hugo 的 `ExecuteAsTemplate` 和 JSON 拆分回退。
 命令面板在第一次搜索按键时请求索引，并立即显示它的结果。
 不超过 8 MiB 的正文随后自动获取。更大的正文，或浏览器要求节省流量时，等读者选择标有大小的“搜索正文”一行。
