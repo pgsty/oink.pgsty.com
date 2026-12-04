@@ -90,6 +90,8 @@ cascade:
 | `theme_color_dark` | 字符串 | 派生 | 暗色模式下的强调色。上层 cascade 设了这个键时，只覆盖 `theme_color` 的页面会继承 cascade 的暗色，所以两个要一起写。`theme_color: false` 让页面不再继承分区色 |
 | `page_context_menu` | 布尔 | 站点值（`true`） | 标题行的页面操作菜单：复制 Markdown、编辑本页、打印等 |
 | `page_context_menu.assistant_links` | 布尔 | 站点值（`false`） | ChatGPT 与 Claude 两项，写成 `page_context_menu: { assistant_links: false }`。页面只能关掉它们，站点没开时页面无法单独开启 |
+| `version_link` | 布尔 | 站点值（`false`） | 为本页覆盖 `params.ui.version_link`（「复制此版本链接」） |
+| `version_shared` | 布尔 | 继承祖先（`false`） | 将默认版本中的非版本化栏目（`_index.md`）或页面声明为跨版本共享，允许旧版手册不带版本前缀引用它，并自动省略 `copy_version_link`。页面自身的值或最近的 `cascade` 优先；要在级联的 `true` 下关闭子树，须级联 `false`，见[多版本](/zh/docs/customize/versions/#native-versions) |
 | `repo` | URL、map 或 `false` | 站点 `params.repo` | 按字段覆写本页或级联的仓库配置（`url`、`project_url`、`platform`、`project_platform`、`branch`、`subdir`、`path_base`、`label`、`urls`）；`repo: false` 关闭本页全部仓库链接，见[仓库与页面信息](/zh/docs/customize/repository/) |
 {.fields meta="type default"}
 
@@ -187,7 +189,7 @@ cascade:
 
 | 键 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| `author` | 字符串 | — | 文章署名，支持行内 Markdown。页面写了 `authors` 时忽略 |
+| `author` | 字符串、对象或列表 | — | 文章署名。字符串支持行内 Markdown，对象用纯文本 `name`，列表按填写顺序显示。已解析的 `authors` 作者资料优先 |
 | `authors` | 字符串数组 | — | `authors` 分类法的 term，顺序即署名顺序。需要在 `taxonomies:` 下声明 `author: authors`，见[作者与署名](/zh/docs/write/blog/#authors) |
 | `series` | 字符串数组 | — | `series` 分类法的 term，正文上方的系列横幅取第一个，见[系列](/zh/docs/write/blog/#series) |
 | `series_weight` | 整数 | — | 在系列中的位置。带权重的成员按升序排在前，其余按日期升序排在后 |

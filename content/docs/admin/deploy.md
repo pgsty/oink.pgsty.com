@@ -313,7 +313,7 @@ Hugo's `-e` / `--environment` changes how OINK builds, not what the site
 contains. Only a `production` build:
 
 - emits `<meta name="robots" content="index, follow">` (other environments emit `noindex, nofollow`);
-- writes `Allow: /` and a `Sitemap:` line to `robots.txt` (other environments write `Disallow: /`);
+- writes `Allow: /` to `robots.txt` and advertises the available sitemap URLs (other environments write `Disallow: /`);
 - renders the Google Analytics snippet;
 - fingerprints the theme's scripts and stylesheets and adds SRI `integrity` attributes.
 
@@ -377,7 +377,7 @@ checked in the build output; the rest need the real URL.
 | The build succeeded and you read its warnings | The log of a build with `--printPathWarnings` ends with `Total in …` |
 | `baseURL` is correct | `<link rel="canonical">` in the page source points at the real production address, subpath included |
 | Sitemap | `<baseURL>/sitemap.xml` resolves; on a multilingual site it is an index pointing at `/en/sitemap.xml`, `/zh/sitemap.xml` and so on |
-| robots | `<baseURL>/robots.txt` reads `Allow: /` with a `Sitemap:` line; a preview deployment reads `Disallow: /` |
+| robots | `<baseURL>/robots.txt` reads `Allow: /` and advertises the available maps. For a subdirectory deployment, publish the sitemap directive in the host’s root `/robots.txt`. A preview deployment reads `Disallow: /` |
 | Search index | With local search enabled, the URL in `data-td-index-src` returns 200, its filename carries a hash, and site search returns results |
 | Markdown output | Where the site enables `markdown` under `outputs.page`, appending `index.md` to a page URL returns plain text |
 | `llms.txt` | Where the site enables `LLMS` under `outputs.home`, the root of every enabled language serves `llms.txt` |

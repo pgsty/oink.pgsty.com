@@ -296,6 +296,7 @@ breadcrumb row:
 | `params.ui.page_context_menu.enable` | boolean | true | The page-action split button at the right end of the breadcrumb row |
 | `params.ui.page_context_menu.assistant_links` | boolean | false | Adds "Open in ChatGPT" and "Open in Claude". A click sends the page's full URL to that site |
 | `params.ui.page_context_menu.links` | list | [] | Your own external actions. `url` may use the `{url}`, `{title}` and `{markdown_url}` placeholders |
+| `params.ui.version_link` | boolean | false | Adds "Copy version link" (`/<version>/...`) to the page-action menu and command palette on versioned manual pages (omitted on `version_shared: true` sections). Overridable per page as `version_link`. See [Versions](/docs/customize/versions/#native-versions) |
 | `params.ui.github_stars` | string or number | | Star count on the navbar GitHub mark. It is a constant you write; the page makes no request |
 | `params.ui.alt_site` | map | | Link to a sibling site in a single-language footer. Needs both `label` and an absolute `http(s)` `url` |
 {.fields meta="type default"}

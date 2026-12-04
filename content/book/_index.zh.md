@@ -1,5 +1,6 @@
 ---
 title: OINK 上手教程
+version_shared: true
 linkTitle: 教程
 description: 用一句提示词得到一个能运行的 OINK 站点，再一层层学会它的功能：从单个页面开始，直到发布一个双语站点。
 type: book

@@ -1,5 +1,6 @@
 ---
 title: 设计与开发
+version_shared: true
 linkTitle: 设计
 description: 查阅 OINK 的架构与组件契约、已接受的设计决策、研究记录和候选提案。
 weight: 70

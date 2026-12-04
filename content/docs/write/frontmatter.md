@@ -110,6 +110,8 @@ or when a section index should list its children differently.
 | `theme_color_dark` | string | derived | The dark-mode accent. A page that overrides only `theme_color` under a cascade that sets this key inherits the cascade's dark value, so override both. `theme_color: false` opts the page out of an inherited section color |
 | `page_context_menu` | boolean | site value (`true`) | The page action menu on the title row: copy Markdown, edit this page, print and so on |
 | `page_context_menu.assistant_links` | boolean | site value (`false`) | The ChatGPT and Claude items, written `page_context_menu: { assistant_links: false }`. A page can only turn them off; it cannot turn them on when the site has not |
+| `version_link` | boolean | site value (`false`) | Overrides `params.ui.version_link` ("Copy version link") for this page |
+| `version_shared` | boolean | inherited (`false`) | Marks an unversioned section (`_index.md`) or page in the default edition as shared across native versions, so older manuals can link to it without an explicit version prefix and `copy_version_link` is omitted. A page's own value or nearest `cascade` wins; to close a subtree under a cascaded `true`, cascade `false`. See [Versions](/docs/customize/versions/#native-versions) |
 | `repo` | URL, map or `false` | site `params.repo` | Overrides repository fields (`url`, `project_url`, `platform`, `project_platform`, `branch`, `subdir`, `path_base`, `label`, `urls`) for this page or cascade; `repo: false` drops all repository links on the page. See [Repository links](/docs/customize/repository/) |
 {.fields meta="type default"}
 
@@ -228,7 +230,7 @@ them to choose the post index. The guide is [Blog posts](/docs/write/blog/);
 
 | Key | Type | Default | Description |
 | --- | --- | --- | --- |
-| `author` | string | — | Post byline; inline Markdown is allowed. Ignored on a page that has `authors` |
+| `author` | string, object or list | — | Post byline. Strings accept inline Markdown, objects take a plain-text `name`, and lists preserve order. Resolved `authors` profiles take precedence |
 | `authors` | string array | — | Terms of the `authors` taxonomy, in byline order. Needs `author: authors` under `taxonomies:`. See [Authors and bylines](/docs/write/blog/#authors) |
 | `series` | string array | — | Terms of the `series` taxonomy; the strip above the body uses the first one. See [Series](/docs/write/blog/#series) |
 | `series_weight` | integer | — | Place in the series. Weighted members come first in ascending order, the rest follow by ascending date |

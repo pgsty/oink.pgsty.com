@@ -31,7 +31,7 @@ tags: [发布, 备份]
 
 - `date` 必填，它决定文章在索引里的位置和 RSS 时间戳。日期在未来的文章到当天才会进入构建，用 `hugo server -F` 可以提前预览。
 - `description` 会作为导语显示在正文上方，也出现在搜索结果里，所以要写成给读者看的一句话，而不是关键词堆砌。
-- `author` 支持行内 Markdown，可以写成 `[Alice Chen](https://example.com/alice)`。需要多位作者、头像或作者主页时，改用 [`authors`](#authors)；写了 `authors` 的文章会忽略 `author`。
+- `author` 支持行内 Markdown，可以写成 `[Alice Chen](https://example.com/alice)`。纯文本姓名可写为 `author: {name: Alice Chen}`，多位署名可写为 `author: [Alice, Bob]`，按填写顺序显示。如需头像和作者主页，使用 [`authors`](#authors)，已解析的作者资料优先。
 - 日期按 `params.time_format_blog` 的格式显示，默认是 ISO 格式 `2006-01-02`。想要本地化的写法，就按语言分别设置：
 
   ```yaml {title="hugo.yml"}

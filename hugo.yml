@@ -27,6 +27,18 @@ server:
     - for: /**
       values:
         Access-Control-Allow-Origin: '*'
+  # Mirror static/_redirects for the local server: the v1.8.0 tag opens its
+  # archive, and current-version links (Copy version link) temporarily lead to
+  # the default manual until v1.9 is archived.
+  redirects:
+    - {fromRe: '^/v1[.]9(?:[.]0)?/?$', to: /, status: 302, force: true}
+    - {fromRe: '^/v1[.]9(?:[.]0)?/(index[.]md|llms[.]txt|navigation[.]json)$', to: '/$1', status: 302, force: true}
+    - {fromRe: '^/v1[.]9(?:[.]0)?/zh/?$', to: /zh/, status: 302, force: true}
+    - {fromRe: '^/v1[.]9(?:[.]0)?/zh/(index[.]md|llms[.]txt|navigation[.]json)$', to: '/zh/$1', status: 302, force: true}
+    - {fromRe: '^/v1[.]9(?:[.]0)?/((?:zh/)?(?:_print/)?docs(?:/.*)?)$', to: '/$1', status: 302, force: true}
+    - {fromRe: '^/v1[.]8[.]0(?:/(.*))?$', to: '/v1.8/$1', status: 301, force: true}
+    # Any redirect list replaces hugo server's default 404 page, so name it.
+    - {from: '/**', to: /404.html, status: 404}
 
 outputs:
   # NAVJSON publishes navigation.json per language — the live demonstration
@@ -348,6 +360,8 @@ params:
       loading: lazy
   ui:
     compare: true
+    # Copy version link on versioned manual pages (/v1.9/docs/...).
+    version_link: true
     preset: paper
     typography: technical
     preset_menu: [paper, slate, github, ink, news, terminal]
@@ -447,6 +461,8 @@ module:
       sites: {matrix: {versions: [v1.8]}}
 
 cascade:
+  - target: {kind: '{taxonomy,term}', sites: {matrix: {versions: [v1.9]}}}
+    params: {version_shared: true}
   - target: {sites: {matrix: {versions: [v1.8]}}}
     params:
       version_status: archived

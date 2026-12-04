@@ -1,5 +1,6 @@
 ---
 title: Design and development
+version_shared: true
 linkTitle: Design
 description: Find OINK architecture and component contracts, accepted design decisions, research notes, and proposals.
 weight: 70

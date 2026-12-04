@@ -11,6 +11,9 @@ roles:
 params:
   # Destination for bookmarks from this site's former docs/design section.
   design_role: spec
+  ui:
+    # The site's 302 rules cover pinned links for English-default URLs only.
+    version_link: false
 
 module:
   imports:
@@ -41,6 +44,8 @@ cascade:
     build: {render: never, list: never}
   - target: {sites: {matrix: {roles: [spec], versions: [v1.8]}}}
     build: {render: never, list: never}
+  - target: {kind: "{taxonomy,term}", sites: {matrix: {roles: [public], versions: [v1.9]}}}
+    params: {version_shared: true}
   - target: {kind: "{taxonomy,term}", sites: {matrix: {roles: [public], versions: [v1.8]}}}
     build: {render: never, list: never}
   - target: {sites: {matrix: {roles: [public], versions: [v1.8]}}}

@@ -13,6 +13,14 @@ const requestedPaths = (process.env.A11Y_PATHS || '')
   .map((path) => path.trim())
   .filter(Boolean);
 
+test('browser fixture serves indexable pages with analytics disabled', async ({ request }) => {
+  const response = await request.get('/');
+  expect(response.ok()).toBeTruthy();
+  const head = (await response.text()).split('</head>')[0];
+  expect(head).toContain('content="index, follow"');
+  expect(head).not.toContain('googletagmanager.com');
+});
+
 function decodeXml(value) {
   return value
     .replaceAll('&amp;', '&')
@@ -208,6 +216,24 @@ test.describe('WCAG AA contract', () => {
       }
 
       expect(failures.length, failures.join('\n\n')).toBe(0);
+    });
+  }
+
+  // The archive points its canonical links at the current manual and is absent from the sitemap.
+  for (const [path, width, colorScheme] of [
+    ['/v1.8/docs/customize/versions/', 1200, 'light'],
+    ['/v1.8/zh/docs/components/image/', 390, 'dark'],
+  ]) {
+    test(`archived manual · ${path}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ colorScheme });
+      const response = await page.goto(path);
+      expect(response.ok()).toBe(true);
+      await expect(page).toHaveURL(path);
+      await expect(page.getByRole('note').filter({ hasText: 'v1.8' })).toContainText('v1.9');
+      await expect(page.locator('html')).toHaveAttribute('data-bs-theme', colorScheme);
+      const { violations } = await scan(page);
+      expect(violations, describeViolations(path, violations)).toEqual([]);
     });
   }
 

@@ -70,3 +70,19 @@ test('switch editions from the footer on a phone', async ({ page }) => {
   await expect(page.getByRole('note').filter({ hasText: 'v1.8' })).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
 });
+
+test('release-tag and current-version addresses redirect to their manuals', async ({ request }) => {
+  for (const [old, target, status] of [
+    ['/v1.8.0/docs/start/', '/v1.8/docs/start/', 301],
+    ['/v1.8.0/zh/', '/v1.8/zh/', 301],
+    ['/v1.9/zh/', '/zh/', 302],
+    ['/v1.9/docs/start/', '/docs/start/', 302],
+    ['/v1.9.0/docs/start/', '/docs/start/', 302],
+  ]) {
+    const response = await request.get(old, { maxRedirects: 0 });
+    expect(response.status(), old).toBe(status);
+    expect(response.headers().location).toBe(target);
+    expect((await request.get(target)).ok()).toBeTruthy();
+  }
+  expect((await request.get('/v1.9/blog/', { maxRedirects: 0 })).status()).toBe(404);
+});

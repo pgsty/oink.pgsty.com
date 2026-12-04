@@ -138,6 +138,8 @@ test('default subpath output localizes manifests and keeps print static', () => 
         'compare_translations',
         // The site publishes the v1.8 manual beside v1.9.
         'compare_versions',
+        // params.ui.version_link: true
+        'copy_version_link',
       ],
     );
   }

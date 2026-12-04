@@ -39,8 +39,7 @@ contract_status: v1.8.0
 不会在自定义模板中创建侧栏。没有侧栏的全宽定制页应设置 `sidebar_enabled: false`。
 语言链接指向页面译文，缺少译文时
 指向对应语言首页；多个语言共享主机与 base path 时保持相对链接，只有语言拥有
-独立 `baseURL` 时才变成绝对链接；`hreflang` 始终使用绝对链接，而且只列出同一角色与版本内可索引且自指向 canonical 的真实 HTML 译文；当这类译文不少于两种时，额外输出 `hreflang="x-default"` 指向当前角色的默认语言（缺失时回退到按语言权重排序的首个可用译文），绝不把切换器提供的语言首页回退、`noindex` 译文或 Print 页面当成译文。博客分页使用每一页自己的 canonical URL；
-后续分页不输出跨语言 alternate 与 `x-default`，因为不同语言归档的分页边界未必相同。
+独立 `baseURL` 时才变成绝对链接；`hreflang` 始终使用绝对链接，而且只列出同一角色与版本内可索引且自指向 canonical 的真实 HTML 译文；当这类译文不少于两种时，额外输出 `hreflang="x-default"` 指向当前角色的默认语言（缺失时回退到按语言权重排序的首个可用译文），绝不把切换器提供的语言首页回退、`noindex` 译文或 Print 页面当成译文。博客索引第 1 页遵循普通的版本 canonical 规则。第 2 页起使用本页分页地址，并省略 hreflang，因为各语言的分页边界可能不同。Open Graph 与 JSON-LD 始终标识当前分页。
 `navbar_autohide` 从 768px 起只对精细指针生效，绝不作用于触控或抽屉宽度；
 隐藏的导航栏不交还占位：两种状态下布局都保留导航栏横带，固定顶栏正好占满这条
 横带、下边框画在带内，显现时原地淡入、不遮挡静止内容，hero 页面忽略该策略、
@@ -268,7 +267,7 @@ Hugo 按整个序列化数组的字节数判断大小，包括 JSON 转义、逗
 2 MiB / 512 KiB 的预算约束的是最先获取的那份索引。
 普通 HTML 布局先调用 `content/render.html`，再调用 `scripts.html`。使用内置索引时，各渲染线程会为本站 `.Site.Pages` 收录的页面准备记录。其中一个线程在该站点仍是当前站点时汇总索引，其余线程可继续渲染。带键的 `templates.Defer` 按基址 URL、语言、版本、角色和顶级栏目共享组装好的对话框。Hugo 在 HTML 压缩之后插入片段，因此其中的空白可以与周围 HTML 不同。
 直接调用 `shell/search-dialog.html` 时传入 Page。索引、栏目和结果上限取自该 Page，界面翻译使用调用方语言。缓存 partial 和外层延迟块均可调用此入口。主题在调用方的站点上下文中同步执行自定义索引资产。启用 HTML 构建统计时也走同步路径，Hugo 能收集对话框的类名和 ID。
-`hugo server` 和监听文件变化的构建按需提取记录。若 shortcode 引用另一页，修改被引用页也能更新索引。回退路径也覆盖自行渲染正文的布局和构建片段排除的页面。普通 HTML 复用已有渲染，让带状态的 shortcode 保持原有 ID。索引线程若在发布 HTML 时先为另一页设置了 HTML 格式，该标记由阅读布局持有，直到下一种输出开始。当其他输出格式处于活动状态时，则在独立 HTML markup scope 内读取正文、摘要和纯文本。`search/sections.html` 的覆盖模板可读取 `page`、`scope` 与已渲染的 `content`。
+`hugo server` 和监听文件变化的构建按需提取记录。若 shortcode 引用另一页，修改被引用页也能更新索引。回退路径也覆盖自行渲染正文的布局和构建片段排除的页面。普通 HTML 复用已有渲染，让带状态的 shortcode 保持原有 ID。索引线程若在发布 HTML 时先为另一页设置了 HTML 格式，该标记由阅读布局持有，直到下一种输出开始。生成其他格式期间，索引在独立的 Hugo 标记作用域内读取 HTML 正文、摘要与纯文本。短代码和渲染钩子通过 `content/markup-format.html` 选择输出格式。打印页和其他并行渲染任务全程保留各自的页面格式。`search/sections.html` 的覆盖模板可读取 `page`、`scope` 与已渲染的 `content`。
 内置写入器保留页面顺序与 JSON 键顺序。`content` 范围使用渲染正文作为 `body`，其他范围则保留 `search/metadata.html` 提供的 `body`，按相同字节规则计数和拆分。覆写索引资产时使用 Hugo 的 `ExecuteAsTemplate` 和 JSON 拆分回退。
 命令面板在第一次搜索按键时请求索引，并立即显示它的结果。
 不超过 8 MiB 的正文随后自动获取。更大的正文，或浏览器要求节省流量时，等读者选择标有大小的“搜索正文”一行。
@@ -288,11 +287,11 @@ Hugo 按整个序列化数组的字节数判断大小，包括 JSON 转义、逗
 条目像小节一样参与打分和跳转，它的标题按小节标题计。
 设计依据与评估证据见[提案](/zh/docs/design/proposals/local-search-engine/)。
 
-内置操作 ID 包括 `compare_translations`、`compare_versions`、`copy_markdown`、`copy_link`、`open_chatgpt`、`open_claude`、
+内置操作 ID 包括 `compare_translations`、`compare_versions`、`copy_markdown`、`copy_link`、`copy_version_link`、`open_chatgpt`、`open_claude`、
 `view_markdown`、`view_history`、`edit_page`、`create_child_page`、`create_issue`、
 `create_project_issue`、`print_section`、`print`、`switch_role`、`switch_preset`、`switch_theme`、
 `switch_language`、`switch_version`、`open_github` 与 `browse_history`。分享栏之外的 `copy_link`
-只出现在命令面板中。站点通过
+只出现在命令面板中。多版本角色启用 `params.ui.version_link`（或页面 `version_link`）且页面未标 `version_shared: true` 时，页面操作菜单与命令面板提供 `copy_version_link`，复制带 `/<version>/...` 前缀的固定版本永久链接（`defaultContentVersionInSubdir` 为 `false` 时同样生成），固定链接对 `baseURL` 的路径只编码一次，`/hand%23book/` 中的 `%23` 保持原样。`bin/check-version-links.py` 沿已发布文件和 `_redirects` 规则追踪每个 `copy_version_link`：它必须保持部署的协议、域名、端口和路径，并最终打开提供它的那个页面；打印页固定的是其 canonical 指向的交互页面。其他服务链接仍可指向部署之外。站点通过
 `languages.<lang>.params.ui.command_palette.commands` 配置的命令可以打开安全
 URL，或调用内置 ID，绝不能注入 JavaScript。剪贴板的旧式回退恢复此前的焦点、选区及其方向，
 但复制期间其他控件已获得焦点时不再抢回。
@@ -813,7 +812,7 @@ OINK 1.4.0 统一搜索／命令行、侧栏圆角与外观控件的尺寸规则
 
 在开发版的原生版本矩阵中，外壳使用当前站点的版本名。顶栏、页脚和命令面板共享逐页版本目标，独立部署的旧站追加在后面。缺少对应页时链接到目标版本的首页，并标记 `data-td-version-home`。语言菜单列出当前版本的所有语言，包括独立编写首页的语言。对应页仅发布机器输出或设置 `build.render: link` 时，菜单回退到对应的 HTML 首页。目标既无 HTML 对应页也无 HTML 首页时，菜单省略该选项。hreflang 和原文提示只指向已发布的 HTML 页面。语言或版本较多时，可以在顶栏和页脚菜单内滚动。版本菜单默认使用当前语言的标签，站点可通过 `params.version_menu` 覆盖。每个版本的每种语言独立发布搜索数据，默认版本保留原文件名。
 
-通过级联设置 `version_status: archived` 会标明当前页是归档快照。默认版中的归档栏目只显示这条提示。旧版的归档横幅和普通版本提示都优先链接到默认版的 HTML 对应页，其次是该语言的 HTML 首页。归档横幅的链接文字由本地化的“最新版本”和版本名组成，例如“最新版本 (v1.9)”。普通版本提示中的链接显示版本名。两个目标都缺失时，归档横幅仍显示警示，普通版本提示用纯文本显示最新版名称。原生非默认版本默认将 `<link rel="canonical">` 归并至当前角色默认版本的同源可索引 HTML 对应页（默认版已删除时回退至其间最新的可索引版本，仅在无更新版本保留该页时维持自指向 canonical），并从本版 `sitemap.xml` 与 `hreflang` 中自动剔除非自指向页面；若对退役版本级联 `noindex: true`，则直接输出 `noindex, follow` 与自指向 canonical 以彻底排除收录。逐页跳转到外部归档时，主题在归档地址后拼接角色、语言和页面路径，并去掉本站的部署与版本目录。配置 `params.version_home` 可让旧版 HTML 首页跳转到本站的指定页面。独立构建的站点沿用下面的横幅规则。
+通过级联设置 `version_status: archived` 会标明当前页是归档快照。默认版中的归档栏目只显示这条提示。旧版的归档横幅和普通版本提示都优先链接到默认版的 HTML 对应页，其次是该语言的 HTML 首页。归档横幅的链接文字由本地化的“最新版本”和版本名组成，例如“最新版本 (v1.9)”。普通版本提示中的链接显示版本名。两个目标都缺失时，归档横幅仍显示警示，普通版本提示用纯文本显示最新版名称。原生非默认版本默认将 `<link rel="canonical">` 归并至当前角色默认版本的同源可索引 HTML 对应页（默认版没有合格对应页时，回退到其间最新、同语言且同源的可索引 HTML 对应页；没有合格目标时维持自指向 canonical），并从本版 `sitemap.xml` 与 `hreflang` 中自动剔除非自指向页面；若对退役版本级联 `noindex: true`，则直接输出 `noindex, follow` 与自指向 canonical 以彻底排除收录。逐页跳转到外部归档时，主题在归档地址后拼接角色、语言和页面路径，并去掉本站的部署与版本目录。`params.version_home` 成功跳转时，旧版 HTML 首页桩输出 `noindex, nofollow`。独立构建的站点沿用下面的横幅规则。
 
 `params.archived_version: true` 时，每个 HTML 外壳与 Landing 页面都以
 `version-banner.html` 开头：一个带 `role="note"` 的

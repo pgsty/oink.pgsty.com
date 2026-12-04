@@ -244,13 +244,22 @@ for (const width of [390, 1440]) {
   }
 }
 
+const markmapEntry = /\/third_party\/markmap\/markmap(?:\.[a-f0-9]+)?\.js(?:\?.*)?$/;
+
 for (const chunk of ['markmap.js', 'notes-html-*.js', 'mathjax-*.js']) {
   test(`Markmap retains readable content when ${chunk} cannot load`, async ({ page }) => {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
-    await page.route(`**/third_party/markmap/${chunk}`, route => route.abort());
+    let blocked = false;
+    let instrumented = false;
+    const pattern = chunk === 'markmap.js' ? markmapEntry : `**/third_party/markmap/${chunk}`;
+    await page.route(pattern, route => {
+      blocked = true;
+      return route.abort();
+    });
     if (chunk === 'notes-html-*.js') {
-      await page.route('**/third_party/markmap/markmap.js', async route => {
+      await page.route(markmapEntry, async route => {
+        instrumented = true;
         await page.evaluate(() => {
           window.closedMapNotes = [];
           const coordinator = window.OinkSurfaceCoordinator;
@@ -270,6 +279,8 @@ for (const chunk of ['markmap.js', 'notes-html-*.js', 'mathjax-*.js']) {
     if (chunk !== 'markmap.js') {
       await page.getByRole('button', { name: 'Details: Rich notes', exact: true }).click();
     }
+    await expect.poll(() => blocked).toBe(true);
+    if (chunk === 'notes-html-*.js') expect(instrumented).toBe(true);
     if (chunk === 'mathjax-*.js') {
       await expect(page.getByRole('dialog').locator('code.language-math')).toHaveText('x^2');
       await expect(page.getByRole('dialog')).toContainText('hello <world> & friends');

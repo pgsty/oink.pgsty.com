@@ -9,6 +9,10 @@ module:
     - source: tests/fixtures/browser/layouts
       target: layouts
 
+privacy:
+  googleAnalytics:
+    disable: true
+
 params:
   drawio:
     drawio_server: https://embed.diagrams.net/?lang=en#editor

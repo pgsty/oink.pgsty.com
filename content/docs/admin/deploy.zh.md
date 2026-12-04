@@ -244,7 +244,7 @@ mkdir "$release_dir" &&
 Hugo 的 `-e` / `--environment` 改变的是 OINK 的构建方式，而不是站点内容。只有 `production` 构建才会：
 
 - 输出 `<meta name="robots" content="index, follow">`（其它环境输出 `noindex, nofollow`）；
-- 在 `robots.txt` 里写 `Allow: /` 和一行 `Sitemap:`（其它环境写 `Disallow: /`）；
+- 在 `robots.txt` 里写 `Allow: /` 并公布可用的地图地址（其它环境写 `Disallow: /`）；
 - 渲染 Google Analytics 代码；
 - 给主题的脚本与样式表加指纹，并附上 SRI `integrity` 属性。
 
@@ -285,7 +285,7 @@ hugo --gc --minify --environment staging --baseURL "$PREVIEW_URL"
 | 构建成功，告警已读过 | 带 `--printPathWarnings` 的构建日志以 `Total in …` 结束 |
 | `baseURL` 正确 | 页面源码里的 `<link rel="canonical">` 指向真实的生产地址，包括子路径 |
 | 站点地图 | `<baseURL>/sitemap.xml` 可以访问；多语言站点是一个索引，指向 `/en/sitemap.xml`、`/zh/sitemap.xml` 等 |
-| robots | `<baseURL>/robots.txt` 是 `Allow: /` 并带 `Sitemap:` 行；预览部署应为 `Disallow: /` |
+| robots | `<baseURL>/robots.txt` 是 `Allow: /` 并公布可用地图。部署到子目录时，在主机根路径 `/robots.txt` 中公布地图地址。预览部署应为 `Disallow: /` |
 | 搜索索引 | 启用本地搜索时，`data-td-index-src` 给出的 URL 返回 200，文件名带 hash，站内搜索有结果 |
 | Markdown 输出 | 站点在 `outputs.page` 里启用了 `markdown` 时，页面 URL 后加 `index.md` 能取到纯文本 |
 | `llms.txt` | 站点在 `outputs.home` 里启用了 `LLMS` 时，每种已启用语言的根路径都能访问 `llms.txt` |

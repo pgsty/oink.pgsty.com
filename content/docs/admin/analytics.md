@@ -13,11 +13,7 @@ service: Google Analytics through one Hugo setting, anything else through a
 one-file hook. The theme loads no analytics, form or advertising script of
 its own, so the decision, and the line in your privacy statement, are yours.
 
-Search-engine metadata, by contrast, needs no setup. Every page gets a
-canonical link, `hreflang` links to its translations (with `x-default`), a
-`robots` meta tag, Schema.org JSON-LD structured data, and Open Graph and
-Twitter cards; your part is a correct `baseURL` and a `description` on each
-page.
+Set `baseURL` to your deployed address and give each page a `description`. OINK generates the search metadata, social cards and structured data for your published HTML.
 
 ## Connecting Google Analytics {#google-analytics}
 
@@ -29,7 +25,7 @@ services:
     id: G-YOUR_MEASUREMENT_ID
 ```
 
-The snippet loads only in production builds, so `hugo server` reports
+The snippet loads only in production builds, so the default `hugo server` reports
 nothing. `hugo` builds for production by default, even on a preview host, so
 build pull-request and staging deployments with another environment, as
 [Keeping preview deployments unindexed](/docs/admin/deploy/#preview-builds)
@@ -143,8 +139,7 @@ languages:
 
 ## canonical and hreflang {#canonical-hreflang}
 
-Every indexable page gets one canonical link, plus `hreflang` alternates for
-its indexable, self-canonical translations in the same space and version. When
+Each interactive content page has one canonical link. An indexable page whose canonical points to itself also lists its eligible HTML translations in the same space and version. When
 two or more such translations exist, `hreflang="x-default"` points to the
 space's default language (including `/en/...` when
 `defaultContentLanguageInSubdir: true`), or to the first available translation
@@ -160,21 +155,19 @@ language:
 
 The `hreflang` codes come from each language's `locale` (`en-US` and `zh-CN`
 on this site), and the links follow Hugo's translation pairing. A page
-without a translation gets no `hreflang`, `x-default` or `og:locale:alternate`
+without a translation gets no language-specific `hreflang` or `og:locale:alternate`
 for the missing language, even though the language switcher still offers that
 language's home page.
 
 In a [native multi-version build](/docs/customize/versions/#native-versions),
 older versions automatically point their `<link rel="canonical">` at the
 matching page in the space's default version so older manuals do not compete
-with the latest release in search results. If a page was removed in the
-latest release, it falls back to the newest intermediate version that still
-carries it, or keeps its own canonical URL when no newer version has it—never
-to the home page.
+with the latest release in search results. If the default version lacks an
+indexable HTML counterpart on the same origin and in the same language, the
+newest intermediate version with such a page wins. If none qualifies, the
+page keeps its own canonical URL.
 
-Each page of a paginated blog index has its own canonical URL. From page 2
-on, it carries no `hreflang` alternates or `x-default`, because the languages
-can have different numbers of posts and their page boundaries do not line up.
+Page 1 of a blog index follows the same version rule. From page 2 on, each page uses its own canonical URL and omits hreflang because translated archives can have different page boundaries.
 
 Canonical links are built from `baseURL`. A wrong `baseURL` sends search
 engines to addresses that do not exist, which is harder to notice than a
@@ -184,8 +177,10 @@ configuration itself is covered in [Languages](/docs/customize/i18n/).
 
 ## Social cards {#social-cards}
 
-The theme calls Hugo's built-in Open Graph and Twitter card templates, which
-fill in the title, description, URL, language and site name:
+The theme emits Open Graph and Twitter cards. Their description uses the same
+plain text as the page metadata and structured data. A blank page description
+falls through to the text of the summary, then to the site description.
+On paginated blog indexes, `og:url` identifies the current page.
 
 ```html {title="rendered output (this page)" copy=false}
 <meta property="og:title" content="Analytics and SEO">
@@ -227,11 +222,15 @@ Every interactive HTML page emits one `<script type="application/ld+json">`
 - Author profile pages emit `ProfilePage` with a `Person` `mainEntity`; Landing pages emit `WebPage`; section and taxonomy indexes emit `CollectionPage`.
 - Pages with visible breadcrumbs append a `BreadcrumbList` when at least two linked crumbs exist.
 
-Print, Markdown, `llms.txt`, RSS and `404.html` emit no structured-data script.
+Print, Markdown, `llms.txt`, RSS, `404.html`, empty role sites and redirect stubs omit the structured-data script.
 
 ## Sitemap {#sitemap}
 
-Hugo writes a sitemap index pointing to each site's sitemap. Each sitemap lists only indexable, self-canonical pages and links to their indexable HTML translations (including `hreflang="x-default"` when two or more translations exist); pages excluded via `noindex: true`, non-indexed spaces, and older-version pages that canonicalize to a newer release are omitted automatically.
+When Hugo generates an index, OINK lists the actual sitemap URLs for the eligible spaces, versions and languages. Production `robots.txt` advertises the index or, in its absence, the published maps for this host. It omits the directive when there are no eligible maps.
+
+Production sitemaps list indexable, self-canonical pages with a published HTML or Markdown URL. A translation must have its own sitemap entry to appear as an XML alternate. When at least two eligible HTML translations remain, their entries also include `x-default`. In Hugo 0.171, disabling the sitemap kind in the default language can suppress the other languages’ sitemap files as well. To omit just the default language’s entries, apply `sitemap: {disable: true}` in a cascade targeting that language.
+
+Preview builds leave each site's URL list empty. To watch sitemap changes locally, run `hugo server --environment production --disableFastRender`. With fast render enabled, an HTML page can update while its XML remains stale. If the site uses Google Analytics, set `privacy.googleAnalytics.disable: true` in your local configuration for this check.
 
 ```text {title="the structure under public/" copy=false}
 sitemap.xml        ← the index, pointing at the two below
@@ -259,7 +258,7 @@ sitemap:
 Search engines treat `changefreq` and `priority` as hints and may ignore
 them. What matters more is checking before launch that drafts, private
 content and non-canonical copies stay out of the sitemap, and that every
-language has its own.
+language with sitemaps enabled is reachable from the published entries.
 
 ## robots.txt and staying unindexed {#robots}
 
@@ -286,7 +285,7 @@ Disallow: /
 
 The page's `robots` meta tag emits `index, follow` in a production build, and
 `noindex, nofollow` in non-production builds, print output, `404.html`, empty
-role sites, and spaces configured with `params.ui.roles.<role>.index: false`.
+role sites, the `xx` language, older-home redirect stubs, and spaces configured with `params.ui.roles.<role>.index: false`.
 
 To keep a published page, section or retired version out of search engines
 while still letting crawlers follow its outgoing links, set `noindex: true` in
@@ -300,7 +299,7 @@ cascade:
 ---
 ```
 
-In production HTML, `noindex: true` emits `<meta name="robots" content="noindex, follow">`, keeps a self-referential canonical URL, and omits the page from `sitemap.xml` and every `hreflang` cluster (reader language switchers still link to it). A child page beneath a `noindex: true` cascade can opt back in with `noindex: false`. To avoid publishing a page altogether, use `draft: true` or Hugo's `build` options.
+In production HTML, `noindex: true` emits `<meta name="robots" content="noindex, follow">`, keeps a self-referential canonical URL, and omits the page from `sitemap.xml` and every `hreflang` cluster (reader language switchers still link to it). A child page beneath a `noindex: true` cascade can opt back in with `noindex: false`. To avoid publishing a page altogether, use `draft: true` or Hugo's `build` options. Invalid values warn once per value. Search site configuration and content front matter for `noindex`, including section cascades.
 
 ## Checking indexing {#indexing}
 
@@ -308,10 +307,10 @@ A week or two after launch, confirm that search engines see the site you
 think you published:
 
 1. Crawl permission: `<baseURL>/robots.txt` reads `Allow: /`, not `Disallow: /`.
-1. Page inventory: `<baseURL>/sitemap.xml` opens; follow it to a language sitemap and check the page count.
+1. Page inventory: open each sitemap advertised in `robots.txt`, follow any index entries and check the page counts.
 1. Indexed pages: a `site:yourdomain` search returns about the right number. The order of magnitude is enough.
 1. Canonical addresses: results open the canonical URL, not a version with `?` parameters or an old domain.
-1. Submission: add the site to Google Search Console and Bing Webmaster Tools and submit the `sitemap.xml` address, which gets it crawled sooner than waiting.
+1. Submission: add the site to Google Search Console and Bing Webmaster Tools and submit the published sitemap address, which gets it crawled sooner than waiting.
 {.steps}
 
 ## Verify {#verify}

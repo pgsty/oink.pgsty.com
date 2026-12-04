@@ -1,5 +1,6 @@
 ---
 title: 博客
+version_shared: true
 description: Oink 工程实践、设计笔记与阅读外壳指南
 search_keywords: [OINK 博客, 工程实践, 沉浸式阅读, 画廊, 设计笔记]
 weight: 50

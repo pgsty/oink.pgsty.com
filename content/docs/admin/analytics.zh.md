@@ -10,7 +10,7 @@ aliases:
 
 在你接入统计服务之前，OINK 站点不会向任何人上报数据：Google Analytics 用 Hugo 的一项配置接入，其它服务用一个钩子文件接入。主题本身不加载任何分析、表单或广告脚本，接不接、隐私说明里怎么写，都由你决定。
 
-搜索引擎需要的元数据则不用配置。每个页面都自动带有 canonical 链接、指向各个译文的 `hreflang` 链接（含 `x-default`）、`robots` meta 标签、Schema.org JSON-LD 结构化数据，以及 Open Graph 与 Twitter 卡片；你要做的只是把 `baseURL` 配对，并给每页写好 `description`。
+把 `baseURL` 设为实际部署地址，并为各页填写 `description`。OINK 会为发布的 HTML 生成搜索元数据、社交卡片和结构化数据。
 
 ## 接 Google Analytics {#google-analytics}
 
@@ -22,7 +22,7 @@ services:
     id: G-YOUR_MEASUREMENT_ID
 ```
 
-统计代码只在生产构建中加载，所以 `hugo server` 不会上报。`hugo` 默认按生产环境构建，在预览宿主上也是如此，因此 PR 预览与 staging 部署要换一个环境构建，做法见[预览部署不要被收录](/zh/docs/admin/deploy/#preview-builds)。没有 ID 时什么都不加载；Universal Analytics 的 `UA-` ID 已不再支持，填了只会得到一条构建告警，不会输出统计代码。
+统计代码只在生产构建中加载，所以默认启动的 `hugo server` 不会上报。`hugo` 默认按生产环境构建，在预览宿主上也是如此，因此 PR 预览与 staging 部署要换一个环境构建，做法见[预览部署不要被收录](/zh/docs/admin/deploy/#preview-builds)。没有 ID 时什么都不加载；Universal Analytics 的 `UA-` ID 已不再支持，填了只会得到一条构建告警，不会输出统计代码。
 
 只用这一个键，顶层的 `googleAnalytics` 键已经弃用。不需要统计时，删掉整段配置，不要留一个占位 ID：占位 ID 照样会加载 Google 的脚本。
 
@@ -109,7 +109,7 @@ languages:
 
 ## canonical 与 hreflang {#canonical-hreflang}
 
-每个可索引页面都会输出一条 canonical 链接，并为同一空间与版本内可索引、自指向 canonical 的实际译文输出 `hreflang` 备用链接。当这类译文不少于两种时，额外输出 `hreflang="x-default"`，优先指向当前空间的默认语言（包括开启 `defaultContentLanguageInSubdir: true` 时的 `/en/...` 真实地址），缺失时回退到按语言权重排序的首个可用译文：
+每个交互式内容页输出一条 canonical 链接。可索引且 canonical 指向自身的页面，还会为同一空间与版本内满足这些条件的 HTML 译文输出 `hreflang`。当这类译文不少于两种时，额外输出 `hreflang="x-default"`，优先指向当前空间的默认语言（包括开启 `defaultContentLanguageInSubdir: true` 时的 `/en/...` 真实地址），缺失时回退到按语言权重排序的首个可用译文：
 
 ```html {title="渲染结果（本页）" copy=false}
 <link rel="canonical" href="https://oink.pgsty.com/zh/docs/admin/analytics/">
@@ -118,17 +118,17 @@ languages:
 <link rel="alternate" hreflang="x-default" href="https://oink.pgsty.com/docs/admin/analytics/">
 ```
 
-`hreflang` 的语言代码来自各语言的 `locale`（本站是 `en-US` 与 `zh-CN`），链接依据 Hugo 的译文配对生成。页面缺少某种语言的译文时，不会输出该语言的 `hreflang`、`x-default` 与 `og:locale:alternate`，尽管语言切换器仍会提供那种语言的首页。
+`hreflang` 的语言代码来自各语言的 `locale`（本站是 `en-US` 与 `zh-CN`），链接依据 Hugo 的译文配对生成。页面缺少某种语言的译文时，不会输出该语言的 `hreflang` 或 `og:locale:alternate`，尽管语言切换器仍会提供那种语言的首页。
 
-在[原生多版本构建](/zh/docs/customize/versions/#native-versions)中，非默认版本的页面会自动将 `<link rel="canonical">` 指向当前空间默认版本中的同源对应页，避免历史手册与最新版在搜索结果中同质化竞争；若最新版已删除该页，则自动回退至其间仍保留该页的最新版本，无更新版本时保留本页自身的 canonical URL，绝不盲目回退到首页。
+在[原生多版本构建](/zh/docs/customize/versions/#native-versions)中，非默认版本的页面会自动将 `<link rel="canonical">` 指向当前空间默认版本中的同源对应页，避免历史手册与最新版在搜索结果中同质化竞争；若默认版缺少同源、同语言的可索引 HTML 对应页，则回退至其间仍有合格对应页的最新版本。没有合格目标时保留本页自身的 canonical URL。
 
-博客索引分页后，每一页都有自己的 canonical URL。从第 2 页起不输出 `hreflang` 备用链接与 `x-default`，因为各语言的文章数量可能不同，分页边界对不上。
+博客索引第 1 页遵循同一版本规则。从第 2 页起，每页的 canonical 指向自己的分页地址，并省略 hreflang，因为各语言的分页边界可能不同。
 
 canonical 由 `baseURL` 拼出。`baseURL` 配错时，搜索引擎会被引向不存在的地址，这比构建失败更难察觉，所以上线前请按[验收清单](/zh/docs/admin/deploy/#checklist)检查一遍。语言本身的配置见[多语言](/zh/docs/customize/i18n/)。
 
 ## 社交卡片 {#social-cards}
 
-主题调用 Hugo 内置的 Open Graph 与 Twitter 卡片模板，标题、描述、URL、语言与站名都会自动填好：
+主题输出 Open Graph 与 Twitter 卡片。卡片、页头元数据和结构化数据共用纯文本描述。页面描述为空白时，依次取摘要正文和站点描述。博客分页的 `og:url` 标识当前分页。
 
 ```html {title="渲染结果（本页）" copy=false}
 <meta property="og:title" content="分析与 SEO">
@@ -166,11 +166,15 @@ params:
 - 作者主页输出包含 `Person` `mainEntity` 的 `ProfilePage`；落地页输出 `WebPage`；栏目与分类索引页输出 `CollectionPage`。
 - 显示面包屑且至少存在两级有效链接时，自动附带 `BreadcrumbList`。
 
-打印视图、Markdown、`llms.txt`、RSS 与 `404.html` 不输出结构化数据脚本。
+打印视图、Markdown、`llms.txt`、RSS、`404.html`、空角色站点和重定向桩均省略结构化数据脚本。
 
 ## 站点地图 {#sitemap}
 
-Hugo 生成的站点地图索引指向各站点的站点地图。每份站点地图仅列出可索引且自指向 canonical 的页面，并链接到其可索引的 HTML 译文（存在两种及以上译文时包含 `hreflang="x-default"`）；设置 `noindex: true` 的页面、关闭收录的受众空间，以及已将 canonical 归并到新版的旧版页面都会自动从站点地图中剔除。
+Hugo 生成索引时，OINK 在其中列出可收录的空间、版本、语言实际发布的地图地址。生产环境的 `robots.txt` 公布索引地址；没有索引时，列出本主机发布的地图。没有合格地图时省略该指令。
+
+生产构建列出可索引、canonical 指向自身且发布了 HTML 或 Markdown 的页面。译文须拥有自己的 sitemap 条目，才会出现在其他译文的 XML 备用链接中。至少有两种合格 HTML 译文时，这些条目还会输出 `x-default`。在 Hugo 0.171 中，若在默认语言禁用 sitemap 这个 kind，其他语言的地图文件也可能不再生成。若只想排除默认语言的条目，可在匹配该语言的 cascade 中设置 `sitemap: {disable: true}`。
+
+非生产构建中，各站点的 URL 列表为空。本地观察地图热更新时，使用 `hugo server --environment production --disableFastRender`。启用快速渲染时，HTML 已更新，XML 仍可能保留上一次的结果。站点若已接入 Google Analytics，可在本次检查的本地配置中设置 `privacy.googleAnalytics.disable: true`。
 
 ```text {title="public/ 下的结构" copy=false}
 sitemap.xml        ← 索引，指向下面两个
@@ -195,7 +199,7 @@ sitemap:
 ---
 ```
 
-搜索引擎只把 `changefreq` 与 `priority` 当作提示，可以不理会。更值得做的是在上线前确认：草稿、私有内容和非规范副本没有进入站点地图，每种语言也都有自己的那一份。
+搜索引擎只把 `changefreq` 与 `priority` 当作提示，可以不理会。更值得做的是在上线前确认：草稿、私有内容和非规范副本没有进入站点地图，而且从公布的入口可以找到每种已启用地图的语言。
 
 ## robots.txt 与不收录 {#robots}
 
@@ -219,7 +223,7 @@ User-agent: *
 Disallow: /
 ```
 
-页面上的 `robots` meta 标签在生产构建中默认输出 `index, follow`；非生产构建、打印输出、`404.html`、空角色站点，以及配置了 `params.ui.roles.<role>.index: false` 的空间统一输出 `noindex, nofollow`。
+页面上的 `robots` meta 标签在生产构建中默认输出 `index, follow`；非生产构建、打印输出、`404.html`、空角色站点、`xx` 语言、旧版首页重定向桩，以及配置了 `params.ui.roles.<role>.index: false` 的空间统一输出 `noindex, nofollow`。
 
 需要让某个已发布页面、分区或退役版本不被搜索引擎收录，但仍允许爬虫跟进其中的站内链接时，可在页面 front matter、分区 `cascade` 或站点 `params.ui.noindex` 中设置 `noindex: true`：
 
@@ -231,17 +235,17 @@ cascade:
 ---
 ```
 
-生产环境 HTML 中，`noindex: true` 输出 `<meta name="robots" content="noindex, follow">`，保留指向自身的 canonical URL，并自动将页面从 `sitemap.xml` 及所有语言的 `hreflang` 列表中移除（面向读者的语言切换菜单仍可正常跳转）。位于 `noindex: true` 级联之下的子页可通过 `noindex: false` 单独恢复收录。如果根本不需要发布页面，请使用 `draft: true` 或 Hugo 的 `build` 选项。
+生产环境 HTML 中，`noindex: true` 输出 `<meta name="robots" content="noindex, follow">`，保留指向自身的 canonical URL，并自动将页面从 `sitemap.xml` 及所有语言的 `hreflang` 列表中移除（面向读者的语言切换菜单仍可正常跳转）。位于 `noindex: true` 级联之下的子页可通过 `noindex: false` 单独恢复收录。如果根本不需要发布页面，请使用 `draft: true` 或 Hugo 的 `build` 选项。非法值按值告警一次，可在站点配置和内容 front matter 中搜索 `noindex`，包括栏目的 cascade。
 
 ## 收录检查 {#indexing}
 
 上线一两周后，确认搜索引擎看到的就是你以为自己发布的站点：
 
 1. 抓取权限：`<baseURL>/robots.txt` 是 `Allow: /`，而不是 `Disallow: /`。
-1. 页面清单：`<baseURL>/sitemap.xml` 能打开，顺着它点进某种语言的站点地图，核对页面数量。
+1. 页面清单：打开 `robots.txt` 公布的各个地图地址，沿索引链接核对各地图的页数。
 1. 收录数量：搜索 `site:你的域名`，数量级对得上就行。
 1. 规范地址：搜索结果打开的是 canonical URL，而不是带 `?` 参数或旧域名的版本。
-1. 主动提交：在 Google Search Console 与 Bing Webmaster Tools 中添加站点并提交 `sitemap.xml` 地址，比被动等待抓取更快。
+1. 主动提交：在 Google Search Console 与 Bing Webmaster Tools 中添加站点并提交实际发布的地图地址，比被动等待抓取更快。
 {.steps}
 
 ## 验证 {#verify}

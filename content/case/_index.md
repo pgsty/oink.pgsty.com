@@ -1,5 +1,6 @@
 ---
 title: OINK Case
+version_shared: true
 linkTitle: Case
 description: Seventy-nine real sites across third-party open-source projects, enterprise teams, personal blogs, books, and the PGSTY ecosystem built with Oink.
 search_keywords: [OINK cases, showcase, production sites, community sites, Apache HugeGraph, Pigsty, Hugo examples]

@@ -26,7 +26,7 @@ contract_status: v1.8.0
 解析 `sections`。落地页绝不抓取可变事实；星标数、价格、截图与头像必须在 Hugo
 运行前提交或生成。
 
-`params.ui.landing_search` 默认为 true，而且只有启用 `offline_search` 时才打开
+Landing 布局名的大小写不影响窄屏导航抽屉和本地搜索。`params.ui.landing_search` 适用于首页以外的 Landing 页面，包括 `type: docs` 的页面。其默认值为 `true`，站点启用 `offline_search` 后才会显示本地命令面板。
 既有本地命令面板。`params.ui.github_stars` 与 `params.ui.alt_site` 是可选的本地
 界面事实。
 

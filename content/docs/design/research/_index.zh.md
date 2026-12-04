@@ -41,6 +41,7 @@ design_status: active
 | [主题架构复审，2026-11-30](/zh/docs/design/research/2026-11-30-architecture-review/) | 模块与状态归属、各批重构证据及剩余决策 |
 | [地图底图选型，2026-12-01](/zh/docs/design/research/2026-12-01-map-basemaps/) | 两篇上线阅读页的用图需求、区域栅格交付，以及 PR #61 的矢量绘制与故障表现 |
 | [缺口排查，2026-12-02](/zh/docs/design/research/2026-12-02-gap-review/) | 两个站点的构建成本与页面体积、尚未采用的 Hugo 与 Docsy 能力，以及主题源码中读者、版本、搜索、Agent 与 SEO 方面的缺口 |
+| [多版本手册的搜索收录，2026-12-04](/zh/docs/design/research/2026-12-04-versioned-documentation-seo/) | 17 个归档版的收录信号、三家文档站的做法，以及选择规范 URL 的依据 |
 
 ## 发布规则 {#publication-rules}
 

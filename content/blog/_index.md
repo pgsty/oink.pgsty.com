@@ -1,5 +1,6 @@
 ---
 title: Blog
+version_shared: true
 description: Oink engineering notes, design stories, and reading shell guides
 search_keywords: [OINK blog, engineering, immersive reading, gallery, design]
 weight: 50

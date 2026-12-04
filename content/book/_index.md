@@ -1,5 +1,6 @@
 ---
 title: OINK Hands-On
+version_shared: true
 linkTitle: Book
 description: Get a working OINK site from one prompt, then learn its features one layer at a time, from a single page to a published bilingual site.
 type: book

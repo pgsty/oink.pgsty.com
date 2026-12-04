@@ -1,5 +1,6 @@
 ---
 title: OINK 发布注记
+version_shared: true
 linkTitle: 发布
 description: Oink 发布说明、仅依赖 Hugo 的构建要求与历次升级记录
 search_keywords: [OINK 发布, 发布注记, 更新日志, 版本历史, 版本升级]

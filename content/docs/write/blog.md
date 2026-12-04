@@ -41,8 +41,9 @@ Four keys matter more on a post than on a documentation page:
   search results, so write it as a sentence for the reader rather than a
   keyword list.
 - `author` accepts inline Markdown, so `[Alice Chen](https://example.com/alice)`
-  works. For several authors, portraits or profile pages, use
-  [`authors`](#authors) instead; a post that has `authors` ignores `author`.
+  works. For a plain-text name use `author: {name: Alice Chen}`. A list such as
+  `author: [Alice, Bob]` keeps the order you give it. For portraits and profile
+  links, use [`authors`](#authors). Resolved profiles take precedence.
 - The date is shown in the format of `params.time_format_blog`, ISO
   `2006-01-02` by default. Set it per language for a localized form:
 

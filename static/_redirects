@@ -1,0 +1,42 @@
+# Cloudflare Pages rules. The v1.8.0 release tag opens its archived manual.
+# Current-version addresses (Copy version link) temporarily lead to the
+# default manual until v1.9 is archived; hugo.yml mirrors them for hugo server.
+/v1.8.0 /v1.8/ 301
+/v1.9 / 302
+/v1.9/ / 302
+/v1.9/index.md /index.md 302
+/v1.9/llms.txt /llms.txt 302
+/v1.9/navigation.json /navigation.json 302
+/v1.9/zh /zh/ 302
+/v1.9/zh/ /zh/ 302
+/v1.9/zh/index.md /zh/index.md 302
+/v1.9/zh/llms.txt /zh/llms.txt 302
+/v1.9/zh/navigation.json /zh/navigation.json 302
+/v1.9.0 / 302
+/v1.9.0/ / 302
+/v1.9.0/index.md /index.md 302
+/v1.9.0/llms.txt /llms.txt 302
+/v1.9.0/navigation.json /navigation.json 302
+/v1.9.0/zh /zh/ 302
+/v1.9.0/zh/ /zh/ 302
+/v1.9.0/zh/index.md /zh/index.md 302
+/v1.9.0/zh/llms.txt /zh/llms.txt 302
+/v1.9.0/zh/navigation.json /zh/navigation.json 302
+/v1.9/docs /docs/ 302
+/v1.9/_print/docs /_print/docs/ 302
+/v1.9/zh/docs /zh/docs/ 302
+/v1.9/zh/_print/docs /zh/_print/docs/ 302
+/v1.9.0/docs /docs/ 302
+/v1.9.0/_print/docs /_print/docs/ 302
+/v1.9.0/zh/docs /zh/docs/ 302
+/v1.9.0/zh/_print/docs /zh/_print/docs/ 302
+
+/v1.8.0/* /v1.8/:splat 301
+/v1.9/docs/* /docs/:splat 302
+/v1.9/_print/docs/* /_print/docs/:splat 302
+/v1.9/zh/docs/* /zh/docs/:splat 302
+/v1.9/zh/_print/docs/* /zh/_print/docs/:splat 302
+/v1.9.0/docs/* /docs/:splat 302
+/v1.9.0/_print/docs/* /_print/docs/:splat 302
+/v1.9.0/zh/docs/* /zh/docs/:splat 302
+/v1.9.0/zh/_print/docs/* /zh/_print/docs/:splat 302

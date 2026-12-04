@@ -16,7 +16,7 @@ OINK v1.8.0 通过版本菜单连接独立构建的站点。v1.9 开发版还支
 
 `versions` 下的键同时决定菜单里的版本名和历史手册的网址前缀。一份手册覆盖整个次版本时，可以用 `v4.1` 命名。安装命令仍可指定 `v4.1.2` 这样的精确标签。下载项省略 `version` 和 `tag` 时，版本名 `v4.1` 会让 `${version}` 和 `${tag}` 都取值 `v4.1`。资产名为 `manual-v4.1.zip` 时，模板写作 `manual-${tag}.zip`。
 
-下面的配置发布两版手册。把共用的中英文页面放进 `manual/v4/docs/`，例如 `install.md` 和 `install.zh.md`。v4.2 新增或修改的文件按相同路径放进 `manual/v4.2/`。同一路径优先使用先挂载的文件。博客留在 `content/blog/`，由默认版本发布。
+下面的配置发布两版手册。把共用的中英文页面放进 `manual/v4/docs/`，例如 `install.md` 和 `install.zh.md`。v4.2 新增或修改的文件按相同路径放进 `manual/v4.2/`。同一路径优先使用先挂载的文件。博客留在 `content/blog/`，只由默认版本发布，并在 `content/blog/_index.md` 中声明 `version_shared: true`，标明该栏目供各版手册共享引用。
 
 ```yaml {title="hugo.yml"}
 defaultContentLanguage: en
@@ -37,6 +37,8 @@ module:
 params:
   version_home: /docs
   links: {missing: warn}
+  ui:
+    version_link: true
 cascade:
   - target: {sites: {matrix: {versions: [v4.1]}}}
     params: {version_status: archived}
@@ -44,7 +46,7 @@ cascade:
 
 中英文都写 `[安装](/docs/install/)`。读者在旧版中文手册里打开它，会到 `/v4.1/zh/docs/install/`。写 `/en/docs/install/` 可切到同版本英文页，写 `/v4.2/docs/install/` 可切到 v4.2 的同语言页面。版本和语言前缀可以同时指定，顺序不限。每种语言使用独立域名时，切换语言会转到对应域名。
 
-旧版手册里的 `/blog/` 会打开默认版本的同语言博客。显式指定版本后，主题只查指定版本。找不到页面时，构建默认告警，写明链接所在的内容文件，并保留原地址。将 `params.links.missing` 设为 `error` 可以让构建失败，设为 `ignore` 可以静默输出。指向别名的链接保持别名地址并留在读者所在的版本，由该版本的重定向带往目标页。设置 `disableAliases: true` 时，需要在部署端配置重定向。`../install/` 这类相对 URL、`/_print/book/` 这类打印地址和 `/docs/install/index.md` 这类 Markdown 输出同样留在该版本。引用源页面时可以使用相对的 `.md` 路径。引用 `static/` 中的 Markdown 下载文件时，从站点根路径写起，例如 `/downloads/guide.md`。下方的发布产物检查会确认这个文件已经落盘。仅由 `static/` 提供的目录仍会报告缺页。Markdown 导出使用相同的目标地址，并保留本页片段和代码示例。
+由于 `content/blog/_index.md` 声明了 `version_shared: true`，旧版手册里的 `/blog/` 会打开默认版本的同语言博客；未标共享的 v4.2 新章节若在 v4.1 缺失，则会按缺页策略诊断，不会静默跳去新版命令。显式指定版本后，主题只查指定版本。找不到页面时，构建默认告警，写明链接所在的内容文件，并保留原地址。将 `params.links.missing` 设为 `error` 可以让构建失败，设为 `ignore` 可以静默输出。开启 `params.ui.version_link: true` 后，多版本手册页的操作菜单和命令面板会增加「复制此版本链接」（如 `/v4.2/docs/install/`），`version_shared` 共享栏目自动省略该项。保留 `defaultContentVersionInSubdir: false` 时，应为当期手册路径配置临时 `302` 跳转（限定在 `/v4.2/docs/* -> /docs/:splat 302` 等承诺归档的手册路径，不要使用全站 `/*`，已冻结补丁号 `/v4.1.0/* -> /v4.1/:splat` 则用 `301`），使工单里粘贴的版本链接在当期跳至 `/docs/*`，切出 `v4.3` 默认版并撤下旧规则后仍直达 `/v4.2/docs/*` 原文。指向别名的链接保持别名地址并留在读者所在的版本，由该版本的重定向带往目标页。设置 `disableAliases: true` 时，需要在部署端配置重定向。`../install/` 这类相对 URL、`/_print/book/` 这类打印地址和 `/docs/install/index.md` 这类 Markdown 输出同样留在该版本。引用源页面时可以使用相对的 `.md` 路径。引用 `static/` 中的 Markdown 下载文件时，从站点根路径写起，例如 `/downloads/guide.md`。下方的发布产物检查会确认这个文件已经落盘。仅由 `static/` 提供的目录仍会报告缺页。Markdown 导出使用相同的目标地址，并保留本页片段和代码示例。
 
 顶栏、页脚和命令面板都能切到另一版本的对应页。目标版本没有这一页时，读者会到该版本首页。开启 `params.ui.compare: true` 后，按 {{< kbd "V" >}} 可在双列视图中与同一页面的另一原生版本并排对照（附带联动的版本与语言菜单）。搜索仅返回当前版本的页面。设置 `version_home: /docs` 后，打开旧版首页会跳到该版本、该语言的文档根页。省略它即可保留落地页。旧版页面会提示最新版本，并默认将 `<link rel="canonical">` 归并至默认版本的同源对应页（若新版已删除该页，则自动回退到其间保留该页的最新版本或本页自身，并在向前归并时自动退出旧版 `sitemap.xml` 与 `hreflang` 列表）。通过 `version_status: archived` 可以给整版手册或单个栏目显示归档横幅；若希望搜索引擎彻底不再收录某个退役版本，可在同一条 `cascade` 中一并加上 `noindex: true`。项目同时定义了[受众空间（角色）](/zh/docs/customize/roles/)时，`params.versions` 条目支持用 `roles` 按空间过滤。
 

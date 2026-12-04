@@ -146,6 +146,7 @@
   - [Map basemaps](http://localhost/docs/design/research/2026-12-01-map-basemaps/index.md): What two published OINK reading pages use and what small raster and vector tile experiments showed for PR 61.
   - [Gap review](http://localhost/docs/design/research/2026-12-02-gap-review/index.md): Build cost and page weight on two sites, the Hugo and Docsy capabilities OINK has not adopted, and the reader, version, search, agent and SEO gaps found in the theme source.
   - [2026-10-13 theme review](http://localhost/docs/design/research/2026-10-13-theme-review/index.md): Reproduced image escaping and interaction defects, their repairs, and local theme and consumer validation.
+  - [Search indexing for versioned manuals](http://localhost/docs/design/research/2026-12-04-versioned-documentation-seo/index.md): What OINK's archive pages declare, how three documentation sites handle older releases, and when an old guide needs its own search result.
   - [Large-table reading research](http://localhost/docs/design/research/2026-10-26-large-table-reading/index.md): Framework and component evidence, measured reading concepts, and a bounded direction for OINK technical tables.
   - [Unified diagram reading](http://localhost/docs/design/decisions/diagram-reading/index.md): Shared Mermaid and local PlantUML viewing, source export and demand loading.
   - [Local search](http://localhost/docs/design/decisions/local-search/index.md): Mixed-language queries, technical identifiers, section results, and palette scope in OINK 1.4.0.

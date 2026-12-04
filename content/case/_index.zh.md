@@ -1,5 +1,6 @@
 ---
 title: OINK 案例
+version_shared: true
 linkTitle: 案例
 description: 七十九个真实 Oink 生产站点，涵盖第三方开源项目、企业团队、个人博客、书籍与 PGSTY 生态。
 search_keywords: [OINK 案例, 示例站点, 生产站点, 社区案例, Apache HugeGraph, Pigsty, Hugo 示例]

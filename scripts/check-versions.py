@@ -9,6 +9,7 @@ its own search index in both languages.
 """
 
 import argparse
+import json
 import re
 import subprocess
 import sys
@@ -16,6 +17,7 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1]
 LANGUAGES = ("en", "zh")
+MANIFEST = re.compile(r'<script\b[^>]*\bid="?td-action-manifest"?[^>]*>(.*?)</script>', re.S)
 EDIT_ACTION = re.compile(r"""data-td-action=(?:"edit_page"|'edit_page'|edit_page)(?=[\s>])""")
 
 
@@ -90,18 +92,80 @@ def check_output(public, edition, pages, default_language):
             fail(f"{edition}/{lang} has no search index of its own")
 
 
+def check_redirects(public, archived):
+    """Patch tags open their archive; current-version links lead to the default manual."""
+    config = (SITE / "hugo.yml").read_text()
+    current = re.search(r"^defaultContentVersion: (v\d+\.\d+)$", config, re.M)[1]
+    redirects = (public / "_redirects").read_text().splitlines()
+    for series in archived:
+        patch = series + ".0"
+        if f"/{patch}/* /{series}/:splat 301" not in redirects or f"/{patch} /{series}/ 301" not in redirects:
+            fail(f"{patch} must redirect (301) to its archived manual")
+    for alias in (current, current + ".0"):
+        if f"/{alias} / 302" not in redirects or f"/{alias}/zh/ /zh/ 302" not in redirects:
+            fail(f"{alias} home must temporarily redirect (302) to the default site")
+        if (f"/{alias}/docs/* /docs/:splat 302" not in redirects
+                or f"/{alias}/zh/docs/* /zh/docs/:splat 302" not in redirects):
+            fail(f"{alias} manual paths must temporarily redirect (302) to the default manual")
+        if any(line.startswith(f"/{alias}/* ") for line in redirects):
+            fail(f"{alias} must scope current-version redirects to manual paths, never whole-site /*")
+    # A host may apply a redirect before it serves a file. No rule may cover a
+    # file an archived edition publishes, by its name or its directory.
+    rules = [fields[0] for fields in (line.partition(" #")[0].split() for line in redirects)
+             if len(fields) in (2, 3) and fields[0].startswith("/")]
+    for series in archived:
+        for file in (public / series).rglob("*"):
+            if not file.is_file():
+                continue
+            address = "/" + file.relative_to(public).as_posix()
+            addresses = {address}
+            if file.name == "index.html":
+                directory = address.removesuffix("index.html")
+                addresses |= {directory, directory.rstrip("/")}
+            for rule in rules:
+                if any(a == rule or (rule.endswith("/*") and a.startswith(rule[:-1])) for a in addresses):
+                    fail(f"redirect rule {rule} covers the archived file {address}")
+
+
+def check_version_links(public, default_language):
+    """A pinned link must survive the next release: the user manual offers one, Design never."""
+    for lang in LANGUAGES:
+        docs = public / ("" if lang == default_language else lang) / "docs"
+        pinned = set()
+        for page in docs.rglob("index.html"):
+            manifest = MANIFEST.search(page.read_text())
+            if manifest and any(action.get("id") == "copy_version_link" and action.get("available")
+                                for action in json.loads(manifest[1]).get("actions", [])):
+                pinned.add(page.parent.relative_to(docs).as_posix())
+        leaked = sorted(route for route in pinned if route == "design" or route.startswith("design/"))
+        if leaked:
+            fail(f"{lang}/docs/design must not offer a pinned version link: {leaked[:3]}")
+        if "start" not in pinned:
+            fail(f"{lang}/docs/start should offer a pinned version link")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--public", type=Path, help="also check this build output")
     parser.add_argument("--default-language", choices=LANGUAGES, default="en",
                         help="language published without a URL prefix")
+    parser.add_argument("--no-version-links", action="store_true",
+                        help="the build turns params.ui.version_link off")
     args = parser.parse_args()
+    archived = []
     for edition, commit in editions():
+        archived.append(edition)
         pages = check_sources(edition, commit)
         if args.public:
             check_output(args.public.resolve(), edition, pages, args.default_language)
         scope = f"; {pages} pages per language built with archive notices" if args.public else ""
         print(f"{edition}: content/{edition} and data/home/{edition} match {commit[:7]}{scope}")
+    if args.public:
+        check_redirects(args.public.resolve(), archived)
+        if not args.no_version_links:
+            check_version_links(args.public.resolve(), args.default_language)
+        pinned = "" if args.no_version_links else "; pinned version links cover the manual, not Design"
+        print(f"Redirects keep archived files reachable{pinned}.")
 
 
 if __name__ == "__main__":

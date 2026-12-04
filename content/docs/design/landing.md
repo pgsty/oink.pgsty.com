@@ -22,7 +22,7 @@ The homepage can still use `data/home/<lang>.yaml` with the same renderer.
 Non-home pages resolve `sections` in this order: inline front matter, `data/landing/<key>/<lang>.yaml`, exact-language entries in `data/landing/<key>.yaml`, then English or unsuffixed local data.
 Landing never fetches mutable facts. Commit or generate stars, prices, screenshots, and avatars before Hugo runs.
 
-`params.ui.landing_search` defaults to true. It enables the existing local Palette only when `offline_search` is enabled.
+Landing layout lookup is case-insensitive for the compact site drawer and local search. `params.ui.landing_search` applies to non-home Landing pages, including those of type `docs`, and defaults to true. It enables the existing local Palette only when `offline_search` is enabled.
 `params.ui.github_stars` and `params.ui.alt_site` are optional local interface facts.
 
 ## Section registry {#section-registry}

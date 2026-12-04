@@ -1,5 +1,6 @@
 ---
 title: OINK Release Notes
+version_shared: true
 linkTitle: Release
 description: Oink release notes, Hugo-only build requirements, and versioned upgrade history
 search_keywords: [OINK release, release notes, changelog, version history, upgrade]

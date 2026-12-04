@@ -1,5 +1,6 @@
 ---
 title: Expo
+version_shared: true
 linkTitle: Expo
 description: 浏览图片相册，逐张查看原图。
 weight: 45

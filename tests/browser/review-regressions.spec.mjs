@@ -182,10 +182,44 @@ test('Chinese release pagination is a localized navigation landmark', async ({ p
   await expect(pager.getByRole('button')).toHaveCount(0);
 });
 
-test('desktop Expo keeps the article width for its introduction', async ({ page }) => {
-  await page.setViewportSize({ width: 1280, height: 900 });
+test('Expo keeps its narrow and wide introduction widths with a site-wide lead rule', async ({ page }) => {
+  await page.setViewportSize({ width: 600, height: 900 });
   await page.goto('/expo/');
-  await expect(page.locator('.td-expo-content > .lead')).toHaveCSS('max-width', '100%');
+  await page.evaluate(() => document.fonts.ready);
+  const lead = page.locator('.td-expo-content > .lead');
+  const measure65ch = () => lead.evaluate(node => {
+    const ruler = node.appendChild(document.createElement('span'));
+    ruler.style.maxWidth = '65ch';
+    const width = getComputedStyle(ruler).maxWidth;
+    ruler.remove();
+    return width;
+  });
+  const project = page.locator('link[rel="stylesheet"][href*="/css/project."]');
+  await project.evaluate(link => link.sheet.insertRule('.lead { max-width: 24rem }', link.sheet.cssRules.length));
+  await expect(lead).toHaveCSS('max-width', await measure65ch());
+  await page.setViewportSize({ width: 992, height: 900 });
+  await expect(lead).toHaveCSS('max-width', '100%');
+  await lead.evaluate(node => node.parentElement.classList.remove('td-content'));
+  await expect(lead).toHaveCSS('max-width', await measure65ch());
+  await lead.evaluate(node => node.parentElement.classList.add('td-content'));
+  await project.evaluate(link => link.sheet.insertRule('.td-expo-content > .lead { max-width: 420px }', link.sheet.cssRules.length));
+  await expect(lead).toHaveCSS('max-width', '420px');
+});
+
+test('project.css can underline interactive Landing heading links', async ({ page }) => {
+  await page.goto('/tests/landing-code-focus/');
+  const heading = page.locator('#plain-lines .td-landing-section__head a');
+  await page.locator('link[rel="stylesheet"][href*="/css/project."]').evaluate(link => {
+    link.sheet.insertRule('.td-landing-section__head a { text-decoration-line: underline }', link.sheet.cssRules.length);
+  });
+  await heading.hover();
+  await expect(heading).toHaveCSS('text-decoration-line', 'underline');
+  await page.mouse.down();
+  await expect(heading).toHaveCSS('text-decoration-line', 'underline');
+  await page.mouse.move(0, 0);
+  await page.mouse.up();
+  await heading.focus();
+  await expect(heading).toHaveCSS('text-decoration-line', 'underline');
 });
 
 test('Landing heading interactions and printed body links keep their decoration', async ({ page }) => {

@@ -32,7 +32,7 @@ spec-build:
 spec-check: spec-build
 	python3 "$(theme_dir)/bin/check-version-links.py" --public $(spec_public) --build-log tmp/spaces/build.log --base-url https://oink.pgsty.com/
 	python3 scripts/check-spaces.py $(spec_public) --build-log tmp/spaces/build.log
-	python3 scripts/check-versions.py --public $(spec_public) --default-language zh
+	python3 scripts/check-versions.py --public $(spec_public) --default-language zh --no-version-links
 	node scripts/check-rendered-links.mjs $(spec_public)
 
 spec-browser:

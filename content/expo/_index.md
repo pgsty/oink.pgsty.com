@@ -1,5 +1,6 @@
 ---
 title: Expo
+version_shared: true
 linkTitle: Expo
 description: Browse image albums and inspect each original.
 weight: 45
