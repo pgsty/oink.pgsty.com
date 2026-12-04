@@ -262,3 +262,34 @@ test('a stable-only translation borrows the host palette inside Duo View', async
   }
   expect(await page.evaluate(() => localStorage.getItem('td-preset'))).toBe('ink');
 });
+
+test('an open stable-only pane follows an appearance change in another tab', async ({ page, context }) => {
+  await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+  await page.goto('/tests/compare-reader/');
+  await page.locator('[data-td-compare-open]').click();
+  await expect(page.locator('[data-td-compare-sync]')).toBeEnabled();
+  const panes = [0, 1].map(side => page.frameLocator(`iframe[data-td-compare-frame="${side}"]`));
+  await expect(panes[1].locator('html')).toHaveAttribute('lang', /^zh/);
+  await expect(panes[1].locator('html')).toHaveAttribute('data-td-preset', 'paper');
+  await expect(panes[1].locator('link[data-td-experimental-presets]')).toHaveCount(1);
+
+  const other = await context.newPage();
+  await other.goto('/tests/compare-reader/');
+  await other.locator('[data-td-appearance-trigger]:visible').first().press('Enter');
+  const menu = other.locator('dialog.td-appearance__panel[open]');
+  await menu.locator('[data-td-preset-value="ink"]').press('Space');
+  for (const pane of panes) {
+    await expect(pane.locator('body')).toHaveCSS('background-color', 'rgb(243, 234, 215)');
+  }
+  await menu.locator('[data-bs-theme-value="dark"]').press('Space');
+
+  for (const surface of [other, page, ...panes]) {
+    await expect(surface.locator('html')).toHaveAttribute('data-bs-theme', 'dark');
+    await expect(surface.locator('html')).toHaveAttribute('data-td-preset', 'ink');
+    await expect(surface.locator('html')).toHaveCSS('background-color', 'rgb(27, 23, 48)');
+    await expect(surface.locator('body')).toHaveCSS('background-color', 'rgb(27, 23, 48)');
+  }
+  await page.bringToFront();
+  await page.locator('[data-td-compare-close]').click();
+  expect(await page.evaluate(() => localStorage.getItem('td-preset'))).toBe('ink');
+});

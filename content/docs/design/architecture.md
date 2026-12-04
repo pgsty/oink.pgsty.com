@@ -191,12 +191,17 @@ A standalone Print template can call `head-css.html` with its Page alone.
 Duo View panes inherit the host preset. When a stable-only translation opens
 inside a host offering experiments, the pane copies the host's experimental
 stylesheet URL and integrity attributes into the same position before
-`compare` and `project`. Top-level pages use their own menu and saved choice.
+`compare` and `project`. The host also applies later preset changes from
+other tabs to both open panes. Outside Duo View, each page checks the saved
+preset against its own menu.
 
-Paper's screen overrides follow Landing's dark-mode rules. The wide Expo
-introduction takes the article width from `brand` at 992px and above. The
-core accessibility rules control focused, hovered and active Landing heading
-links. Printed Landing Markdown and Preview body links retain their underline
+Paper's screen overrides follow Landing's dark-mode rules. The Expo
+introduction has a maximum width of `65ch` below 992px and takes the article
+width from `brand` at 992px and above. A site can override either width with
+`.td-expo-content > .lead` in `project.css`. The core accessibility rules
+control the default decoration of focused, hovered and active Landing heading
+links. A site can override it with `.td-landing-section__head a`.
+Printed Landing Markdown and Preview body links retain their underline
 both from ordinary HTML and from the dedicated Print output. The core print
 rule sets `--td-landing-print-link-decoration` on content links. Its fallback
 keeps the Landing reset in a site-owned shell, including when that site sets
@@ -250,11 +255,11 @@ and `.mark` class variants, and a few `.td-content` ones); no rule or
 declaration changed. With the static split of `expo`, `landing-page`,
 `experimental-presets`, and `compare` (measured 2026-12-04 on Hugo 0.171.0),
 theme CSS on a default Paper reading page with comparison off drops from
-655,253 bytes (99,583 bytes gzip) to 528,859 bytes (78,969 bytes gzip)—a 19.3%
+655,253 bytes (99,583 bytes gzip) to 528,835 bytes (78,964 bytes gzip)—a 19.3%
 minified and 20.7% gzip reduction with zero extra HTTP requests; on the full
 documentation site (all six presets and comparison enabled), theme CSS
 including `project.css` on a Docs page drops from 659,946 bytes (100,891 bytes
-gzip) to 596,304 bytes (91,886 bytes gzip). These totals exclude Font Awesome and sum each linked file compressed separately at gzip level 9. Published v1.5.1 fails on Hugo 0.170, because Hugo then
+gzip) to 596,280 bytes (91,881 bytes gzip). These totals exclude Font Awesome and sum each linked file compressed separately at gzip level 9. Published v1.5.1 fails on Hugo 0.170, because Hugo then
 requires Dart Sass. The [upgrade guide](/docs/admin/upgrade/#sass-hooks)
 describes how to convert existing hooks.
 

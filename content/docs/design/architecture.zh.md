@@ -149,9 +149,9 @@ Bootstrap 组件拆分：其中带有主题的调色板，与某条 Bootstrap �
 
 自行嵌入 Landing 的 HTML 布局可在调用 `{{ partial "head-css.html" . }}` 或 `head.html` 前设置 `{{ .Store.Set "tdStyleLayout/html" "landing" }}`。对应的 Print 模板把 `tdStyleLayout/print` 设为 `landing`。主题 Blog 列表在 head 渲染前声明 `blog`，挂载到使用通用或 Blog 基模板的自定义类型时，也按实际渲染的图库控件选包。直接嵌入这些控件的自定义 HTML 布局可声明 `expo`。独立 Print 模板只传 Page 给 `head-css.html` 即可。
 
-双列视图的窗格继承宿主页的预设。当只提供稳定预设的译文在提供实验预设的宿主页内打开时，窗格复制宿主实验样式表的 URL 和完整性属性，仍排在 `compare` 与 `project` 前。直接访问该译文时，页面使用自己的菜单和已保存的选择。
+双列视图的窗格继承宿主页的预设。当只提供稳定预设的译文在提供实验预设的宿主页内打开时，窗格复制宿主实验样式表的 URL 和完整性属性，仍排在 `compare` 与 `project` 前。读者在其他标签页切换预设时，宿主会把新预设同步到两个已打开的窗格。双列视图以外的页面按自己的菜单校验已保存的选择。
 
-Paper 的屏幕覆盖规则排在 Landing 的深色规则之后。宽度达到 992px 时，Expo 简介采用 `brand` 给出的文章宽度。核心无障碍样式控制 Landing 标题链接悬停、聚焦与激活时的装饰。打印普通 HTML 或独立 Print 页面时，Landing 的 Markdown 与 Preview 正文链接都保留下划线。核心打印规则在正文链接上设置 `--td-landing-print-link-decoration`。自有外壳使用其回退值，即使站点对所有 `a` 设置了打印装饰，也保留原有的 Landing 链接样式。
+Paper 的屏幕覆盖规则排在 Landing 的深色规则之后。视口窄于 992px 时，Expo 简介的最大宽度为 `65ch`，达到 992px 时采用 `brand` 给出的文章宽度。站点可在 `project.css` 中用 `.td-expo-content > .lead` 覆盖两种宽度。核心无障碍样式给出 Landing 标题链接悬停、聚焦与激活时的默认装饰，站点可用 `.td-landing-section__head a` 覆盖。打印普通 HTML 或独立 Print 页面时，Landing 的 Markdown 与 Preview 正文链接都保留下划线。核心打印规则在正文链接上设置 `--td-landing-print-link-decoration`。自有外壳使用其回退值，即使站点对所有 `a` 设置了打印装饰，也保留原有的 Landing 链接样式。
 
 站点自有外壳使用的四份样式表（`chrome`、`landing`、`search`、`compare`）没有自己的独立源码：它们列出的每一层均复用主题样式层集合，且名称与语义保持不变。站点布局按名称取用，并自行压缩、加指纹：
 
@@ -186,10 +186,10 @@ Bootstrap、字体角色或任何其他主题规则。
 `.td-content` 选择器），但没有任何规则或声明发生变化。按布局与站点开关静态
 拆出 `expo`、`landing-page`、`experimental-presets` 与 `compare` 后（2026-12-04
 于 Hugo 0.171.0 实测）：默认 Paper 且关闭对照的普通阅读页，主题 CSS 从 655,253 字节
-（gzip 99,583 字节）降至 528,859 字节（gzip 78,969 字节），减少 19.3% 压缩前体积与
+（gzip 99,583 字节）降至 528,835 字节（gzip 78,964 字节），减少 19.3% 压缩前体积与
 20.7% gzip 体积且不增加 HTTP 请求；开启全部六套预设与对照阅读的文档站普通文档页，
-主题 CSS（含 `project.css`）从 659,946 字节（gzip 100,891 字节）降至 596,304 字节
-（gzip 91,886 字节）。以上数字剔除 Font Awesome，gzip 以级别 9 逐文件压缩后求和。已发布的 v1.5.1 在
+主题 CSS（含 `project.css`）从 659,946 字节（gzip 100,891 字节）降至 596,280 字节
+（gzip 91,881 字节）。以上数字剔除 Font Awesome，gzip 以级别 9 逐文件压缩后求和。已发布的 v1.5.1 在
 Hugo 0.170 上构建失败，因为 Hugo 此时要求安装 Dart Sass。已有钩子的转换方法见
 [升级指南](/zh/docs/admin/upgrade/#sass-hooks)。
 
