@@ -113,6 +113,26 @@ test('a development manual still requires the exact published installation pin',
   assert.equal(runCheck('require github.com/pgsty/oink v1.9.0\n', config).status, 1);
 });
 
+test('a native manual may run ahead only while the release keeps its own edition', () => {
+  const config = (editions) => [
+    'defaultContentVersion: v1.9',
+    'versions:',
+    ...editions.map((edition, index) => `  ${edition}: {weight: ${index + 1}}`),
+    'params:',
+    '  version: v1.9',
+    '  tdVersion:',
+    '    latest: v1.8.0',
+    '',
+  ].join('\n');
+  const passed = runCheck('require github.com/pgsty/oink v1.8.0\n', config(['v1.9', 'v1.8']));
+  assert.equal(passed.status, 0, passed.stderr);
+  assert.match(passed.stdout, /v1\.9 manual, v1\.8\.0 published theme/);
+  assert.equal(runCheck('require github.com/pgsty/oink v1.9.0\n', config(['v1.9', 'v1.8'])).status, 1);
+  const missing = runCheck('require github.com/pgsty/oink v1.8.0\n', config(['v1.9', 'v1.7']));
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /versions has no v1\.8 manual/);
+});
+
 test('rejects disagreement between the advertised current and latest versions', () => {
   const result = runCheck(
     'module example.test/site\n\nrequire github.com/pgsty/oink v0.3.0\n',

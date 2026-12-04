@@ -8,9 +8,12 @@ const sourceRoot = path.resolve(process.argv[2] ?? 'content');
 const failures = [];
 const wordCharacter = /[\p{L}\p{N}]/u;
 
+// Archived editions in content/vX.Y/ are frozen release-day manuscripts:
+// scripts/check-versions.py guards them, and today's style rules do not apply.
 function walk(dir) {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
     const item = path.join(dir, entry.name);
+    if (entry.isDirectory() && dir === sourceRoot && /^v\d+\.\d+$/.test(entry.name)) return [];
     return entry.isDirectory() ? walk(item) : [item];
   });
 }

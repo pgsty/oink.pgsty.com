@@ -1,0 +1,8 @@
+{{- /* An archived edition's home keeps the landing data it shipped with, kept in
+       data/home/<version>/<lang>.yaml. Otherwise the theme's lookup applies:
+       the page language, then English, then a single-language data/home.yaml. */ -}}
+{{- $root := index hugo.Data "home" | default dict -}}
+{{- if not .Site.Version.IsDefault }}{{ with index $root .Site.Version.Name }}{{ $root = . }}{{ end }}{{ end -}}
+{{- with index $root .Site.Language.Lang }}{{ return . }}{{ end -}}
+{{- with index $root "en" }}{{ return . }}{{ end -}}
+{{- return $root -}}

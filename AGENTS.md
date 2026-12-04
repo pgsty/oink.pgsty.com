@@ -27,25 +27,26 @@ actual tags, module resolution and deployment before making release claims.
 - This site is the canonical integration, browser, accessibility, responsive,
   and visual-review surface for theme development.
 - The site imports the theme in `hugo.yml` and pins it in `go.mod`.
-- The root `hugo.yml` owns site configuration and the published-pin build.
-  Native manual builds additionally load `manuals/hugo.yml` for release
-  identities, archived content mounts and per-edition metadata.
+- The root `hugo.yml` owns site configuration, the native versions and the
+  published-pin build. `spaces/hugo.yml` and `tests/fixtures/*.yml` layer on it.
 - For sibling-checkout development, set `HUGO_MODULE_REPLACEMENTS` inline for
   the command that needs the local theme; do not generate a workspace from the
   Makefile or commit a filesystem module replacement.
 - New consumer sites start from `pgsty/oink-starter`, not this documentation
   and regression repository.
 
-## Historical manuals
+## Versions
 
-The archive contains the reviewed bilingual user manuals for 17 minor series
-from v0.1 through v1.8. The reader-facing names and routes use `vX.Y`.
-The source directory names and installation references identify the exact
-snapshot used for each manual. Edit the active v1.9 manual in `content/docs/`.
-Each archive contains its release homepage and manual. Blogs, cases and other sections use the current site.
-Preserve release-specific commands, examples, source links and explicit
-heading IDs. `manuals/sources.tsv` identifies the original manuscripts and
-route inventories. See the README for the package checksum and mount layout.
+The site publishes two native versions declared in `hugo.yml`. `content/` is
+the v1.9 manual and the shared site; edit the manual in `content/docs/`.
+`content/v1.8/` and `data/home/v1.8/` are the v1.8.0 manual, home page and
+landing data, byte-for-byte as of `b1d2cb9`; `scripts/check-versions.py`
+fails on any change there, so never edit them. Blogs, cases, books, release
+notes and Design records exist only in the current site.
+
+`archive/` keeps the reviewed v0.1–v1.7 manuals and their source manifest in
+Git. Hugo does not read it; do not edit or delete it. See `archive/README.md`
+and the README's Versions section for archiving a release.
 
 ## Content conventions
 
@@ -84,14 +85,9 @@ Use the smallest relevant command from `package.json`. The Make targets select t
 |----------------|--------------------------------------------------------------|
 | `make check`   | Sibling `../oink`; current-site non-browser regression suite           |
 | `make browser` | Sibling `../oink`; current-site and fixture Playwright/axe suites|
-| `make dev`     | Sibling `../oink`; all manual editions in a memory-rendered preview |
-| `make dev EDITION=v1.4` | Bilingual preview of one edition at its usual URLs |
-| `make spec` | Sibling theme; three bilingual Docs editions and the Chinese Design Space at `/spec/` |
+| `make dev`     | Sibling `../oink`; memory-rendered preview of both versions |
+| `make spec` | Sibling theme; both bilingual Docs versions and the Chinese Design Space at `/spec/` |
 | `make spec-check` / `make spec-browser` | Verify the SPEC build, legacy HTML redirects and reader interactions |
-| `make manuals-build` | Sibling `../oink`; minified matrix at `tmp/manuals/public/` |
-| `make manuals-build EDITION=v1.4` | One edition at `tmp/manuals/edition/` |
-| `make manuals-check` | Full matrix build, manuscript/route inventory and link checks |
-| `make manuals-browser` | Full matrix build and browser tests on that output |
 | `make build`   | Published pin; minified Hugo build                           |
 | `make serve`   | Published pin; production preview without fast/live reload   |
 
@@ -116,8 +112,8 @@ Hugo version or prescribe a Go version for users, and do not test older Hugo
 releases in CI. The stylesheet is plain CSS in `assets/css/project.css` with no
 Sass compiler. Never enable `--panicOnWarning` or `HUGO_PANICONWARNING`.
 Warnings remain visible and are reviewed. CI uses Node 26.13.0, Hugo `latest`,
-and stable Go. The edition mounts and the small browser fixture are separate inputs.
-Use the real manual targets to validate historical coverage and switching.
+and stable Go. The browser fixtures mount both versions; `test:versions` covers
+the real v1.8 archive and the synthetic roles matrix.
 
 For published-pin acceptance, disable environment replacements and both
 workspace mechanisms, verify advertised/pinned versions, and build:
@@ -140,7 +136,7 @@ scope explicitly. When `PLAYWRIGHT_BASE_URL` points to an existing server,
 identify its module source and configuration instead of assuming the test
 started the current checkout. CLI command checks remain owned by the CLI's Make targets.
 
-Keep generated `public/`, `resources/`, `tmp/`, caches, and workspace files out
+Keep generated `public/`, `tmp/`, caches, and workspace files out
 of Git. Preserve unrelated source edits. Local validation, commits, theme/CLI
 publication, consumer adoption, and hosted deployment are separate states.
 

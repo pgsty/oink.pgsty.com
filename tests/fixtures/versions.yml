@@ -1,31 +1,29 @@
+# Synthetic roles over the site's own v1.9 and v1.8 versions (declared in
+# hugo.yml): small page subsets keep the matrix fast and its menus predictable.
 defaultContentRole: public
-defaultContentVersion: v4.2
 roles:
   public: {weight: 1}
   enterprise: {weight: 2}
   spec: {weight: 3}
-versions:
-  v4.2: {weight: 1}
-  v4.1: {weight: 2}
 module:
   mounts:
-    - {source: content, target: content, sites: {matrix: {roles: [public], versions: [v4.2]}}}
+    - {source: content, target: content, files: ['! v1.8/**'], sites: {matrix: {roles: [public], versions: [v1.9]}}}
     - source: content
       target: content
       files: ['docs/_index*', 'docs/customize/_index*', 'docs/customize/config*', 'docs/customize/versions*', 'book/**']
-      sites: {matrix: {roles: [public], versions: [v4.1]}}
+      sites: {matrix: {roles: [public], versions: [v1.8]}}
     - source: content/docs/customize
       target: content
       files: ['_index*']
-      sites: {matrix: {roles: [enterprise], versions: [v4.2]}}
+      sites: {matrix: {roles: [enterprise], versions: [v1.9]}}
     - source: content
       target: content
       files: ['docs/_index*', 'docs/customize/_index*', 'docs/customize/config*', 'docs/customize/roles*']
-      sites: {matrix: {roles: [enterprise], versions: [v4.2]}}
+      sites: {matrix: {roles: [enterprise], versions: [v1.9]}}
     - source: content/docs/design/proposals
       target: content
       files: ['_index.zh.md', 'roles.zh.md']
-      sites: {matrix: {roles: [spec], versions: [v4.2], languages: [zh]}}
+      sites: {matrix: {roles: [spec], versions: [v1.9], languages: [zh]}}
 cascade:
   - type: docs
     target:
@@ -33,8 +31,6 @@ cascade:
       sites: {matrix: {roles: [enterprise, spec]}}
 params:
   version_home: /docs
-  version_menu: Versions
-  versions: []
   ui:
     roles:
       public: {label: Docs, icon: fa-solid fa-book}
