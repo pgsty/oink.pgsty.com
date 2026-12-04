@@ -14,7 +14,7 @@ Markdown, run `hugo`, and get a static site with a navigation tree, local
 full-text search, light and dark modes, and a print view. The theme ships every
 script, font and stylesheet it uses, so the build needs no Node.js, npm or CDN.
 
-This manual covers the upcoming **OINK 1.9** release. [Get started](/docs/start/) to run the documentation site locally.
+This manual covers the upcoming **OINK 1.9** release. [Get started](/docs/start/) to run the documentation site locally. Using the stable release? Read the [1.8 manual](/v1.8/docs/).
 
 ## Where to start {#five-entries}
 

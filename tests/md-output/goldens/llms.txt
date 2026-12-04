@@ -160,3 +160,8 @@
 
 - [English](http://localhost/index.md)
 - [简体中文](http://localhost/zh/index.md)
+
+## Site versions
+
+- [v1.9](http://localhost/index.md)
+- [v1.8](http://localhost/v1.8/index.md)

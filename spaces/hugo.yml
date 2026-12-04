@@ -1,10 +1,7 @@
-# Working-language preview. Hugo omits the default language and version from URLs.
+# Working-language preview of the Design contracts as a SPEC space beside the
+# public manual. It layers on hugo.yml, which declares the v1.9 and v1.8
+# versions. Hugo omits the default language, version and role from URLs.
 defaultContentLanguage: zh
-defaultContentVersion: v1.9
-versions:
-  v1.9: {weight: 1}
-  v1.7: {weight: 2}
-  v1.6: {weight: 3}
 resourceDir: tmp/spaces/resources
 defaultContentRole: public
 roles:
@@ -12,8 +9,6 @@ roles:
   spec: {weight: 2}
 
 params:
-  version: v1.9
-  versions: []
   # Destination for bookmarks from this site's former docs/design section.
   design_role: spec
 
@@ -26,72 +21,35 @@ module:
         - {source: i18n, target: i18n}
         - {source: layouts, target: layouts}
         - {source: static, target: static}
-        - {source: layouts/_partials/content/site-link.html, target: layouts/_partials/manuals/theme-link.html}
-        - {source: layouts/_partials/landing/home-data.html, target: layouts/_partials/manuals/theme-home-data.html}
-        - {source: layouts/_partials/content/markdown-document.md, target: layouts/_partials/manuals/theme-document.md}
-        - {source: layouts/_partials/page-annotation.html, target: layouts/_partials/manuals/theme-annotation.html}
-        - {source: layouts/_shortcodes/include.html, target: layouts/_partials/manuals/theme-include.html}
+        # spaces/layouts wraps these theme templates.
+        - {source: layouts/_partials/content/site-link.html, target: layouts/_partials/spaces/theme-link.html}
         - {source: layouts/sitemap.xml, target: layouts/_partials/spaces/theme-sitemap.xml}
         - {source: layouts/_partials/content/rss.html, target: layouts/_partials/spaces/theme-rss.html}
         - {source: layouts/docs/list.html, target: layouts/docs/space-home.html}
         - {source: layouts/docs/list.print.html, target: layouts/docs/space-home.print.html}
   mounts:
     - {source: spaces/layouts, target: layouts}
-    - {source: manuals/layouts/_partials/content/site-link.html, target: layouts/_partials/spaces/manual-link.html}
-    - {source: manuals/layouts, target: layouts}
     - {source: layouts, target: layouts}
     # Untagged public manuscripts are English. Hugo assigns *.zh.md to Chinese.
-    - {source: content, target: content, files: ["! /docs/design/**"], sites: {matrix: {roles: [public], versions: [v1.9], languages: [en]}}}
+    - {source: content, target: content, files: ["! /docs/design/**", "! /v1.8/**"], sites: {matrix: {roles: [public], versions: [v1.9], languages: [en]}}}
+    - {source: content/v1.8, target: content, sites: {matrix: {roles: [public], versions: [v1.8], languages: [en]}}}
     - {source: content/docs/design, target: content, files: ["*.zh.md", "**/*.zh.md"], sites: &work {matrix: {roles: [spec]}}}
-    # The archive is stored as shared page bundles. Select the same sources as manuals/hugo.yml.
-    - {source: manuals/home-data, target: data/editionhomes}
-    - {source: data, target: data}
-    - {source: manuals/homes/v1.7, target: content, sites: &old17 {matrix: {roles: [public], versions: [v1.7], languages: [en]}}}
-    - {source: manuals/homes/v1.6, target: content, sites: &old16 {matrix: {roles: [public], versions: [v1.6], languages: [en]}}}
-    - {source: manuals/editions/v0.5.1--v1.6.0, target: content, sites: *old16}
-    - {source: manuals/editions/v0.6.1--v1.6.0, target: content, sites: *old16}
-    - {source: manuals/editions/v0.7.1--v1.6.0, target: content, sites: *old16}
-    - {source: manuals/editions/v0.8.2--v1.6.0, target: content, sites: *old16}
-    - {source: manuals/editions/v1.2.0--v1.6.0, target: content, sites: *old16}
-    - {source: manuals/editions/v1.3.2--v1.6.0, target: content, sites: *old16}
-    - {source: manuals/editions/v1.3.2--v1.7.0, target: content, sites: &oldboth {matrix: {roles: [public], versions: [v1.6, v1.7], languages: [en]}}}
-    - {source: manuals/editions/v1.4.0--v1.6.0, target: content, sites: *old16}
-    - {source: manuals/editions/v1.5.1--v1.6.0, target: content, sites: *old16}
-    - {source: manuals/editions/v1.6.0, target: content, sites: *old16}
-    - {source: manuals/editions/v1.6.0--v1.7.0, target: content, sites: *oldboth}
-    - {source: manuals/editions/v1.7.0, target: content, sites: *old17}
-    - {source: content/docs/components, target: content/docs/components, files: ["drawio/*.png", "drawio/*.svg", "image/*.webp"], sites: *oldboth}
-    - {source: content/docs/components, target: content/docs/components, files: ["audio/*.mp3", "map/*.webp", "video/*.jpg", "video/*.mp4", "video/*.vtt"], sites: *old17}
-    - {source: manuals/includes, target: assets/manuals}
-    - {source: manuals/static, target: static, files: ["images/**", "v1.6/**", "v1.7/**"]}
-    - {source: assets, target: assets}
-    - {source: static, target: static}
 
+# A cascade list replaces the one in hugo.yml, so the v1.8 entries repeat it.
 cascade:
   - target: {sites: {matrix: {roles: [spec], languages: [en]}}}
     build: {render: never, list: never}
-  - target: {sites: {matrix: {roles: [spec], versions: [v1.6, v1.7]}}}
+  - target: {sites: {matrix: {roles: [spec], versions: [v1.8]}}}
     build: {render: never, list: never}
-  - target: {kind: "{taxonomy,term}", sites: &archived {matrix: {roles: [public], versions: [v1.6, v1.7]}}}
+  - target: {kind: "{taxonomy,term}", sites: {matrix: {roles: [public], versions: [v1.8]}}}
     build: {render: never, list: never}
-  - target: {sites: *archived}
-    params: {navbar_enabled: true, navbar_autohide: false, github_repo: ""}
-  - target: {sites: {matrix: {roles: [public], versions: [v1.7]}}}
+  - target: {sites: {matrix: {roles: [public], versions: [v1.8]}}}
     params:
       version_status: archived
-      version: v1.7
-      manuscript: 50819366af2cfd54f5ac672b3d799f178822d5a1
-      tdVersion:
-        latest: v1.7.0
-      hugoMinVersion: 0.169.0
-  - target: {sites: {matrix: {roles: [public], versions: [v1.6]}}}
-    params:
-      version_status: archived
-      version: v1.6
-      manuscript: 53ffb8ad82453a313473df3b807020df7e73b0a8
-      tdVersion:
-        latest: v1.6.0
-      hugoMinVersion: 0.169.0
+      version: v1.8
+      tdVersion: {latest: v1.8.0}
+      navbar_autohide: false
+      github_repo: ''
   - type: docs
     layout: space-home
     outputs: [HTML, markdown, LLMS, NAVJSON, RSS, print]

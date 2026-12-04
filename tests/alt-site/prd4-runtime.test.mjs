@@ -136,6 +136,8 @@ test('default subpath output localizes manifests and keeps print static', () => 
         'open_github',
         'browse_history',
         'compare_translations',
+        // The site publishes the v1.8 manual beside v1.9.
+        'compare_versions',
       ],
     );
   }

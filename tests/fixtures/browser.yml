@@ -1,9 +1,9 @@
 module:
   mounts:
-    - source: content
-      target: content
-    - source: tests/fixtures/browser/content
-      target: content/tests
+    # The site's own versions, as in hugo.yml; fixtures join the current one.
+    - {source: content, target: content, files: ['! v1.8/**'], sites: {matrix: {versions: [v1.9]}}}
+    - {source: content/v1.8, target: content, sites: {matrix: {versions: [v1.8]}}}
+    - {source: tests/fixtures/browser/content, target: content/tests, sites: {matrix: {versions: [v1.9]}}}
     - source: layouts
       target: layouts
     - source: tests/fixtures/browser/layouts

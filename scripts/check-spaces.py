@@ -156,7 +156,7 @@ def main():
         check_redirect(public / old / "proposals/local-search/index.html", home + "decisions/local-search/")
     if chinese:
         check_redirect(public / args.role / "index.html", home)
-    for unused in ("en", "v1.6", "v1.7", "v1.9"):
+    for unused in ("en", "v1.8", "v1.9"):
         directory = public / args.role / unused
         if directory.exists():
             raise ValueError(f"unexpected Design edition or language output at {directory}")

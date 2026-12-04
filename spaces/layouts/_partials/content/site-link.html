@@ -7,4 +7,4 @@
   {{- $path = replaceRE "^/(?:en/|zh/)?docs/design/?" "" $path -}}
   {{- $args = merge . (dict "value" (print "/" $role "/" $path (replaceRE "^[^?#]*" "" .value)) "lookupMiss" false) -}}
 {{- end -}}
-{{- return partial "spaces/manual-link.html" $args -}}
+{{- return partial "spaces/theme-link.html" $args -}}

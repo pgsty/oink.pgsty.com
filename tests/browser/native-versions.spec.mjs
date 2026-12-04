@@ -1,36 +1,37 @@
 import { expect, test } from '@playwright/test';
 
 test('old manual keeps its language, search index and comparison panes', async ({ page }) => {
-  await page.goto('/v4.1/zh/');
-  await expect(page).toHaveURL(/\/v4\.1\/zh\/docs\/$/);
-  await page.goto('/v4.1/zh/docs/customize/config/');
+  await page.goto('/v1.8/zh/');
+  await expect(page).toHaveURL(/\/v1\.8\/zh\/docs\/$/);
+  await page.goto('/v1.8/zh/docs/customize/config/');
   await page.locator('[data-td-compare-open]').click();
   await expect(page.locator('[data-td-compare-sync]')).toBeEnabled();
   const panes = page.frames().filter(frame => frame.url().includes('oink_compare_pane=1'));
   expect(panes.map(frame => new URL(frame.url()).pathname).sort()).toEqual([
-    '/v4.1/docs/customize/config/', '/v4.1/zh/docs/customize/config/',
+    '/v1.8/docs/customize/config/', '/v1.8/zh/docs/customize/config/',
   ]);
   await page.keyboard.press('Escape');
-  const fetched = page.waitForResponse(response => response.url().includes('offline-search-index.v4.1.zh.'));
+  const fetched = page.waitForResponse(response => response.url().includes('offline-search-index.v1.8.zh.'));
   await page.locator('[data-td-shell-search-open]:visible').first().click();
   const panel = page.locator('#td-shell-search');
   await panel.getByRole('combobox').fill('多版本');
   expect((await fetched).ok()).toBe(true);
   await panel.getByRole('option', { name: /多版本/ }).first().click();
-  await expect(page).toHaveURL(/\/v4\.1\/zh\/docs\/customize\/versions\//);
+  await expect(page).toHaveURL(/\/v1\.8\/zh\/docs\/customize\/versions\//);
 });
 
 test('the version menu and palette switch versions and V opens version Duo View', async ({ page }) => {
-  await page.goto('/v4.1/docs/customize/versions/');
+  await page.goto('/v1.8/docs/customize/versions/');
   const menu = page.locator('.td-nav-version-menu');
   await menu.getByRole('button').click();
-  await menu.getByRole('link', { name: 'v4.2', exact: true }).click();
+  await menu.getByRole('link', { name: 'v1.9', exact: true }).click();
   await expect(page).toHaveURL('/docs/customize/versions/');
   await page.locator('[data-td-shell-search-open]:visible').first().click();
   const panel = page.locator('#td-shell-search');
-  await panel.getByRole('option', { name: /Versions/ }).first().click();
-  await panel.getByRole('option', { name: /v4\.1/ }).click();
-  await expect(page).toHaveURL(/\/v4\.1\/docs\/customize\/versions\/$/);
+  // The site's English version menu label (hugo.yml) names the palette choice.
+  await panel.getByRole('option', { name: /Documentation versions/ }).first().click();
+  await panel.getByRole('option', { name: /v1\.8/ }).click();
+  await expect(page).toHaveURL(/\/v1\.8\/docs\/customize\/versions\/$/);
   await page.waitForLoadState('load');
   await page.keyboard.press('v');
   const compareDialog = page.locator('dialog[data-td-compare]');
@@ -40,11 +41,11 @@ test('the version menu and palette switch versions and V opens version Duo View'
   await expect(compareDialog.locator('[data-td-compare-language]')).toBeVisible();
   const versionPanes = page.frames().filter(frame => frame.url().includes('oink_compare_pane=1'));
   expect(versionPanes.map(frame => new URL(frame.url()).pathname).sort()).toEqual([
-    '/docs/customize/versions/', '/v4.1/docs/customize/versions/',
+    '/docs/customize/versions/', '/v1.8/docs/customize/versions/',
   ]);
   await page.keyboard.press('v');
   await expect(compareDialog).toBeHidden();
-  const print = await page.goto('/v4.1/_print/book/');
+  const print = await page.goto('/v1.8/_print/book/');
   expect(print.status()).toBe(200);
   const chapters = page.locator('main .td-book-print-page');
   await expect(chapters.filter({ has: page.getByRole('heading', { name: /Take over the site/ }) }))
@@ -55,7 +56,7 @@ test('the version menu and palette switch versions and V opens version Duo View'
 
 test('audience spaces switch with C, keep the role compass on mobile, and confine unlisted spec space', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/v4.1/docs/customize/config/');
+  await page.goto('/v1.8/docs/customize/config/');
   const roleMenu = page.locator('.td-nav-role-menu');
   await roleMenu.getByRole('button').click();
   await expect(roleMenu.getByRole('link')).toHaveText(['Docs', 'Enterprise']);

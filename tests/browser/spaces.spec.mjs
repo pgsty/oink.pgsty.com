@@ -43,14 +43,14 @@ test('Design bookmarks keep the page, query and heading in the working language'
   await expect(page.locator('dialog[data-td-compare]')).toHaveCount(0);
   await page.keyboard.press('c');
   await expect(page).toHaveURL('/');
-  for (const path of ['/spec/en/', '/spec/v1.7/architecture/', '/spec/v1.6/en/']) {
+  for (const path of ['/spec/en/', '/spec/v1.8/architecture/', '/spec/v1.8/en/']) {
     expect((await page.request.get(path)).status()).toBe(404);
   }
 });
 
 test('Space, language and version open in reading order at both ends of the page', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto('/v1.6/en/' + guide);
+  await page.goto('/v1.8/en/' + guide);
   for (const [region, classes] of [
     [header, ['.td-nav-role-menu', '.td-site-nav__language', '.td-nav-version-menu']],
     [footer, ['.td-shell-footline__role', '.td-shell-footline__language', '.td-shell-footline__version']],
@@ -76,7 +76,7 @@ test('Space, language and version open in reading order at both ends of the page
     for (const gap of [spaceEdge, langEdge, versionEdge]) {
       expect(Math.abs(gap - (upwards ? 0 : 8))).toBeLessThanOrEqual(1);
     }
-    await expect(version.getByRole('link')).toHaveText(['v1.9', 'v1.7', 'v1.6']);
+    await expect(version.getByRole('link')).toHaveText(['v1.9', 'v1.8']);
     await page.keyboard.press('Escape');
   }
   const version = page.locator(header + ' .td-nav-version-menu');
@@ -98,7 +98,7 @@ for (const preset of ['paper', 'slate', 'github', 'ink', 'news', 'terminal']) {
         localStorage.setItem('td-preset', preset);
         localStorage.setItem('td-color-theme', mode);
       }, { preset, mode });
-      await page.goto('/v1.7/' + (mode === 'dark' ? 'en/' : '') + guide);
+      await page.goto('/v1.8/' + (mode === 'dark' ? 'en/' : '') + guide);
       await page.keyboard.press('v');
       const dialog = page.locator('dialog[data-td-compare]');
       await expect(dialog.getByRole('switch')).toBeEnabled();
@@ -125,8 +125,8 @@ for (const preset of ['paper', 'slate', 'github', 'ink', 'news', 'terminal']) {
   }
 }
 
-test('version Duo View loads the two original Chinese manuals and can change target language', async ({ page }) => {
-  await page.goto('/v1.7/' + guide);
+test('version Duo View sets the archived Chinese manual beside the current one and can change target language', async ({ page }) => {
+  await page.goto('/v1.8/' + guide);
   await page.keyboard.press('v');
   const dialog = page.locator('dialog[data-td-compare]');
   const sync = dialog.locator('[data-td-compare-sync]');
@@ -135,21 +135,23 @@ test('version Duo View loads the two original Chinese manuals and can change tar
     .toHaveAttribute('data-td-compare-language', '');
   const version = dialog.locator('[data-td-compare-version]');
   await version.click();
-  await dialog.getByRole('option', { name: 'v1.6', exact: true }).click();
+  await dialog.getByRole('option', { name: 'v1.9', exact: true }).click();
   const source = page.frameLocator('iframe[data-td-compare-frame="0"]');
   const target = page.frameLocator('iframe[data-td-compare-frame="1"]');
-  await expect(source.locator('.td-content')).toContainText('github.com/pgsty/oink@v1.7.0');
-  await expect(target.locator('.td-content')).toContainText('github.com/pgsty/oink@v1.6.0');
+  await expect(source.locator('.td-content').first()).toContainText('github.com/pgsty/oink@v1.8.0');
+  await expect(source.locator('.td-page-notice')).toContainText('v1.8');
+  await expect(target.locator('.td-content').first()).toContainText('github.com/pgsty/oink@v1.8.0');
+  await expect(target.locator('.td-page-notice')).toHaveCount(0);
   await expect(sync).toBeEnabled();
   await expect(target.locator('html')).toHaveAttribute('lang', 'zh-CN');
   await dialog.locator('[data-td-compare-language]').click();
   await dialog.getByRole('option', { name: 'English' }).click();
   await expect(target.locator('html')).toHaveAttribute('lang', 'en-US');
-  await expect(target.locator('.td-content')).toContainText('github.com/pgsty/oink@v1.6.0');
+  await expect(target.locator('.td-content').first()).toContainText('github.com/pgsty/oink@v1.8.0');
   await expect(sync).toBeEnabled();
   const paths = page.frames().filter(frame => frame.url().includes('oink_compare_pane=1'))
     .map(frame => new URL(frame.url()).pathname);
-  expect(paths.sort()).toEqual(['/v1.6/en/' + guide, '/v1.7/' + guide]);
+  expect(paths.sort()).toEqual(['/en/' + guide, '/v1.8/' + guide]);
 
   await version.click();
   await page.setViewportSize({ width: 320, height: 780 });
@@ -158,19 +160,19 @@ test('version Duo View loads the two original Chinese manuals and can change tar
     .toHaveAttribute('data-td-compare-language', '');
   const choices = compact.getByRole('listbox');
   await expect(choices).toBeInViewport({ ratio: 1 });
-  await expect(choices.getByRole('option', { selected: true })).toHaveText('v1.6');
+  await expect(choices.getByRole('option', { selected: true })).toHaveText('v1.9');
   await page.keyboard.press('Escape');
   await expect(choices).toBeHidden();
   await expect(version).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(dialog).toBeHidden();
-  await expect(page).toHaveURL('/v1.7/' + guide);
+  await expect(page).toHaveURL('/v1.8/' + guide);
 });
 
 test('mobile readers enter the Chinese working copy from an English archive and search it', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
-  await page.goto('/v1.7/en/' + guide);
+  await page.goto('/v1.8/en/' + guide);
   await page.locator('[data-td-shell-drawer-open]:visible').first().click();
   const chooser = page.locator('#td-shell-sidebar [data-td-role-menu]');
   await chooser.getByRole('button').click();
@@ -189,7 +191,7 @@ test('mobile readers enter the Chinese working copy from an English archive and 
 
 test('focused choices own letter keys, and Tab crosses between dimensions in both directions', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto('/v1.7/en/' + guide);
+  await page.goto('/v1.8/en/' + guide);
   await page.keyboard.press('v');
   const dialog = page.locator('dialog[data-td-compare]');
   await expect(dialog.getByRole('switch')).toBeEnabled();
@@ -200,8 +202,8 @@ test('focused choices own letter keys, and Tab crosses between dimensions in bot
   await page.keyboard.press('Tab');
   await expect(version).toBeFocused();
   await expect(version).toHaveAttribute('aria-expanded', 'true');
-  await page.keyboard.type('v1.6');
-  await expect(dialog.getByRole('option', { name: 'v1.6' })).toBeFocused();
+  await page.keyboard.type('v1.9');
+  await expect(dialog.getByRole('option', { name: 'v1.9' })).toBeFocused();
   await page.keyboard.press('Shift+Tab');
   await expect(language).toBeFocused();
   await language.press('ArrowDown');
@@ -214,10 +216,10 @@ test('focused choices own letter keys, and Tab crosses between dimensions in bot
 test.describe('at 320px on a touch screen', () => {
   test.use({ viewport: { width: 320, height: 780 }, hasTouch: true, isMobile: true });
 
-  test('a reader can compare old editions by touch with forced colors and reduced motion', async ({ page }) => {
+  test('a reader can compare editions by touch with forced colors and reduced motion', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 256 });
     await page.emulateMedia({ forcedColors: 'active', reducedMotion: 'reduce' });
-    await page.goto('/v1.7/en/' + guide);
+    await page.goto('/v1.8/en/' + guide);
     await page.locator('[data-td-compare-open]').tap();
     const dialog = page.locator('dialog[data-td-compare]');
     const version = dialog.locator('[data-td-compare-version]');
@@ -226,12 +228,13 @@ test.describe('at 320px on a touch screen', () => {
     await expect(list).toBeInViewport({ ratio: 1 });
     const selected = list.getByRole('option', { selected: true });
     expect(await selected.evaluate(el => getComputedStyle(el, '::after').borderBottomStyle)).toBe('solid');
-    await list.getByRole('option', { name: 'v1.6' }).tap();
-    await expect(version).toHaveAccessibleName('Choose version v1.6');
+    await list.getByRole('option', { name: 'v1.9' }).tap();
+    await expect(version).toHaveAccessibleName('Choose version v1.9');
     await expect(list).toBeHidden();
     await dialog.locator('.td-compare__tab').nth(1).tap();
     const target = page.frameLocator('[data-td-compare-frame="1"]');
-    await expect(target.locator('.td-content')).toContainText('github.com/pgsty/oink@v1.6.0');
+    await expect(target.locator('.td-content').first()).toContainText('github.com/pgsty/oink@v1.8.0');
+    await expect(target.locator('.td-page-notice')).toHaveCount(0);
     const body = await dialog.locator('[data-td-compare-side="1"] .td-compare__body').boundingBox();
     expect(body.height).toBeGreaterThanOrEqual(160);
   });

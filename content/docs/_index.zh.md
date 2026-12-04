@@ -33,7 +33,7 @@ cascade:
 OINK 是一款面向技术文档的 Hugo 主题，适合产品手册、项目官网、书籍与 API
 参考，单语多语皆可。你只写 Markdown，执行一次 `hugo`，就得到一个静态站点：导航树、本地全文搜索、深浅色模式与打印视图一应俱全。主题用到的脚本、字体与样式都随主题分发，构建不需要 Node.js、npm，也不访问 CDN。
 
-这份手册介绍准备发布的 **OINK 1.9**。[快速上手](/zh/docs/start/)带你在本地运行文档站。{{% with-manual-editions %}}正在使用稳定版？请看 [1.8 手册](/v1.8/zh/docs/)，或[按版本选择手册](/zh/docs/editions/)。{{% /with-manual-editions %}}
+这份手册介绍准备发布的 **OINK 1.9**。[快速上手](/zh/docs/start/)带你在本地运行文档站。正在使用稳定版？请看 [1.8 手册](/v1.8/zh/docs/)。
 
 ## 从哪里开始 {#five-entries}
 

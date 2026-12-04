@@ -154,4 +154,4 @@ hugo --environment internal --destination "$output_dir" >"$build_log" 2>&1 &&
 
 伴生站选取 `content/docs/design/` 中的 `*.zh.md`，并关闭其他槽位。SPEC 的圆规菜单通往普通文档，搜索与打印只包含工作稿。旧 `/spec/zh/` 与 Design 书签逐页转入新地址，保留查询参数与锚点。旧 Markdown 地址给出当前原文链接，旧打印页和 RSS 订阅也保留。未启用的英文和历史 SPEC 页面返回 404。
 
-普通文档有 v1.9 开发版、v1.7 和 v1.6 三版，各有中英文。打开 `/docs/start/from-scratch/`，用版本菜单阅读同期的安装命令，按 **V** 并排对照。历史原稿的提交记录在 `manuals/sources.tsv`。运行 `make spec-check` 与 `make spec-browser` 验证这个组合。
+普通文档有 v1.9 开发版和归档的 v1.8 两版，各有中英文，即站点在 `hugo.yml` 中声明的两个版本。打开 `/docs/start/from-scratch/`，用版本菜单阅读各版本的安装指南，按 **V** 并排对照。运行 `make spec-check` 与 `make spec-browser` 验证这个组合。

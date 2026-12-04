@@ -1,4 +1,5 @@
-# Hugo
+# Hugo publishes to public/. The site keeps its cache (resourceDir) and test
+# builds in tmp/; resources/ is Hugo's default cache for other configurations.
 .hugo_build.lock
 /.hugo_cache/
 /public

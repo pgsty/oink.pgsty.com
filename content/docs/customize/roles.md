@@ -201,8 +201,8 @@ and fragment. Old Markdown addresses link to the current source. Existing
 print URLs and feed subscriptions still work. Unmounted English and historical
 SPEC pages return 404.
 
-Docs offers the v1.9 development manual, v1.7 and v1.6 in both languages.
-Open `/en/docs/start/from-scratch/` and switch editions to read their installation
-commands. Press **V** to compare them side by side. The archive sources are
-recorded in `manuals/sources.tsv`. Run `make spec-check` and `make spec-browser`
-to verify this configuration.
+Docs offers the v1.9 development manual and the archived v1.8 manual in both
+languages, the two versions the site declares in `hugo.yml`. Open
+`/en/docs/start/from-scratch/` and switch versions to read each installation
+guide. Press **V** to compare them side by side. Run `make spec-check` and
+`make spec-browser` to verify this configuration.

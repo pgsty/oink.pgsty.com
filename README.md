@@ -25,11 +25,10 @@ the Chinese manuscripts from `content/docs/design/`; it has one language
 and one edition. Bookmarks under `/spec/zh/` and the old Design section
 forward to the corresponding Chinese page.
 
-Docs has three bilingual editions. Open `/docs/start/from-scratch/` or
-`/en/docs/start/from-scratch/`. The version menu opens the same guide in
-v1.7 or v1.6, and **V** compares editions side by side. Both archives use the
-official manuscripts recorded in `manuals/sources.tsv`. The public manual and
-full archive builds keep their own language defaults.
+Docs keeps the site's two bilingual versions. Open `/docs/start/from-scratch/`
+or `/en/docs/start/from-scratch/`. The version menu opens the same guide in
+v1.8, and **V** compares the versions side by side. The public site keeps
+English as its default language.
 
 Run `make spec-check` for the static output in `tmp/spaces/public/`, and
 `make spec-browser` for desktop and mobile interaction checks.
@@ -93,72 +92,58 @@ Run the following targets from the site checkout:
 make build    # Build production output with the version pinned in go.mod
 make check    # Test the sibling theme with the non-browser regression suite
 make browser  # Run the browser regression suite with the sibling theme
-make dev      # Preview all 18 manual editions with the sibling theme
-make dev EDITION=v1.4 # Preview the English and Chinese v1.4 manual at /v1.4/docs/ and /v1.4/zh/docs/
-make dev EDITION=v1.9 # Edit the current site at /docs/ and /zh/docs/
+make dev      # Preview the site, with the v1.8 archive, using the sibling theme
 make serve    # Preview the pinned theme in the production environment
-make manuals-build    # Build all editions into tmp/manuals/public/ with the sibling theme
-make manuals-build EDITION=v1.4 # Build only v1.4 into tmp/manuals/edition/
-make manuals-check    # Build and check archived pages, local links and edition boundaries
-make manuals-browser  # Build and exercise the real edition menus, search and comparison
 ```
 
 `build` and `serve` invoke Hugo directly and resolve the published version of
 `github.com/pgsty/oink` pinned in `go.mod`. `dev`, `check`, and `browser` set a
 one-command module replacement to `../oink`; they do not create a `go.work`
-file or modify `go.mod`. `dev` renders to memory. An all-editions preview keeps
-Hugo's fast render. A one-edition preview refreshes the selected edition's exports on save.
-`serve` uses the production environment, minifies the output, performs full
+file or modify `go.mod`. `dev` renders to memory; pass
+`HUGO_SERVER_FLAGS=--disableFastRender` to rebuild the full-text exports on
+every save. `serve` uses the production environment, minifies the output, performs full
 renders after changes, and does not inject live reload. Node and npm are needed
 for the regression tests, not to build the OINK theme or site.
 
-### Versioned manuals
+### Versions
 
-Open `/docs/editions/` or `/zh/docs/editions/` in the full preview. The v1.9 development
-manual lives at `/docs/` and `/zh/docs/`. Each older minor series has one
-bilingual homepage and manual. Its menu label and URL use the same name, for example
-`v1.3` and `/v1.3/zh/docs/`. The version menu keeps the page and language when
-possible and falls back to the selected homepage. Blog posts, cases, books,
-release notes and Design records live on the current site. Each archived guide
-links to its source at the original Git revision.
+The site uses Hugo's native versions, declared in `hugo.yml`:
 
-`make dev EDITION=v1.4` renders one edition in both languages. To compare two
-editions, use `make dev EDITION=v1.3,v1.4`. The same selector works with
-`make manuals-build`. Use `make dev` to browse all 18 editions.
-For a live review of all full-text exports,
-use `make dev HUGO_SERVER_FLAGS=--disableFastRender` to rebuild them after edits.
-`make manuals-build EDITION=v1.4` writes a separate static preview to
-`tmp/manuals/edition/`. The full build ships `_redirects` for hosts
-that support Cloudflare Pages rules. For example, `/v1.3.2/zh/docs/start/`
-redirects to `/v1.3/zh/docs/start/`. Preview these HTTP redirects locally with
-`python3 tests/manuals/serve.py tmp/manuals/public` after `make manuals-build`.
+```text
+content/          v1.9: the current manual (docs/) and the shared site
+content/v1.8/     v1.8: the v1.8.0 manual and its home page, frozen
+data/home/v1.8/   v1.8: the home page's landing data, frozen
+archive/          v0.1–v1.7 manuals, kept in Git but not built
+```
 
-`make dev` and the `manuals-*` targets load `hugo.yml,manuals/hugo.yml` with
-the sibling theme HEAD. The edition configuration mounts the current site's
-content once and the reviewed historical pages from `manuals/editions/`.
-Source directories carry the precise manuscript version. A directory named
-with two versions contains files shared byte-for-byte by that range.
-The historical authoring examples retain their release syntax.
-Live previews of retired components use the current theme. The installation
-instructions and downloadable skills keep their
-edition-specific pins and contents. The historical v0.4.2 manual uses theme
-commit `a83891051a9d7338a66c41ca2f6af02ac5ec34e0`. The published module
-used by `make build` and `make serve` is v1.8.0. The native edition renderer
-is part of the proposed v1.9.0 release. To reproduce the versioned production
-output today, use `make manuals-build`. Once the published site pin includes
-native editions, the production Hugo command can use the same
-`--config hugo.yml,manuals/hugo.yml` without a module replacement.
+Edit the current manual in `content/docs/`. It publishes at `/docs/` and
+`/zh/docs/`; the archive publishes at `/v1.8/docs/` and `/v1.8/zh/docs/` with
+an archive notice, no edit links and a search index of its own. Blog posts,
+cases, books, release notes and Design records exist once, in the current site.
 
-The import used the reviewed `OINK-manuals-v0.1-to-v1.7.tar.gz` handoff
-(SHA-256 `8f12a814df9c7583c8fec3e67106fde83fa0abf96e66ffcb1d45dfa1869c26b7`).
-The archive and its verification evidence are stored separately from the site.
-All inputs needed to build the site are in this checkout and the theme.
-Edit the active v1.9 manual in `content/docs/`. The v1.8 and earlier manuals
-are preserved under `manuals/editions/`.
-`manuals/sources.tsv` records the 17 source revisions, install references,
-page-pair counts and digests of the original route-to-source mappings.
-The v1.8 user guides and page assets come byte-for-byte from the last documentation commit on release day, `b1d2cb9`. The archived homepages use the original bilingual home data and hero artwork. Their case cards use the current case library.
-Run `make manuals-check` and `make manuals-browser` after changes.
+`content/v1.8/` and `data/home/v1.8/` are byte-for-byte the last documentation
+commit on release day, `b1d2cb9`, which `hugo.yml` names as the edition's
+`manuscript`. `scripts/check-versions.py` runs in `make check` and fails if any
+file there changes. Fix mistakes in the current manual instead.
+
+The published v1.8.0 module that `make build` and `make serve` resolve predates
+the native version menu and archive notice. Until the site pins v1.9.0, that
+build publishes `/v1.8/` without them; `make dev` and the regression suites use
+the sibling theme, which has both.
+
+To archive the current manual when a release ships:
+
+1. Copy `content/docs/` without `design/`, and `content/_index{,.zh}.md`, to
+   `content/vX.Y/`; copy `data/home/{en,zh}.yaml` to `data/home/vX.Y/`.
+2. In `hugo.yml`, add the version, exclude `vX.Y/**` from the `content` mount,
+   mount `content/vX.Y` for it, and give it a cascade entry with its
+   `manuscript` commit. Move `defaultContentVersion` and `params.version` on.
+3. Repeat the two content mounts in `spaces/hugo.yml` and the
+   `tests/fixtures/*.yml` overlays, which replace the mount list.
+
+`archive/` holds the reviewed v0.1–v1.7 bilingual manuals as they were
+published until this layout replaced them, with their source manifest; see
+`archive/README.md`. Hugo does not read it.
 
 The component and case cards in the theme's GitHub README are images served
 from `static/readme/`. They are drawn from `data/home/en.yaml` and the featured

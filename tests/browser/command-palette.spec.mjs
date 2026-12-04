@@ -3,11 +3,11 @@ import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const siteVersion = readFileSync(
-  new URL("../../hugo.yml", import.meta.url),
-  "utf8",
-).match(/^  version: (\S+)$/m)?.[1];
-assert.ok(siteVersion, "hugo.yml must define the manual version");
+const siteConfig = readFileSync(new URL("../../hugo.yml", import.meta.url), "utf8");
+const siteVersion = siteConfig.match(/^  version: (\S+)$/m)?.[1];
+// The English version menu label, which names the palette's version choice.
+const versionMenu = siteConfig.match(/^      version_menu: (.+)$/m)?.[1];
+assert.ok(siteVersion && versionMenu, "hugo.yml must define the manual version and its menu label");
 const docsPath = "/docs/customize/config/";
 const zhDocsPath = "/zh/docs/customize/config/";
 
@@ -82,7 +82,7 @@ test("empty Palette exposes shared quick links, page actions, and preferences", 
   const preferences = group(dialog, "Preferences");
   await expect(preferences).toContainText("Toggle color theme");
   await expect(preferences).toContainText("Switch language");
-  await expect(preferences).toContainText(siteVersion);
+  await expect(preferences).toContainText(versionMenu);
   const commands = group(dialog, "Commands");
   await expect(commands).toContainText("OINK issues");
   await expect(commands).toContainText("Browsing history");
@@ -272,8 +272,8 @@ test("built-in choice actions reuse theme, language, and version executors", asy
   await page.keyboard.press(
     process.platform === "darwin" ? "Meta+k" : "Control+k",
   );
-  await fillCommandAndWait(input, dialog, "> version", siteVersion);
-  await page.keyboard.press("Enter");
+  // "Compare versions" also matches and may come first, so pick the choice itself.
+  await (await fillCommandAndWait(input, dialog, "> version", versionMenu)).click();
   await expect(dialog).toContainText(siteVersion);
 });
 
