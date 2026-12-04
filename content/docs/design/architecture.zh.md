@@ -397,6 +397,7 @@ EPUB 嵌入本地媒体时会保留文件名字面的百分号序列，因此以
 
 - 若站点级资源或 `partialCached` 结果可以承担工作，不要为每一页遍历
   `.Site.Pages`；
+- 若每个页面都要引用依赖已渲染正文的全站聚合产物（如本地搜索对话框中的指纹化索引地址），应在 `partialCached` 之外使用带键的 `templates.Defer` 推迟汇总，并在 `content/render.html` 中按页并行预提取，避免所有渲染 worker 阻塞在同一把缓存锁上；
 - `.Content` 只渲染一次，完成后再读取 Page Store 标志；
 - 直接输出正确标记，不要扫描 DOM 后再修复；
 - 浏览器工作按资源 URL 分组，而不是按 DOM 实例重复；

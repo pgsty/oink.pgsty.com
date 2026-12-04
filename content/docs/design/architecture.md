@@ -435,6 +435,7 @@ Ordinary Hugo builds run no publication steps. PDF remains derived from Print, r
 Performance rules:
 
 - Do not walk `.Site.Pages` for every page if a site-level resource or `partialCached` result can perform the work.
+- When every page references a site-wide aggregate that reads rendered page content (such as the local search dialog's fingerprinted index URLs), defer assembly with a keyed `templates.Defer` block outside `partialCached` and pre-extract per-page data in parallel during `content/render.html` so page workers do not stall behind one lock.
 - Render `.Content` once. Read Page Store flags only after rendering it.
 - Emit correct markup. Do not scan the DOM to repair it.
 - Group browser work by resource URL, not DOM instance.

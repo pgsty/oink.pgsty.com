@@ -314,6 +314,11 @@ Larger output is split: the index keeps every field except `body`, and `offline-
 Section `start` offsets stay in the index and address the separated text.
 The dialog then carries `data-td-body-src` and `data-td-body-bytes`.
 The 2 MiB / 512 KiB budget applies to the index that is fetched first.
+In the development version, `shell/search-dialog.html` defers index resource resolution with a keyed `templates.Defer` block (keyed by base URL, language, version, role, and section scope, and never wrapped in `partialCached`) so multi-core HTML rendering completes before site-wide index assembly runs.
+When local search is active, `content/render.html` pre-extracts each eligible HTML page's search record (`search/page-entry.html`) in parallel into `Page.Store`, while `search/build-index.html` falls back to on-demand extraction for any page that bypasses `content/render.html`.
+`search/sections.html` pre-screens `<script>`/`<style>`, heading, and `data-td-search-entry` tags from a single lowercased copy, scans headings directly for non-`content` scopes without entries, relies on Hugo's `plainify` block spacing with boundary guards, and accumulates body text linearly via slice join.
+For the stock `assets/json/offline-search-index.json`, `search/index-resources.html` assembles and splits output above 2 MiB directly from pre-serialized records without JSON re-parsing; a consumer override of `assets/json/offline-search-index.json` keeps the `ExecuteAsTemplate` and JSON split fallback.
+Published filenames, production MD5 fingerprinting, empty-site skipping, and prefixed-role confinement remain unchanged.
 The palette requests the index on the first search keystroke and shows its results at once.
 Page text up to 8 MiB follows by itself. Larger text, or any size under Save-Data, waits for the "Search page text" row, which shows its size.
 While the text loads, the status says so, and an empty result reads as loading.

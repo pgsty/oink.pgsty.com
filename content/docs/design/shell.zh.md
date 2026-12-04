@@ -267,6 +267,11 @@ BM25 以小节为单位，`k1` 为 1.2，`b` 为 0.5，长度按字符数计。
 小节的 `start` 偏移留在索引里，指向分离出去的正文。
 此时对话框带有 `data-td-body-src` 和 `data-td-body-bytes`。
 2 MiB / 512 KiB 的预算约束的是最先获取的那份索引。
+开发版中，`shell/search-dialog.html` 通过带键的 `templates.Defer` 块（以基址 URL、语言、版本、角色与栏目范围为键，绝不包在 `partialCached` 内）推迟索引资源解析，使多核 HTML 页面渲染先并行完成，不再阻塞在全站索引锁上。
+开启本地搜索时，`content/render.html` 在各页面渲染线程中并行预提取每页搜索记录（`search/page-entry.html`）并写入 `Page.Store`，`search/build-index.html` 对绕过 `content/render.html` 的自定义布局保留按需提取回退。
+`search/sections.html` 基于单次小写副本预筛 `<script>`/`<style>`、标题与 `data-td-search-entry` 标记，在无条目的非 `content` 范围直接扫描标题，借助 Hugo 原生 `plainify` 块间距与边界判定避免冗余整页标签正则，并改用切片线性拼接正文。
+使用主题内置 `assets/json/offline-search-index.json` 时，`search/index-resources.html` 直接由预序列化记录汇总并完成超过 2 MiB 的拆分，跳过二次 JSON 反序列化与重排；站点覆盖该资产文件时保留 `ExecuteAsTemplate` 与 JSON 拆分回退。
+产物命名、生产环境 MD5 指纹、空站点跳过与带前缀角色的目录隔离均保持不变。
 命令面板在第一次搜索按键时请求索引，并立即显示它的结果。
 不超过 8 MiB 的正文随后自动获取。更大的正文，或浏览器要求节省流量时，等读者选择标有大小的“搜索正文”一行。
 正文加载期间状态行会说明，此时没有结果显示为正在加载。
