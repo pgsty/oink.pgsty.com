@@ -603,18 +603,12 @@ test("' toggles the 30-key shortcut help anywhere and dims what the page cannot 
   expect(await keycaps('page-width')).toEqual(['-', '=']);
   expect(await keycaps('help')).toEqual(["'"]);
 
-  // The guide has no gallery or index layout. Its role and version Duo View keys follow page targets.
-  const unavailable = ['gallery', 'image-size', 'layout'];
-  const otherRoles = page.locator('.td-nav-role-menu a[href]:not([aria-current="page"])');
-  if (await otherRoles.count() === 0) unavailable.push('role');
-  const hasNativeVersionPeer = await page.evaluate(() => {
-    const el = document.getElementById('td-compare-config');
-    if (!el) return false;
-    const cfg = JSON.parse(el.textContent);
-    return (cfg.targets || []).some((t) => (t.version || '') !== (cfg.current?.version || ''));
-  });
-  if (!hasNativeVersionPeer) unavailable.push('duo-version');
-  expect((await unavailableRows(dialog)).sort()).toEqual(unavailable.sort());
+  // This guide has a v1.8 counterpart and the public site has one space.
+  expect((await unavailableRows(dialog)).sort()).toEqual(['gallery', 'image-size', 'layout']);
+  const commandLabel = dialog.locator('[data-td-shortcut="role"] [data-td-shortcut-fallback]');
+  await expect(commandLabel).toHaveText('Command palette');
+  await expect(commandLabel).toBeVisible();
+  await expect(dialog.locator('[data-td-shortcut="duo-version"] [data-td-shortcut-primary]')).toBeVisible();
   // Dimming keeps AA contrast: secondary text plus dashed keycaps, never opacity.
   const layoutRow = dialog.locator('[data-td-shortcut="layout"]');
   await expect(layoutRow).toHaveCSS('opacity', '1');
@@ -794,24 +788,38 @@ test('l cycles layout modes on blog and release index pages and ;/,/. control vi
   await expect(page.locator('html')).toHaveAttribute('data-td-blog-index', 'cards');
 });
 
-test('f and \\ open the palette in search and command mode', async ({
+test('the search and command shortcuts open their palette modes on a single-space site', async ({
   page,
 }) => {
   await openDocs(page);
   const dialog = page.locator('#td-shell-search');
   const input = dialog.locator('.td-shell-search__input');
 
-  for (const [key, value] of [['f', ''], ['/', ''], ['\\', '>']]) {
+  for (const [key, value] of [['f', ''], ['/', ''], ['\\', '>'], ['c', '>']]) {
     await page.keyboard.press(key);
     await expect(dialog).toBeVisible();
     await expect(input).toHaveValue(value);
     await page.keyboard.press('Escape');
     await expect(dialog).toBeHidden();
   }
-  for (const unbound of ['`', '~', 'c']) {
+  for (const unbound of ['`', '~']) {
     await page.keyboard.press(unbound);
     await expect(dialog).toBeHidden();
   }
+});
+
+test('V follows the version menu when the current page has no older counterpart', async ({ page }) => {
+  await page.goto('/docs/customize/roles/');
+  const help = await openHelp(page);
+  const label = help.locator('[data-td-shortcut="duo-version"] [data-td-shortcut-fallback]');
+  await expect(label).toHaveText('Switch version');
+  await expect(label).toBeVisible();
+  await page.keyboard.press('Escape');
+  const destination = await page.locator('[data-td-version-menu] a[href^="/v1.8/"]').first().getAttribute('href');
+  const navigation = page.waitForRequest(req => req.isNavigationRequest() && new URL(req.url()).pathname === destination);
+  await page.keyboard.press('v');
+  await navigation;
+  await expect(page).toHaveURL(/\/v1\.8\//);
 });
 
 test('closing the palette or history over the footer ? leaves its hover sheet closed', async ({
