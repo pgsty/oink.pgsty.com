@@ -14,6 +14,7 @@ proposal_date: 2026-12-03
 > v2 修订版已接受，候选实现可在伴生主题工作树中验证。当前规范行为已移入
 > [Shell](/zh/docs/design/shell/#roles) 与[架构](/zh/docs/design/architecture/#version-links)契约；
 > 站点配置指南见[受众空间（角色）](/zh/docs/customize/roles/)。
+> 12 月 5 日的预发布审查保留了两项快捷键回退。没有其他空间时，`C` 打开命令面板。没有对应版本时，`V` 循环切换版本菜单。
 
 | 记录 | 内容 |
 | --- | --- |

@@ -5,11 +5,11 @@ description: The maintainer contract for OINK authoring primitives, validation, 
 weight: 20
 icon: fa-solid fa-cubes-stacked
 search_keywords: [OINK component contract, shortcode API, Markdown components, Book, release, validation]
-contract_status: v1.8.0
+contract_status: v1.9.0
 ---
 
-> [!NOTE] OINK 1.8.0 contract
-> This contract describes OINK v1.8.0.
+> [!NOTE] OINK 1.9.0 candidate contract
+> This page describes the 1.9.0 candidate. Published theme versions are identified by their public tags.
 
 The reader-facing [Components](/docs/components/) section provides tutorials and complete examples.
 This page defines the API and behavior used by those guides.
@@ -246,7 +246,7 @@ and LLMS keep their existing content boundaries without reader UI/runtime. The
 ### Diagram controls {#diagram-controls}
 
 > [!NOTE] Unreleased diagram controls
-> The corner controls and viewer feedback described here are in development after OINK 1.8.0.
+> The corner controls and viewer feedback described here are included in the OINK 1.9.0 candidate.
 
 Mermaid and local PlantUML share an Enlarge button. Markmap groups Fit and
 Download together. Draw.io offers Edit on editable images. Map zoom uses the

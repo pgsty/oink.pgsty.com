@@ -4,11 +4,11 @@ linkTitle: Expo
 description: 规定相册资源、显示模式、图片查看、共享外观与静态输出的行为。
 weight: 45
 icon: fa-solid fa-images
-contract_status: v1.8.0
+contract_status: v1.9.0
 ---
 
-> [!NOTE] OINK 1.8.0 契约
-> 本契约描述 OINK v1.8.0。
+> [!NOTE] OINK 1.9.0 候选契约
+> 本页记录 1.9.0 候选版本的行为。正式发布以公开的主题标签为准。
 
 本页规定实现必须遵循的行为。创建内容请阅读 [Expo 相册](/zh/docs/write/expo/)，
 设计理由见[设计决策](/zh/docs/design/decisions/expo/)。

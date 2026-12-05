@@ -7,15 +7,15 @@ weight: 70
 icon: fa-solid fa-compass-drafting
 no_list: true
 search_keywords: [OINK 设计, 维护者契约, 架构, 决策, 研究, 提案, PRD]
-contract_status: v1.8.0
+contract_status: v1.9.0
 cascade:
   target: {kind: '{home,section,page}'}
   search_boost: 0.6
   categories: [设计契约]
 ---
 
-> [!NOTE] 发布基线与开发版
-> 已发布的主题基线是 v1.8.0。原生多版本和受众空间属于开发版，可在伴生主题工作树中验证。正式发版验收使用公开模块，并关闭本地替换与工作区。
+> [!NOTE] OINK 1.9.0 候选契约
+> 本页记录 1.9.0 候选版本的行为。正式发布以公开的主题标签为准。
 
 本专栏是 OINK 可长期维护的设计记录。站内其它专栏按任务讲解如何搭建站点；
 这里集中说明现行不变量、这些选择背后的理由、用于比较方案的证据，以及仍处于

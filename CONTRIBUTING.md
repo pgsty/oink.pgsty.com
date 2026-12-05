@@ -18,7 +18,7 @@ need it.
 
 ## Build and review
 
-For OINK **v1.8.0**, use Hugo (tested on `0.170+`) and Go for Hugo Modules. The
+For OINK **v1.9.0**, use Hugo (tested on `0.170+`) and Go for Hugo Modules. The
 theme and site stylesheets are plain CSS (`assets/css/project.css`) with no Sass
 compiler. Do not enable `--panicOnWarning` or `HUGO_PANICONWARNING`; keep
 diagnostics visible and review them.

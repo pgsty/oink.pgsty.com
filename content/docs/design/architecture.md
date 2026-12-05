@@ -5,27 +5,27 @@ description: Repository assembly, configuration, diagnostics, localization, outp
 weight: 10
 icon: fa-solid fa-sitemap
 search_keywords: [OINK architecture, repository boundary, runtime, i18n, Docsy locales, output formats, security, accessibility, performance]
-contract_status: v1.8.0
+contract_status: v1.9.0
 ---
 
-> [!NOTE] Release baseline and development features
-> The published baseline is v1.8.0. Sections marked as development describe the local candidate, including native versions and audience spaces.
+> [!NOTE] OINK 1.9.0 candidate contract
+> This page describes the 1.9.0 candidate. Published theme versions are identified by their public tags.
 
 ## Hugo toolchain {#hugo-toolchain}
 
-**OINK v1.8.0** uses plain CSS and is tested on **Hugo 0.170+** (no Sass
+**OINK v1.9.0** uses plain CSS and is tested on **Hugo 0.170+** (no Sass
 compiler or Extended edition). It does not test older Hugo releases in CI:
 development and checks use the installed Hugo, and CI installs `latest`.
 Neither `theme.toml` nor `module.hugoVersion` declares a minimum Hugo version
 (dropped in v1.8.0; the v1.7.0 tag still carried one, which Hugo reported only
 as a warning). See
-[Runtime dependencies and 1.8.0 baseline](#unreleased-dependencies).
+[Runtime dependencies and 1.9.0 baseline](#unreleased-dependencies).
 
 Do not enable `--panicOnWarning` or `HUGO_PANICONWARNING`. Warnings remain
 visible and are reviewed. Invalid-input tests verify their specific warning
 and safe fallback output directly.
 
-OINK v1.8.0 contains no Sass: its stylesheet is plain CSS that Hugo
+OINK v1.9.0 contains no Sass: its stylesheet is plain CSS that Hugo
 concatenates; see [Plain CSS stylesheet delivery](#stylesheet-delivery).
 Ordinary consumers need no Dart Sass, LibSass, or other Sass executable—a site
 build needs only the Hugo binary. Releases up to v1.5.1 compiled main and ReDoc
@@ -63,7 +63,7 @@ The [shell contract](/docs/design/shell/) defines immersive pages as a blog pres
 Layouts must render through `content/render.html` before `scripts.html` because render hooks and shortcodes register capability flags in the Page Store.
 Override the narrowest partial. Keep similar base templates separate when merging them would change Hugo lookup precedence.
 
-## Runtime dependencies and 1.8.0 baseline {#unreleased-dependencies}
+## Runtime dependencies and 1.9.0 baseline {#unreleased-dependencies}
 
 The [Hugo toolchain](#hugo-toolchain) applies to development and CI. The stylesheet
 is plain CSS that Hugo concatenates, and the consumer SCSS hooks are retired;
@@ -161,11 +161,11 @@ as `css/<name>.css`. An unknown name warns.
 
 | Stylesheet | Consumer |
 | --- | --- |
-| `main` | Every theme page; 118 core layers (123 in the single-bundle v1.8.0 baseline). `head-css.html` publishes it as `css/main.css`, or preloaded, minified, fingerprinted and with an integrity attribute in production |
+| `main` | Every theme page; 119 core layers (123 in the single-bundle v1.8.0 baseline). `head-css.html` publishes it as `css/main.css`, or preloaded, minified, fingerprinted and with an integrity attribute in production |
 | `expo` | HTML Expo layouts and nonempty Blog lists that render a gallery. A fixed gallery and a switchable index both use the Expo toolbar. A fixed list, cards or table index, the releases layout and Print omit it |
-| `landing-page` | Home and the Landing layout in HTML and Print. Layout lookup is case-insensitive. The bundle includes the two Paper screen overrides |
+| `landing-page` | Home pages using Landing and pages with the Landing layout, in HTML and Print. Layout lookup is case-insensitive. The bundle includes the two Paper screen overrides |
 | `experimental-presets` | The resolved preset or menu offers GitHub, Ink, News or Terminal. An ordinary page offering only Paper or Slate makes no request for this bundle |
-| `compare` | Duo View (`document-compare`). Loaded on HTML pages when `params.ui.compare: true` (omitted on Print and when disabled), and also available by name to site-owned shells |
+| `compare` | With comparison enabled, HTML pages reserve its position before project CSS, including custom target types. Opening Duo View fetches the sheet. Panes activate it while parsing the head. Site-owned shells can request it by name. |
 | `redoc.css` | Pages that register ReDoc. It is the single file `assets/css/td/redoc.css`, outside the layer lists, published the same way as `css/redoc.css` |
 | `chrome` | A site-owned shell that does not load `main`: tokens, typography, the six palettes, the site navbar, and the language, theme and appearance controls |
 | `landing` | Landing sections for a site-owned shell, loaded after `chrome`, including the dark Chroma palette for highlighted code panels. The visual presets follow the sections so their equal-specificity overrides take effect |
@@ -237,7 +237,7 @@ theme rule.
 
 `bin/check-stylesheets.py` builds probes with Hugo and an empty executable
 search path. It reads the layer manifest rendered by Hugo, checks all 52
-Bootstrap sources in the 118 core layers, verifies the ordered members of
+Bootstrap sources in the 119 core layers, verifies the ordered members of
 each optional bundle, and compares the concatenated bytes with the sources.
 It checks compiled-style invocations in layouts, retired-hook diagnostics,
 custom shells, HTML and Print selection, project/RTL order and the SHA-256
@@ -252,14 +252,15 @@ compiled from Sass, and the regression fixture's 683 output files were
 identical apart from the stylesheet path. The four smaller stylesheets now
 reuse the theme's layers, so they gained selectors (Bootstrap's heading, `.small`
 and `.mark` class variants, and a few `.td-content` ones); no rule or
-declaration changed. With the static split of `expo`, `landing-page`,
-`experimental-presets`, and `compare` (measured 2026-12-04 on Hugo 0.171.0),
-theme CSS on a default Paper reading page with comparison off drops from
-655,253 bytes (99,583 bytes gzip) to 528,835 bytes (78,964 bytes gzip)—a 19.3%
-minified and 20.7% gzip reduction with zero extra HTTP requests; on the full
-documentation site (all six presets and comparison enabled), theme CSS
-including `project.css` on a Docs page drops from 659,946 bytes (100,891 bytes
-gzip) to 596,280 bytes (91,881 bytes gzip). These totals exclude Font Awesome and sum each linked file compressed separately at gzip level 9. Published v1.5.1 fails on Hugo 0.170, because Hugo then
+declaration changed.
+
+Paper reading pages request the core rules. Offering all six presets adds the palette stylesheet. Visiting Landing or Expo pages can add another file to a session. On Hugo 0.171.0 the 655,253-byte measurement came from an unsplit 1.9 build. The released 1.8.0 comparison measured 645,845 bytes. Both totals exclude Font Awesome.
+
+A rooted version-menu URL that opens a section published by the current edition leaves links into that manual local. Extensionless files in static mounts count as published files. A custom head should call `partial "head-css.html" .` per page. The older site-wide cached call includes both layout styles for compatibility.
+
+Hugo template access to mounted files and build flags has fallbacks. Search uses synchronous assembly when it cannot establish that deferring is safe, including URL-rewriting builds. A weekly CI canary builds upstream Hugo and checks edition routing and search.
+
+Published v1.5.1 fails on Hugo 0.170, because Hugo then
 requires Dart Sass. The [upgrade guide](/docs/admin/upgrade/#sass-hooks)
 describes how to convert existing hooks.
 

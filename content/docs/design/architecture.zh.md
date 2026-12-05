@@ -5,23 +5,23 @@ description: 仓库装配、配置、诊断、本地化、输出、性能、安�
 weight: 10
 icon: fa-solid fa-sitemap
 search_keywords: [OINK 架构, 仓库边界, 运行时, i18n, Docsy 语言, 输出格式, 安全, 无障碍, 性能]
-contract_status: v1.8.0
+contract_status: v1.9.0
 ---
 
-> [!NOTE] 发布基线与开发版
-> 已发布的主题基线是 v1.8.0。下文标明开发版的章节记录本地候选行为，包含原生多版本与受众空间。
+> [!NOTE] OINK 1.9.0 候选契约
+> 本页记录 1.9.0 候选版本的行为。正式发布以公开的主题标签为准。
 
 ## Hugo 工具链 {#hugo-toolchain}
 
-**OINK v1.8.0** 使用纯 CSS，已在 **Hugo 0.170+** 上测试（无需 Sass 编译器，也不区分 Extended 版）。
+**OINK v1.9.0** 使用纯 CSS，已在 **Hugo 0.170+** 上测试（无需 Sass 编译器，也不区分 Extended 版）。
 CI 跟随 `latest` 构建，不测试更老版本 Hugo 的兼容性；开发和检查使用本机安装的 Hugo。
 `theme.toml` 与 `module.hugoVersion` 均不再声明最低 Hugo 版本（自 v1.8.0 起移除；v1.7.0 标签仍保留过该声明，Hugo 对此只发出告警）。
-详见[运行时依赖与 1.8.0 基线](#unreleased-dependencies)。
+详见[运行时依赖与 1.9.0 基线](#unreleased-dependencies)。
 
 禁止启用 `--panicOnWarning` 或 `HUGO_PANICONWARNING`。告警保持可见并接受审阅。
 无效输入测试直接检查对应告警和安全降级产物。
 
-OINK v1.8.0 不含任何 Sass：样式表是纯 CSS，由 Hugo 拼接，见[纯 CSS 样式表的交付](#stylesheet-delivery)。
+OINK v1.9.0 不含任何 Sass：样式表是纯 CSS，由 Hugo 拼接，见[纯 CSS 样式表的交付](#stylesheet-delivery)。
 普通用户无需安装 Dart Sass、LibSass 或其他 Sass 程序，站点构建只需要 Hugo 这一个程序。
 1.5.1 及更早版本曾用 Hugo 内置 LibSass 编译主样式与 ReDoc 样式（需要 Hugo Extended 0.168.0 与 Go 1.27.3）。
 后续变更必须保持仅依赖 Hugo 的边界；要求、检查器与双语契约须同步修改，历史发布和研究记录保留当时的工具版本。
@@ -57,7 +57,7 @@ Hugo 类型 `docs`、`book`、`blog` 与 `swagger` 选择阅读外壳；
 会在 Page Store 中登记能力标志。覆盖时应选择范围最窄的 partial；若合并会改变
 Hugo 的查找优先级，即使几个基础模板看起来相似，也应保持分离。
 
-## 运行时依赖与 1.8.0 基线 {#unreleased-dependencies}
+## 运行时依赖与 1.9.0 基线 {#unreleased-dependencies}
 
 开发和 CI 均遵循 [Hugo 工具链](#hugo-toolchain)契约。
 样式表是由 Hugo 拼接的纯 CSS，消费站点的 SCSS 钩子已退役，
@@ -135,11 +135,11 @@ Bootstrap 组件拆分：其中带有主题的调色板，与某条 Bootstrap �
 
 | 样式表 | 使用方 |
 | --- | --- |
-| `main` | 所有主题页面，共 118 层核心样式（v1.8.0 为单包 123 层）。`head-css.html` 把它发布为 `css/main.css`；生产构建中压缩、加指纹、带完整性属性并输出 preload |
+| `main` | 所有主题页面，共 119 层核心样式（v1.8.0 为单包 123 层）。`head-css.html` 把它发布为 `css/main.css`；生产构建中压缩、加指纹、带完整性属性并输出 preload |
 | `expo` | Expo 的 HTML 布局，以及实际渲染图库的非空 Blog 列表。固定图库和启用视图切换的索引都使用 Expo 工具栏。固定列表、卡片、表格、releases 布局和 Print 均省略此包 |
-| `landing-page` | 首页和 Landing 布局的 HTML 与 Print 输出。布局名不区分大小写。包内含 Paper 的两条屏幕覆盖规则 |
+| `landing-page` | 采用 Landing 的首页及其他 Landing 页面的 HTML 与 Print 输出。布局名不区分大小写。包内含 Paper 的两条屏幕覆盖规则 |
 | `experimental-presets` | 解析后的默认预设或菜单提供 GitHub、Ink、News、Terminal 中的任意一种时加载。只提供 Paper 或 Slate 的普通页面无需请求该包 |
-| `compare` | 双列视图（`document-compare`）。站点开启 `params.ui.compare: true` 时在 HTML 页面按需加载（Print 与默认关闭时不加载）；同时也供站点自有外壳按名称取用 |
+| `compare` | 开启对照后，HTML 页面在项目样式前为它保留位置，自定义对照目标类型也适用。打开双栏对照时请求，窗格解析页头时启用。自有外壳可按名称加载。 |
 | `redoc.css` | 登记了 ReDoc 的页面。它是单独的一个文件 `assets/css/td/redoc.css`，不在各层清单之内，按同样方式发布为 `css/redoc.css` |
 | `chrome` | 不加载 `main` 的站点自有外壳：令牌、排版、六套配色、站点导航栏，以及语言、明暗与外观控件 |
 | `landing` | 站点自有外壳使用的 Landing 区块，在 `chrome` 之后加载，内置源码面板所需的 Chroma 深色语法配色。视觉预设排在区块规则之后，以便同等优先级的覆盖生效 |
@@ -177,19 +177,21 @@ Hugo 不对它做转换。三个 SCSS 钩子 `_variables_project.scss`、
 存在的文件在一次构建中告警一次，页面保留主题样式。消费站的 Sass 变量不再进入
 Bootstrap、字体角色或任何其他主题规则。
 
-`bin/check-stylesheets.py` 使用 Hugo 在空的可执行文件搜索路径下构建探测站点。它读取 Hugo 实际渲染的层清单，检查 118 个核心层包含全部 52 个 Bootstrap 源文件，核对每个按需包的成员与顺序，并逐字节核对拼接产物。它也检查布局中的编译调用、退役钩子的告警、自有外壳的按名调用、HTML 与 Print 的选包、project 与 RTL 的顺序，以及生产样式链接的 SHA-256 完整性。它和 `bin/check-shell.py` 共用自定义属性检查。无回退的 `var(--td-*)` 须在本包、核心包、模板或运行时有对应写入。核心包必须独立满足自己的引用。
+`bin/check-stylesheets.py` 使用 Hugo 在空的可执行文件搜索路径下构建探测站点。它读取 Hugo 实际渲染的层清单，检查 119 个核心层包含全部 52 个 Bootstrap 源文件，核对每个按需包的成员与顺序，并逐字节核对拼接产物。它也检查布局中的编译调用、退役钩子的告警、自有外壳的按名调用、HTML 与 Print 的选包、project 与 RTL 的顺序，以及生产样式链接的 SHA-256 完整性。它和 `bin/check-shell.py` 共用自定义属性检查。无回退的 `var(--td-*)` 须在本包、核心包、模板或运行时有对应写入。核心包必须独立满足自己的引用。
 
 这次转换没有改动任何规则。2026-11-23 在 Hugo 0.170.1 上验证：生产环境的 `main`
 样式表与最后一次由 Sass 编译的结果逐字节相同（556,437 字节），回归夹具的 683 个
 产物文件除样式表路径外完全一致。四份较小的样式表现在复用主题各层，因此
 多出了一些选择器（Bootstrap 标题、`.small` 与 `.mark` 的类变体，以及少量
-`.td-content` 选择器），但没有任何规则或声明发生变化。按布局与站点开关静态
-拆出 `expo`、`landing-page`、`experimental-presets` 与 `compare` 后（2026-12-04
-于 Hugo 0.171.0 实测）：默认 Paper 且关闭对照的普通阅读页，主题 CSS 从 655,253 字节
-（gzip 99,583 字节）降至 528,835 字节（gzip 78,964 字节），减少 19.3% 压缩前体积与
-20.7% gzip 体积且不增加 HTTP 请求；开启全部六套预设与对照阅读的文档站普通文档页，
-主题 CSS（含 `project.css`）从 659,946 字节（gzip 100,891 字节）降至 596,280 字节
-（gzip 91,881 字节）。以上数字剔除 Font Awesome，gzip 以级别 9 逐文件压缩后求和。已发布的 v1.5.1 在
+`.td-content` 选择器），但没有任何规则或声明发生变化。
+
+Paper 阅读页请求核心样式。提供六套预设时会增加一份配色样式，跨页访问 Landing 或 Expo 时还可能下载相应布局的样式。在 Hugo 0.171.0 上，最初测得的 655,253 字节来自拆包前的 1.9 构建，正式版 1.8.0 的对照值为 645,845 字节，两者均不含 Font Awesome。
+
+版本菜单中的根路径若指向当前版本实际发布的栏目，其下的链接仍在当前手册内解析。静态挂载中的无扩展名文件也是已发布文件。自定义页头应逐页调用 `partial "head-css.html" .`。兼容旧式全站缓存调用时，主题会包含两份布局样式。
+
+主题为 Hugo 的挂载文件和构建标志接口提供回退处理。无法确认延迟渲染条件时，搜索采用同步装配，开启 URL 重写时也如此。每周的 CI 任务构建 Hugo 上游开发版，检查版本路由和搜索。
+
+已发布的 v1.5.1 在
 Hugo 0.170 上构建失败，因为 Hugo 此时要求安装 Dart Sass。已有钩子的转换方法见
 [升级指南](/zh/docs/admin/upgrade/#sass-hooks)。
 

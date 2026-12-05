@@ -16,6 +16,7 @@ proposal_date: 2026-12-03
 > [Shell](/docs/design/shell/#roles) and
 > [Architecture](/docs/design/architecture/#version-links) contracts; user setup
 > is documented in [Spaces (roles)](/docs/customize/roles/).
+> The December 5 prerelease review retained two shortcut fallbacks. Without another space, `C` opens commands. Without a version counterpart, `V` cycles the version menu.
 
 | Record | Value |
 | --- | --- |

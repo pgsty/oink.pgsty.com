@@ -514,12 +514,12 @@ outputs:
 
 主题为自己的配置发布了 JSON Schema，编辑器据此可以补全键名、悬停显示每个键的说明，并在你输入时标出类型错误。`schema/site-params.schema.json` 对应 `hugo.yml`，`schema/front-matter.schema.json` 对应页面 front matter。请从与 `go.mod` 中固定的主题版本相同的标签下取用，因为不同版本之间的键会变。
 
-使用 VS Code YAML 扩展时，在设置里映射站点 Schema。下例以 OINK v1.8.0 为例，同时覆盖两种常见文件名；把标签换成你 `go.mod` 里的版本：
+使用 VS Code YAML 扩展时，在设置里映射站点 Schema。下例以 OINK {{< param tdVersion.latest >}} 为例，同时覆盖两种常见文件名；把标签换成你 `go.mod` 里的版本：
 
 ```json {title=".vscode/settings.json"}
 {
   "yaml.schemas": {
-    "https://raw.githubusercontent.com/pgsty/oink/v1.8.0/schema/site-params.schema.json": ["hugo.yml", "hugo.yaml"]
+    "https://raw.githubusercontent.com/pgsty/oink/{{< param tdVersion.latest >}}/schema/site-params.schema.json": ["hugo.yml", "hugo.yaml"]
   }
 }
 ```

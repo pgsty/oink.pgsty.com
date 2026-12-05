@@ -15,7 +15,7 @@ sections:
     key: faq
 
 hero:
-  eyebrow: OINK 1.9 preview · Local-first · Built with Hugo
+  eyebrow: OINK 1.9 · Local-first · Built with Hugo
   title_lines:
     - words:
         - { text: PGSTY OINK }
@@ -30,8 +30,8 @@ hero:
       url: docs/start/
       icon: fa-solid fa-rocket
       style: primary
-    - label: 1.8.0 release notes
-      url: release/1.8.0/
+    - label: 1.9.0 release notes
+      url: release/1.9.0/
       icon: fa-solid fa-book-open
       style: ghost
 
@@ -47,7 +47,7 @@ capabilities:
       motto: Ship docs, not build pipelines
       bullets:
         - '[Quick-start, AI & add-docs guides](docs/start/) ready to run'
-        - '[Search](docs/customize/search/), [29 shortcuts](docs/customize/keyboard/), [Duo View](docs/customize/i18n/#bilingual-view) & [versions](docs/customize/versions/) built in'
+        - '[Search](docs/customize/search/), [30 shortcuts](docs/customize/keyboard/), [Duo View](docs/customize/i18n/#bilingual-view) & [versions](docs/customize/versions/) built in'
         - '[Typeset copy](docs/customize/print/#typeset-copy), [RSS](docs/write/blog/), [SEO](docs/admin/analytics/) and [Google Analytics](docs/admin/analytics/) ready'
       value: Focus on documentation, not site plumbing.
       visual:
@@ -309,16 +309,11 @@ faq:
   eyebrow: Before you commit
   title: Questions worth asking first
   items:
-    - question: What's new in OINK 1.8.0?
+    - question: What's new in OINK 1.9?
       answer: >-
-        [OINK 1.8.0](release/1.8.0/) expands the visual system to six styles
-        with dedicated dark modes (restoring Paper's classic warm palette,
-        adding GitHub and News, rewriting Ink as a brush-written manuscript,
-        and turning Dark Terminal into a restrained phosphor screen), updates
-        the Appearance menu with three-column alignment and interactive landing
-        style tiles, replaces native audio and video strips with one themed
-        three-color progress bar, and quotes social posts as Markdown-native
-        `> [!SOCIAL]` callouts.
+        [OINK 1.9](release/1.9.0/) adds native Hugo versions and audience spaces.
+        Compare two editions of a page side by side, share a version-specific
+        link, or offer a reader an existing translation in their language.
     - question: Do I need Node.js, npm or a bundler anywhere?
       answer: >-
         No. Site builds use Hugo alone (tested on 0.170+) and plain CSS; no

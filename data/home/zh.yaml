@@ -15,7 +15,7 @@ sections:
     key: faq
 
 hero:
-  eyebrow: OINK 1.9 开发版 · 本地优先 · Hugo 构建
+  eyebrow: OINK 1.9 · 本地优先 · Hugo 构建
   title_lines:
     - words:
         - { text: PGSTY OINK }
@@ -30,8 +30,8 @@ hero:
       url: docs/start/
       icon: fa-solid fa-rocket
       style: primary
-    - label: 1.8.0 发布说明
-      url: release/1.8.0/
+    - label: 1.9.0 发布说明
+      url: release/1.9.0/
       icon: fa-solid fa-book-open
       style: ghost
 
@@ -47,7 +47,7 @@ capabilities:
       motto: 从可运行的模板开始，逐步完善自己的站点
       bullets:
         - '[快速上手、AI 建站与项目加装文档指南](docs/start/)带你跑通第一个站点'
-        - '自带[全文检索](docs/customize/search/)、[29 个单键快捷键](docs/customize/keyboard/)、[双列视图](docs/customize/i18n/#bilingual-view)与[多版本](docs/customize/versions/)'
+        - '自带[全文检索](docs/customize/search/)、[30 个键盘快捷键](docs/customize/keyboard/)、[双列视图](docs/customize/i18n/#bilingual-view)与[多版本](docs/customize/versions/)'
         - '自带[排版复制](docs/customize/print/#typeset-copy)、[RSS](docs/write/blog/)、[SEO](docs/admin/analytics/) 与 [Google Analytics](docs/admin/analytics/) 集成'
       value: 内容团队可以把时间用在文档上，而不是重复搭建站点基础设施。
       visual:
@@ -304,13 +304,10 @@ faq:
   eyebrow: 选型之前
   title: 值得先问的几个问题
   items:
-    - question: OINK 1.8.0 有哪些变化？
+    - question: OINK 1.9 有哪些变化？
       answer: >-
-        [OINK 1.8.0](release/1.8.0/) 将视觉体系扩展为六套风格与各自独立的深色模式
-        （Paper 回归经典暖纸配色、新增 GitHub 与 News、Ink 重构为楷体笔墨写本、深色
-        Terminal 变为克制的荧光屏），更新外观菜单的三列排布与首页交互式风格卡片，用统一
-        的三色单进度条控件栏取代浏览器原生音视频条，并以原生 Markdown 的 `> [!SOCIAL]`
-        提示块引用社交帖子。
+        [OINK 1.9](release/1.9.0/) 支持 Hugo 原生多版本和受众空间。
+        读者可以并排对照同一页面的两个版本、分享指定版本的链接，也可以按提示打开已有译文。
     - question: 哪里需要 Node.js、npm 或打包器吗？
       answer: >-
         不需要。站点只依赖 Hugo 与纯 CSS 构建（已在 0.170+ 上测试），无需 Sass 编译器、

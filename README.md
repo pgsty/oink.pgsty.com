@@ -8,13 +8,10 @@ The bilingual maintainer contracts under `content/docs/design/` are the
 canonical prose source for OINK architecture, components, reading shells,
 Landing pages, and migration boundaries.
 
-The current manual documents the upcoming OINK v1.9. The published theme pin is `v1.8.0`. The bilingual release notes cover the six
-visual presets with distinct dark modes, Appearance trigger and menu layout
-updates, unified single-bar audio and video controls, `> [!SOCIAL]` quoted-post
-callouts, and upgrade steps. Local theme development uses a sibling `../oink`
-checkout, while `make build` and `make serve` use the published version pinned
-in `go.mod`. `content/docs/cli{,.zh}.md` introduces the separate, unreleased
-OINK CLI.
+The current manual and its bilingual release-note draft cover OINK 1.9.0.
+Use the sibling theme checkout to preview native versions, audience spaces,
+Duo View and language suggestions. Production builds resolve the published
+module in `go.mod`. The OINK CLI has its own release cycle.
 
 ## Preview Design as a Space
 
@@ -33,26 +30,12 @@ English as its default language.
 Run `make spec-check` for the static output in `tmp/spaces/public/`, and
 `make spec-browser` for desktop and mobile interaction checks.
 
-## OINK 1.8.0
+## OINK 1.9.0
 
-[OINK v1.8.0](https://github.com/pgsty/oink/releases/tag/v1.8.0) is dated
-2026-11-28. It restores Paper to its classic warm-paper and link-blue look,
-introduces the GitHub and News presets, redesigns Ink as a brush-written page
-and calibrates Dark Terminal as a restrained phosphor screen, updates the
-Appearance menu to a 3×2 style grid with a color-mode trigger icon, unifies
-local audio and video players on one themed control bar with a three-color
-progress track, formats quoted social posts as native `> [!SOCIAL]` Markdown
-callouts, and removes the Hugo minimum-version floor.
-
-- Release notes: [English](https://oink.pgsty.com/release/1.8.0/) /
-  [简体中文](https://oink.pgsty.com/zh/release/1.8.0/)
-- Contribution guide: [English](https://oink.pgsty.com/docs/about/contributing/) /
-  [简体中文](https://oink.pgsty.com/zh/docs/about/contributing/)
-- [Upgrade and migration](https://oink.pgsty.com/docs/admin/upgrade/)
-
-OINK `v1.8.0` uses plain CSS and is tested on Hugo `0.170+` (no Sass compiler or
-Extended edition required). Go is only used to resolve Hugo Modules. Historical
-release notes retain the toolchain facts of their own versions.
+Read the draft release notes in [English](content/release/1.9.0.md) or
+[简体中文](content/release/1.9.0.zh.md). The [upgrade guide](https://oink.pgsty.com/docs/admin/upgrade/)
+covers site-owned templates and configuration. The release-pin check verifies
+the installation tag and Go module together when the theme is published.
 
 ## Starting a new OINK site
 
@@ -165,8 +148,7 @@ content rules, and validation. Public behavior changes belong with their owning
 checker and the English/Chinese Design contract.
 
 Thank you to [@imbajin](https://github.com/imbajin) for the reading repairs,
-fixtures, tests, and bilingual documentation delivered in 1.3.1 and retained in
-1.8.0. [Acknowledgements](https://oink.pgsty.com/docs/about/license/#community-contributors)
+fixtures, tests, and bilingual documentation first released in 1.3.1. [Acknowledgements](https://oink.pgsty.com/docs/about/license/#community-contributors)
 link each contribution to its pull request. OINK preserves Docsy's history and
 notices; bundled runtimes, fonts, and icons keep their own licences, recorded in
 the theme's [VENDOR.json](https://github.com/pgsty/oink/blob/main/VENDOR.json).

@@ -5,11 +5,11 @@ description: Navigation authorities, immersive blog presentation, search, action
 weight: 30
 icon: fa-solid fa-window-maximize
 search_keywords: [OINK shell, navigation contract, search, actions, blog presentation, authors, series, pager]
-contract_status: v1.8.0
+contract_status: v1.9.0
 ---
 
-> [!NOTE] Release baseline and development features
-> The published baseline is v1.8.0. Sections marked as development describe the local candidate, including native versions and audience spaces.
+> [!NOTE] OINK 1.9.0 candidate contract
+> This page describes the 1.9.0 candidate. Published theme versions are identified by their public tags.
 
 ## Authorities and navigation {#authorities-and-navigation}
 
@@ -513,8 +513,7 @@ Scopes:
   available, non-active option with a URL of `switch_language` and
   `switch_role`, wrapping at the end; `x` falls back to
   `[data-td-language-route]` and `c` falls back to `[data-td-role-route]` or
-  `[data-td-role-menu]`. Version switching remains in the version menu and
-  Command Palette `switch_version`. `g` opens the manifest's `home`
+  `[data-td-role-menu]`. With no next space, `C` opens commands. With no version comparison, `V` cycles `switch_version`. `g` opens the manifest's `home`
   (`Site.Home.RelPermalink`), falling back to the brand link; on the home page
   it glides to the top.
 - `?` and the digits stay unbound. Of earlier bindings, `h` for Zen Mode (now
@@ -848,6 +847,8 @@ The explicit choice precedes the ordered browser languages. For each preference 
 
 ## Translation comparison {#translation-comparison}
 
+A target from a site override that omits `version` describes a translation of the current version. The button, shortcuts, palette and right pane share that default. Replacing a focused right pane returns focus to the reader.
+
 `params.ui.compare: true` adds an icon-only **Open duo view** entry, whose glyph
 differs from every shell control's, beside
 the page actions and localized **Duo View** (`compare_translations`) and
@@ -919,7 +920,7 @@ note explains why; the two panes remain independently readable. While the owner 
 (trackpad, momentum, a held key), the follower tracks it instantly on every
 frame; a single discrete jump eases when motion is allowed. Reduced motion and
 bookmark restoration always position instantly.
-In the development version after 1.8.0, a pane with an open Mermaid or local
+In the 1.9.0 candidate, a pane with an open Mermaid or local
 PlantUML viewer keeps its position while the other pane scrolls. Closing the
 viewer with Escape or the close button leaves both passages in place. The
 next scroll in either pane resumes synchronization.

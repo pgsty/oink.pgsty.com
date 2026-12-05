@@ -30,7 +30,7 @@ aliases:
 固定一个已发布的版本标签，或者一个你主动选定的不可变 commit，不要跟随分支，也不要用 `@latest`，这样同一个站点 commit 每次构建出来的都是同一个站点。固定之前，先确认标签已经发布并且能够解析：
 
 ```bash {title="终端"}
-hugo mod get github.com/pgsty/oink@v1.8.0   # 已发布的版本标签
+hugo mod get github.com/pgsty/oink@{{< param tdVersion.latest >}}   # 已发布的版本标签
 hugo mod tidy
 hugo mod graph | grep github.com/pgsty/oink
 ```
@@ -40,7 +40,7 @@ hugo mod graph | grep github.com/pgsty/oink
 ```go {title="go.mod"}
 module github.com/example/product-docs
 
-require github.com/pgsty/oink v1.8.0
+require github.com/pgsty/oink {{< param tdVersion.latest >}}
 ```
 
 如果你同时在对着本地主题 checkout 预览，这个替换会盖掉固定的版本；信任构建结果之前，先看[对着本地主题预览](/zh/docs/admin/preview/#theme-workspace)。
@@ -49,11 +49,15 @@ require github.com/pgsty/oink v1.8.0
 
 ```bash {title="终端"}
 git -C themes/oink fetch origin --tags
-git -C themes/oink checkout --detach v1.8.0
+git -C themes/oink checkout --detach {{< param tdVersion.latest >}}
 git add themes/oink
 ```
 
 站点验证通过后，提交新的 submodule 指针。离线归档或直接克隆的方式，用新版本的完整目录替换 `themes/oink/`，并确认 `theme:` 的值仍与目录名一致。各种安装方式的取舍见[从零建站与其它安装方式](/zh/docs/start/from-scratch/)。
+
+## 升级到 1.9.0 {#preparing-1-9-0}
+
+请在托管端验证带版本前缀的链接，用各个语言检查导航，并复核自定义的页头与对照模板。[1.9.0 发布说明草稿](/zh/release/1.9.0/#upgrade)列出了已有站点需要关注的变化。
 
 ## 升级后必做 {#after-upgrade}
 

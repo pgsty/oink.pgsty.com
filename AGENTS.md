@@ -9,11 +9,10 @@ not a projection of a second theme-local document tree.
 
 ## Current baseline
 
-The active documentation target is the upcoming OINK v1.9. The stable theme pin is `v1.8.0`. Verify the actual published theme
-version in `go.mod` and public tags before claiming release or deployment.
-The Design contracts and release notes describe the 1.8.0 behavior. Use
-sibling-checkout Make targets for development; validate the
-published pin separately with replacements and both workspaces disabled.
+The active manual, Design contracts and bilingual release-note draft target
+OINK v1.9.0. The `go.mod` pin and `tdVersion.latest` identify the currently
+installable tag. Update them together after the release tag resolves on the
+Go proxy. Validate sibling-checkout and published-pin builds separately.
 CLI documentation describes the separate local `0.1.0-dev` candidate. Recheck
 actual tags, module resolution and deployment before making release claims.
 
@@ -106,7 +105,7 @@ themselves; use the Make targets for local theme acceptance. The local `check`,
 do not clear inherited replacements or workspaces; use the published-pin
 commands below to establish release identity. Node >= 26.13.0 and npm >= 12.2.2
 are contributor test dependencies, not ordinary Hugo consumer requirements.
-Theme development and published-pin builds for OINK `v1.8.0` use the installed
+Theme development and published-pin builds use the installed
 Hugo (tested on `0.170+`) and Go for module resolution; do not state a minimum
 Hugo version or prescribe a Go version for users, and do not test older Hugo
 releases in CI. The stylesheet is plain CSS in `assets/css/project.css` with no

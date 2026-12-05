@@ -46,7 +46,7 @@ produces the same site. Check that the tag is published and resolves before
 you pin it:
 
 ```bash {title="Terminal"}
-hugo mod get github.com/pgsty/oink@v1.8.0   # the published release tag
+hugo mod get github.com/pgsty/oink@{{< param tdVersion.latest >}}   # the published release tag
 hugo mod tidy
 hugo mod graph | grep github.com/pgsty/oink
 ```
@@ -58,7 +58,7 @@ above, `go.mod` reads:
 ```go {title="go.mod"}
 module github.com/example/product-docs
 
-require github.com/pgsty/oink v1.8.0
+require github.com/pgsty/oink {{< param tdVersion.latest >}}
 ```
 
 If you also preview against a local theme checkout, that replacement
@@ -71,7 +71,7 @@ check out the exact release rather than following a remote branch:
 
 ```bash {title="Terminal"}
 git -C themes/oink fetch origin --tags
-git -C themes/oink checkout --detach v1.8.0
+git -C themes/oink checkout --detach {{< param tdVersion.latest >}}
 git add themes/oink
 ```
 
@@ -80,6 +80,10 @@ or a clone, replace `themes/oink/` with the complete tree of the new release
 and confirm that `theme:` still matches the directory name. The trade-offs
 between install methods are in
 [From scratch and other install methods](/docs/start/from-scratch/).
+
+## Preparing for 1.9.0 {#preparing-1-9-0}
+
+Check version-prefixed links at your host, test your navigation in each language, and review custom head and comparison templates. The [1.9.0 release-note draft](/release/1.9.0/#upgrade) lists the changes for existing sites.
 
 ## What to do after upgrading {#after-upgrade}
 

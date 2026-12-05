@@ -26,6 +26,7 @@ For the changes contributed in 1.3.1, see its
 
 Section pages:
 
+- [OINK 1.9.0 — Versioned manuals and audience spaces](/release/1.9.0/): Preview versioned manuals, audience spaces, Duo View and language suggestions, with upgrade notes for site owners.
 - [OINK 1.8.0 — Six visual styles, unified media controls, and native social callouts](/release/1.8.0/): Expand the visual system to six styles with dedicated dark modes (Paper, Slate, GitHub, Ink, News, Terminal), replace native audio/video strips with one themed progress bar, and quote social posts as native `> [!SOCIAL]` callouts.
 - [OINK 1.7.0 — Six components, typeset copy, and 29 shortcuts](/release/1.7.0/): Add Timeline, Update, Video, Audio, Social, and Map components; introduce typeset rich-text copy, a sheet of 29 shortcuts with browsing history and reading-width steps, and preset-specific CJK typography.
 - [OINK 1.6.0 — Plain CSS and BM25 local search](/release/1.6.0/): Replace Sass with plain CSS for Hugo 0.170+ compatibility, remove Bootstrap JS and Lunr, introduce scanning BM25 local search with split indexes and field anchors, and upgrade bundled runtimes.

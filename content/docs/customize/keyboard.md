@@ -70,6 +70,8 @@ first post. Without a sidebar tree, paging uses the page-end pager, then the
 
 ### Language, space and section {#switching}
 
+On a single-space site, **C** opens commands. When a page has no counterpart to compare, **V** cycles the available versions. On macOS, a backslash typed with Option also opens commands.
+
 These keys work on every interactive page and do nothing when there is no
 other choice:
 

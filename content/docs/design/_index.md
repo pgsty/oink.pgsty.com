@@ -16,15 +16,15 @@ search_keywords:
     proposal,
     PRD,
   ]
-contract_status: v1.8.0
+contract_status: v1.9.0
 cascade:
   target: {kind: '{home,section,page}'}
   search_boost: 0.6
   categories: [Design]
 ---
 
-> [!NOTE] Release baseline and development features
-> The published baseline is v1.8.0. Native versions and audience spaces are development features available in the sibling theme checkout. Release acceptance uses the published module with local replacements and workspaces disabled.
+> [!NOTE] OINK 1.9.0 candidate contract
+> This page describes the 1.9.0 candidate. Published theme versions are identified by their public tags.
 
 This section explains how OINK works and why it has its present shape. It brings
 together current contracts, the reasoning behind accepted decisions, evidence

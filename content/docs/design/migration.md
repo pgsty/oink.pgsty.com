@@ -1,15 +1,15 @@
 ---
 title: OINK migration boundary
 linkTitle: Migration boundary
-description: Supported source, configuration, and validation boundaries for OINK migration, including the 1.6.0, 1.7.0, and 1.8.0 upgrades.
+description: Supported source, configuration, and validation boundaries for OINK migration, including upgrades through the 1.9.0 candidate.
 weight: 50
 icon: fa-solid fa-code-compare
 search_keywords: [OINK migration contract, 0.4 migration, 0.5 migration, configuration rename, migration toolkit]
-contract_status: v1.8.0
+contract_status: v1.9.0
 ---
 
-> [!NOTE] OINK 1.8.0 contract
-> This contract describes OINK v1.8.0.
+> [!NOTE] OINK 1.9.0 candidate contract
+> This page describes the 1.9.0 candidate. Published theme versions are identified by their public tags.
 
 This page defines the maintainer migration toolkit and configuration boundaries.
 See [Upgrade](/docs/admin/upgrade/) for the reader-facing upgrade guide.
@@ -52,11 +52,11 @@ After publishing a theme release, inventory maintained consumer checkouts and up
 It does not recurse into archives, generated sites, caches, or theme fixtures.
 
 The tool ships with OINK 1.2.0. Run it from the theme checkout to inventory
-consumers and upgrade them to the published tag.
+consumers. After the 1.9.0 tag is published, use:
 
 ```sh
-python3 bin/update-consumers.py v1.8.0 --roots ~/www ~/pgsty
-python3 bin/update-consumers.py v1.8.0 --roots ~/www ~/pgsty --write --check --check-appearance
+python3 bin/update-consumers.py v1.9.0 --roots ~/www ~/pgsty
+python3 bin/update-consumers.py v1.9.0 --roots ~/www ~/pgsty --write --check --check-appearance
 ```
 
 The first command only reports adoption.

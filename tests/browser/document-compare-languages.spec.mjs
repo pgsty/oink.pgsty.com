@@ -237,7 +237,7 @@ test('a stable-only translation borrows the host palette inside Duo View', async
   await page.evaluate(() => localStorage.setItem('td-preset', 'ink'));
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-td-preset', 'paper');
-  expect(await page.evaluate(() => localStorage.getItem('td-preset'))).toBeNull();
+  expect(await page.evaluate(() => localStorage.getItem('td-preset'))).toBe('ink');
   await expect(page.locator(palette)).toHaveCount(0);
   expect(requests).toHaveLength(0);
 

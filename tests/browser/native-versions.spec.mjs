@@ -43,6 +43,12 @@ test('the version menu and palette switch versions and V opens version Duo View'
   expect(versionPanes.map(frame => new URL(frame.url()).pathname).sort()).toEqual([
     '/docs/customize/versions/', '/v1.8/docs/customize/versions/',
   ]);
+  const right = page.frameLocator('iframe[data-td-compare-frame="1"]');
+  await right.locator('main').click();
+  await page.keyboard.press('b');
+  await expect(right.locator('html')).toHaveAttribute('lang', /^zh/);
+  await page.keyboard.press('v');
+  await expect(right.locator('html')).toHaveAttribute('lang', /^en/);
   await page.keyboard.press('v');
   await expect(compareDialog).toBeHidden();
   const print = await page.goto('/v1.8/_print/book/');
