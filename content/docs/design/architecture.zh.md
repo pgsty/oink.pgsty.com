@@ -435,6 +435,10 @@ EPUB 嵌入本地媒体时会保留文件名字面的百分号序列，因此以
 
 ## 原生多版本链接（开发版） {#version-links}
 
+从站点根目录起算的链接优先在读者所用的语言中解析。如果该语言没有对应页面或路由，
+则检查默认语言是否在同一地址发布了文章、别名或导出文档。目标须与当前页同源，且属于
+同一版本、同一空间。链接中的查询参数和片段标识都会保留。
+
 页面地址取自 Hugo 页面的永久链接或 `content/site-link.html`。解析器接受 `page`、`value` 和可选的 `quiet`。第一次查找调用源页面的 `GetPage`。设置 `build.render: link` 或 `never` 的目标按缺页处理，只发布 Markdown 的页面使用实际文档地址。在剥离前导版本、语言或角色段（包括以 `defaultContentRoleInSubdir` 发布在独立目录下的单一角色）之前，`site-destination.html` 先检查调用方站点自身的 `site-route.html`，仅当域名与完整部署路径同时精确匹配时直接返回本地路由（`page`），使默认版发布在 `/v4.1/...` 的自定义路由不被维度前缀遮蔽，同时防止归档版嵌套路由（`/v4.2/v4.1/...`）劫持 `/v4.1/...`。逻辑路径只是以版本、语言或受众角色开头的源页面（例如 v4.2 中的 `v4.1/both.md`），无论链接按原样书写还是带部署路径，都只有当它恰好发布在该地址时才响应；HTML 渲染钩子、`site-link.html` 与部署路径查找使用同一判断，HTML 与 Markdown 结果一致。同一角色内显式写出的版本与语言段（含冗余的 `/<当前角色>/...` 前缀）在同角色内选择站点，省略语言时锁定调用方语言。省略版本且当前版本缺页时，仅当目标页或祖先栏目经 `content/version-shared.html` 判定声明了 `version_shared: true`（翻译栏目省略该键时继承默认语言对应栏目），才回退到所选语言的默认版本（`latest`）；未声明共享的历史手册缺章按 `params.links.missing` 诊断。页面自身的值优先，即 Hugo 将其 front matter 与最近一层 `cascade` 合并后的结果；只有未设置时才继承最近祖先的值，层级深度不限。因此栏目自身的 `false` 不会阻止外层级联给其下页面的 `true`，要关闭整个子树须在其中级联 `false`。首页只对自身生效。已发布的页面输出和别名优先于共享静态文件。由其他版本或角色的页面、输出或别名发布的地址不算静态文件：解析器拒绝它时（例如未共享章节的 Markdown 或 `.html` 别名），链接按缺页策略处理。本地页面包与全局资源图片查找（`content/image-resolve.html`、`content/image-process.html`、`featured-image-resolve.html`）按剥离参数后的路径定位资源，并在 HTML、缩放派生图、Zoom 原图与 Markdown 图注地址上完整保留 `?query` 和 `#fragment`；代表图在 `og:image`、`twitter:image`、JSON-LD、博客卡片、文章横幅与头图以及分享链接中同样保留。链接解析结果与 `content/redirect-document.html`（内联 `location.replace` 在 `<meta http-equiv="refresh">` 之前拼接 `location.search` 与 `location.hash`）均保留查询参数与片段，跨域语言链接带上目标站点的域名。
 
 归档目录按角色、版本、语言和站点基址分别查找。同一条链接在一个角色中可以指向登记的归档，在另一个角色中可以指向带自定义 slug 的本地页面。
