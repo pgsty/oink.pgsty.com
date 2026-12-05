@@ -700,6 +700,14 @@ OINK 没有归档外壳、任意深度飞出菜单、第二个导航权威、查
 无效的 `sidebar_root_link_self` 会告警并采用文档规定的 `true` 回退。
 分类法总览页与 term 页使用共享的 `page_width` 校验器。
 
+## 语言建议条 {#language-suggestion}
+
+`params.ui.language_suggest` 默认开启，交互 HTML 布局可提示当前页面已发布的译文。候选来自语言菜单，限定在同一角色和版本。首页回退、博客索引的后续分页、框架和对照窗格均跳过。可阅读的 `noindex` 译文仍可提示。页面或级联配置可用 `language_suggest: false` 关闭。
+
+建议条位于版本提示之前、博客头图之后。提示语、链接、无障碍名称和关闭按钮都使用译文的语言、显示名称和书写方向。站点可在自己的 i18n 文件中覆盖 `language_suggest_label`、`language_suggest_message`、`language_suggest_action` 和 `language_suggest_close`。中间两个键接受 `{{ .Language }}`。用键盘关闭后，焦点回到正文。
+
+读者的显式选择排在浏览器偏好列表之前。每项先比规范化的完整标签，再比主语言和推断出的文字。同一档优先当前页，然后按站点顺序选择译文。所有偏好都未命中上述两档时，才允许最早匹配的主语言跨文字回退。无法补全文字的浏览器仍先比较完整标签。命中当前页或已关闭的目标时，本次判定结束，页面保持静默。
+
 ## 译文对照 {#translation-comparison}
 
 `params.ui.compare: true` 为在同一角色内存在同源已发布 HTML 译文或原生版本对应页的 Docs、Book 和博客页面，在页面动作旁

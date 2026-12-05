@@ -838,6 +838,14 @@ An explicit `params.ui.quick_links: []` disables quick links instead of restorin
 the defaults. Invalid `sidebar_root_link_self` values warn and keep the documented
 `true` fallback. Taxonomy and term pages use the shared `page_width` validator.
 
+## Language suggestion {#language-suggestion}
+
+With `params.ui.language_suggest` enabled (the default), an interactive HTML layout can offer a published translation of the current page. The language menu supplies the candidates in the current role and version. Home fallbacks, later blog index pages, frames and comparison panes are excluded. A readable `noindex` translation qualifies. A page or cascade can opt out with `language_suggest: false`.
+
+The notice precedes the version notice and follows any blog hero. Its message, link, accessible name and close button use the target page’s locale, label and direction. Sites can translate `language_suggest_label`, `language_suggest_message`, `language_suggest_action` and `language_suggest_close` in their own i18n files. The middle two keys take `{{ .Language }}`. Keyboard dismissal returns focus to the main content.
+
+The explicit choice precedes the ordered browser languages. For each preference try the exact normalized target tag, then the same primary language and likely script. A tie favors the current page, then the first peer in site order. Only after all such matches fail may the earliest matching primary language win across scripts. Browsers without likely-script support still try exact tags first. Matching the current page or a dismissed target ends the decision silently.
+
 ## Translation comparison {#translation-comparison}
 
 `params.ui.compare: true` adds an icon-only **Open duo view** entry, whose glyph

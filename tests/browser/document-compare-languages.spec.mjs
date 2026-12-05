@@ -293,3 +293,22 @@ test('an open stable-only pane follows an appearance change in another tab', asy
   await page.locator('[data-td-compare-close]').click();
   expect(await page.evaluate(() => localStorage.getItem('td-preset'))).toBe('ink');
 });
+
+test.describe('Arabic language suggestion', () => {
+  test.use({ locale: 'ar', viewport: { width: 390, height: 844 }, colorScheme: 'dark', forcedColors: 'active', hasTouch: true });
+  test('offers the Arabic peer in RTL and wraps within a phone viewport', async ({ page }) => {
+    await page.goto('/tests/compare-reader/');
+    const bar = page.locator('.td-language-suggest');
+    await expect(bar).toHaveAttribute('dir', 'rtl');
+    await expect(bar).toHaveAttribute('lang', 'ar');
+    await expect(bar.getByRole('link')).toHaveAttribute('href', '/ar/tests/compare-reader/');
+    expect(await bar.evaluate(el => el.getBoundingClientRect().right <= innerWidth)).toBe(true);
+    const close = await bar.getByRole('button').boundingBox();
+    expect(close.width).toBeGreaterThanOrEqual(44);
+    expect(close.height).toBeGreaterThanOrEqual(44);
+    await page.locator('[data-td-compare-open]').click();
+    const pane = page.frameLocator('iframe[data-td-compare-frame="1"]');
+    await expect(pane.locator('html')).toHaveAttribute('data-td-compare-pane', '');
+    await expect(pane.locator('.td-language-suggest')).toHaveCount(0);
+  });
+});

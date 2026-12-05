@@ -329,6 +329,8 @@ analytics service.
 
 ## Content Security Policy {#csp}
 
+The language suggestion adds one inline decision script on pages with published translations. All languages share its bytes. Include its hash from the final HTML when using a hash-based policy.
+
 The theme's scripts, fonts and icons are all served from your own origin, but
 `script-src 'self'; style-src 'self'` alone still blocks parts of an ordinary
 OINK page. The theme writes small inline scripts that set the color mode and

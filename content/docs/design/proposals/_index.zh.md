@@ -34,7 +34,6 @@ design_status: active
 | [oink：预览与多版本服务](/zh/docs/design/proposals/oink-serve/) | PRD 草案（v2 重构版），2026-11-28。轻量化 `oink` 二进制调度官方 Hugo，提供本地预览、前置 Cloudflare CDN 的 Git 感知多版本服务（含 `oink freeze` 跨代归档、客户端 `versions.json`、HTTP SEO 头、分范围 SQLite FTS5 与面向 Crib 的 Brotli `.oink` 离线包）；ACL/账号/评论暂缓；被接受时取代 CLI 契约；尚未实现 |
 | [Spec 看板：与 GitHub 对齐的 Markdown issue](/zh/docs/design/proposals/spec-boards/) | PRD 草案第二版，2026-12-03。新增 `spec` 内容类型，把 GitHub 风格的 issue 保存为带编号的 Markdown 文件：front matter 沿用 GitHub 的七个 issue 状态及其类别、issue 类型、issue 字段、九个默认标签、里程碑、子 issue、依赖与 issue 模板。固定的看板目录布局把 RULE、ARCH 等文档放在顶层，全部 issue 平铺在一个 `issues/` 目录；四位编号前缀在创建时、每次构建时检查，也可在合并前检查。看板、表格、路线图视图在构建时生成。本 Design 栏目计划成为第一个看板（42 条编号记录）；尚未实现 |
 | [角色：受众空间、角色切换与版本对照](/zh/docs/design/proposals/roles/) | 已接受（2026-12-04 v2 修订版），本地候选实现待发布。Hugo 原生角色作为自治的受众空间：矩阵空站点自动退出菜单并重定向到空间入口，`params.ui.roles` 配置显示名称、公开列出与索引策略（含自动清空 `sitemap.xml`），`C` 循环切换空间，跨角色链接支持显式 `/<role>/` 与默认空间回退并对未公开空间泄露告警，菜单/命令/链接/`versions` 支持前置 `roles` 过滤，搜索索引与未公开空间的浏览历史严格限制在角色前缀内，`V` 在双栏视图中打开版本对照并提供联动的版本与语言菜单；`oink-cli` 挂载校验后续跟进 |
-| [语言建议条：用读者的语言提示本页译文](/zh/docs/design/proposals/language-suggestion/) | PRD 草案，2026-12-04；尚未实现。浏览器首选语言与当前页面不同、且本页有该语言译文时，在正文顶部首帧给出一条用该语言书写、可关闭的建议，不产生布局位移。不跳转、不联网、不设 cookie；关闭后该语言在同一源内 365 天不再建议，读者的显式语言选择优先。附 Apple、GitHub Docs、MDN、Microsoft Learn、Google Cloud 与 Shopify 的做法对比；六项待定决策，包括是否默认开启 |
 
 组件精修、统一图表阅读与本地搜索改进已随 1.4.0 发布，现归入[已接受决策](/zh/docs/design/decisions/)。译文对照随 1.5.0 发布，记录为[已接受决策](/zh/docs/design/decisions/document-comparison/)，草案已退役。
 

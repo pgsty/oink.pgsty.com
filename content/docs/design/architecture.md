@@ -840,6 +840,14 @@ the setting; the documentation site's `rich-copy.spec.mjs` tests real pages in
 every preset. Paste results in WeChat, Word and other editors depend on
 each editor's own sanitizer and are not covered by automated tests.
 
+## Language suggestion runtime {#language-suggestion-runtime}
+
+Hugo renders one inert template per real translation using the target page’s `.Render` i18n context. A synchronous inline script selects a template before parsing the following content. Navigation or a hero may already have painted on a streamed response. The notice uses system fonts to keep line breaks stable during site font loading. Its copy is marked `data-nosnippet`. Print, Markdown, LLMS, RSS and the search index omit the feature.
+
+The script compares tags locally. Showing a suggestion starts no network request, writes no storage and sets no cookie. The close listener is ready when the notice is inserted. An enhanced language control, including the active language button, the action link, the palette and the keyboard shortcut, records an explicit choice. Enabled multilingual pages use a core bundle that also supports these controls on pages with no translation. The inline decision has identical bytes across languages within a build.
+
+Preferences are scoped to the source origin. The key `td-language-suggest` stores the chosen canonical base tag in lowercase and its timestamp. Each `td-language-suggest.dismissed.<tag>` holds the dismissal timestamp for that exact target. Closing a suggestion for `zh-CN` leaves `zh-TW` eligible. Regional variants with distinct target tags are independent as well. Choosing a language clears its old dismissal. Records expire 365 days after the corresponding action. Unreadable storage suppresses the notice. A failed write still lets the reader close it for that document. A storage event or a persisted `pageshow` removes a stale notice without introducing a new one mid-article. Language domains do not transfer choices.
+
 ## Translation reader runtime {#translation-reader-runtime}
 
 The sole setting is the boolean `params.ui.compare`, default `false`; a language

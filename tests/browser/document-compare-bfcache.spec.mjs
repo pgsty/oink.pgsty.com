@@ -57,3 +57,17 @@ test('compare: bfcache return reuses the reader entry and one Back closes it', a
   await page.evaluate(() => history.back());
   await expect(page).toHaveURL(/\/book\/$/);
 });
+
+test('a restored article honors the language dismissal made on a later page', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'languages', { get: () => ['zh-CN'] });
+    addEventListener('pageshow', event => { window.restoredArticle = event.persisted; });
+  });
+  await page.goto('/tests/compare-reader/');
+  await expect(page.locator('.td-language-suggest')).toBeVisible();
+  await page.goto('/docs/');
+  await page.locator('.td-language-suggest [data-td-language-close]').click();
+  await page.evaluate(() => history.back());
+  await expect.poll(() => page.evaluate(() => window.restoredArticle)).toBe(true);
+  await expect(page.locator('.td-language-suggest')).toHaveCount(0);
+});
