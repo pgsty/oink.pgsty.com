@@ -49,6 +49,8 @@ test('Design bookmarks keep the page, query and heading in the working language'
 });
 
 test('Space, language and version open in reading order at both ends of the page', async ({ page }) => {
+  // The live comment frame resizes above the footer while the pointer crosses the menu.
+  await page.route('https://giscus.app/**', route => route.abort());
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/v1.8/en/' + guide);
   for (const [region, classes] of [
