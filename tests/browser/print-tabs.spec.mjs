@@ -33,7 +33,9 @@ for (const language of ['', '/zh']) {
     expect(await preferences()).toEqual(['example', 'unix']);
     await page.evaluate(() => { location.hash = 'platform-unix'; });
     await expect(page.locator('#platform-unix')).toBeVisible();
-    await page.evaluate(() => { location.hash = encodeURIComponent('打印片段'); });
+    await expect(page.locator('#platform-unix')).toBeInViewport();
+    await page.getByRole('link', { name: language ? '编码标题' : 'Encoded heading', exact: true }).click();
+    await expect(page.locator(':target')).toHaveAttribute('id', '打印片段');
     await expect(page.locator('[id="打印片段"]')).toBeInViewport();
     expect(await preferences()).toEqual(['example', 'unix']);
   });
