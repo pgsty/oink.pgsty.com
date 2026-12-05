@@ -50,7 +50,11 @@ Landing 布局名的大小写不影响窄屏导航抽屉和本地搜索。`param
 RSS 省略它。面板标签来自主题 i18n。
 
 `hero.align` 可取 `start` 或 `center`。Center 只适用于文本；与图片组合时会警告，
-并回退到 `start`，同时保留图片。`download` 消费与 shortcode 相同的
+并回退到 `start`，同时保留图片。
+
+当首个启用的区块是使用本地图片的内置 Hero 时，HTML 会预加载当前可见的图片。单图直接使用链接。明暗图片不同时，页头脚本按已生效的颜色模式选择，包括读者保存的选择。预加载遵从 `media.hide_below` 和部署子路径。Print、外部图片和自定义区块模板均省略这一提示。
+
+`download` 消费与 shortcode 相同的
 `data/download/<key>.yaml` 结构，不引入第二套 channel、版本、发布或插值模型。
 HTML 在各渠道标题下展示下载链接或未发布提示。`landing.js` 加载后，每个有可用渠道的产品
 各自显示一组标签。Tab 聚焦当前渠道，左右方向键遵循标签组的书写方向，Home 和 End

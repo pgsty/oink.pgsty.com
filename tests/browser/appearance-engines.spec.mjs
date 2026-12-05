@@ -34,6 +34,7 @@ for (const engine of [chromium, firefox, webkit]) {
           await expect(page.locator('meta[name="theme-color"]')).toHaveAttribute('content', '#0b1119');
         } finally { release(); }
         await loaded;
+        await expect(page.locator('link[rel="preload"][as="font"]')).toHaveAttribute('href', /inter-latin-wght-normal[.]woff2$/);
         const trigger = page.locator('[data-td-appearance-trigger]:visible').first();
         await expect(trigger.locator('.td-shell-icon--moon')).toBeVisible();
         await expect(trigger.locator('.td-shell-icon--sun')).toBeHidden();
@@ -82,4 +83,78 @@ for (const engine of [chromium, firefox, webkit]) {
       }
     });
   }
+}
+
+for (const engine of [chromium, firefox, webkit]) {
+  test(`${engine.name()}: Hero hints follow the reader and print expands offscreen sections`, async ({ baseURL }) => {
+    const browser = await engine.launch();
+    try {
+      for (const [mode, width] of [['dark', 1440], ['light', 390]]) {
+        const context = await browser.newContext({ baseURL, viewport: { width, height: 900 },
+          colorScheme: mode === 'dark' ? 'light' : 'dark', reducedMotion: 'reduce' });
+        await context.route('https://giscus.app/**', route => route.abort());
+        await context.addInitScript(mode => localStorage.setItem('td-color-theme', mode), mode);
+        const page = await context.newPage();
+        await page.goto('/');
+        const hint = page.locator('head link[rel="preload"][as="image"]');
+        const hero = page.locator('.td-landing-hero__media').first();
+        await expect(hint).toHaveCount(1);
+        const src = await hint.evaluate(el => el.href);
+        expect(new URL(src).pathname).toMatch(new RegExp('hero-' + mode + '[.]webp$'));
+        await expect(hero).toHaveCSS('background-image', `url("${src}")`);
+        await page.emulateMedia({ media: 'print' });
+        await expect(page.locator('.td-landing-section').first()).toHaveCSS('content-visibility', 'visible');
+        await context.close();
+      }
+      const context = await browser.newContext({ baseURL, javaScriptEnabled: false, reducedMotion: 'reduce' });
+      const page = await context.newPage();
+      await page.goto('/docs/customize/config/');
+      const branches = page.locator('.td-shell-tree__children');
+      expect(await branches.count()).toBeGreaterThan(0);
+      expect(await branches.evaluateAll(nodes => nodes.some(el => getComputedStyle(el).contentVisibility === 'hidden'))).toBe(false);
+      await page.goto('/_print/docs/customize/');
+      await expect(page.locator('head link[rel="preload"][as="image"], head link[rel="preload"][as="font"]')).toHaveCount(0);
+      await context.close();
+    } finally {
+      await browser.close();
+    }
+  });
+}
+
+for (const engine of [chromium, firefox, webkit]) {
+  test(`${engine.name()}: readers can expand a contained RTL sidebar with the keyboard`, async ({ baseURL }) => {
+    const browser = await engine.launch();
+    try {
+      for (const width of [390, 1440]) {
+        const context = await browser.newContext({
+          baseURL, viewport: { width, height: 900 }, reducedMotion: 'reduce', forcedColors: 'active',
+        });
+        await context.route('https://giscus.app/**', route => route.abort());
+        const page = await context.newPage();
+        await page.goto('/docs/customize/config/');
+        await expect(page.locator('html')).toHaveAttribute('data-td-shell-initialized', /.*/);
+        await page.locator('html').evaluate(el => { el.dir = 'rtl'; });
+        if (width < 768) await page.locator('[data-td-shell-drawer-open]:visible').first().click();
+        const panel = page.locator('.td-shell-sidebar__panel');
+        await expect(panel).toHaveCSS('contain', 'layout style');
+        if (width >= 1200) await expect(page.locator('.td-shell-toc__panel')).toHaveCSS('contain', 'layout style');
+        const closed = panel.locator('[data-td-shell-tree-toggle][aria-expanded="false"]:visible').first();
+        const id = await closed.getAttribute('aria-controls');
+        const branch = page.locator(`[id="${id}"]`);
+        const toggle = panel.locator(`[aria-controls="${id}"]`);
+        const canSkip = await page.evaluate(() => CSS.supports('content-visibility', 'hidden') &&
+          CSS.supports('transition-behavior', 'allow-discrete'));
+        if (canSkip) await expect(branch).toHaveCSS('content-visibility', 'hidden');
+        await toggle.focus();
+        await page.keyboard.press('Enter');
+        await expect(toggle).toBeFocused();
+        await expect(toggle).toHaveAttribute('aria-expanded', 'true');
+        await expect(branch.locator('a').first()).toBeVisible();
+        if (canSkip) await expect(branch).toHaveCSS('content-visibility', 'visible');
+        await context.close();
+      }
+    } finally {
+      await browser.close();
+    }
+  });
 }

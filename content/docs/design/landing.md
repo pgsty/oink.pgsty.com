@@ -46,6 +46,8 @@ Markdown output uses a four-backtick `markdown` fence. RSS omits it. Pane labels
 
 `hero.align` accepts `start` or `center`. Center alignment supports only text.
 Combining center alignment with an image warns, falls back to `start`, and preserves the image.
+When the first enabled section is a built-in Hero with local artwork, HTML preloads its visible image. A single image uses a link. For distinct light and dark images, the head script uses the resolved color mode, including a stored choice. The hint follows `media.hide_below` and the deployment path. Print, external artwork and custom section renderers omit it.
+
 `download` uses the shortcode's `data/download/<key>.yaml` schema.
 It adds no second channel, version, publication, or interpolation model.
 HTML lists each channel under its own heading, with its download links or

@@ -339,7 +339,7 @@ front matter 覆盖。`banner` 在单页标题上方渲染图片，`wash` 用图
 辅助逻辑不得把较早的格式值恢复到 RSS 渲染中。但在 Print 内，Hugo
 可能并行渲染同一 Book 页面与相互重叠的聚合。因此每页由一个缓存 coordinator 按
 固定顺序生成普通与整书两种变体，各调用方只选择自己需要的形态。普通 Print 保留
-页面局部标题与带路由的 xref URL；Book 聚合保留带命名空间的标题与文档内 xref。
+页面局部标题与带路由的 xref URL。Book 聚合为标题加上章节前缀。交叉引用、图表清单和 Book 目录优先链接到当前打印文档内的章节。目标位于子聚合之外，或因 `no_print: true` 被排除时，链接指向读者可访问的 HTML 页面。
 正文移入 Print 之前，相对链接按各自来源页面的 HTML URL 解析。单页和聚合输出
 都保留语言与部署路径前缀、查询参数和编码路径。纯片段链接仍留在当前文档，交由
 标题和脚注命名空间处理；规范路径与外部链接保持原目标。
@@ -360,8 +360,7 @@ Print 页面在送往纸张之前也是可供浏览器阅读的文档。屏幕�
 表格无需加载运行时；RSS 表格仍是不可聚焦的静态内容。
 
 站点自行选择是否启用自定义输出；OINK 不会强制生成昂贵的整书聚合。HTML 加载
-共享操作层、核心层，以及由页面 flag 选择的稳定第一方能力分片。即使站点覆盖
-`script-resource.html` 以延后加载可选分片，操作层与核心层仍在 `hooks/body-end.html` 前执行。需要模板化的能力
+共享操作层、核心层，以及由页面 flag 选择的稳定第一方能力分片。操作层和核心层在 `hooks/body-end.html` 之前同步执行。默认的 `script-resource.html` 为可选分片添加 `defer`，浏览器在解析完文档后、触发 `DOMContentLoaded` 前按标签顺序执行它们。页尾钩子若依赖可选分片，可监听该事件。需要模板化的能力
 每种语言至多发布一份；flag 只决定引用哪些 script tag，绝不再生成新的组合 bundle。
 Print 保留操作层，并且只加载渲染打印功能所需的运行时。大型第三方 UMD 文件保持
 独立；未使用的功能运行时不会出现。
@@ -422,7 +421,7 @@ EPUB 嵌入本地媒体时会保留文件名字面的百分号序列，因此以
 - 直接输出正确标记，不要扫描 DOM 后再修复；
 - 浏览器工作按资源 URL 分组，而不是按 DOM 实例重复；
 - 成本显著的普通输出应保持选择启用；
-- 默认不输出 Speculation Rules：必须先由一个明确的生产消费站用可回滚的 `moderate`
+- 默认 HTML、错误页和 Print 均不输出 Speculation Rules。站点可以通过自己的 head 钩子启用实验。先由一个明确的生产消费站用可回滚的 `moderate`
   实验测量 `Sec-Purpose: prefetch` 请求、实际命中导航、传输字节与 CSP 影响；
 - 校验确实可达的作者输入，不校验假想的内部状态。
 
@@ -475,6 +474,8 @@ EPUB 嵌入本地媒体时会保留文件名字面的百分号序列，因此以
 
 字体角色为 `ui`、`body`、`heading`、`code`、`display`、`meta`、`brand` 与 `print`，
 通过 `--td-*-font-family` 暴露。显式设置 `fonts.ui` 会同时改变每种预设的界面、正文与标题字体，包括 Paper。
+使用内置技术排版时，HTML 可以预加载 Paper 的 IBM Plex Sans 或 Slate 的 Inter 拉丁可变字体。固定预设直接输出 preload 链接。提供预设菜单时，页头脚本先恢复读者保存的选择，再加载对应的一种字体。系统排版、显式配置 `fonts.ui` 或 `fonts.body` 以及 Print 输出均省略该提示。发布的 Font Awesome 样式表对实心、常规和品牌图标都使用 `font-display: swap`。
+
 显式设置 `fonts.body` 时，无论是否同时设置了 `fonts.ui`，它都提供正文字体和标题字体，除非 `fonts.heading` 另行指定标题字体。`params.ui.typography`
 可取 `technical` 或 `system`；两者都在同一份样式表中，不加载运行时。自 OINK 1.6.0 起，样式表是纯 CSS，不读取消费站的任何 Sass 变量（1.5.1 及更早版本曾由旧 Bootstrap/Docsy Sass 变量提供初值）。
 
