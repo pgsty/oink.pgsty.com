@@ -494,7 +494,7 @@ outputs:
 | `params.ui.roles` | map | | 以 Hugo 角色名为键配置各空间的 `label`、`icon`、`listed` 与 `index` |
 | `params.ui.noindex` | boolean | false | 在生产环境 HTML 中输出 `noindex, follow` 并将页面移出 `sitemap.xml` 与 `hreflang`，可按页面或经 `cascade` 用 `noindex` 覆盖，见[分析与 SEO](/zh/docs/admin/analytics/#robots) |
 | `params.version_menu_pagelinks` | boolean | | 切换版本时先尝试目标站点上的同一路径 |
-| `params.versions` | list | | 版本条目，含 `version`、`url`、`kind`；`name: '---'` 是分隔线 |
+| `params.versions` | list | | 版本条目可含 `version`、`url`、`kind` 和 `roles`，`name: '---'` 是分隔线 |
 | `params.archived_version` | boolean | | 在顶部显示「这是归档版本」横幅 |
 | `params.url_latest_version` | string | | 横幅里指向当前版本的链接 |
 | `params.time_format_blog` | string | 2006-01-02 | 博客日期格式，可按语言覆盖 |

@@ -60,6 +60,26 @@ test('the version menu and palette switch versions and V opens version Duo View'
     .toContainText('book_number');
 });
 
+test.describe('touch inside a comparison pane', () => {
+  test.use({ hasTouch: true });
+  for (const width of [390, 1024]) {
+    test(`tapping the article closes either open selector at ${width}px`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 844 });
+      await page.goto('/docs/customize/config/');
+      await page.keyboard.press('v');
+      await expect(page.locator('[data-td-compare-sync]')).toBeEnabled();
+      const pane = page.locator('iframe[data-td-compare-frame]:visible').first().contentFrame();
+      for (const dimension of ['version', 'language']) {
+        const picker = page.locator(`dialog[data-td-compare] button[data-td-compare-${dimension}]`);
+        await picker.tap();
+        await expect(picker).toHaveAttribute('aria-expanded', 'true');
+        await pane.locator('.td-content p').first().tap();
+        await expect(picker).toHaveAttribute('aria-expanded', 'false');
+      }
+    });
+  }
+});
+
 test('audience spaces switch with C, keep the role compass on mobile, and confine unlisted spec space', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/v1.8/docs/customize/config/');

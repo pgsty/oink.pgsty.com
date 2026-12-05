@@ -108,6 +108,7 @@ Compact menus use real links and buttons, trap no focus, and do not duplicate th
 | HTML | Full static sections plus progressive enhancement |
 | Print | Static grids and content; controls removed |
 | Markdown | Headings, prose, lists, tables, and code without theme classes |
+| Section `LLMSFULL` | Includes each Landing page’s Markdown body, including its configured sections |
 | RSS | Valid RSS document when configured; Landing sections omitted |
 
 Non-HTML outputs set no Landing flag and load no Landing runtime.

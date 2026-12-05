@@ -21,6 +21,8 @@ contract_status: v1.9.0
 | Discovery | per-language local search index |
 | Page and Palette actions | shared action registry |
 
+Brand links, the home shortcut and the 404 return link use the current edition’s HTML home. If it is unavailable, they use the role’s home in the same language, then its primary home. With no HTML home, the brand stays visible and the home action and 404 link are unavailable. Sidebar sections that group pages without rendering a section URL retain their own navigation and pager order.
+
 No feature adds another menu or page tree. One menu child level is interactive.
 Deeper levels warn and flatten below linked group headings.
 External links use `target="_blank" rel="noopener noreferrer"`. Internal links retain language and deployment subpaths.
@@ -663,7 +665,7 @@ ChatGPT and Claude receive build-time permalink prompts independently of page-me
 Discord has no public intent target and is deliberately absent.
 
 For `qr`, Hugo encodes the regular HTML page's absolute permalink with `images.QR` at build time.
-Its native popover displays the site's own black-on-white PNG. The address beneath it spans the width of the image and wraps at path separators or within long segments. It uses the preset's code font and secondary text color. Once the shared `copy_link` action is ready, the address itself copies the permalink. A subtle accent gradient fades in on hover or focus. On success a check briefly replaces the text in place, and the share bar announces the result. With JavaScript disabled, the address remains selectable and the code can still be scanned.
+The PNG is published under `images/qr/` in the role’s output directory. Opening the Command Palette or browsing history closes the QR popover. Its native popover displays the site's own black-on-white PNG. The address beneath it spans the width of the image and wraps at path separators or within long segments. It uses the preset's code font and secondary text color. Once the shared `copy_link` action is ready, the address itself copies the permalink. A subtle accent gradient fades in on hover or focus. On success a check briefly replaces the text in place, and the share bar announces the result. With JavaScript disabled, the address remains selectable and the code can still be scanned.
 Keyboard and touch users can toggle the button. Escape or a press outside dismisses the panel.
 Browsers without popover support display the figure inline. A relative base URL, a scheme other than HTTP(S), or a permalink beyond QR capacity produces a warning and omits that control.
 
@@ -696,6 +698,8 @@ The notice page includes complete license and warranty text.
 Notices skip generated pages and pages without bodies. Natively authored pages can use `translation_notice: false` to disable them.
 
 ## Authors and series {#authors-and-series}
+
+Term badges, author names and the section in the blog byline link to their published HTML page when available. If an edition suppresses that page, its label stays visible as text.
 
 Blog article heads show title, info line, term badges, byline, then series strip. The description starts the body below them.
 `article-info.html` always shows the date. With `reading_time` enabled, it also shows word count and minutes.
@@ -866,7 +870,7 @@ reader, pressing `Escape` or the active axis's key closes it, while pressing the
 other axis's key (when only one axis differs and the other has counterparts)
 retargets the comparison pane in place. When counterparts span multiple versions
 or languages, the target pane heading renders linked language and version menus
-in `language → version` order; single-option axes stay unmounted. Last chosen
+in `language → version` order; single-option axes stay unmounted. Pressing or tapping the article in either pane dismisses both pickers. Last chosen
 `language` and `version` preferences are stored independently under
 `td-compare-reader`.
 The entry and Close declare `aria-keyshortcuts`, and the shortcut help dims the

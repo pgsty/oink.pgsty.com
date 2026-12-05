@@ -226,7 +226,7 @@ Print, Markdown, `llms.txt`, RSS, `404.html`, empty role sites and redirect stub
 
 ## Sitemap {#sitemap}
 
-When Hugo generates an index, OINK lists the actual sitemap URLs for the eligible spaces, versions and languages. Production `robots.txt` advertises the index or, in its absence, the published maps for this host. It omits the directive when there are no eligible maps.
+In production, Hugo’s index lists the sitemap for each space, version and language with at least one eligible URL. An archive whose pages all have newer canonical URLs keeps its empty XML file. Production `robots.txt` advertises the index or, in its absence, the published maps for this host. It omits the directive when there are no eligible maps.
 
 Production sitemaps list indexable, self-canonical pages with a published HTML or Markdown URL. A translation must have its own sitemap entry to appear as an XML alternate. When at least two eligible HTML translations remain, their entries also include `x-default`. In Hugo 0.171, disabling the sitemap kind in the default language can suppress the other languages’ sitemap files as well. To omit just the default language’s entries, apply `sitemap: {disable: true}` in a cascade targeting that language.
 

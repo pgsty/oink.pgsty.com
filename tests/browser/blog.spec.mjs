@@ -321,6 +321,15 @@ test('the QR address copies the article permalink in place and returns keyboard 
   await expect(panel).toBeVisible();
   await page.mouse.click(2, 300);
   await expect(panel).toBeHidden();
+  for (const [key, surface] of [['/', '#td-shell-search'], ['h', '#td-shell-history']]) {
+    await trigger.press('Enter');
+    await expect(panel).toBeVisible();
+    await page.keyboard.press(key);
+    await expect(page.locator(surface)).toBeVisible();
+    await expect(panel).toBeHidden();
+    await page.keyboard.press('Escape');
+    await expect(page.locator(surface)).toBeHidden();
+  }
 });
 
 test.describe('touch sharing without JavaScript', () => {

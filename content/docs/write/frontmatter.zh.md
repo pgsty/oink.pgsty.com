@@ -92,6 +92,7 @@ cascade:
 | `page_context_menu.assistant_links` | 布尔 | 站点值（`false`） | ChatGPT 与 Claude 两项，写成 `page_context_menu: { assistant_links: false }`。页面只能关掉它们，站点没开时页面无法单独开启 |
 | `version_link` | 布尔 | 站点值（`false`） | 为本页覆盖 `params.ui.version_link`（「复制此版本链接」） |
 | `version_shared` | 布尔 | 继承祖先（`false`） | 将默认版本中的非版本化栏目（`_index.md`）或页面声明为跨版本共享，允许旧版手册不带版本前缀引用它，并自动省略 `copy_version_link`。页面自身的值或最近的 `cascade` 优先；要在级联的 `true` 下关闭子树，须级联 `false`，见[多版本](/zh/docs/customize/versions/#native-versions) |
+| `version_status` | `archived` | 未设置 | 在有多个原生版本的角色中，为该页面显示归档横幅 |
 | `repo` | URL、map 或 `false` | 站点 `params.repo` | 按字段覆写本页或级联的仓库配置（`url`、`project_url`、`platform`、`project_platform`、`branch`、`subdir`、`path_base`、`label`、`urls`）；`repo: false` 关闭本页全部仓库链接，见[仓库与页面信息](/zh/docs/customize/repository/) |
 {.fields meta="type default"}
 

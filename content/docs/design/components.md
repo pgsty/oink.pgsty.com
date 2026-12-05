@@ -94,7 +94,7 @@ OINK has 29 shortcodes:
 > Markmap 1 renders SVG text, with local MathJax for formulas and notes for
 > paragraphs, code and tables. Its renamed options warn instead of being silently
 > accepted. Dedicated Print retains source; ordinary browser print keeps rendered
-> SVG with black text. ReDoc 3 uses isolated local documents with telemetry off.
+> SVG with black text. ReDoc 3 uses isolated local documents with telemetry off. Site-relative specification URLs retain their query and fragment under a deployment subpath.
 > Mermaid 12 retains the previous theme/layout/look defaults. See the
 > [dependency contract](/docs/design/architecture/#unreleased-dependencies).
 > The text/background tokens become `--mm-text` and `--mm-bg`. SVG links have
@@ -148,7 +148,7 @@ Resource metadata `alt` must be a string. Invalid values warn and are ignored, p
 
 Empty `tabs` warn and emit no container in HTML, Print, Markdown, or RSS.
 An `xref` without a usable target or with a missing target page preserves its
-text without a link. If `fig` supplies both `caption` and `title`, the warning
+text without a link. Cross-page references use published HTML. A Markdown export can also link to a Markdown-only target. Whole-book Print can link within its included chapters. If `fig` supplies both `caption` and `title`, the warning
 and all outputs prefer `caption`.
 Generic attributes on block mathematics do not enable Book numbering. Without
 `num`, `id` and `caption` warn and are ignored; the formula stays unnumbered.
@@ -436,7 +436,7 @@ Footnotes belong to the page document. Native numbered tables and fences keep th
 Shortcode bodies are separate Goldmark documents, so footnote references in `tbl`, `eg`, `fig`, `card`, `tab`, `field`, or `include` warn and remain literal.
 The check ignores text that has code syntax.
 
-`book-toc` follows navigation order at depth 1–3. Each of the four `book-*` indexes collects one target kind.
+`book-toc` follows navigation order at depth 1–3. Each of the four `book-*` indexes collects one target kind. Several chapters can include the same whole-book index. Collecting targets skips nested indexes and preserves each chapter’s HTML and export rendering.
 Single-page Print keeps ordinary heading, footnote, and tab IDs exactly as regular HTML renders them.
 Multi-page section and whole-Book Print rewrite cross-page links and namespace page-local headings, footnotes, and generated tab IDs to prevent collisions.
 Local heading links match after one URL-fragment decoding step, so ordinary Markdown links to Unicode headings retain their target in an aggregate.

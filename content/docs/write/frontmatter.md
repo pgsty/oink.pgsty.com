@@ -112,6 +112,7 @@ or when a section index should list its children differently.
 | `page_context_menu.assistant_links` | boolean | site value (`false`) | The ChatGPT and Claude items, written `page_context_menu: { assistant_links: false }`. A page can only turn them off; it cannot turn them on when the site has not |
 | `version_link` | boolean | site value (`false`) | Overrides `params.ui.version_link` ("Copy version link") for this page |
 | `version_shared` | boolean | inherited (`false`) | Marks an unversioned section (`_index.md`) or page in the default edition as shared across native versions, so older manuals can link to it without an explicit version prefix and `copy_version_link` is omitted. A page's own value or nearest `cascade` wins; to close a subtree under a cascaded `true`, cascade `false`. See [Versions](/docs/customize/versions/#native-versions) |
+| `version_status` | `archived` | unset | Displays the archived-page banner for this page in a role with multiple native versions |
 | `repo` | URL, map or `false` | site `params.repo` | Overrides repository fields (`url`, `project_url`, `platform`, `project_platform`, `branch`, `subdir`, `path_base`, `label`, `urls`) for this page or cascade; `repo: false` drops all repository links on the page. See [Repository links](/docs/customize/repository/) |
 {.fields meta="type default"}
 

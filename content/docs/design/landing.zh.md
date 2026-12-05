@@ -27,7 +27,7 @@ contract_status: v1.9.0
 运行前提交或生成。
 
 Landing 布局名的大小写不影响窄屏导航抽屉和本地搜索。`params.ui.landing_search` 适用于首页以外的 Landing 页面，包括 `type: docs` 的页面。其默认值为 `true`，站点启用 `offline_search` 后才会显示本地命令面板。
-既有本地命令面板。`params.ui.github_stars` 与 `params.ui.alt_site` 是可选的本地
+`params.ui.github_stars` 与 `params.ui.alt_site` 是可选的本地
 界面事实。
 
 ## 区块注册表 {#section-registry}
@@ -101,6 +101,7 @@ JavaScript 也能持久保存暂停状态。减少动画会停用动画，强制
 | HTML | 完整静态区块加渐进增强 |
 | Print | 静态网格与内容，移除控件 |
 | Markdown | 不带主题 class 的标题、正文、列表、表格与代码 |
+| 栏目 `LLMSFULL` | 收录各落地页的 Markdown 正文，含已配置的区块 |
 | RSS | 配置后输出有效 RSS 文档；省略落地页区块 |
 
 非 HTML 输出不设置 Landing 标志或运行时。根相对链接与资源遵循部署子路径；普通
