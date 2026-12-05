@@ -11,13 +11,7 @@ LLMS index: [llms.txt](/llms.txt)
 > [!NOTE] Versioned history
 > Each release note records the requirements and validation of that version at release time. For current Hugo and Go requirements, see the [toolchain contract](/docs/design/architecture/#hugo-toolchain).
 
-The current release is [OINK 1.8.0](/release/1.8.0/): six visual styles with
-dedicated dark modes (Paper restored, Slate, new GitHub and News, manuscript
-Ink, and phosphor Dark Terminal), an updated Appearance menu with interactive
-landing style tiles, a unified single-bar control row for local audio and video
-players, and Markdown-native `> [!SOCIAL]` quoted-post callouts. Keep warnings
-visible, and never enable `--panicOnWarning` or `HUGO_PANICONWARNING`. No Sass
-compiler is required.
+[OINK 1.9.0](/release/1.9.0/) adds versioned manuals and audience spaces. Readers can search their edition, compare a page with another version or translation, and share a link to the version they are reading.
 
 For the changes contributed in 1.3.1, see its
 [reading repairs and contributor credits](/release/1.3.1/#thanks).
@@ -26,7 +20,7 @@ For the changes contributed in 1.3.1, see its
 
 Section pages:
 
-- [OINK 1.9.0 — Versioned manuals and audience spaces](/release/1.9.0/): Preview versioned manuals, audience spaces, Duo View and language suggestions, with upgrade notes for site owners.
+- [OINK 1.9.0 — Versioned manuals and audience spaces](/release/1.9.0/): Publish versioned manuals, audience spaces, Duo View and language suggestions, with upgrade notes for site owners.
 - [OINK 1.8.0 — Six visual styles, unified media controls, and native social callouts](/release/1.8.0/): Expand the visual system to six styles with dedicated dark modes (Paper, Slate, GitHub, Ink, News, Terminal), replace native audio/video strips with one themed progress bar, and quote social posts as native `> [!SOCIAL]` callouts.
 - [OINK 1.7.0 — Six components, typeset copy, and 29 shortcuts](/release/1.7.0/): Add Timeline, Update, Video, Audio, Social, and Map components; introduce typeset rich-text copy, a sheet of 29 shortcuts with browsing history and reading-width steps, and preset-specific CJK typography.
 - [OINK 1.6.0 — Plain CSS and BM25 local search](/release/1.6.0/): Replace Sass with plain CSS for Hugo 0.170+ compatibility, remove Bootstrap JS and Lunr, introduce scanning BM25 local search with split indexes and field anchors, and upgrade bundled runtimes.

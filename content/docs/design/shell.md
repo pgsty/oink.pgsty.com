@@ -8,8 +8,8 @@ search_keywords: [OINK shell, navigation contract, search, actions, blog present
 contract_status: v1.9.0
 ---
 
-> [!NOTE] OINK 1.9.0 candidate contract
-> This page describes the 1.9.0 candidate. Published theme versions are identified by their public tags.
+> [!NOTE] OINK 1.9.0
+> This contract applies to [OINK 1.9.0](/release/1.9.0/).
 
 ## Authorities and navigation {#authorities-and-navigation}
 
@@ -924,7 +924,7 @@ note explains why; the two panes remain independently readable. While the owner 
 (trackpad, momentum, a held key), the follower tracks it instantly on every
 frame; a single discrete jump eases when motion is allowed. Reduced motion and
 bookmark restoration always position instantly.
-In the 1.9.0 candidate, a pane with an open Mermaid or local
+In 1.9.0, a pane with an open Mermaid or local
 PlantUML viewer keeps its position while the other pane scrolls. Closing the
 viewer with Escape or the close button leaves both passages in place. The
 next scroll in either pane resumes synchronization.

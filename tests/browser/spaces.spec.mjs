@@ -142,14 +142,14 @@ test('version Duo View sets the archived Chinese manual beside the current one a
   const target = page.frameLocator('iframe[data-td-compare-frame="1"]');
   await expect(source.locator('.td-content').first()).toContainText('github.com/pgsty/oink@v1.8.0');
   await expect(source.locator('.td-page-notice')).toContainText('v1.8');
-  await expect(target.locator('.td-content').first()).toContainText('github.com/pgsty/oink@v1.8.0');
+  await expect(target.locator('.td-content').first()).toContainText('github.com/pgsty/oink@v1.9.0');
   await expect(target.locator('.td-page-notice')).toHaveCount(0);
   await expect(sync).toBeEnabled();
   await expect(target.locator('html')).toHaveAttribute('lang', 'zh-CN');
   await dialog.locator('[data-td-compare-language]').click();
   await dialog.getByRole('option', { name: 'English' }).click();
   await expect(target.locator('html')).toHaveAttribute('lang', 'en-US');
-  await expect(target.locator('.td-content').first()).toContainText('github.com/pgsty/oink@v1.8.0');
+  await expect(target.locator('.td-content').first()).toContainText('github.com/pgsty/oink@v1.9.0');
   await expect(sync).toBeEnabled();
   const paths = page.frames().filter(frame => frame.url().includes('oink_compare_pane=1'))
     .map(frame => new URL(frame.url()).pathname);
@@ -235,7 +235,7 @@ test.describe('at 320px on a touch screen', () => {
     await expect(list).toBeHidden();
     await dialog.locator('.td-compare__tab').nth(1).tap();
     const target = page.frameLocator('[data-td-compare-frame="1"]');
-    await expect(target.locator('.td-content').first()).toContainText('github.com/pgsty/oink@v1.8.0');
+    await expect(target.locator('.td-content').first()).toContainText('github.com/pgsty/oink@v1.9.0');
     await expect(target.locator('.td-page-notice')).toHaveCount(0);
     const body = await dialog.locator('[data-td-compare-side="1"] .td-compare__body').boundingBox();
     expect(body.height).toBeGreaterThanOrEqual(160);

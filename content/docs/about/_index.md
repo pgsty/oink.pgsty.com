@@ -127,4 +127,4 @@ history, Apache-2.0 obligations and attribution; see
 
 Found a problem or want to send a fix? The
 [contribution guide](/docs/about/contributing/) says where it goes. The
-[1.9.0 release-note draft](/release/1.9.0/) describes the upcoming release.
+[1.9.0 release notes](/release/1.9.0/) describe the changes in this release.

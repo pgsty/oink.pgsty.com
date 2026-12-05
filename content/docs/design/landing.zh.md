@@ -8,8 +8,8 @@ search_keywords: [OINK 落地页契约, 落地页区块, 首页数据, 渐进增
 contract_status: v1.9.0
 ---
 
-> [!NOTE] OINK 1.9.0 候选契约
-> 本页记录 1.9.0 候选版本的行为。正式发布以公开的主题标签为准。
+> [!NOTE] OINK 1.9.0
+> 本契约适用于 [OINK 1.9.0](/zh/release/1.9.0/)。
 
 共享规则见[架构契约](/zh/docs/design/architecture/)与
 [组件契约](/zh/docs/design/components/)；迁移行为属于

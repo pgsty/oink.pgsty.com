@@ -8,8 +8,8 @@ search_keywords: [OINK 组件契约, shortcode API, Markdown 组件, Book, 发�
 contract_status: v1.9.0
 ---
 
-> [!NOTE] OINK 1.9.0 候选契约
-> 本页记录 1.9.0 候选版本的行为。正式发布以公开的主题标签为准。
+> [!NOTE] OINK 1.9.0
+> 本契约适用于 [OINK 1.9.0](/zh/release/1.9.0/)。
 
 教程与完整示例位于面向读者的[组件](/zh/docs/components/)专栏。本页定义这些
 指南所依赖的 API 与行为。
@@ -227,7 +227,7 @@ Print 给主题生成的标签页容器、面板 ID 加上来源页面的命名�
 ### 图表操作 {#diagram-controls}
 
 > [!NOTE] 尚未发布的图表控件
-> 本节所述的角落控件和查看器反馈已纳入 OINK 1.9.0 候选版本。
+> 本节所述的角落控件和查看器反馈已纳入 OINK 1.9.0。
 
 Mermaid 和本地 PlantUML 共用放大按钮。Markmap 提供适应窗口与下载，Draw.io
 在可编辑图片上提供编辑按钮，地图提供缩放。正文中的按钮在从左向右排版时位于

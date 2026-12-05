@@ -23,8 +23,8 @@ cascade:
   categories: [Design]
 ---
 
-> [!NOTE] OINK 1.9.0 candidate contract
-> This page describes the 1.9.0 candidate. Published theme versions are identified by their public tags.
+> [!NOTE] OINK 1.9.0
+> This contract applies to [OINK 1.9.0](/release/1.9.0/).
 
 This section explains how OINK works and why it has its present shape. It brings
 together current contracts, the reasoning behind accepted decisions, evidence

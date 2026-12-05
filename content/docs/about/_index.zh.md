@@ -75,4 +75,4 @@ OINK 是 fork 之后独立演化的主题，而不是叠在 Docsy 上的一层�
 - [示例站点](/zh/docs/about/showcase/) — 79 个生产站点，以及各自用到了 OINK 的哪些能力。
 {.cards}
 
-发现问题或想提交修复，[贡献指南](/zh/docs/about/contributing/)说明了该提交到哪里。下个版本的变化见 [1.9.0 发布说明草稿](/zh/release/1.9.0/)。
+发现问题或想提交修复，[贡献指南](/zh/docs/about/contributing/)说明了该提交到哪里。本版的变化见 [1.9.0 发布说明](/zh/release/1.9.0/)。

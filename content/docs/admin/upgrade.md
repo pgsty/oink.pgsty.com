@@ -81,9 +81,9 @@ and confirm that `theme:` still matches the directory name. The trade-offs
 between install methods are in
 [From scratch and other install methods](/docs/start/from-scratch/).
 
-## Preparing for 1.9.0 {#preparing-1-9-0}
+## Upgrading to 1.9.0 {#preparing-1-9-0}
 
-Check version-prefixed links at your host, test your navigation in each language, and review custom head and comparison templates. The [1.9.0 release-note draft](/release/1.9.0/#upgrade) lists the changes for existing sites.
+Check version-prefixed links at your host, test your navigation in each language, and review custom head and comparison templates. The [1.9.0 release notes](/release/1.9.0/#upgrade) list the changes for existing sites.
 
 ## What to do after upgrading {#after-upgrade}
 

@@ -5,11 +5,3 @@
 
 /*/
   Cache-Control: public, max-age=0, must-revalidate, no-transform
-
-# The published 1.8 theme has no per-page noindex setting. Remove these
-# draft-only headers when publishing the 1.9.0 release notes.
-/release/1.9.0/
-  X-Robots-Tag: noindex, follow
-
-/zh/release/1.9.0/
-  X-Robots-Tag: noindex, follow

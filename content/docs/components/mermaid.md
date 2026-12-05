@@ -355,7 +355,7 @@ self-contained image; a diagram that depends on external images or styles
 cannot be exported, and a failed copy or export says so. If the viewer is
 unavailable, open the source below the diagram.
 
-In the 1.9.0 candidate, the **Copy source** button shows the
+In 1.9.0, the **Copy source** button shows the
 result for 1.5 seconds. Closing the viewer clears the feedback. The theme's
 reading column keeps its width and position, even if you scroll the other pane in Duo View.
 

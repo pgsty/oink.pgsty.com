@@ -19,7 +19,7 @@ the authoritative file in the repository, and
 | OINK theme source (layouts, partials, shortcodes, CSS, JS, i18n)          | Apache License 2.0                             | Theme [`LICENSE`](https://github.com/pgsty/oink/blob/main/LICENSE), [`NOTICE`](https://github.com/pgsty/oink/blob/main/NOTICE)                    |
 | This site's own code, build scripts and material derived from Docsy       | Apache License 2.0                             | Site [`LICENSE`](https://github.com/pgsty/oink.pgsty.com/blob/main/LICENSE), [`NOTICE`](https://github.com/pgsty/oink.pgsty.com/blob/main/NOTICE) |
 | This site's original documentation content, except where stated otherwise | Creative Commons Attribution 4.0 International | Site [`LICENSE-CC-BY-4.0`](https://github.com/pgsty/oink.pgsty.com/blob/main/LICENSE-CC-BY-4.0)                                                   |
-| Browser libraries, fonts and icons shipped with the theme                 | Each component's own licence                   | Theme [`VENDOR.json`](https://github.com/pgsty/oink/blob/main/VENDOR.json) and the licence files beside each asset                                |
+| Browser libraries, fonts and icons shipped with the theme                 | Each component's own licence                   | Theme [`VENDOR.json`](https://github.com/pgsty/oink/blob/v1.9.0/VENDOR.json) and the licence files beside each asset                                |
 
 CC BY 4.0 covers only the original documentation content, not theme code,
 trademarks, screenshots or third-party assets. Likewise, the theme's
@@ -69,7 +69,7 @@ file path and the SHA-256 of every selected artifact, and the manifest adds an
 aggregate checksum for each of the two asset trees.
 
 The table matches the
-[1.9.0 candidate manifest](https://github.com/pgsty/oink/blob/main/VENDOR.json)
+[1.9.0 release manifest](https://github.com/pgsty/oink/blob/v1.9.0/VENDOR.json)
 (`VENDOR.json` generated 2026-11-28, schema 1, 26 entries). Versions change
 with each theme release, so **use the manifest from your pinned theme version**.
 Every source is the npm registry (`https://registry.npmjs.org/…`).
@@ -125,7 +125,7 @@ and checksum in the same change.
 ## Fonts and icons {#fonts-and-icons}
 
 Inter, IBM Plex Sans, Chakra Petch and IBM Plex Mono use the SIL Open Font
-License 1.1. The 1.9.0 candidate contains 33 files under `static/webfonts/`: fourteen
+License 1.1. Version 1.9.0 contains 33 files under `static/webfonts/`: fourteen
 Inter subsets, twelve IBM Plex Sans subsets, four brand-font files and three
 Font Awesome files. Font Awesome Free 7.3.1 has a composite license: CC BY 4.0
 for the icon artwork, SIL OFL 1.1 for the font files and MIT for the code, with

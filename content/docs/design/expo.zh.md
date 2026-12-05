@@ -7,8 +7,8 @@ icon: fa-solid fa-images
 contract_status: v1.9.0
 ---
 
-> [!NOTE] OINK 1.9.0 候选契约
-> 本页记录 1.9.0 候选版本的行为。正式发布以公开的主题标签为准。
+> [!NOTE] OINK 1.9.0
+> 本契约适用于 [OINK 1.9.0](/zh/release/1.9.0/)。
 
 本页规定实现必须遵循的行为。创建内容请阅读 [Expo 相册](/zh/docs/write/expo/)，
 设计理由见[设计决策](/zh/docs/design/decisions/expo/)。

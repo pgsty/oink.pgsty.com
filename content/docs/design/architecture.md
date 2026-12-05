@@ -8,8 +8,8 @@ search_keywords: [OINK architecture, repository boundary, runtime, i18n, Docsy l
 contract_status: v1.9.0
 ---
 
-> [!NOTE] OINK 1.9.0 candidate contract
-> This page describes the 1.9.0 candidate. Published theme versions are identified by their public tags.
+> [!NOTE] OINK 1.9.0
+> This contract applies to [OINK 1.9.0](/release/1.9.0/).
 
 ## Hugo toolchain {#hugo-toolchain}
 
@@ -506,7 +506,7 @@ mathematics capability from every included descendant to the aggregate root,
 so a formula-free index still loads local KaTeX styles when a child needs them.
 Formula-free Print documents do not load those styles.
 
-## Native version links (unreleased) {#version-links}
+## Native version links {#version-links}
 
 A root-relative link first resolves in the reader’s language. If that language
 has no matching page or route, an article, alias or document published at the

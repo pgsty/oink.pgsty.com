@@ -8,8 +8,8 @@ search_keywords: [OINK landing contract, landing sections, homepage data, progre
 contract_status: v1.9.0
 ---
 
-> [!NOTE] OINK 1.9.0 candidate contract
-> This page describes the 1.9.0 candidate. Published theme versions are identified by their public tags.
+> [!NOTE] OINK 1.9.0
+> This contract applies to [OINK 1.9.0](/release/1.9.0/).
 
 The [architecture](/docs/design/architecture/) and [component](/docs/design/components/) contracts define shared rules.
 The [migration contract](/docs/design/migration/) defines migration rules.

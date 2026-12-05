@@ -9,10 +9,10 @@ not a projection of a second theme-local document tree.
 
 ## Current baseline
 
-The active manual, Design contracts and bilingual release-note draft target
-OINK v1.9.0. The `go.mod` pin and `tdVersion.latest` identify the currently
-installable tag. Update them together after the release tag resolves on the
-Go proxy. Validate sibling-checkout and published-pin builds separately.
+The active manual, Design contracts and bilingual release notes cover OINK
+v1.9.0. The `go.mod` pin and `tdVersion.latest` identify the published tag.
+Update them together after each release tag resolves on the Go proxy.
+Validate sibling-checkout and published-pin builds separately.
 CLI documentation describes the separate local `0.1.0-dev` candidate. Recheck
 actual tags, module resolution and deployment before making release claims.
 

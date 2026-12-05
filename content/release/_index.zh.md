@@ -45,10 +45,6 @@ cascade:
 > [!NOTE] 按版本保留的历史记录
 > 每篇发布说明记录对应版本发布时的要求与验收结果。当前 Hugo 与 Go 要求见[工具链契约](/zh/docs/design/architecture/#hugo-toolchain)。
 
-当前版本为 [OINK 1.8.0](/zh/release/1.8.0/)：六套视觉风格与各自独立的深色模式（恢复经典
-Paper、保留 Slate、新增 GitHub 与 News、写本化 Ink 与荧光屏深色 Terminal），更新外观菜单与
-交互式风格卡片，为本地音视频提供统一的三色单进度条控件栏，并采用原生 Markdown 的 `> [!SOCIAL]`
-提示块引用社交帖子。保持构建告警可见，禁止启用 `--panicOnWarning` 或
-`HUGO_PANICONWARNING`，无需任何 Sass 编译器。
+[OINK 1.9.0](/zh/release/1.9.0/) 支持在一次 Hugo 构建中发布多个版本的手册和受众空间。读者可以在当前版本内搜索、并排对照译文或其他版本，也可以分享当前版本的页面地址。
 
 1.3.1 引入的改动及其作者见[阅读修复与贡献者致谢](/zh/release/1.3.1/#thanks)。
