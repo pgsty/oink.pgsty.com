@@ -331,7 +331,10 @@ they have approved stays.
 - Headlines and card text wrap cleanly in every language and width, with no
   word or two stranded on a line of their own; rewriting the copy is the
   usual fix.
-- Grids fit their item count, and cards in a row line up.
+- Grids fit their item count, and cards in a row line up. Keep cards compact:
+  whole cards are the click target, descriptions stay to one or two lines (or
+  are omitted when the title and subtitle suffice), with no "Explore" or
+  "Learn more" buttons.
 
 ## Check and ship
 

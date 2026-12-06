@@ -46,6 +46,7 @@ Markdown output uses a four-backtick `markdown` fence. RSS omits it. Pane labels
 
 `hero.align` accepts `start` or `center`. Center alignment supports only text.
 Combining center alignment with an image warns, falls back to `start`, and preserves the image.
+`cards` renders each item in two compact bands: a header row pairing the optional icon or image badge with the heading block (`h3` title above an optional `meta` subtitle), followed by an optional `desc` (or `text`) body below. When an item sets `url` (or `href`), the `h3` link stretches across the whole card while inline links in the description remain clickable above the overlay; unlinked cards stay static without hover lift, and no separate bottom action link is rendered.
 `download` uses the shortcode's `data/download/<key>.yaml` schema.
 It adds no second channel, version, publication, or interpolation model.
 HTML lists each channel under its own heading, with its download links or

@@ -201,13 +201,15 @@ CSS.
 
 ## Common sections {#section-examples}
 
-`cards` sets its column count with `columns`:
+`cards` sets its column count with `columns`. Each card puts an optional icon
+and title header (with an optional short `meta` subtitle under the title) over
+an optional one- or two-line `desc`; setting `url` makes the whole card the
+link, with no separate button row:
 
 ```yaml {title="data/home/en.yaml"}
 cards:
   title: Use cases
   columns: 4
-  link_label: Learn more
   items:
     - title: Monitoring
       meta: Metrics

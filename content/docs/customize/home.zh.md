@@ -172,13 +172,12 @@ hero:
 
 ## 常用分区 {#section-examples}
 
-`cards` 用 `columns` 指定列数：
+`cards` 用 `columns` 指定列数。每张卡片上方是紧凑标题栏（可选图标加主标题，主标题下方可配简短的辅助小字 `meta`），下方是可选的一到两行说明 `desc`；填写 `url` 时整张卡片即为链接，底部不单独放按钮：
 
 ```yaml {title="data/home/zh.yaml"}
 cards:
   title: 应用场景
   columns: 4
-  link_label: 了解详情
   items:
     - title: 监控
       meta: 指标
