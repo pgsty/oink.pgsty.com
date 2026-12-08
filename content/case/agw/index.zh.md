@@ -7,8 +7,8 @@ images: [featured.webp]
 site_url: https://agw-ai.dev/
 case_group: community
 case_featured: true
-weight: 60
-date: 2026-11-21
+weight: 90
+date: 2026-11-27
 search_keywords: [agw-ai.dev, AGW, AI Agent 网关, 双语文档, 社区案例]
 tags: [社区, 文档, 双语]
 ---

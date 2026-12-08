@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://ryanyhy.github.io/YHY-Website/
 case_group: community
-weight: 450
-date: 2026-11-13
+weight: 440
+date: 2026-09-28
 search_keywords: [YHY 学习站, 机器人, 像素终端, Giscus, Obsidian 工作流, 双语, 社区案例]
 tags: [社区, 博客, 个人站]
 ---

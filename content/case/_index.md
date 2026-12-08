@@ -2,12 +2,25 @@
 title: OINK Case
 version_shared: true
 linkTitle: Case
-description: Seventy-nine real sites across third-party open-source projects, enterprise teams, personal blogs, books, and the PGSTY ecosystem built with Oink.
+description: Seventy vetted real sites across third-party open-source projects, enterprise teams, books, personal blogs, and the PGSTY ecosystem built with Oink.
 search_keywords: [OINK cases, showcase, production sites, community sites, Apache HugeGraph, Pigsty, Hugo examples]
 weight: 40
 type: blog
 icon: fa-solid fa-layer-group
-images: [/images/case.svg]
+aliases:
+  - /case/hongyu-docs/
+  - /case/xjkj-blog/
+  - /case/le-shi/
+  - /case/ggrelease/
+  - /case/claude-api-proxy-docs/
+  - /case/eliaszhao/
+  - /case/donnyguo-blog/
+  - /case/kinaz-blog/
+  - /case/leafz/
+  - /case/sunfang3/
+  - /case/whlle-yi/
+  - /case/nicole-ya/
+images: [/images/case-hero.webp]
 sidebar_root_for: self
 sidebar_root_link_self: true
 sidebar_enabled: false
@@ -19,7 +32,6 @@ blog_index_columns: 3
 blog_index_size: 100
 featured_image: hero
 toc_taxonomies: false
-footer_style: fat
 comments: false
 share: [copy]
 # Section identity: Cases read in a neutral dark grey.
@@ -27,11 +39,10 @@ cascade:
   theme_color: '#3f3f46'
   theme_color_dark: '#a1a1aa'
   type: blog
-  images: [/images/case.svg]
+  images: [/images/case-hero.webp]
   featured_image: hero
   toc_style: flow
   toc_taxonomies: false
-  footer_style: fat
   comments: false
   reading_time: false
   share: [copy]
@@ -41,10 +52,11 @@ cascade:
   sidebar_expand_levels: 3
 ---
 
-Seventy-nine live OINK sites—including 48 independent third-party community
-projects (such as Apache HugeGraph, Red Hat AI Services, Cortrix, GPUWorks,
-Stashix, and CASSA) and 31 PGSTY and Vonng ecosystem sites spanning docs, books,
-blogs, catalogs, standards, and Expo archives. Open a card to read the case,
-then follow its live site or source link. Use the
+Seventy live OINK sites—including 39 independent third-party community
+projects (such as Apache HugeGraph, Cortrix, GPUWorks, Red Hat AI Services,
+CheeseSec Docs, Xue, Stashix, Tasklane, AGW, CASSA, SSG Book, and Designing
+Virtual Worlds) and 31 PGSTY and Vonng ecosystem sites spanning
+docs, books, blogs, catalogs, standards, and Expo archives. Open a card to read
+the case, then follow its live site or source link. Use the
 [Case Guide](/docs/about/showcase/) to compare examples by the kind of site you
 want to build.

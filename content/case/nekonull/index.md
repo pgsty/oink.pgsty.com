@@ -6,9 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://nekonull.me/
 case_group: community
-case_featured: true
-weight: 70
-date: 2026-11-20
+weight: 390
+date: 2026-10-03
 search_keywords: [nekonull.me, personal blog, digital garden, TIL, bilingual, community]
 tags: [Community, Blog, Personal]
 ---

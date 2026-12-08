@@ -3,8 +3,8 @@ title: pigsty.cc
 description: >-
   开源 PostgreSQL 发行版 Pigsty 的中文主站。独立部署的单语站让大规模中文语料按自己的节奏持续演进。
 images: [featured.webp]
-weight: 20
-date: 2026-08-14
+weight: 132
+date: 2026-11-01
 search_keywords: [pigsty.cc, 中文文档, 双站点, 语言切换]
 tags: [文档, 中文, 大型站点]
 site_url: https://pigsty.cc/

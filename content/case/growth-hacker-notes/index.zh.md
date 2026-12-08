@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://growth-hacker.limbo101.win/
 case_group: community
-weight: 420
-date: 2026-11-13
+weight: 320
+date: 2026-10-09
 search_keywords: [增长黑客, 课程笔记, 语音转写, 中文文档, Giscus, 社区案例]
 tags: [社区, 书籍, 中文]
 ---

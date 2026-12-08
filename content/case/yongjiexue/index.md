@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://www.yongjiexue.io/
 case_group: community
-weight: 460
-date: 2026-11-13
+weight: 370
+date: 2026-10-05
 search_keywords: [yongjiexue.io, distributed systems, databases, AI, Slate preset, bilingual blog, community]
 tags: [Community, Blog, Bilingual]
 ---

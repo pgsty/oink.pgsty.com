@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://growth-hacker.limbo101.win/
 case_group: community
-weight: 420
-date: 2026-11-13
+weight: 320
+date: 2026-10-09
 search_keywords: [growth-hacker, course notes, ASR transcript, Chinese docs, Giscus, community]
 tags: [Community, Book, Chinese]
 ---

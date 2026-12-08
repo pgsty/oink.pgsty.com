@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://pgpro.pgsql.cc/
 case_group: ecosystem
-weight: 194
-date: 2026-10-28
+weight: 154
+date: 2026-10-21
 search_keywords: [pgpro.pgsql.cc, PGPRO, PostgreSQL 培训课程, 三语, 学习路线]
 tags: [文档, 多语言, 培训]
 ---

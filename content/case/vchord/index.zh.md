@@ -7,8 +7,8 @@ images: [featured.webp]
 site_url: https://vchord.pgsty.com/
 case_group: ecosystem
 case_featured: true
-weight: 55
-date: 2026-11-07
+weight: 70
+date: 2026-11-17
 search_keywords: [vchord.pgsty.com, Vchord, PostgreSQL 向量检索, BM25, 双语文档]
 tags: [文档, 双语, 产品]
 ---

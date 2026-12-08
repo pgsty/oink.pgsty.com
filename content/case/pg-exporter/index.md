@@ -3,8 +3,8 @@ title: exp.pgsty.com
 description: >-
   PG Exporter: the Prometheus metrics exporter for PostgreSQL and Pgbouncer. A bilingual manual combining generated navigation, a structured catalogue and system typography.
 images: [featured.webp]
-weight: 90
-date: 2026-08-07
+weight: 138
+date: 2026-10-29
 search_keywords: [exp.pgsty.com, PG Exporter, metrics catalogue, system typography]
 tags: [Docs, Bilingual, Data driven]
 site_url: https://exp.pgsty.com/

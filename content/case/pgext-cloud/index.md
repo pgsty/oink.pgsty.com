@@ -3,8 +3,8 @@ title: ext.pgsty.com
 description: >-
   PGEXT: the PostgreSQL extension catalog. 2,241 extensions indexed and 576 packaged, searchable across 16 Linux platforms and 5 major versions.
 images: [featured.webp]
-weight: 150
-date: 2026-08-01
+weight: 30
+date: 2026-11-21
 search_keywords: [ext.pgsty.com, pgext.cloud, PostgreSQL extension catalog, data application]
 tags: [Catalogue, Data driven]
 site_url: https://ext.pgsty.com/

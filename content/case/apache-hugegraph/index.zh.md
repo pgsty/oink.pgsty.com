@@ -8,7 +8,7 @@ site_url: https://hugegraph.apache.org/
 case_group: community
 case_featured: true
 weight: 10
-date: 2026-11-26
+date: 2026-12-05
 search_keywords: [hugegraph.apache.org, Apache HugeGraph, 图数据库, 社区案例, 双语文档]
 tags: [社区, 文档, 双语]
 ---

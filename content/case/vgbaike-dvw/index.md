@@ -6,8 +6,9 @@ description: >-
 images: [featured.webp]
 site_url: https://www.vgbaike.com/dvw/
 case_group: community
-weight: 400
-date: 2026-11-13
+case_featured: true
+weight: 120
+date: 2026-11-24
 search_keywords: [vgbaike.com, Designing Virtual Worlds, Richard Bartle, game design, Book shell, Chinese, community]
 tags: [Community, Book, Chinese]
 ---

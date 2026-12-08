@@ -7,8 +7,8 @@ images: [featured.webp]
 site_url: https://doc.pg.center/
 case_group: ecosystem
 case_featured: true
-weight: 25
-date: 2026-11-12
+weight: 20
+date: 2026-11-22
 search_keywords: [doc.pg.center, PG.CENTER, PostgreSQL 文档, 八语种, RTL, 大型站点]
 tags: [文档, 多语言, 大型站点]
 ---

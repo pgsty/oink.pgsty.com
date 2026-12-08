@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://vianlex.github.io/
 case_group: community
-weight: 230
-date: 2026-11-14
+weight: 420
+date: 2026-09-30
 search_keywords: [vianlex.github.io, personal wiki, knowledge base, Java, backend, community]
 tags: [Community, Docs, Personal]
 ---

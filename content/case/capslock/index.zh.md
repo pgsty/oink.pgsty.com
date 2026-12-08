@@ -3,8 +3,8 @@ title: caps.vonng.com
 description: >-
   Capslock 把 Caps Lock 变成第五个修饰键。这个每种语言仅两页的小站，将项目介绍与数据驱动的交互配置器放在一起。
 images: [featured.webp]
-weight: 60
-date: 2026-08-10
+weight: 144
+date: 2026-10-26
 search_keywords: [caps.vonng.com, Capslock, 配置器, 小型站点]
 tags: [工具, 双语, 小型站点]
 site_url: https://caps.vonng.com/

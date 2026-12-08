@@ -7,8 +7,8 @@ images: [featured.webp]
 site_url: https://mooncake.pgsty.com/
 case_group: ecosystem
 case_featured: true
-weight: 60
-date: 2026-11-06
+weight: 80
+date: 2026-11-16
 search_keywords: [mooncake.pgsty.com, pg_mooncake, 列存, Iceberg, DuckDB, 双语文档]
 tags: [文档, 双语, 产品]
 ---

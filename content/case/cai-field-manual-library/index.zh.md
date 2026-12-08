@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://rh-aiservices-bu.github.io/CAI-Field-Manual-Library/
 case_group: community
-weight: 250
-date: 2026-11-13
+weight: 180
+date: 2026-11-11
 search_keywords: [Red Hat, OpenShift AI, 实战手册库, Hugo 模块, 书架, 社区案例]
 tags: [社区, 书籍, 企业级]
 ---

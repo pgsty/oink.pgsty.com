@@ -6,9 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://ayusne.github.io/zhangmuchuan/
 case_group: community
-case_featured: true
-weight: 65
-date: 2026-11-20
+weight: 350
+date: 2026-10-07
 search_keywords: [zhangmuchuan, Paper Ink Vermilion, custom theme, personal blog, Chinese essays, community]
 tags: [Community, Blog, Personal]
 ---

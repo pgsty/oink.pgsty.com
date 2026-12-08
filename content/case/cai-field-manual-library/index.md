@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://rh-aiservices-bu.github.io/CAI-Field-Manual-Library/
 case_group: community
-weight: 250
-date: 2026-11-13
+weight: 180
+date: 2026-11-11
 search_keywords: [Red Hat, CAI Field Manual, OpenShift AI, bookshelf, Hugo modules, enterprise, community]
 tags: [Community, Book, Enterprise]
 ---

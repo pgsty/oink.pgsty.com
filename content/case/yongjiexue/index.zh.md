@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://www.yongjiexue.io/
 case_group: community
-weight: 460
-date: 2026-11-13
+weight: 370
+date: 2026-10-05
 search_keywords: [yongjiexue.io, 分布式系统, 数据库, AI, Slate 风格, 双语博客, 社区案例]
 tags: [社区, 博客, 双语]
 ---

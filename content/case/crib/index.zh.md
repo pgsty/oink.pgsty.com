@@ -6,9 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://crib.pgsty.com/
 case_group: ecosystem
-case_featured: true
-weight: 65
-date: 2026-11-05
+weight: 140
+date: 2026-10-28
 search_keywords: [crib.pgsty.com, Crib, macOS 应用, 离线文档, 中文产品站]
 tags: [产品, 中文, 落地页]
 ---

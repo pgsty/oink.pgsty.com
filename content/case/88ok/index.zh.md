@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://88ok.github.io/
 case_group: community
-weight: 480
-date: 2026-11-13
+weight: 360
+date: 2026-10-06
 search_keywords: [88ok.github.io, 追风笔记, 银行架构, 支付清算, PlantUML, Paper 风格, 社区案例]
 tags: [社区, 博客, 中文]
 ---

@@ -4,8 +4,8 @@ linkTitle: TPME
 description: >-
   《The Product-Minded Engineer》的双语书籍站，以精简的 OINK Book 外壳组织长篇阅读。
 images: [featured.webp]
-weight: 110
-date: 2026-08-05
+weight: 164
+date: 2026-10-16
 search_keywords: [tpme.vonng.com, Product-Minded Engineer, 双语书籍, 书籍外壳]
 tags: [书籍, 双语, 出版]
 site_url: https://tpme.vonng.com/

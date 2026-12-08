@@ -3,12 +3,13 @@ title: silo.pgsty.com
 description: >-
   SILO: the community-maintained MinIO fork for S3-compatible object storage. A large bilingual migration whose checked manifest generates the documentation navigation.
 images: [featured.webp]
-weight: 40
-date: 2026-08-12
+weight: 60
+date: 2026-11-18
 search_keywords: [silo.pgsty.com, SILO, migration, generated navigation, S3]
 tags: [Docs, Bilingual, Migration]
 site_url: https://silo.pgsty.com/
 case_group: ecosystem
+case_featured: true
 ---
 
 [silo.pgsty.com](https://silo.pgsty.com/) documents SILO, an S3-compatible

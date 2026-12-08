@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://istarwyh.github.io/cc4pm/docs/
 case_group: community
-weight: 310
-date: 2026-11-13
+weight: 230
+date: 2026-11-05
 search_keywords: [cc4pm, Claude Code, AI course, Chinese docs, courseware, community]
 tags: [Community, Docs, Chinese]
 ---

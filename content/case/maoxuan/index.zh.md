@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://v0yagernb.github.io/maoxuan/
 case_group: community
-weight: 410
-date: 2026-11-13
+weight: 330
+date: 2026-10-08
 search_keywords: [毛泽东选集, 档案排版, 中文古籍, 书籍模式, Paper 风格, 社区案例]
 tags: [社区, 书籍, 出版]
 ---

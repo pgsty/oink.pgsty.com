@@ -7,8 +7,8 @@ images: [featured.webp]
 site_url: https://cassa.au/
 case_group: community
 case_featured: true
-weight: 50
-date: 2026-11-22
+weight: 100
+date: 2026-11-26
 search_keywords: [cassa.au, CASSA, university club, student association, landing page, community]
 tags: [Community, Landing, Organization]
 ---

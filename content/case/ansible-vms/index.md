@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://ansible-vms.pages.dev/
 case_group: community
-weight: 290
-date: 2026-11-13
+weight: 250
+date: 2026-11-03
 search_keywords: [ansible-vms.pages.dev, Ansible, KVM, libvirt, Paper preset, Cloudflare Pages, community]
 tags: [Community, Docs, Operations]
 ---

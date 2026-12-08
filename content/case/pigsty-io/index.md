@@ -3,8 +3,8 @@ title: pigsty.io
 description: >-
   PIGSTY: the English home of the open-source PostgreSQL distribution. A large site combining a distribution manual, editorial blog, extension catalogue and pricing landing pages.
 images: [featured.webp]
-weight: 30
-date: 2026-08-13
+weight: 10
+date: 2026-11-23
 search_keywords: [pigsty.io, large documentation, extension catalogue, pricing landing]
 tags: [Docs, English, Large site]
 site_url: https://pigsty.io/

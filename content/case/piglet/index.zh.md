@@ -7,8 +7,8 @@ images: [featured.webp]
 site_url: https://piglet.run/
 case_group: ecosystem
 case_featured: true
-weight: 45
-date: 2026-11-09
+weight: 40
+date: 2026-11-20
 search_keywords: [piglet.run, Piglet, Agentic Postgres, 产品落地页, 双语文档]
 tags: [文档, 双语, 产品]
 ---

@@ -3,8 +3,8 @@ title: pgint.vonng.com
 description: >-
   PG Internals: the Chinese edition of PostgreSQL Internals. A single-language book site that runs the Book shell on its own, with no documentation tree beside it.
 images: [featured.webp]
-weight: 120
-date: 2026-08-04
+weight: 160
+date: 2026-10-18
 search_keywords: [pgint.vonng.com, PostgreSQL Internals, PG 技术内幕, single language, book]
 tags: [Book, Chinese, Publishing]
 site_url: https://pgint.vonng.com/

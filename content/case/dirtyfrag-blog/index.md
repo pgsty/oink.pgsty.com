@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://karmine05.github.io/dirtyfrag-blog/
 case_group: community
-weight: 440
-date: 2026-11-13
+weight: 400
+date: 2026-10-02
 search_keywords: [dirtyfrag-blog, security operations, detection engineering, Blowfish migration, Slate preset, community]
 tags: [Community, Blog, Personal]
 ---

@@ -3,8 +3,8 @@ title: pgsty.pro
 description: >-
   PIGSTY PRO: the enterprise edition of Pigsty. A bilingual documentation and release archive built around reusable, structured release records.
 images: [featured.webp]
-weight: 140
-date: 2026-08-02
+weight: 150
+date: 2026-10-23
 search_keywords: [pgsty.pro, Pigsty v5, release archive, release card]
 tags: [Docs, Bilingual, Releases]
 site_url: https://pgsty.pro/

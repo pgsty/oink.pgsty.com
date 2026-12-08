@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://vianlex.github.io/
 case_group: community
-weight: 230
-date: 2026-11-14
+weight: 420
+date: 2026-09-30
 search_keywords: [vianlex.github.io, 个人维基, 知识库, 后端开发, 社区案例]
 tags: [社区, 文档, 个人站]
 ---

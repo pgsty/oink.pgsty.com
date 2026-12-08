@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://int18.pgsql.cc/
 case_group: ecosystem
-weight: 190
-date: 2026-10-30
+weight: 152
+date: 2026-10-22
 search_keywords: [int18.pgsql.cc, PostgreSQL 18 Internals, Egor Rogov, trilingual book, Russian]
 tags: [Book, Multilingual, Publishing]
 ---

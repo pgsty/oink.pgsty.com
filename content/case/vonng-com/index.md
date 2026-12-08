@@ -7,8 +7,8 @@ images: [featured.webp]
 site_url: https://vonng.com/
 case_group: ecosystem
 case_featured: true
-weight: 40
-date: 2026-11-10
+weight: 100
+date: 2026-11-14
 search_keywords: [vonng.com, personal blog, engineering essays, bilingual blog, columns, large site]
 tags: [Blog, Bilingual, Large site]
 ---

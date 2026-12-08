@@ -4,8 +4,8 @@ linkTitle: OINK Docs
 description: >-
   OINK: the Hugo theme every site in this library is built with. Public manual, design reference, component gallery and regression fixture in one repository.
 images: [featured.webp]
-weight: 50
-date: 2026-08-11
+weight: 142
+date: 2026-10-27
 search_keywords: [oink.pgsty.com, OINK docs, regression site, component gallery]
 tags: [Docs, Reference, Testing]
 site_url: https://oink.pgsty.com/

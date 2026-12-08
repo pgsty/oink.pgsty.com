@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://Kevin-wenyu.github.io/kbdiag-docs/
 case_group: community
-weight: 330
-date: 2026-11-13
+weight: 240
+date: 2026-11-04
 search_keywords: [kbdiag, KingbaseES, 数据库诊断, 命令行工具, OINK Starter, 社区案例]
 tags: [社区, 文档, 双语]
 ---

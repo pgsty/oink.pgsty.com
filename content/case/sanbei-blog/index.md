@@ -6,9 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://sanbei101.github.io/blog/
 case_group: community
-case_featured: true
-weight: 80
-date: 2026-11-19
+weight: 380
+date: 2026-10-04
 search_keywords: [sanbei101, Go blog, AI workflow, Paper preset, Chinese blog, community]
 tags: [Community, Blog, Chinese]
 ---

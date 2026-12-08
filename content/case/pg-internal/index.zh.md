@@ -3,8 +3,8 @@ title: pgint.vonng.com
 description: >-
   《PG 技术内幕》的中文译本站。它只使用 Book 阅读外壳，没有另建文档树。
 images: [featured.webp]
-weight: 120
-date: 2026-08-04
+weight: 160
+date: 2026-10-18
 search_keywords: [pgint.vonng.com, PG 技术内幕, PostgreSQL Internals, 单语站点, 书籍]
 tags: [书籍, 中文, 出版]
 site_url: https://pgint.vonng.com/

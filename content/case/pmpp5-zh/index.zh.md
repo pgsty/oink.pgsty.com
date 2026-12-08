@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://codingpracticegroup.github.io/pmpp5-zh/
 case_group: community
-weight: 380
-date: 2026-11-13
+weight: 300
+date: 2026-10-11
 search_keywords: [pmpp5-zh, CUDA, GPU 编程, 双列视图, 中英对照, KaTeX, 社区案例]
 tags: [社区, 书籍, 双语]
 ---

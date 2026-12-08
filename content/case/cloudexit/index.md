@@ -7,8 +7,8 @@ images: [featured.webp]
 site_url: https://cloudexit.org/
 case_group: ecosystem
 case_featured: true
-weight: 30
-date: 2026-11-11
+weight: 90
+date: 2026-11-15
 search_keywords: [cloudexit.org, Cloud Exit, open standard, public ledger, playbook, bilingual]
 tags: [Docs, Bilingual, Standard]
 ---

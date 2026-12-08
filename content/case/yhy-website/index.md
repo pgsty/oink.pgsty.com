@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://ryanyhy.github.io/YHY-Website/
 case_group: community
-weight: 450
-date: 2026-11-13
+weight: 440
+date: 2026-09-28
 search_keywords: [YHY-Website, robotics, pixel terminal, Giscus, Obsidian workflow, bilingual, community]
 tags: [Community, Blog, Personal]
 ---

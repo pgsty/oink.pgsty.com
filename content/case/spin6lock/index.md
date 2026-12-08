@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://spin6lock.github.io/
 case_group: community
-weight: 470
-date: 2026-11-13
+weight: 430
+date: 2026-09-29
 search_keywords: [spin6lock.github.io, KK blog, Jekyll migration, Paper preset, Chinese blog, community]
 tags: [Community, Blog, Chinese]
 ---

@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://spin6lock.github.io/
 case_group: community
-weight: 470
-date: 2026-11-13
+weight: 430
+date: 2026-09-29
 search_keywords: [spin6lock.github.io, KK 的博客, Jekyll 迁移, Paper 风格, 中文博客, 社区案例]
 tags: [社区, 博客, 中文]
 ---

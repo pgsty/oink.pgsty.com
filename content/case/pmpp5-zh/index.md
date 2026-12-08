@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://codingpracticegroup.github.io/pmpp5-zh/
 case_group: community
-weight: 380
-date: 2026-11-13
+weight: 300
+date: 2026-10-11
 search_keywords: [pmpp5-zh, CUDA, GPU programming, Duo View, bilingual book, KaTeX, community]
 tags: [Community, Book, Bilingual]
 ---

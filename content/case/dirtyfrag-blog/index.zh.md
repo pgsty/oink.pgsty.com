@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://karmine05.github.io/dirtyfrag-blog/
 case_group: community
-weight: 440
-date: 2026-11-13
+weight: 400
+date: 2026-10-02
 search_keywords: [dirtyfrag-blog, 安全运营, 检测工程, Blowfish 迁移, Slate 风格, 社区案例]
 tags: [社区, 博客, 个人站]
 ---

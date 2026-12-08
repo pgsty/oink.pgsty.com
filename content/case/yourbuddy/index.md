@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://istarwyh.github.io/yourbuddy/
 case_group: community
-weight: 300
-date: 2026-11-13
+weight: 220
+date: 2026-11-06
 search_keywords: [YourBuddy, macOS app, AI workbench, product site, downloads, community]
 tags: [Community, Product, Docs]
 ---

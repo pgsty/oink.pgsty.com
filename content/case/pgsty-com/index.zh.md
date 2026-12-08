@@ -3,8 +3,8 @@ title: pgsty.com
 description: >-
   PGSTY 是 Pigsty 背后的公司。这个小型双语公司站主要将 OINK 用作数据驱动的落地页系统。
 images: [featured.webp]
-weight: 10
-date: 2026-08-15
+weight: 130
+date: 2026-11-02
 search_keywords: [pgsty.com, 公司站, 落地页, 双语]
 tags: [落地页, 双语, 公司]
 site_url: https://pgsty.com/

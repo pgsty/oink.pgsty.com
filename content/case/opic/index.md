@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://project-opic.github.io/opic-website/
 case_group: community
-weight: 260
-date: 2026-11-13
+weight: 210
+date: 2026-11-07
 search_keywords: [OPIC, Docusaurus migration, AI computing, Paper preset, bilingual, community]
 tags: [Community, Docs, Bilingual]
 ---

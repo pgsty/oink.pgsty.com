@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://polla.dev/ood-agile-book/
 case_group: community
-weight: 370
-date: 2026-11-13
+weight: 280
+date: 2026-10-13
 search_keywords: [polla.dev, 面向对象, 敏捷实践, 软件工程教材, 书籍模式, 社区案例]
 tags: [社区, 书籍, 出版]
 ---

@@ -7,8 +7,8 @@ images: [featured.webp]
 site_url: https://fzb.vonng.com/
 case_group: ecosystem
 case_featured: true
-weight: 75
-date: 2026-11-04
+weight: 120
+date: 2026-11-12
 search_keywords: [fzb.vonng.com, 冯振彪, 人物传记, 回忆录, Expo 相册, 档案馆]
 tags: [相册, 书籍, 档案]
 ---

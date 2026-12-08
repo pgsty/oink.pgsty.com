@@ -6,9 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://ayusne.github.io/zhangmuchuan/
 case_group: community
-case_featured: true
-weight: 65
-date: 2026-11-20
+weight: 350
+date: 2026-10-07
 search_keywords: [张暮川, 纸墨朱, 视觉定制, 个人博客, 技术译文, 社区案例]
 tags: [社区, 博客, 个人站]
 ---

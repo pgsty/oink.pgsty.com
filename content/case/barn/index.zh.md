@@ -8,7 +8,7 @@ site_url: https://barn.pgsty.com/
 case_group: ecosystem
 case_featured: true
 weight: 50
-date: 2026-11-08
+date: 2026-11-19
 search_keywords: [barn.pgsty.com, Barn, Linux 实验室, macOS 虚拟机, 双语文档]
 tags: [文档, 双语, 产品]
 ---

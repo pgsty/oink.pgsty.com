@@ -3,8 +3,8 @@ title: PostgreSQL 组件文库
 description: >-
   PostgreSQL 组件运维文库：让多个上游手册与完成度不一的翻译树共享搜索和视觉体系。
 images: [featured.webp]
-weight: 130
-date: 2026-08-03
+weight: 148
+date: 2026-10-24
 search_keywords: [pgsql.cc, PostgreSQL 运维, 汇编文档, 部分翻译]
 tags: [文档, 多语言, 汇编]
 site_url: https://github.com/pgsty/pgsql.cc

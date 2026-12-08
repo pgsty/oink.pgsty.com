@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://project-opic.github.io/opic-website/
 case_group: community
-weight: 260
-date: 2026-11-13
+weight: 210
+date: 2026-11-07
 search_keywords: [OPIC, 开放智能算力平台, Docusaurus 迁移, Paper 风格, 双语, 社区案例]
 tags: [社区, 文档, 双语]
 ---

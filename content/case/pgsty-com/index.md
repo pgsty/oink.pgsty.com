@@ -3,8 +3,8 @@ title: pgsty.com
 description: >-
   PGSTY: the company behind Pigsty. A small bilingual corporate site that uses OINK primarily as a data-driven landing-page system.
 images: [featured.webp]
-weight: 10
-date: 2026-08-15
+weight: 130
+date: 2026-11-02
 search_keywords: [pgsty.com, corporate site, landing page, bilingual]
 tags: [Landing, Bilingual, Corporate]
 site_url: https://pgsty.com/

@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://pg36g.vonng.com/
 case_group: ecosystem
-weight: 170
-date: 2026-11-02
+weight: 162
+date: 2026-10-17
 search_keywords: [pg36g.vonng.com, PG 36 Stratagems, PostgreSQL book, Pigsty, labs, bilingual book]
 tags: [Book, Bilingual, Publishing]
 ---

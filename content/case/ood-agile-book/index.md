@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://polla.dev/ood-agile-book/
 case_group: community
-weight: 370
-date: 2026-11-13
+weight: 280
+date: 2026-10-13
 search_keywords: [polla.dev, ood-agile-book, software engineering, agile, textbook, Book shell, community]
 tags: [Community, Book, Publishing]
 ---

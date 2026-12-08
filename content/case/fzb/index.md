@@ -7,8 +7,8 @@ images: [featured.webp]
 site_url: https://fzb.vonng.com/
 case_group: ecosystem
 case_featured: true
-weight: 75
-date: 2026-11-04
+weight: 120
+date: 2026-11-12
 search_keywords: [fzb.vonng.com, biography, memoir, Expo album, photography archive, publishing]
 tags: [Expo, Book, Archive]
 ---

@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://88ok.github.io/
 case_group: community
-weight: 480
-date: 2026-11-13
+weight: 360
+date: 2026-10-06
 search_keywords: [88ok.github.io, banking architecture, payment clearing, PlantUML, Paper preset, community]
 tags: [Community, Blog, Chinese]
 ---

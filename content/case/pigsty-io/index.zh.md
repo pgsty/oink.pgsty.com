@@ -3,8 +3,8 @@ title: pigsty.io
 description: >-
   开源 PostgreSQL 发行版 Pigsty 的英文主站，将大型发行版手册、博客、扩展目录与价格落地页集中在一起。
 images: [featured.webp]
-weight: 30
-date: 2026-08-13
+weight: 10
+date: 2026-11-23
 search_keywords: [pigsty.io, 大型文档站, 扩展目录, 价格落地页]
 tags: [文档, 英文, 大型站点]
 site_url: https://pigsty.io/

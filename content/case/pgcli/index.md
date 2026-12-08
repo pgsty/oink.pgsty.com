@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://pgcli.pages.dev/
 case_group: community
-weight: 280
-date: 2026-11-13
+weight: 200
+date: 2026-11-08
 search_keywords: [pgcli.pages.dev, PostgreSQL, Patroni, Paper preset, Cloudflare Pages, bilingual, community]
 tags: [Community, Docs, Bilingual]
 ---

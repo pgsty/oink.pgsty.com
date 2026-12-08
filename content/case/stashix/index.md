@@ -7,8 +7,8 @@ images: [featured.webp]
 site_url: https://stashix.net/
 case_group: community
 case_featured: true
-weight: 30
-date: 2026-11-24
+weight: 70
+date: 2026-11-29
 search_keywords: [stashix.net, Stashix, Ink preset, self-hosted, product site, community]
 tags: [Community, Docs, Product]
 ---

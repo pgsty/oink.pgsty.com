@@ -7,8 +7,8 @@ images: [featured.webp]
 site_url: https://polla.dev/ssg-book/
 case_group: community
 case_featured: true
-weight: 40
-date: 2026-11-23
+weight: 110
+date: 2026-11-25
 search_keywords: [polla.dev, SSG Book, static site generators, book, dark mode, community]
 tags: [Community, Book, Publishing]
 ---

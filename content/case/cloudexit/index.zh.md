@@ -7,8 +7,8 @@ images: [featured.webp]
 site_url: https://cloudexit.org/
 case_group: ecosystem
 case_featured: true
-weight: 30
-date: 2026-11-11
+weight: 90
+date: 2026-11-15
 search_keywords: [cloudexit.org, Cloud Exit, 开放标准, 公共账本, 下云手册, 双语]
 tags: [文档, 双语, 标准]
 ---

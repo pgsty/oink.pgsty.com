@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://v0yagernb.github.io/maoxuan/
 case_group: community
-weight: 410
-date: 2026-11-13
+weight: 330
+date: 2026-10-08
 search_keywords: [maoxuan, archival publishing, Chinese typography, Book shell, Paper preset, endnotes, community]
 tags: [Community, Book, Publishing]
 ---

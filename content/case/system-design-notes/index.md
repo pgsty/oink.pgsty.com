@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://ariana-yang.github.io/system-design-notes-zh/
 case_group: community
-weight: 200
-date: 2026-11-17
+weight: 310
+date: 2026-10-10
 search_keywords: [system design, online book, Chinese book, Book shell, community]
 tags: [Community, Book, Chinese]
 ---

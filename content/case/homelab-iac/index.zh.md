@@ -6,9 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://blue126.github.io/IaC/
 case_group: community
-case_featured: true
-weight: 90
-date: 2026-11-18
+weight: 410
+date: 2026-10-01
 search_keywords: [blue126, Homelab IaC, Proxmox, Terraform, Ansible, llms.txt, 社区案例]
 tags: [社区, 文档, 运维]
 ---

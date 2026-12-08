@@ -3,8 +3,8 @@ title: pigsty.cc
 description: >-
   PIGSTY: the Chinese home of the open-source PostgreSQL distribution. Deployed as an independent single-language site so a very large translation corpus evolves on its own.
 images: [featured.webp]
-weight: 20
-date: 2026-08-14
+weight: 132
+date: 2026-11-01
 search_keywords: [pigsty.cc, Chinese documentation, separate language sites, alt site]
 tags: [Docs, Chinese, Large site]
 site_url: https://pigsty.cc/

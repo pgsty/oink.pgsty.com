@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://caps.pgsty.com/
 case_group: ecosystem
-weight: 160
-date: 2026-11-03
+weight: 146
+date: 2026-10-25
 search_keywords: [caps.pgsty.com, Capslock, macOS utility, keyboard map, bilingual docs, downloads]
 tags: [Product, Bilingual, Downloads]
 ---

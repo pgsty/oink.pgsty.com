@@ -4,8 +4,8 @@ linkTitle: DDIA
 description: >-
   《设计数据密集型应用》的多语言书籍站，也是 OINK 图表编号、交叉引用与索引的重要应用案例。
 images: [featured.webp]
-weight: 100
-date: 2026-08-06
+weight: 110
+date: 2026-11-13
 search_keywords: [ddia.vonng.com, DDIA, 书籍, 交叉引用, 图表编号]
 tags: [书籍, 多语言, 出版]
 site_url: https://ddia.vonng.com/

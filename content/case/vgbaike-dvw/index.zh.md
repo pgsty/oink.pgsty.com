@@ -6,8 +6,9 @@ description: >-
 images: [featured.webp]
 site_url: https://www.vgbaike.com/dvw/
 case_group: community
-weight: 400
-date: 2026-11-13
+case_featured: true
+weight: 120
+date: 2026-11-24
 search_keywords: [vgbaike.com, 设计虚拟世界, 游戏设计, 书籍模式, 整书打印, 社区案例]
 tags: [社区, 书籍, 中文]
 ---

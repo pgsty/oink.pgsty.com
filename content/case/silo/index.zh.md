@@ -3,12 +3,13 @@ title: silo.pgsty.com
 description: >-
   SILO 是社区维护的 MinIO 分支，提供兼容 S3 的对象存储。这个大型双语迁移案例从经过检查的清单生成文档导航。
 images: [featured.webp]
-weight: 40
-date: 2026-08-12
+weight: 60
+date: 2026-11-18
 search_keywords: [silo.pgsty.com, SILO, 文档迁移, 生成导航, S3]
 tags: [文档, 双语, 迁移]
 site_url: https://silo.pgsty.com/
 case_group: ecosystem
+case_featured: true
 ---
 
 [silo.pgsty.com](https://silo.pgsty.com/) 是 S3 兼容对象存储 SILO 的文档站。

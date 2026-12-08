@@ -3,8 +3,8 @@ title: ext.pgsty.com
 description: >-
   PostgreSQL 扩展目录。案例快照收录 2,241 个扩展，其中 576 个已打包，可按 16 个 Linux 平台与 5 个 PostgreSQL 大版本查询。
 images: [featured.webp]
-weight: 150
-date: 2026-08-01
+weight: 30
+date: 2026-11-21
 search_keywords: [ext.pgsty.com, PostgreSQL 扩展目录, 数据应用, 扩展catalog]
 tags: [目录, 数据驱动]
 site_url: https://ext.pgsty.com/

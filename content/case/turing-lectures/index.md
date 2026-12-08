@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://c2j.github.io/ACM-Turing-Award-Lectures/
 case_group: community
-weight: 390
-date: 2026-11-13
+weight: 290
+date: 2026-10-12
 search_keywords: [Turing Award Lectures, computer science, KaTeX, numbered equations, hypothes.is, Chinese, community]
 tags: [Community, Book, Chinese]
 ---

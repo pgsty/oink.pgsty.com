@@ -9,8 +9,8 @@ aliases:
 ---
 
 The quickest way to design an OINK site is to find a live one shaped like
-yours and see how it was built. The [case library](/case/) documents 79 of
-them: 48 independent community sites and 31 from the PGSTY and Vonng
+yours and see how it was built. The [case library](/case/) documents 70 of
+them: 39 vetted independent community sites and 31 from the PGSTY and Vonng
 ecosystem, this documentation site included. Each case links to the live site
 (and to its source repository where that is public), explains the design and
 its trade-offs, and separates the code the site wrote itself from what the
@@ -23,19 +23,21 @@ when the case was written.
 
 - A branded open-source project: look at
   [Apache HugeGraph](/case/apache-hugegraph/), [Cortrix](/case/cortrix/),
-  [Stashix](/case/stashix/) or [Barn](/case/barn/).
-- A conventional product manual: start with [PIG](/case/pig/),
-  [SOW](/case/sow/), [AGW](/case/agw/) or [GPUWorks](/case/gpuworks/).
+  [Xue](/case/xue/), [Stashix](/case/stashix/), [Tasklane](/case/tasklane/)
+  or [Barn](/case/barn/).
+- A conventional product manual: start with [GPUWorks](/case/gpuworks/),
+  [CheeseSec Docs](/case/cheesesec-docs/), [AGW](/case/agw/), [PIG](/case/pig/)
+  or [SOW](/case/sow/).
 - A large multilingual or migrated corpus: compare
   [PG.CENTER](/case/doc-pg-center/), [SILO](/case/silo/), [OPIC](/case/opic/)
   and [Red Hat CAI](/case/redhat-cai/).
-- A book or course library: compare [TPME](/case/tpme/),
-  [SSG Book](/case/ssg-book/), [PMPP 5th Ed](/case/pmpp5-zh/) and
-  [DDIA](/case/ddia/), or see [PG Internal](/case/pg-internal/) for a
-  single-language edition.
+- A book or course library: compare [SSG Book](/case/ssg-book/),
+  [Designing Virtual Worlds](/case/vgbaike-dvw/), [PMPP 5th Ed](/case/pmpp5-zh/),
+  [TPME](/case/tpme/) and [DDIA](/case/ddia/), or see
+  [PG Internal](/case/pg-internal/) for a single-language edition.
 - A personal blog or digital garden: compare [VONNG](/case/vonng-com/),
-  [Zhang Muchuan](/case/zhangmuchuan/), [Nekonull's Garden](/case/nekonull/)
-  and [blog.xjkj.org](/case/xjkj-blog/).
+  [Zhang Muchuan](/case/zhangmuchuan/), [Yongjie Xue](/case/yongjiexue/),
+  [Nekonull's Garden](/case/nekonull/) and [KK's Blog](/case/spin6lock/).
 - A standard, an archive or a queryable dataset: look at
   [Cloud Exit](/case/cloudexit/), [Feng Zhenbiao Archive](/case/fzb/) or
   [ext.pgsty.com](/case/pgext-cloud/).
@@ -56,113 +58,89 @@ This Apache Software Foundation full-stack graph database platform applies a
 custom brand hero on OINK Slate across nearly 300 bilingual English and Chinese
 documentation pages.
 
-### [Red Hat AI Services (CAI)](/case/redhat-cai/) {#redhat-cai}
-
-This Red Hat AI Services Business Unit team portal configures nine languages on
-OINK Paper and pairs with companion OpenShift AI field manuals.
-
 ### [Cortrix](/case/cortrix/) {#cortrix}
 
 Open-source semantic storage and memory docs for AI agents on OINK Slate,
 combining `{.wide .expand}` reference tables, Mermaid diagrams, and OpenAPI
 specs under `/docs/`.
 
+### [GPUWorks](/case/gpuworks/) {#gpuworks}
+
+Bilingual GPU compute management documentation built with OINK and hosted as
+versioned release manuals on Read the Docs across more than 360 pages.
+
+### [Red Hat AI Services (CAI)](/case/redhat-cai/) {#redhat-cai}
+
+This Red Hat AI Services Business Unit team portal configures eight languages on
+OINK Paper and pairs with companion OpenShift AI field manuals.
+
+### [CheeseSec Docs](/case/cheesesec-docs/) {#cheesesec-docs}
+
+96-page bilingual security product manual covering CheeseWAF and plugins
+directly inside OINK's three-column reading shell.
+
+### [Xue](/case/xue/) {#xue}
+
+Specifications and developer documentation for a browser weather, radar, and
+satellite viewer using Zarr v3, WebGL, and Rust/wasm—mounting plain repository
+Markdown through a Hugo content adapter alongside `rustdoc` API pages.
+
 ### [Stashix](/case/stashix/) {#stashix}
 
 This self-hosted comic and manga library website uses OINK's high-contrast Ink
 preset with a custom violet accent, announcement bar, and dark product preview.
-
-### [GPUWorks](/case/gpuworks/) {#gpuworks}
-
-Bilingual GPU compute management documentation built with OINK and hosted as
-versioned release manuals on Read the Docs.
-
-### [SSG Book](/case/ssg-book/) {#ssg-book}
-
-*Static Site Generators in the Age of AI* uses OINK's dark-mode Book shell,
-lecture slides, learning paths, and playground under a clean subpath deployment.
-
-### [CASSA](/case/cassa/) {#cassa}
-
-This Australian university student association site uses OINK's centered landing
-hero for membership onboarding, timelines, club news, and merchandise.
-
-### [AGW](/case/agw/) {#agw}
-
-This self-hosted AI Agent Workspace and Gateway keeps its centered product site
-and 88 bilingual documentation pages inside the `site/` directory of its main
-application repository.
-
-### [Zhang Muchuan](/case/zhangmuchuan/) {#zhangmuchuan}
-
-Personal essay and translation blog layering a custom Paper, Ink, and Vermilion
-editorial design and seal mark over OINK while keeping all four visual presets.
-
-### [Nekonull's Garden](/case/nekonull/) {#nekonull}
-
-This bilingual personal engineering blog and digital garden organizes 144
-long-form essays, short shares, and TIL notes behind a typography-led landing
-page.
-
-### [Sanbei's Blog](/case/sanbei-blog/) {#sanbei-blog}
-
-This popular Go engineering and AI coding blog pairs dated essays with a
-structured AI playbook section on OINK Paper.
-
-### [Homelab IaC](/case/homelab-iac/) {#homelab-iac}
-
-This Proxmox cluster Terraform and Ansible operations manual co-locates docs
-with infrastructure code and publishes HTML, Markdown, and `llms.txt` together.
-
-### [System Design Notes](/case/system-design-notes/) {#system-design-notes}
-
-This 28-chapter Chinese study guide mounts numbered chapters directly into
-OINK's Book reading shell with local Chinese search.
-
-### [hongyu](/case/hongyu-docs/) {#hongyu-docs}
-
-This bilingual personal writing hub combines essays, a data systems knowledge
-base, and book and film reviews inside one OINK shell.
-
-### [blog.xjkj.org](/case/xjkj-blog/) {#xjkj-blog}
-
-This Chinese Oracle database and homelab blog skips a marketing hero and uses
-OINK's three-column card-grid blog shell directly as its entry experience.
-
-### [Vianlex's Wiki](/case/vianlex-wiki/) {#vianlex-wiki}
-
-This 150-page personal software engineering knowledge base uses landing cards
-to route readers straight into deep backend documentation trees.
-
-### [Le Shi Handbook](/case/le-shi/) {#le-shi}
-
-This living personal systems manual records verified Linux Mint and Windows 11
-configurations and recovery steps in a focused Chinese docs tree.
-
-### [CAI Field Manual Library](/case/cai-field-manual-library/) {#cai-field-manual-library}
-
-Red Hat AI Services aggregated bookshelf site that mounts multiple OpenShift AI
-manual repositories over a shared Hugo Module layered on OINK.
-
-### [OPIC](/case/opic/) {#opic}
-
-Bilingual Open Intelligent Computing platform site that migrated from Docusaurus
-3 to single-binary Hugo + OINK with local BM25 Chinese search.
 
 ### [Tasklane](/case/tasklane/) {#tasklane}
 
 TypeScript background-task runtime website and 49-page Diátaxis documentation
 hub on OINK Slate with an asymmetric architecture hero.
 
+### [AGW](/case/agw/) {#agw}
+
+This self-hosted AI Agent Workspace and Gateway keeps its centered product site
+and 96 bilingual documentation pages inside the `site/` directory of its main
+application repository.
+
+### [CASSA](/case/cassa/) {#cassa}
+
+This Australian university student association site uses OINK's centered landing
+hero for membership onboarding, timelines, club news, and merchandise.
+
+### [SSG Book](/case/ssg-book/) {#ssg-book}
+
+*Static Site Generators in the Age of AI* uses OINK's dark-mode Book shell,
+lecture slides, learning paths, and playground under a clean subpath deployment.
+
+### [Designing Virtual Worlds](/case/vgbaike-dvw/) {#vgbaike-dvw}
+
+Author-authorized Chinese edition of Richard Bartle's *Designing Virtual Worlds*
+mounted at `/dvw/` with cover artwork and whole-book print.
+
+### [CAI Field Manual Library](/case/cai-field-manual-library/) {#cai-field-manual-library}
+
+Red Hat AI Services aggregated bookshelf site that mounts multiple OpenShift AI
+manual repositories over a shared Hugo Module layered on OINK.
+
+### [CAI Field Manual for MaaS](/case/cai-field-manual-maas/) {#cai-field-manual-maas}
+
+36-page Red Hat OpenShift AI Models-as-a-Service operational field manual on
+OINK Paper, pairing Kustomize manifests and status gates with command-level
+verification steps.
+
+### [CAI Migration Field Manual](/case/cai-field-manual-migration/) {#cai-field-manual-migration}
+
+15-page Red Hat OpenShift AI 2.25 to 3.5 in-place migration runbook ordered by
+execution sequence with built-in break-fix paths.
+
 ### [pgcli](/case/pgcli/) {#pgcli}
 
 218-page bilingual PostgreSQL instance manager and Patroni operations manual on
 OINK Paper deployed to Cloudflare Pages.
 
-### [ansible-vms](/case/ansible-vms/) {#ansible-vms}
+### [OPIC](/case/opic/) {#opic}
 
-Bilingual KVM and libvirt virtual machine automation manual on OINK Paper
-sharing a sibling family design with `pgcli.pages.dev`.
+Bilingual Open Intelligent Computing platform site that migrated from Docusaurus
+3 to single-binary Hugo + OINK with local BM25 Chinese search.
 
 ### [YourBuddy](/case/yourbuddy/) {#yourbuddy}
 
@@ -174,25 +152,15 @@ plugin documentation, and release downloads.
 89-lesson Chinese AI coding course documentation site built on OINK, including a
 dedicated curriculum module teaching OINK site building.
 
-### [CheeseSec Docs](/case/cheesesec-docs/) {#cheesesec-docs}
-
-96-page bilingual security product manual covering CheeseWAF and plugins
-directly inside OINK's three-column reading shell.
-
 ### [kbdiag](/case/kbdiag-docs/) {#kbdiag-docs}
 
 62-page bilingual KingbaseES command-line diagnostics manual bootstrapped
 directly from OINK Starter.
 
-### [grelease](/case/ggrelease/) {#ggrelease}
+### [ansible-vms](/case/ansible-vms/) {#ansible-vms}
 
-Compact Chinese documentation site for a Spring Cloud Gateway and etcd
-canary-release framework with dual user and maintainer entry points.
-
-### [Claude API Proxy](/case/claude-api-proxy-docs/) {#claude-api-proxy-docs}
-
-Focused 15-page Chinese engineering manual written directly in OINK's
-three-column docs shell for engineers and handoff AI agents.
+Bilingual KVM and libvirt virtual machine automation manual on OINK Paper
+sharing a sibling family design with `pgcli.pages.dev`.
 
 ### [Modern Front-End Engineering](/case/frontend-book/) {#frontend-book}
 
@@ -204,20 +172,25 @@ chapters, lecture slides, learning paths, and a playground.
 65-page postgraduate software engineering textbook combining manuscript
 chapters, companion code, syllabus, and slides on OINK Book.
 
-### [PMPP 5th Ed](/case/pmpp5-zh/) {#pmpp5-zh}
-
-27-chapter Chinese-English parallel reading edition of *Programming Massively
-Parallel Processors* using OINK Duo View across 230 aligned anchors.
-
 ### [Turing Award Lectures](/case/turing-lectures/) {#turing-lectures}
 
 Chinese archive of 42 ACM Turing Award lectures (1966–2024) and 100+ Turing
 papers rendered with OINK's build-time KaTeX math and `hypothes.is`.
 
-### [Designing Virtual Worlds](/case/vgbaike-dvw/) {#vgbaike-dvw}
+### [PMPP 5th Ed](/case/pmpp5-zh/) {#pmpp5-zh}
 
-285-page Chinese edition of Richard Bartle's *Designing Virtual Worlds* mounted
-at `/dvw/` with cover artwork and whole-book print.
+27-chapter Chinese-English parallel reading edition of *Programming Massively
+Parallel Processors* using OINK Duo View across 230 aligned anchors.
+
+### [System Design Notes](/case/system-design-notes/) {#system-design-notes}
+
+This 28-chapter Chinese study guide mounts numbered chapters directly into
+OINK's Book reading shell with local Chinese search.
+
+### [Growth Hacker Notes](/case/growth-hacker-notes/) {#growth-hacker-notes}
+
+Searchable written edition of a 41-episode video course transcribed with FunASR
+and structured into seven chapters on OINK.
 
 ### [Selected Works Reader](/case/maoxuan/) {#maoxuan}
 
@@ -225,70 +198,56 @@ at `/dvw/` with cover artwork and whole-book print.
 typography, book-style dotted TOCs, clickable endnotes, and locally subsetted
 CJK fonts.
 
-### [Growth Hacker Notes](/case/growth-hacker-notes/) {#growth-hacker-notes}
+### [Zhang Muchuan](/case/zhangmuchuan/) {#zhangmuchuan}
 
-Searchable written edition of a 41-episode video course transcribed with FunASR
-and structured into seven chapters on OINK.
+Personal essay and translation blog layering a custom Paper, Ink, and Vermilion
+editorial design and seal mark over OINK while keeping all four visual presets.
 
-### [Elias Zhao](/case/eliaszhao/) {#eliaszhao}
+### [Zhuifeng Notes](/case/88ok/) {#88ok}
 
-Bilingual personal engineering and quant blog migrated from Blowfish to OINK
-v1.6.0 Paper with a custom photographic hero and Duo View.
+Banking architecture and payment clearing personal hub on OINK Paper with custom
+SVG hero art and browser-local PlantUML across 95 pages.
+
+### [Yongjie Xue](/case/yongjiexue/) {#yongjiexue}
+
+Bilingual distributed systems, database, and AI engineering blog on OINK Slate
+with multi-column navigation and custom hero artwork.
+
+### [Sanbei's Blog](/case/sanbei-blog/) {#sanbei-blog}
+
+This popular Go engineering and AI coding blog pairs dated essays with a
+structured AI playbook section on OINK Paper.
+
+### [Nekonull's Garden](/case/nekonull/) {#nekonull}
+
+This bilingual personal engineering blog and digital garden organizes 144
+long-form essays, short shares, and TIL notes behind a typography-led landing
+page.
 
 ### [karmine's notes](/case/dirtyfrag-blog/) {#dirtyfrag-blog}
 
 English security operations and detection engineering blog migrated from
 Blowfish to OINK Slate with every existing URL preserved.
 
-### [YHY Study Website](/case/yhy-website/) {#yhy-website}
+### [Homelab IaC](/case/homelab-iac/) {#homelab-iac}
 
-86-page bilingual robotics and AI study hub with a bespoke dark pixel-terminal
-hero, shared Giscus comments across hosts, and Obsidian-to-OINK notes.
+This Proxmox cluster Terraform and Ansible operations manual co-locates docs
+with infrastructure code and publishes HTML, Markdown, and `llms.txt` together.
 
-### [Yongjie Xue](/case/yongjiexue/) {#yongjiexue}
+### [Vianlex's Wiki](/case/vianlex-wiki/) {#vianlex-wiki}
 
-335-page bilingual distributed systems, database, and AI engineering blog on
-OINK Slate with multi-column navigation and custom hero artwork.
+This 150-page personal software engineering knowledge base uses landing cards
+to route readers straight into deep backend documentation trees.
 
 ### [KK's Blog](/case/spin6lock/) {#spin6lock}
 
 217-post Chinese engineering blog migrated from Jekyll to OINK Paper using a
 clean chronological list-first homepage.
 
-### [Zhuifeng Notes](/case/88ok/) {#88ok}
+### [YHY Study Website](/case/yhy-website/) {#yhy-website}
 
-60-page banking architecture and payment clearing personal hub on OINK Paper
-with custom SVG hero art and browser-local PlantUML.
-
-### [Donny's Blog](/case/donnyguo-blog/) {#donnyguo-blog}
-
-Self-hosting and open-source engineering blog pairing OINK's Paper preset with a
-custom illustrated portrait hero.
-
-### [Kina's Blog](/case/kinaz-blog/) {#kinaz-blog}
-
-Minimalist bilingual personal blog on OINK Paper deployed to Cloudflare Pages
-with Giscus comments and an editorial still-life hero.
-
-### [Leafz](/case/leafz/) {#leafz}
-
-Minimalist Chinese engineering blog on OINK Paper created by the maintainer of a
-community OINK Agent Skill.
-
-### [Fang Sun](/case/sunfang3/) {#sunfang3}
-
-Bilingual academic index portal using OINK landing cards to link separate
-textbook companion sites and frontier paper notes.
-
-### [WHLLE_YI](/case/whlle-yi/) {#whlle-yi}
-
-Creative bilingual CS portfolio combining vendored OINK with a pixel-art hero
-and an interactive browser terminal widget.
-
-### [Nicole's Notes](/case/nicole-ya/) {#nicole-ya}
-
-Personal homepage and learning journal organizing coursework, projects,
-bookmarks, skills, and growth logs across six OINK sections.
+Bilingual robotics and AI study hub with a bespoke dark pixel-terminal hero,
+shared Giscus comments across hosts, and Obsidian-to-OINK notes.
 
 ### [Zhangyi's Notes](/case/zhangyi-page/) {#zhangyi-page}
 

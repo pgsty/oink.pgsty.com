@@ -3,8 +3,8 @@ title: PostgreSQL ecosystem library
 description: >-
   A Hugo operations library for PostgreSQL components, with shared search and navigation across upstream manuals and partially translated language trees.
 images: [featured.webp]
-weight: 130
-date: 2026-08-03
+weight: 148
+date: 2026-10-24
 search_keywords: [pgsql.cc, PostgreSQL operations, aggregate documentation, partial translation]
 tags: [Docs, Multilingual, Aggregation]
 site_url: https://github.com/pgsty/pgsql.cc

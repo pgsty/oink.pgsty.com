@@ -6,8 +6,9 @@ description: >-
 images: [featured.webp]
 site_url: https://mapseekai.github.io/tasklane-web/
 case_group: community
-weight: 270
-date: 2026-11-13
+case_featured: true
+weight: 80
+date: 2026-11-28
 search_keywords: [Tasklane, TypeScript, Diataxis, Slate 风格, 产品文档, 社区案例]
 tags: [社区, 文档, 产品]
 ---

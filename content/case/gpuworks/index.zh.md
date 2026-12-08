@@ -7,8 +7,8 @@ images: [featured.webp]
 site_url: https://gpuworks.readthedocs.io/release-26.12/
 case_group: community
 case_featured: true
-weight: 35
-date: 2026-11-24
+weight: 30
+date: 2026-12-03
 search_keywords: [gpuworks.readthedocs.io, GPUWorks, GPU 算力, Read the Docs, 双语文档, 社区案例]
 tags: [社区, 文档, 双语]
 ---

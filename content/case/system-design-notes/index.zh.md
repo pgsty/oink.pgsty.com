@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://ariana-yang.github.io/system-design-notes-zh/
 case_group: community
-weight: 200
-date: 2026-11-17
+weight: 310
+date: 2026-10-10
 search_keywords: [系统设计, 在线书籍, 书籍模式, 社区案例]
 tags: [社区, 书籍, 中文]
 ---

@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://pgexp.pgsql.cc/
 case_group: ecosystem
-weight: 196
-date: 2026-10-27
+weight: 158
+date: 2026-10-19
 search_keywords: [pgexp.pgsql.cc, PostgreSQL 实例教程, SQL 教程, 双语书籍]
 tags: [书籍, 双语, 教程]
 ---

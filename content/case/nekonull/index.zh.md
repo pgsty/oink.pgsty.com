@@ -6,9 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://nekonull.me/
 case_group: community
-case_featured: true
-weight: 70
-date: 2026-11-20
+weight: 390
+date: 2026-10-03
 search_keywords: [nekonull.me, 个人博客, 数字花园, TIL, 双语, 社区案例]
 tags: [社区, 博客, 个人站]
 ---

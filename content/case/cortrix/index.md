@@ -7,8 +7,8 @@ images: [featured.webp]
 site_url: https://cortrix.ai/docs/
 case_group: community
 case_featured: true
-weight: 25
-date: 2026-11-25
+weight: 20
+date: 2026-12-04
 search_keywords: [cortrix.ai, Cortrix, AI agents, semantic storage, Slate preset, community]
 tags: [Community, Docs, Product]
 ---

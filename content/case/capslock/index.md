@@ -3,8 +3,8 @@ title: caps.vonng.com
 description: >-
   CapsLock: turn the most useless key on the keyboard into a fifth modifier. A two-page project site whose second page is a data-driven interactive configurator.
 images: [featured.webp]
-weight: 60
-date: 2026-08-10
+weight: 144
+date: 2026-10-26
 search_keywords: [caps.vonng.com, Capslock, configurator, small site]
 tags: [Tool, Bilingual, Small site]
 site_url: https://caps.vonng.com/

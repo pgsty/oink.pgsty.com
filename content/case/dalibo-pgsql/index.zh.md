@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://dalibo.pgsql.cc/
 case_group: ecosystem
-weight: 192
-date: 2026-10-29
+weight: 156
+date: 2026-10-20
 search_keywords: [dalibo.pgsql.cc, Dalibo, PostgreSQL 培训, 三语, 课程教材]
 tags: [文档, 多语言, 培训]
 ---

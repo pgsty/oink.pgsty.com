@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://ansible-vms.pages.dev/
 case_group: community
-weight: 290
-date: 2026-11-13
+weight: 250
+date: 2026-11-03
 search_keywords: [ansible-vms.pages.dev, Ansible, KVM, libvirt, Paper 风格, 社区案例]
 tags: [社区, 文档, 运维]
 ---

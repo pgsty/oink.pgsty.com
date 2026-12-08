@@ -6,8 +6,9 @@ description: >-
 images: [featured.webp]
 site_url: https://docs.cheesesec.com/
 case_group: community
-weight: 320
-date: 2026-11-13
+case_featured: true
+weight: 50
+date: 2026-12-01
 search_keywords: [docs.cheesesec.com, CheeseSec, CheeseWAF, security docs, bilingual, community]
 tags: [Community, Docs, Bilingual]
 ---

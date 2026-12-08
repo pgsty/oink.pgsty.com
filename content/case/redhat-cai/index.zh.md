@@ -7,8 +7,8 @@ images: [featured.webp]
 site_url: https://rh-aiservices-bu.github.io/cai/
 case_group: community
 case_featured: true
-weight: 20
-date: 2026-11-25
+weight: 40
+date: 2026-12-02
 search_keywords: [Red Hat, OpenShift AI, CAI, 多语言, 社区案例, 实战手册]
 tags: [社区, 落地页, 多语言]
 ---

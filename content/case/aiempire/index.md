@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://aiempire.vonng.com/
 case_group: ecosystem
-weight: 180
-date: 2026-11-01
+weight: 166
+date: 2026-10-15
 search_keywords: [aiempire.vonng.com, Empire of AI, bilingual book, Book shell, publishing]
 tags: [Book, Bilingual, Publishing]
 ---

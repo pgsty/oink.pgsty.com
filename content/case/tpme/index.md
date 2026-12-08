@@ -4,8 +4,8 @@ linkTitle: TPME
 description: >-
   TPME: the Chinese edition of The Product-Minded Engineer. A focused bilingual publication that needs only OINK's Book shell.
 images: [featured.webp]
-weight: 110
-date: 2026-08-05
+weight: 164
+date: 2026-10-16
 search_keywords: [tpme.vonng.com, Product-Minded Engineer, bilingual book, book shell]
 tags: [Book, Bilingual, Publishing]
 site_url: https://tpme.vonng.com/

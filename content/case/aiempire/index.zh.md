@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://aiempire.vonng.com/
 case_group: ecosystem
-weight: 180
-date: 2026-11-01
+weight: 166
+date: 2026-10-15
 search_keywords: [aiempire.vonng.com, 人工智能帝国, 双语书籍, 书籍外壳, 出版]
 tags: [书籍, 双语, 出版]
 ---

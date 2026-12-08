@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://polla.dev/frontend-book/
 case_group: community
-weight: 360
-date: 2026-11-13
+weight: 270
+date: 2026-10-14
 search_keywords: [polla.dev, 前端工程, 开源教材, 书籍模式, 课程讲义, 社区案例]
 tags: [社区, 书籍, 出版]
 ---

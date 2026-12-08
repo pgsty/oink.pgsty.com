@@ -3,8 +3,8 @@ title: pig.pgsty.com
 description: >-
   PIG 是 PostgreSQL 扩展包管理器。这个案例将精简的双语产品手册与数据驱动首页、持续更新的博客配合使用。
 images: [featured.webp]
-weight: 70
-date: 2026-08-09
+weight: 134
+date: 2026-10-31
 search_keywords: [pig.pgsty.com, PIG, 包管理器, 小型文档]
 tags: [文档, 双语, 产品]
 site_url: https://pig.pgsty.com/

@@ -6,8 +6,8 @@ description: >-
 images: [featured.webp]
 site_url: https://polla.dev/frontend-book/
 case_group: community
-weight: 360
-date: 2026-11-13
+weight: 270
+date: 2026-10-14
 search_keywords: [polla.dev, frontend-book, textbook, Book shell, lecture slides, community]
 tags: [Community, Book, Publishing]
 ---
