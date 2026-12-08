@@ -65,7 +65,7 @@ contract_status: v1.9.0
 的分区不会成为切换器链接。
 有多个入口时，切换按钮的无障碍名称以可见的栏目标题开头，随后是当前语言的栏目选择提示。
 
-`sidebar_divider` 叶子为后面的条目提供静态分组标题。在当前开发版中，父子条目有缩进时，
+`sidebar_divider` 叶子为后面的条目提供静态分组标题。在 OINK 1.9.0 中，父子条目有缩进时，
 标题从父目录行和子项链接之间起排。顶层和缩进相同的深层目录沿用条目的起点。
 二级列表的竖向辅助线在标题上方停住，从标题下的第一条链接重新开始，每组各有一段辅助线。
 分组标题与导航共用字体和字号，字重 500，颜色介于顶层目录与普通叶子之间。Terminal 用
@@ -192,7 +192,7 @@ sidebar_enabled: false
 在首页、外壳页面，以及启用 `landing_search` 的落地页上。其它非外壳页面与 Print
 不包含对话框或命令面板。
 
-开发版的站内搜索收录实际发布的 HTML 文档。仅发布 Markdown 的译页仍供 Agent 读取。
+OINK 1.9.0 的站内搜索收录实际发布的 HTML 文档。仅发布 Markdown 的译页仍供 Agent 读取。
 搜索元数据包括 `search_keywords`、默认值为 1 的 `search_boost`，以及
 `search_exclude`。索引携带 URL、标题、分类法、摘录、小标题、description、
 正文或摘要、根、分区、类型、关键词、boost、面包屑导航与图标。夹具预算为原始
@@ -315,7 +315,7 @@ OINK 1.4.0 中，阅读列变窄或文字放大时，面包屑与页面操作会
 结果都会隐藏这三项操作。文档 issue 与项目 issue 操作仍按各自的仓库配置提供。
 Windows 映射应匹配 `/` 而不是 `\`；归一化不会改变文件名大小写。
 
-当前开发版支持将 `params.repo` 直接设为内容仓库地址，也支持含 `url`、`project_url`、
+OINK 1.9.0 支持将 `params.repo` 直接设为内容仓库地址，也支持含 `url`、`project_url`、
 `platform`、`project_platform`、`branch`、`subdir`、`path_base`、`label`、`urls` 的映射。
 默认分支为 `main`。显式设置产品仓库才会启用项目议题动作。顶栏、移动抽屉和命令面板优先打开产品仓库，缺省时打开内容仓库。
 
@@ -704,9 +704,17 @@ OINK 没有归档外壳、任意深度飞出菜单、第二个导航权威、查
 
 ## 语言建议条 {#language-suggestion}
 
-`params.ui.language_suggest` 默认开启，交互 HTML 布局可提示当前页面已发布的译文。候选来自语言菜单，限定在同一角色和版本。首页回退、博客索引的后续分页、框架和对照窗格均跳过。可阅读的 `noindex` 译文仍可提示。页面或级联配置可用 `language_suggest: false` 关闭。
+未发布的主题支持以下通知带配置。文档站使用 `make dev` 预览，生产构建仍固定在 v1.9.0。
 
-建议条位于版本提示之前、博客头图之后。提示语、链接、无障碍名称和关闭按钮都使用译文的语言、显示名称和书写方向。站点可在自己的 i18n 文件中覆盖 `language_suggest_label`、`language_suggest_message`、`language_suggest_action` 和 `language_suggest_close`。中间两个键接受 `{{ .Language }}`。用键盘关闭后，焦点回到正文。
+站点顶部的三类通知——公告条（`params.ui.announcement`）、语言建议条（`params.ui.language_suggest`）与版本提示条（`params.ui.version_banner`）——共用同一处顶部全宽通知带槽位（`layouts/_partials/ribbons.html`，类名为 `.td-ribbons` / `.td-ribbon`，样式位于 `assets/css/td/ribbons.css`），在所有交互式 HTML `baseof*.html` 布局中紧跟 `skip-link.html`、位于站点顶栏之前渲染。槽位严格按 `announcement → language-suggest → version-banner` 排序，三者均为空时不输出外层容器；全面继承全部六套视觉预设在明暗模式下的表面、细线与强调色 token；在桌面端（`>= 768px`）自动让开固定侧栏宽度并随侧栏折叠收起；让 Hero 页顶栏自然下移而不遮挡主图；在专注模式（Zen）和双列视图窗格中隐藏。
+
+`params.ui.language_suggest` 默认为 `false`，接受 `false`、`home`（仅首页显示建议条，同时在多语言内页保留 `language-preference.js` 以便顶栏语言切换继续记录读者偏好）或 `true`（所有已翻译 HTML 页面）。候选来自语言菜单，限定在同一角色和版本。首页回退、博客索引的后续分页、框架和对照窗格均跳过。可阅读的 `noindex` 译文仍可提示。页面或级联配置可用 `language_suggest: true | false` 双向覆盖站点设置。
+
+提示语、链接、无障碍名称和关闭按钮都使用译文的语言、显示名称和书写方向。站点可在自己的 i18n 文件中覆盖 `language_suggest_label`、`language_suggest_message`、`language_suggest_action` 和 `language_suggest_close`。中间两个键接受 `{{ .Language }}`。用键盘关闭后，焦点回到 `#td-main-content`。
+
+`params.ui.announcement` 同样默认为 `false`，接受行内 Markdown 字符串或映射 `{ id, text, dismissible, tone: neutral|accent|warning, icon }`（支持在 `languages.<lang>.params.ui.announcement` 下按语言本地化，并支持页面或级联通过 `announcement` 覆盖）。告警注明站点配置或生效页面及其配置键。级联中的无效字段可能在多个子页产生告警。空文案会省略公告，非法 tone 回退到 `neutral`，非法图标类对只移除图标。可关闭的公告带有 `data-td-announcement="<id>"`，由顶栏前的同步行内脚本（`assets/js/announcement.js`）显示 `[data-td-announcement-close]`，并将关闭状态按 `td-announcement:<id>` 写入 `localStorage`；无障碍标签来自全部 32 份语言包的 `ui_announcement_label` 与 `ui_announcement_close`。公告条不出现在 Print、Markdown、LLMS 或 RSS 输出中。
+
+三条通知均使用系统字体，图标预留固定尺寸。粗指针上的关闭按钮至少 44 × 44 CSS 像素，触控区域位于本行内。桌面目录和两侧展开按钮随仍可见的通知带高度定位，手机端已打开的落地页菜单也会跟随跨标签页关闭操作重新定位。
 
 读者的显式选择排在浏览器偏好列表之前。每项先比规范化的完整标签，再比主语言和推断出的文字。同一档优先当前页，然后按站点顺序选择译文。所有偏好都未命中上述两档时，才允许最早匹配的主语言跨文字回退。无法补全文字的浏览器仍先比较完整标签。命中当前页或已关闭的目标时，本次判定结束，页面保持静默。
 
@@ -822,23 +830,13 @@ OINK 1.4.0 统一搜索／命令行、侧栏圆角与外观控件的尺寸规则
 > 归档版本横幅早于 1.7.0 就已存在。OINK v1.7.0 为它加上样式，并在缺少
 > `params.version` 时告警并省略横幅。
 
-在开发版的原生版本矩阵中，外壳使用当前站点的版本名。顶栏、页脚和命令面板共享逐页版本目标，独立部署的旧站追加在后面。缺少对应页时链接到目标版本的首页，并标记 `data-td-version-home`。语言菜单列出当前版本的所有语言，包括独立编写首页的语言。对应页仅发布机器输出或设置 `build.render: link` 时，菜单回退到对应的 HTML 首页。目标既无 HTML 对应页也无 HTML 首页时，菜单省略该选项。hreflang 和原文提示只指向已发布的 HTML 页面。语言或版本较多时，可以在顶栏和页脚菜单内滚动。版本菜单默认使用当前语言的标签，站点可通过 `params.version_menu` 覆盖。每个版本的每种语言独立发布搜索数据，默认版本保留原文件名。
+在 OINK 1.9.0 的原生版本矩阵中，外壳使用当前站点的版本名。顶栏、页脚和命令面板共享逐页版本目标，独立部署的旧站追加在后面。缺少对应页时链接到目标版本的首页，并标记 `data-td-version-home`。语言菜单列出当前版本的所有语言，包括独立编写首页的语言。对应页仅发布机器输出或设置 `build.render: link` 时，菜单回退到对应的 HTML 首页。目标既无 HTML 对应页也无 HTML 首页时，菜单省略该选项。hreflang 和原文提示只指向已发布的 HTML 页面。语言或版本较多时，可以在顶栏和页脚菜单内滚动。版本菜单默认使用当前语言的标签，站点可通过 `params.version_menu` 覆盖。每个版本的每种语言独立发布搜索数据，默认版本保留原文件名。
 
-通过级联设置 `version_status: archived` 会标明当前页是归档快照。默认版中的归档栏目只显示这条提示。旧版的归档横幅和普通版本提示都优先链接到默认版的 HTML 对应页，其次是该语言的 HTML 首页。归档横幅的链接文字由本地化的“最新版本”和版本名组成，例如“最新版本 (v1.9)”。普通版本提示中的链接显示版本名。两个目标都缺失时，归档横幅仍显示警示，普通版本提示用纯文本显示最新版名称。原生非默认版本默认将 `<link rel="canonical">` 归并至当前角色默认版本的同源可索引 HTML 对应页（默认版没有合格对应页时，回退到其间最新、同语言且同源的可索引 HTML 对应页；没有合格目标时维持自指向 canonical），并从本版 `sitemap.xml` 与 `hreflang` 中自动剔除非自指向页面；若对退役版本级联 `noindex: true`，则直接输出 `noindex, follow` 与自指向 canonical 以彻底排除收录。逐页跳转到外部归档时，主题在归档地址后拼接角色、语言和页面路径，并去掉本站的部署与版本目录。`params.version_home` 成功跳转时，旧版 HTML 首页桩输出 `noindex, nofollow`。独立构建的站点沿用下面的横幅规则。
+`params.ui.version_banner` 显式控制版本通知带，默认为 `false`。可选值为 `false`（关闭）、`archived`（仅在带有 `version_status: archived` 的页面显示）以及 `all` 或 `true`（归档页与非默认原生版本均显示）；页面或级联可用 `version_banner: false | archived | all | true` 覆盖。通过级联设置 `version_status: archived` 会标明当前页是归档快照。启用 `version_banner: archived` 或 `all` 时，默认版中的归档栏目只显示这条提示；旧版的归档横幅和普通版本提示都优先链接到默认版的 HTML 对应页，其次是该语言的 HTML 首页。归档横幅的链接文字由本地化的“最新版本”和版本名组成，例如“最新版本 (v1.9)”。普通版本提示中的链接显示版本名。两个目标都缺失时，归档横幅仍显示警示，普通版本提示用纯文本显示最新版名称。原生非默认版本默认将 `<link rel="canonical">` 归并至当前角色默认版本的同源可索引 HTML 对应页（默认版没有合格对应页时，回退到其间最新、同语言且同源的可索引 HTML 对应页；没有合格目标时维持自指向 canonical），并从本版 `sitemap.xml` 与 `hreflang` 中自动剔除非自指向页面；若对退役版本级联 `noindex: true`，则直接输出 `noindex, follow` 与自指向 canonical 以彻底排除收录。逐页跳转到外部归档时，主题在归档地址后拼接角色、语言和页面路径，并去掉本站的部署与版本目录。`params.version_home` 成功跳转时，旧版 HTML 首页桩输出 `noindex, nofollow`。独立构建的站点沿用下面的单站横幅规则。
 
-`params.archived_version: true` 时，每个 HTML 外壳与 Landing 页面都以
-`version-banner.html` 开头：一个带 `role="note"` 的
-`td-page-notice td-page-notice--primary` 元素，装饰性的 `fa-box-archive` 图标
-之后是本地化的 `version_banner_archived` 句子；`params.url_latest_version` 通过
-共享 URL 策略时，再跟上 `version_banner_latest` 链接。句子要写出
-`params.version`；没有设置时构建告警一次并省略横幅，不输出空元素。
+独立归档站用布尔值 `params.archived_version: true` 开启版本提示，并在 `params.version` 中提供版本名。字符串 `"false"` 等无效值会告警并关闭提示。缺少版本名也会告警并省略提示。页面或级联的 `version_banner: false` 可关闭旧开关启用的提示。原生版本按 `params.ui.version_banner` 选择页面。`version-banner.html` 在 `.td-ribbons` 中输出带本地化名称的 `aside.td-ribbon--version`。装饰图标 `fa-box-archive` 或 `fa-code-branch` 后面是 `p[role="note"]`，其中包含版本说明及可用的链接。
 
-`alerts.css` 按提示块的强调色语法、以界面字体为 `td-page-notice` 设置样式：
-一条带主色淡铺的横带，强调竖线使用 `border-inline-start`，从右到左的页面会自动
-镜像。在 Landing 与默认布局中，它直接位于 `<main>` 之下，保持 1050px 的正文
-宽度并留出 1rem 边距。强制颜色模式使用系统颜色；浏览器打印时横幅以墨色呈现，
-去掉淡铺。Print 输出的「可打印分区」提示共用这个类，只在屏幕上显示；专用 Print
-输出不渲染归档横幅。
+`ribbons.css` 使用当前预设的中性或强调色表面与细线样式化 `.td-ribbon--version`（复用 `var(--td-callout-tint, 6%)`，GitHub 预设保持 0% 浅底），强制颜色模式回退到系统色，浏览器打印保持纯墨细线。专用 Print 输出不含版本通知带，其可打印分区提示继续使用 `alerts.css` 中的 `.td-page-notice`。
 
 ### 受众空间（角色） {#roles}
 

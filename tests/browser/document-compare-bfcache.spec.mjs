@@ -65,9 +65,24 @@ test('a restored article honors the language dismissal made on a later page', as
   });
   await page.goto('/tests/compare-reader/');
   await expect(page.locator('.td-language-suggest')).toBeVisible();
-  await page.goto('/docs/');
+  await page.goto('/');
   await page.locator('.td-language-suggest [data-td-language-close]').click();
   await page.evaluate(() => history.back());
   await expect.poll(() => page.evaluate(() => window.restoredArticle)).toBe(true);
   await expect(page.locator('.td-language-suggest')).toHaveCount(0);
+});
+
+test('a restored announcement honors dismissal on a translation sharing its ID', async ({ page }) => {
+  await page.addInitScript(() => {
+    addEventListener('pageshow', event => { window.restoredArticle = event.persisted; });
+  });
+  const article = '/tests/ribbon-announcement/';
+  await page.goto(article);
+  await expect(page.locator('[data-td-announcement-close]')).toBeVisible();
+  await page.goto('/zh' + article);
+  await page.locator('[data-td-announcement-close]').click();
+  await page.evaluate(() => history.back());
+  await expect.poll(() => page.evaluate(() => window.restoredArticle)).toBe(true);
+  await expect(page.locator('.td-ribbon--announcement')).toHaveCount(0);
+  await expect(page.locator('.td-ribbon--version')).toBeVisible();
 });

@@ -1,0 +1,5 @@
+# Sibling-theme preview and regression builds. Production uses the go.mod pin.
+params:
+  ui:
+    language_suggest: home
+    version_banner: archived

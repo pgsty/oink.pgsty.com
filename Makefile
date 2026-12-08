@@ -1,6 +1,7 @@
 .PHONY: browser build check dev serve spec spec-build spec-check spec-browser
 
 theme_dir = ../oink
+ribbon_config = hugo.yml,tests/fixtures/ribbons.yml
 sibling = GOWORK=off HUGO_MODULE_WORKSPACE=off HUGO_MODULE_REPLACEMENTS='github.com/pgsty/oink -> $(abspath $(theme_dir))'
 
 browser:
@@ -10,15 +11,15 @@ build:
 	hugo --environment production --cleanDestinationDir --minify
 
 check:
-	$(sibling) npm run _test:sibling
+	$(sibling) OINK_SITE_CONFIG=$(ribbon_config) npm run _test:sibling
 
 dev:
-	$(sibling) hugo server --renderToMemory -DFE $(HUGO_SERVER_FLAGS)
+	$(sibling) hugo server --config $(ribbon_config) --renderToMemory -DFE $(HUGO_SERVER_FLAGS)
 
 serve:
 	hugo server --environment production --minify --disableFastRender --disableLiveReload
 
-spec_config = hugo.yml,spaces/hugo.yml
+spec_config = $(ribbon_config),spaces/hugo.yml
 spec_public = tmp/spaces/public
 SPEC_PORT ?= 1314
 

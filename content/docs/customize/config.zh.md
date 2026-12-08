@@ -285,8 +285,10 @@ favicon 没有参数：主题按约定文件名在 `static/` 里查找（`favico
 | `params.ui.pager_types` | list | [docs, book, blog] | 显示上一页、下一页链接的 type；单页用 `pager: false` 关闭。未知 type 告警并丢弃 |
 | `params.ui.annotation` | boolean | true | 正文末尾的「最后修改」与出处区块；上游署名由页面的 `upstream_link` 一族键决定，见[页面参数](/zh/docs/write/frontmatter/#upstream) |
 | `params.ui.backlinks` | boolean | false | 在右栏以「反链」分组列出链接到本页的页面，构建时从普通链接推算，见[导航与菜单](/zh/docs/customize/navigation/#backlinks) |
-| `params.ui.language_suggest` | boolean | true | 按读者偏好提示本页已有的译文。见[语言建议条](/zh/docs/customize/i18n/#language-suggestion)。 |
-| `params.ui.compare` | boolean | false | 双列视图：为同站内有 HTML 译文的 Docs、Book 与博客页面并排显示两种语言；单个语言可设为 `false` 退出，见[双列视图](/zh/docs/customize/i18n/#bilingual-view) |
+| `params.ui.announcement` | `false`、字符串或 map | false | **未发布。** 顶栏上方的全宽顶部公告条；接受行内 Markdown 或 `{ id, text, dismissible, tone, icon }`，支持按语言本地化及单页 `announcement` 覆盖，见[顶部公告条](/zh/docs/customize/navigation/#announcement) |
+| `params.ui.language_suggest` | `false`、`home` 或 `true` | false | **未发布。** 在顶部通知带按读者偏好提示本页已有的译文（`home` 仅在首页提示）；单页可用 `language_suggest: true \| false` 覆盖，见[语言建议条](/zh/docs/customize/i18n/#language-suggestion) |
+| `params.ui.version_banner` | `false`、`archived`、`all` 或 `true` | false | **未发布。** 原生多版本站点的顶部版本通知带（`archived` 仅显示于 `version_status: archived` 页面；`all` / `true` 同时涵盖非默认版本）；单页可用 `version_banner` 覆盖，见[多版本](/zh/docs/customize/versions/#archived-banner) |
+| `params.ui.compare` | boolean | false | 双列视图：在同空间下为有 HTML 译文（`B`）或其它原生版本（`V`）的 Docs、Book 与博客页面提供并排对照；单个语言可设为 `false` 退出，见[双列视图](/zh/docs/customize/i18n/#bilingual-view) |
 | `params.ui.translation_notice` | 语言代码或 false | false | 权威版本的语言代码，译文页据此显示一行指回原文的说明；页面写 `translation_notice: false` 退出 |
 | `params.ui.reading_time` | boolean | false | 在页面标题下显示阅读时长 |
 | `params.ui.book_draft_banner` | boolean | false | Book 草稿页顶部加一条横幅 |
@@ -466,7 +468,7 @@ outputs:
 | `params.print.section_break_wordcount` | integer | 50 | 一节至少多少词才在打印页上另起一页 |
 {.fields meta="type default"}
 
-## 多语言与版本 {#languages-versions}
+## 多语言、多版本与受众空间 {#languages-versions}
 
 语言用 Hugo 原生的 `languages` 块定义，主题读取 Hugo 据此建立的翻译关系：
 
@@ -482,20 +484,27 @@ outputs:
 
 对等文件、锚点对齐与缺译回退见[多语言](/zh/docs/customize/i18n/)。
 
-版本相关参数：
+版本与受众空间相关键（Hugo 顶层矩阵键与主题 `params`）：
 
 | 参数 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
+| `versions` | map | | Hugo 原生版本矩阵（`v4.2: {weight: 1}`）；键名用作版本菜单标签与归档 URL 前缀，见[多版本](/zh/docs/customize/versions/#native-versions) |
+| `defaultContentVersion` | string | | Hugo 原生默认版本，默认不带路径前缀 |
+| `defaultContentVersionInSubdir` | boolean | false | Hugo 原生键：设为 `true` 时默认版本同样挂在 `/<version>/` 子目录下 |
+| `roles` | map | | Hugo 原生角色矩阵（`public: {weight: 1}`、`spec: {weight: 2}`）；每个角色对应一个受众空间，见[受众空间](/zh/docs/customize/roles/) |
+| `defaultContentRole` | string | | Hugo 原生默认角色，默认不带路径前缀 |
+| `defaultContentRoleInSubdir` | boolean | false | Hugo 原生键：设为 `true` 时默认角色同样挂在 `/<role>/` 下，便于按目录配置网关访问控制 |
 | `params.version` | string | | 当前站点变体的版本标识，不必是 Git ref，见[多版本](/zh/docs/customize/versions/) |
-| `params.version_home` | 逻辑路径 | `""` | 开发版。将旧版首页跳转到同版本、同语言的指定页面 |
-| `params.links.missing` | `warn`、`error`、`ignore` | `warn` | 开发版。控制缺页链接的构建诊断 |
+| `params.version_home` | 逻辑路径 | `""` | 将原生历史版本的首页跳转到同版本、同语言的指定页面 |
+| `params.links.missing` | `warn`、`error`、`ignore` | `warn` | 控制站内缺页链接的构建诊断 |
+| `params.ui.version_link` | boolean | false | 在未标 `version_shared: true` 的版本化页面上启用「复制此版本链接」（`copy_version_link`） |
 | `params.version_menu` | string | Version | 版本菜单的标题 |
 | `params.ui.role_menu` | string | `""` | 可选的空间切换菜单标题；留空使用本地化的「空间」，见[受众空间](/zh/docs/customize/roles/) |
 | `params.ui.roles` | map | | 以 Hugo 角色名为键配置各空间的 `label`、`icon`、`listed` 与 `index` |
 | `params.ui.noindex` | boolean | false | 在生产环境 HTML 中输出 `noindex, follow` 并将页面移出 `sitemap.xml` 与 `hreflang`，可按页面或经 `cascade` 用 `noindex` 覆盖，见[分析与 SEO](/zh/docs/admin/analytics/#robots) |
 | `params.version_menu_pagelinks` | boolean | | 切换版本时先尝试目标站点上的同一路径 |
 | `params.versions` | list | | 版本条目可含 `version`、`url`、`kind` 和 `roles`，`name: '---'` 是分隔线 |
-| `params.archived_version` | boolean | | 在顶部显示「这是归档版本」横幅 |
+| `params.archived_version` | boolean | | 独立构建的归档站在顶部显示归档通知带（单页可用 `version_banner: false` 关闭） |
 | `params.url_latest_version` | string | | 横幅里指向当前版本的链接 |
 | `params.time_format_blog` | string | 2006-01-02 | 博客日期格式，可按语言覆盖 |
 | `params.time_format_default` | string | 2006-01-02 | 其余日期格式，可按语言覆盖 |
@@ -554,6 +563,8 @@ hugo --printPathWarnings
 | `theme_color_dark … has no theme_color to pair with` | 只设了深色那一半；该值被忽略，两种模式都保留默认配色 |
 | `command … must define exactly one of url or action` | 自定义命令同时给了 `url` 和 `action`，或两个都没给 |
 | `invalid params.ui.sidebar_icon_policy …; using all` | 图标策略拼错 |
+| `[oink-role-path]` | 带前缀的[受众空间（角色）](/zh/docs/customize/roles/#build-environments)中的页面或别名越出了 `/<role>/` 目录 |
+| `links to unlisted space` / `points to unlisted role` | 公开空间（`listed: true`）的正文、菜单、命令或链接指向了未公开空间（`listed: false`） |
 
 最后在浏览器里查三件事：每种语言各打开一页；打开一个没有译文的页面，看回退是否正常；在生产 `baseURL` 下检查链接，部署在子路径时尤其要看。构建时使用与生产环境相同的 Hugo，所需版本见[快速上手](/zh/docs/start/#tools)。
 

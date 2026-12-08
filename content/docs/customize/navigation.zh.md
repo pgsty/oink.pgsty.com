@@ -51,6 +51,8 @@ menu:
 
 顶栏右端的仓库按钮不是菜单项，identifier 为 `github` 的菜单项会被跳过。这个按钮指向 `params.repo.project_url`（或 `params.github_project_repo`），未设置时指向 `params.repo` 或 `params.repo.url`（或 `params.github_repo`），并自动匹配对应平台的图标与名称（GitHub、GitLab、Gitea、Forgejo、Gitee、GitCode 或自定义 `repo.label`），见[仓库与页面信息](/zh/docs/customize/repository/)。
 
+在配置了多个[受众空间（角色）](/zh/docs/customize/roles/#scoping)的站点中，可在一级或子菜单项上设置 `params.roles: [spec]`，将该项限定在指定空间内显示。
+
 ### 下拉菜单 {#dropdown}
 
 给条目写上 `parent`，它就进入该父项的下拉面板：
@@ -108,21 +110,46 @@ menus:
 
 指向分类法列表页（例如 `/tags/`）的顶层条目不需要写子项：面板会自动列出该分类法的术语与页面数，用得最多的排在前面。条目的写法与其它条目相同，见[顶栏菜单里的分类面板](/zh/docs/customize/taxonomy/#navbar-panel)。
 
+## 顶部公告条 {#announcement}
+
+未发布的主题支持以下通知带配置。文档站使用 `make dev` 预览，生产构建仍固定在 v1.9.0。
+
+站点顶部的三类通知——公告条、[语言建议条](/zh/docs/customize/i18n/#language-suggestion)与[版本通知带](/zh/docs/customize/versions/#archived-banner)——共用顶栏上方的一处全宽细长通知带槽位。三者默认均为 `false`，开启后会自动继承全部六套视觉预设在明暗模式下的色板与排版。
+
+要在全站显示公告，可在 `params.ui.announcement`（或分语言的 `languages.<lang>.params.ui.announcement`）中传入行内 Markdown 字符串或映射：
+
+```yaml {title="hugo.yml"}
+params:
+  ui:
+    announcement:
+      id: oink-1.9
+      text: "OINK 1.9 现已发布 — [查看发布注记](/zh/release/1.9.0/)。"
+      dismissible: true
+      tone: accent        # neutral（默认） | accent | warning
+      icon: fa-solid fa-bullhorn
+```
+
+- 直接写字符串（`announcement: "周日凌晨将进行例行维护。"`）会渲染一条不可关闭的 `neutral` 风格公告条。
+- 设为 `dismissible: true` 时提供关闭按钮，按 `td-announcement:<id>` 将关闭状态保存在 `localStorage` 中（省略 `id` 时默认使用文案哈希，修改文案后读者会再次看到新公告）。
+- 任意页面或分区的 `cascade` 都可以覆盖 `announcement`（例如写 `announcement: false` 在指定栏目或落地页隐藏全站公告）。
+
+文案限单行，支持强调、加粗、行内代码和 Markdown 链接。链接遵循站点的 URL 规则。短代码、原始 HTML、图片和块级文案会告警，并按原文显示。语言配置中的映射可从全站映射继承 `text`、`id` 等字段。页面或 `cascade` 中的映射覆盖整条公告，必须自带非空 `text`。关闭脚本被 CSP 拦截或读者禁用 JavaScript 时，公告文案和链接仍可阅读。
+
 ## 顶栏控件 {#navbar}
 
 顶栏高 50px，开头是品牌 Logo 或字标，中间是菜单，末端是工具控件。它按视口分三档：
 
 | 视口 | 状态 |
 | --- | --- |
-| `lg` 及以上 | 品牌、菜单文字，以及搜索、版本、语言、外观与仓库控件；没有抽屉按钮 |
+| `lg` 及以上 | 品牌、菜单文字，以及搜索、空间、语言、版本、外观与仓库控件；没有抽屉按钮 |
 | `md` 至小于 `lg` | 中间显示菜单图标，末端是工具控件；没有抽屉按钮 |
-| 小于 `md` | 中间显示菜单图标，末端只有搜索与抽屉按钮；版本、语言、外观与快捷键帮助移到页脚最底层栏 |
+| 小于 `md` | 中间显示菜单图标，末端只有搜索与抽屉按钮；空间、语言、版本、外观与快捷键帮助移到页脚最底层栏 |
 
 有侧栏的页面上，抽屉按钮打开侧栏；首页与 Landing 页面上，它打开站点菜单。
 
 菜单条目任何时候都不换行。品牌区、固定的桌面侧栏和工具控件把空间挤窄时，带图标的条目先收成纯图标，设置了 `params.icon: false` 的条目保留文字；仍然放不下的条目收进末尾的 `…` 面板，在那里显示完整的图标、名称与子项。
 
-每个工具控件在对应功能配置好后出现：搜索需要 `params.offline_search`（[全文检索](/zh/docs/customize/search/)），版本菜单需要 `params.versions`（[多版本](/zh/docs/customize/versions/)），语言菜单在配置两种及以上语言时出现（[多语言](/zh/docs/customize/i18n/)），外观菜单在站点提供明暗模式或预设选择时出现（[品牌外观](/zh/docs/customize/brand/#dark-mode)）。
+每个工具控件在对应功能配置好后出现：搜索需要 `params.offline_search`（[全文检索](/zh/docs/customize/search/)），空间菜单在配置多个 Hugo `roles` 时出现（[受众空间](/zh/docs/customize/roles/)），语言菜单在配置两种及以上语言时出现（[多语言](/zh/docs/customize/i18n/)），版本菜单需要原生 `versions` 或 `params.versions`（[多版本](/zh/docs/customize/versions/)），外观菜单在站点提供明暗模式或预设选择时出现（[品牌外观](/zh/docs/customize/brand/#dark-mode)）。
 
 ### 自动隐藏 {#autohide}
 
@@ -204,6 +231,7 @@ params:
 | 条目 | 操作 ID | 出现条件 |
 | --- | --- | --- |
 | 复制 Markdown | `copy_markdown` | 页面启用了 `markdown` 输出格式 |
+| 复制此版本链接 | `copy_version_link` | 在未标记 `version_shared: true` 的版本化页面上启用 `params.ui.version_link: true`（或单页 `version_link: true`） |
 | 在 ChatGPT 中打开 | `open_chatgpt` | `page_context_menu.assistant_links: true` |
 | 在 Claude 中打开 | `open_claude` | `page_context_menu.assistant_links: true` |
 | 查看 Markdown 源码 | `view_markdown` | 页面启用了 `markdown` 输出格式 |
@@ -225,7 +253,7 @@ params:
 
 在站点配置或页面 front matter 中写 `page_context_menu: false` 会去掉这个按钮，同样的操作仍保留在[命令面板](/zh/docs/customize/panel/)里。两个助手条目默认关闭，因为读者点击时，本页完整的 URL（含 query 与 fragment）会发给对应的第三方。页面可以关闭它们，但站点没有开启时，页面不能自行开启；它们发送的提示词以及隐私说明里应写什么，见 [Agent 支持](/zh/docs/customize/agents/#page-actions)。
 
-`links` 在菜单末尾追加站点自己的外部操作。`url` 中的 `{url}` 是页面完整地址，`{title}` 是页面标题，`{markdown_url}` 是 Markdown 版本的地址，三者都经过 URL 编码：
+`links` 在菜单末尾追加站点自己的外部操作。`url` 中的 `{url}` 是页面完整地址，`{title}` 是页面标题，`{markdown_url}` 是 Markdown 版本的地址，三者都经过 URL 编码；多角色站点中，每条链接还支持可选的 `roles` 白名单：
 
 ```yaml {title="hugo.yml"}
 params:
@@ -323,7 +351,7 @@ columns:
 
 `fat` 页脚版权行的末端有一个箭头，用来收起和恢复链接网格。网格默认展开，读者的选择以 `td-footer-collapsed` 键存在 `localStorage` 中，跨页面保留，与禅意模式无关。`slim` 与 `none` 没有这个箭头。
 
-页脚最底层栏的末尾是一组图标，依次为版本、语言、外观与快捷键帮助，之后是 `fat` 页脚的折叠箭头。各菜单向上展开。悬停快捷键帮助会直接展开完整的三栏[快捷键](/zh/docs/customize/keyboard/#help)速查表，点击则弹出居中的模态对话框。版本按钮只显示图标，选项里仍是完整的版本名。侧栏不重复这组控件，`footer_style: none` 会连同页脚一起去掉最底层栏。
+页脚最底层栏的末尾是一组图标，依次为空间、语言、版本、外观与快捷键帮助，之后是 `fat` 页脚的折叠箭头。各菜单向上展开。悬停快捷键帮助会直接展开完整的三栏[快捷键](/zh/docs/customize/keyboard/#help)速查表，点击则弹出居中的模态对话框。版本按钮只显示图标，选项里仍是完整的版本名。侧栏不重复这组控件，`footer_style: none` 会连同页脚一起去掉最底层栏。
 
 版权行与其中间的说明文字在[配置总览](/zh/docs/customize/config/#identity)中设置。
 
@@ -338,7 +366,7 @@ hugo --printPathWarnings
 - 构建输出中没有 `only one interactive child level is supported` 警告；出现它说明某个菜单嵌套了三层。
 - 桌面端悬停父项展开面板，点击父项进入其页面，{{< kbd "Esc" >}} 关闭面板。
 - 视口小于 `lg` 时，每个顶层条目都显示图标；没有图标的条目在这个宽度下是空白。
-- 视口小于 `md` 时，首页与 Landing 的顶栏末端只剩搜索和抽屉按钮，版本、语言、外观与快捷键帮助位于页脚最底层栏。
+- 视口小于 `md` 时，首页与 Landing 的顶栏末端只剩搜索和抽屉按钮，空间、语言、版本、外观与快捷键帮助位于页脚最底层栏。
 - 侧栏顶部的切换器列出所有顶层分区，并标出当前分区。
 - 在文档页上用 {{< kbd "E" >}} / {{< kbd "Q" >}} 翻页，顺序与侧栏一致，页面源码中有对应的 `rel="prev"` / `rel="next"`。
 - 开启反向链接后，`grep td-backlinks public/<某个被链接的页面>/index.html` 能找到该区块，没有页面链入的页面则完全没有。

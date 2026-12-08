@@ -245,8 +245,8 @@ and LLMS keep their existing content boundaries without reader UI/runtime. The
 
 ### Diagram controls {#diagram-controls}
 
-> [!NOTE] Unreleased diagram controls
-> The corner controls and viewer feedback described here are included in OINK 1.9.0.
+> [!NOTE] Available since OINK 1.9.0
+> The corner controls and viewer feedback described here shipped in OINK 1.9.0.
 
 Mermaid and local PlantUML share an Enlarge button. Markmap groups Fit and
 Download together. Draw.io offers Edit on editable images. Map zoom uses the
@@ -325,7 +325,7 @@ Copy returns authored source.
 Mermaid palettes follow light/dark mode, independently of visual preset. The default dark edge-label background is `#404040` for AA contrast with its label text; explicit `params.mermaid.themeVariables` values retain priority.
 
 ECharts uses declarative JSON/YAML. Callbacks use `$fn:<name>` from `window.OinkEchartsFunctions`. Embedded scripts are never executed.
-In the development theme, the lazy loader checks for a callable `window.echarts.init`, so a heading with `id="echarts"` can share the page with a chart.
+In OINK 1.9.0, the lazy loader checks for a callable `window.echarts.init`, so a heading with `id="echarts"` can share the page with a chart.
 
 > [!NOTE] Available since OINK 1.7.0
 > A fence `theme` other than ECharts' built-in `dark` names an entry of

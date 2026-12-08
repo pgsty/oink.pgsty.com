@@ -71,6 +71,10 @@ resolved platform's icon and label (GitHub, GitLab, Gitea, Forgejo, Gitee,
 GitCode, or custom `repo.label`); see
 [Repository links and page info](/docs/customize/repository/).
 
+On a site with multiple [spaces (roles)](/docs/customize/roles/#scoping), add
+`params.roles: [spec]` on a top-level or child menu item to show that item only
+inside the listed roles.
+
 ### Dropdowns {#dropdown}
 
 Give an entry a `parent` to place it in that entry's dropdown panel:
@@ -147,6 +151,31 @@ no children: its panel fills itself with the taxonomy's terms and their page
 counts, most-used first. The entry is written like any other; see
 [The taxonomy panel in the navbar](/docs/customize/taxonomy/#navbar-panel).
 
+## Top announcement ribbon {#announcement}
+
+These ribbon settings are available in the unreleased theme. The documentation site previews them with `make dev`. Its production build pins v1.9.0.
+
+Top-of-site notices — announcements, [language suggestions](/docs/customize/i18n/#language-suggestion), and [version banners](/docs/customize/versions/#archived-banner) — share a single quiet full-width ribbon slot immediately above the navbar. All three default to `false` and automatically inherit the active preset's palette and typography across all six presets in light and dark modes.
+
+To show a site-wide announcement, pass an inline Markdown string or a structured map under `params.ui.announcement` (localizable per language under `languages.<lang>.params.ui.announcement`):
+
+```yaml {title="hugo.yml"}
+params:
+  ui:
+    announcement:
+      id: oink-1.9
+      text: "OINK 1.9 is out — [read the release notes](/release/1.9.0/)."
+      dismissible: true
+      tone: accent        # neutral (default) | accent | warning
+      icon: fa-solid fa-bullhorn
+```
+
+- A bare string (`announcement: "Scheduled maintenance on Sunday."`) renders a non-dismissible `neutral` ribbon.
+- `dismissible: true` adds a close button that remembers dismissal in `localStorage` under `td-announcement:<id>` (when `id` is omitted, a hash of `text` is used, so editing the copy shows the updated announcement again).
+- Any page or section `cascade` can override `announcement` (including `announcement: false` to hide a site-wide announcement on a specific section or landing page).
+
+Use one line of copy with emphasis, strong emphasis, inline code or Markdown links. Links follow the site URL policy. Shortcodes, raw HTML, images and block content produce a warning and display literally. A language-specific map can inherit fields such as `text` and `id` from the site map. A page or `cascade` map replaces the whole announcement and needs its own nonblank `text`. The text and links remain readable when JavaScript is disabled or blocked by CSP.
+
 ## Navbar controls {#navbar}
 
 The 50px navbar holds the brand logo or wordmark at the start, the menu in the
@@ -155,9 +184,9 @@ tiers:
 
 | Viewport | State |
 | --- | --- |
-| `lg` and above | Brand, menu labels, and the search, version, language, appearance and repository controls. No drawer button |
+| `lg` and above | Brand, menu labels, and the search, space, language, version, appearance and repository controls. No drawer button |
 | `md` to below `lg` | Menu icons in the middle, utility controls at the end. No drawer button |
-| Below `md` | Menu icons in the middle; only search and a drawer button at the end. Version, language, appearance and keyboard help move to the footer's bottom bar |
+| Below `md` | Menu icons in the middle; only search and a drawer button at the end. Space, language, version, appearance and keyboard help move to the footer's bottom bar |
 
 The drawer button opens the sidebar on pages that have one, and a site menu on
 Home and Landing pages.
@@ -169,10 +198,11 @@ their labels; whatever still does not fit folds into a trailing `…` panel that
 shows each entry's icon, name and children.
 
 Each utility control appears once its feature is configured: search with
-`params.offline_search` ([Search](/docs/customize/search/)), the version menu
-with `params.versions` ([Versions](/docs/customize/versions/)), the language
-menu with two or more languages ([Languages](/docs/customize/i18n/)), and the
-appearance menu when the site offers a color-mode or preset choice
+`params.offline_search` ([Search](/docs/customize/search/)), the space menu with
+multiple Hugo `roles` ([Spaces](/docs/customize/roles/)), the language menu with
+two or more languages ([Languages](/docs/customize/i18n/)), the version menu
+with native `versions` or `params.versions` ([Versions](/docs/customize/versions/)),
+and the appearance menu when the site offers a color-mode or preset choice
 ([Brand and appearance](/docs/customize/brand/#dark-mode)).
 
 ### Auto-hide {#autohide}
@@ -294,6 +324,7 @@ custom CSS use:
 | Entry | Action ID | Appears when |
 | --- | --- | --- |
 | Copy Markdown | `copy_markdown` | The page has the `markdown` output format |
+| Copy version link | `copy_version_link` | `params.ui.version_link: true` (or page `version_link: true`) on a versioned page not marked `version_shared: true` |
 | Open in ChatGPT | `open_chatgpt` | `page_context_menu.assistant_links: true` |
 | Open in Claude | `open_claude` | `page_context_menu.assistant_links: true` |
 | View markdown | `view_markdown` | The page has the `markdown` output format |
@@ -323,7 +354,8 @@ send and what to put in your privacy statement.
 
 `links` adds your own external actions at the end of the menu. In `url`,
 `{url}` is the page's full address, `{title}` its title and `{markdown_url}`
-the address of its Markdown version, each URL-encoded:
+the address of its Markdown version, each URL-encoded; on multi-role sites,
+each entry also accepts an optional `roles` allowlist:
 
 ```yaml {title="hugo.yml"}
 params:
@@ -460,8 +492,8 @@ the link grid. The grid starts expanded, and the reader's choice is kept in
 `localStorage` under `td-footer-collapsed` across pages; it is independent of
 Zen Mode. `slim` and `none` have no such arrow.
 
-The footer's bottom bar ends with an icon dock holding, in order, the version,
-language, appearance and keyboard-help controls, followed by the `fat`
+The footer's bottom bar ends with an icon dock holding, in order, the space,
+language, version, appearance and keyboard-help controls, followed by the `fat`
 footer's collapse arrow. Their menus open upward. Hovering keyboard help
 previews the full three-column [shortcuts](/docs/customize/keyboard/#help) sheet
 above the footer, and clicking it opens the centered modal dialog. The version button shows only an icon, while its choices keep
@@ -482,7 +514,7 @@ hugo --printPathWarnings
 - No build warning says `only one interactive child level is supported`; if one does, a menu is nested three levels deep.
 - On desktop, hovering a parent opens its panel, clicking it opens its page, and {{< kbd "Esc" >}} closes the panel.
 - Below `lg`, every top-level entry shows an icon; an entry without one is blank at that width.
-- Below `md`, the Home and Landing navbars keep only search and the drawer button at the end, and version, language, appearance and keyboard help are in the footer's bottom bar.
+- Below `md`, the Home and Landing navbars keep only search and the drawer button at the end, and space, language, version, appearance and keyboard help are in the footer's bottom bar.
 - The switcher at the top of the sidebar lists every top-level section and marks the current one.
 - On a documentation page, {{< kbd "E" >}} / {{< kbd "Q" >}} page through the sidebar order, and the page source has the matching `rel="prev"` / `rel="next"`.
 - With backlinks on, `grep td-backlinks public/<a page that is linked to>/index.html` finds the block, and a page nothing links to has none.

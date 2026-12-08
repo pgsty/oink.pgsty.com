@@ -1,6 +1,7 @@
 ---
 title: Español
 type: docs
+language_suggest: true
 ---
 
 ## First section {#first}

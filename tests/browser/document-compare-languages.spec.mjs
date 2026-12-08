@@ -312,3 +312,44 @@ test.describe('Arabic language suggestion', () => {
     await expect(pane.locator('.td-language-suggest')).toHaveCount(0);
   });
 });
+
+for (const [route, locale, pageDirection, suggestionDirection] of [
+  ['/tests/compare-reader/', 'ar', 'ltr', 'rtl'],
+  ['/ar/tests/compare-reader/', 'en-US', 'rtl', 'ltr'],
+]) {
+  test.describe('desktop ' + pageDirection + ' page with ' + suggestionDirection + ' suggestion', () => {
+    test.use({ locale, viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+    test('keeps copy and close target clear of the resized and restored sidebar', async ({ page }) => {
+      await page.goto(route);
+      const bar = page.locator('.td-language-suggest');
+      await expect(bar).toHaveAttribute('dir', suggestionDirection);
+      const panel = page.locator('.td-shell-sidebar__panel');
+      const side = await panel.boundingBox();
+      const clear = () => bar.evaluate(el => {
+        const sidebar = document.querySelector('.td-shell-sidebar__panel').getBoundingClientRect();
+        const rtl = getComputedStyle(document.documentElement).direction === 'rtl';
+        return [...el.querySelectorAll('.td-ribbon__body, button')].every(node => {
+          const rect = node.getBoundingClientRect();
+          return rtl ? rect.right <= sidebar.left + 1 : rect.left >= sidebar.right - 1;
+        });
+      });
+      await expect.poll(clear).toBe(true);
+      const handle = await page.locator('[data-td-shell-resizer]').boundingBox();
+      const x = handle.x + handle.width / 2;
+      const y = handle.y + handle.height / 2;
+      await page.mouse.move(x, y);
+      await page.mouse.down();
+      await page.mouse.move(x + (pageDirection === 'rtl' ? -70 : 70), y, { steps: 4 });
+      await page.mouse.up();
+      await expect.poll(async () => (await panel.boundingBox()).width).toBeGreaterThan(side.width + 20);
+      await expect.poll(clear).toBe(true);
+      await page.locator('.td-shell-sidebar__collapse').click();
+      await expect(page.locator('html')).toHaveAttribute('data-td-shell-sidebar', 'collapsed');
+      await expect(bar.locator('button')).toBeVisible();
+      await page.locator('.td-shell-float [data-td-shell-sidebar-toggle]').click();
+      await expect.poll(clear).toBe(true);
+      await bar.getByRole('button').click();
+      await expect(bar).toHaveCount(0);
+    });
+  });
+}

@@ -2,6 +2,7 @@
 title: TOC footer clearance
 type: docs
 sidebar_enabled: false
+footer_style: fat
 ---
 
 ## TOC footer clearance 1

@@ -52,7 +52,7 @@ Hugo 把整座站点作为一次事务构建。编辑一页时触发的 `errorf`
 | `hugo server` 或普通本地构建 | 警告、回退或省略，其它页面继续可用                   |
 | CI、版本验收、部署           | 告警并安全回退，审阅诊断并验证产物 |
 
-开发版的原生链接解析器允许站点显式设置 `params.links.missing: error`，遇到缺页时让构建失败。默认策略为 `warn`。版本检查器覆盖这两种策略和显式的 `ignore`。
+OINK 1.9.0 的原生链接解析器允许站点显式设置 `params.links.missing: error`，遇到缺页时让构建失败。默认策略为 `warn`。版本检查器覆盖这两种策略和显式的 `ignore`。
 
 ## 后果 {#consequences}
 

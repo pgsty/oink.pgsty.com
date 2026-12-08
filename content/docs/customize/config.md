@@ -352,8 +352,10 @@ Backlinks sit in the right rail beside the outline.
 | `params.ui.pager_types` | list | [docs, book, blog] | Types that show previous and next links. Turn them off on one page with `pager: false`. An unknown type warns and is dropped |
 | `params.ui.annotation` | boolean | true | The "last modified" and provenance block at the end of the body. Upstream attribution comes from the page's `upstream_link` keys; see [Page parameters](/docs/write/frontmatter/#upstream) |
 | `params.ui.backlinks` | boolean | false | A "Backlinks" group in the right rail listing the pages that link here, worked out at build time from ordinary links. See [Navigation and menus](/docs/customize/navigation/#backlinks) |
-| `params.ui.language_suggest` | boolean | true | Offer a real translation in the reader’s preferred language. [Language suggestions](/docs/customize/i18n/#language-suggestion) |
-| `params.ui.compare` | boolean | false | Duo View: two panes side by side on Docs, Book and blog pages that have an HTML translation on the same site. A language can set it to `false` to opt out. See [Duo view](/docs/customize/i18n/#bilingual-view) |
+| `params.ui.announcement` | `false`, string or map | false | **Unreleased.** Full-width top announcement ribbon above the navbar. Accepts inline Markdown or `{ id, text, dismissible, tone, icon }`, localizable per language and overridable per page as `announcement`. See [Top announcement ribbon](/docs/customize/navigation/#announcement) |
+| `params.ui.language_suggest` | `false`, `home` or `true` | false | **Unreleased.** Offer a real translation in the reader’s preferred language in the top ribbon (`home` suggests on the home page only). Overridable per page as `language_suggest: true \| false`. See [Language suggestions](/docs/customize/i18n/#language-suggestion) |
+| `params.ui.version_banner` | `false`, `archived`, `all` or `true` | false | **Unreleased.** Top version ribbon on native multi-version sites (`archived` shows it only on `version_status: archived` pages; `all` / `true` also covers non-default editions). Overridable per page as `version_banner`. See [Versions](/docs/customize/versions/#archived-banner) |
+| `params.ui.compare` | boolean | false | Duo View: two panes side by side on Docs, Book and blog pages that have an HTML translation (`B`) or another native version (`V`) in the same space. A language can set it to `false` to opt out. See [Duo view](/docs/customize/i18n/#bilingual-view) |
 | `params.ui.translation_notice` | language code or false | false | The language code of the authoritative version, so that a translated page shows a line pointing back to it. A page opts out with `translation_notice: false` |
 | `params.ui.reading_time` | boolean | false | Reading time under the page title |
 | `params.ui.book_draft_banner` | boolean | false | A banner at the top of a draft Book page |
@@ -553,7 +555,7 @@ Two parameters shape the print output:
 | `params.print.section_break_wordcount` | integer | 50 | How many words a section needs before it starts on a new print page |
 {.fields meta="type default"}
 
-## Languages and versions {#languages-versions}
+## Languages, versions and spaces {#languages-versions}
 
 Languages are defined in Hugo's own `languages` block, and the theme reads the
 translation links Hugo builds from it:
@@ -571,20 +573,27 @@ translation links Hugo builds from it:
 Paired files, anchor alignment and fallback for untranslated pages are covered
 in [Languages](/docs/customize/i18n/).
 
-Version keys:
+Version and space keys (Hugo top-level matrix keys plus theme `params`):
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
+| `versions` | map | | Hugo native version matrix (`v4.2: {weight: 1}`); keys provide version menu labels and archive URL prefixes. See [Versions](/docs/customize/versions/#native-versions) |
+| `defaultContentVersion` | string | | Hugo native default version served without a prefix |
+| `defaultContentVersionInSubdir` | boolean | false | Hugo native key: when `true`, serve the default version under `/<version>/` too |
+| `roles` | map | | Hugo native role matrix (`public: {weight: 1}`, `spec: {weight: 2}`); each role acts as an audience space. See [Spaces (roles)](/docs/customize/roles/) |
+| `defaultContentRole` | string | | Hugo native default role served without a prefix |
+| `defaultContentRoleInSubdir` | boolean | false | Hugo native key: when `true`, serve the default role under `/<role>/` so gateway rules can protect it by directory |
 | `params.version` | string | | Identifier of this site variant; it need not be a Git ref. See [Versions](/docs/customize/versions/) |
-| `params.version_home` | logical path | `""` | Development version. Redirect older homes to this page in the same language and version |
-| `params.links.missing` | `warn`, `error`, `ignore` | `warn` | Development version. Build diagnostic for an unresolved page link |
+| `params.version_home` | logical path | `""` | Redirect older native edition homes to this page in the same language and version |
+| `params.links.missing` | `warn`, `error`, `ignore` | `warn` | Build diagnostic for an unresolved internal page link |
+| `params.ui.version_link` | boolean | false | Adds **Copy version link** (`copy_version_link`) on versioned pages not marked `version_shared: true` |
 | `params.version_menu` | string | Version | Title of the version menu |
 | `params.version_menu_pagelinks` | boolean | | When switching version, try the same path on the target site first |
 | `params.versions` | list | | Version entries with `version`, `url`, `kind` and optional `roles`; `name: '---'` is a divider |
 | `params.ui.role_menu` | string | `""` | Optional title for the role switcher menu; empty uses localized `Space`. See [Spaces](/docs/customize/roles/) |
 | `params.ui.roles` | map | | Per-role `label`, `icon`, `listed` and `index` settings keyed by Hugo role name |
 | `params.ui.noindex` | boolean | false | Emits `noindex, follow` in production HTML and omits pages from `sitemap.xml` and `hreflang`; overridable per page or `cascade` as `noindex`. See [Analytics and SEO](/docs/admin/analytics/#robots) |
-| `params.archived_version` | boolean | | Shows the "this is an archived version" banner at the top |
+| `params.archived_version` | boolean | | On standalone archived builds, shows the archived-version top ribbon (overridable per page with `version_banner: false`) |
 | `params.url_latest_version` | string | | Link to the current version inside that banner |
 | `params.time_format_blog` | string | 2006-01-02 | Blog date format, overridable per language |
 | `params.time_format_default` | string | 2006-01-02 | Every other date format, overridable per language |
@@ -656,6 +665,8 @@ read each `WARN` line; these are the common ones:
 | `theme_color_dark … has no theme_color to pair with` | Only the dark color was set. It is ignored, and both modes keep the default palette |
 | `command … must define exactly one of url or action` | A custom command has both `url` and `action`, or neither |
 | `invalid params.ui.sidebar_icon_policy …; using all` | A misspelled icon policy |
+| `[oink-role-path]` | A page or alias in a prefixed [space (role)](/docs/customize/roles/#build-environments) escapes its `/<role>/` directory |
+| `links to unlisted space` / `points to unlisted role` | A public (`listed: true`) page, menu, command, or link points to an unlisted (`listed: false`) space |
 
 Then check three things in a browser: one page in each language, one page
 without a translation to see the fallback, and links under the production

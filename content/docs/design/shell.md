@@ -77,7 +77,7 @@ Every URL keeps language and deployment prefixes.
 Dividers and sections with `build.render: never` cannot be switcher links.
 
 A `sidebar_divider` leaf is a static label for the following entries.
-The development version places an indented label between the parent row
+OINK 1.9.0 places an indented label between the parent row
 and the child links. At the top level and where deeper rows share an inset,
 it aligns with those rows. The vertical guide of a second-level list stops
 above the label and starts again at the first link below it, so each group
@@ -236,7 +236,7 @@ HTML search appears on Home, shell pages, and Landing pages with `landing_search
 Other non-shell pages and Print omit the dialog and Palette.
 
 Search metadata uses `search_keywords`, `search_boost`, default 1, and `search_exclude`.
-The development version indexes published HTML documents. A translated page that only publishes Markdown remains available to agents.
+OINK 1.9.0 indexes published HTML documents. A translated page that only publishes Markdown remains available to agents.
 The index includes URL, title, taxonomies, excerpt, headings, description, body/summary, root, section, type, keywords, boost, breadcrumb, and icon.
 The fixture budget is 2 MiB raw / 512 KiB gzip.
 Sites may return extra strings from `hooks/search-keywords-extra.html`.
@@ -369,7 +369,7 @@ After mapping and cleanup, empty paths, `.`, absolute paths, drive-qualified pat
 Docs and project issue actions remain available under their own repository settings.
 Windows mappings must match `/`, not `\`. Normalization preserves filename case.
 
-The development baseline accepts a content repository URL in `params.repo`.
+OINK 1.9.0 accepts a content repository URL in `params.repo`.
 The equivalent map accepts `url`, `project_url`, `platform`, `project_platform`,
 `branch`, `subdir`, `path_base`, `label` and `urls`. The default branch is `main`.
 Only an explicit product URL enables the product issue action. The navbar,
@@ -843,9 +843,17 @@ the defaults. Invalid `sidebar_root_link_self` values warn and keep the document
 
 ## Language suggestion {#language-suggestion}
 
-With `params.ui.language_suggest` enabled (the default), an interactive HTML layout can offer a published translation of the current page. The language menu supplies the candidates in the current role and version. Home fallbacks, later blog index pages, frames and comparison panes are excluded. A readable `noindex` translation qualifies. A page or cascade can opt out with `language_suggest: false`.
+These ribbon settings are available in the unreleased theme. The documentation site previews them with `make dev`. Its production build pins v1.9.0.
 
-The notice precedes the version notice and follows any blog hero. Its message, link, accessible name and close button use the target page’s locale, label and direction. Sites can translate `language_suggest_label`, `language_suggest_message`, `language_suggest_action` and `language_suggest_close` in their own i18n files. The middle two keys take `{{ .Language }}`. Keyboard dismissal returns focus to the main content.
+All three top-of-site notices — announcements (`params.ui.announcement`), language suggestions (`params.ui.language_suggest`), and version banners (`params.ui.version_banner`) — share one unified top utility ribbon slot (`layouts/_partials/ribbons.html`, `.td-ribbons` / `.td-ribbon`, styled in `assets/css/td/ribbons.css`) rendered immediately after `skip-link.html` and before the navbar in every interactive HTML `baseof*.html` layout. The slot orders ribbons strictly `announcement → language-suggest → version-banner`, omits the wrapper when all three are empty, inherits each preset's semantic surface/hairline/accent tokens across all six presets in light and dark modes, pads past the fixed desktop sidebar (`>= 768px`, collapsing cleanly with `data-td-shell-sidebar='collapsed'`), shifts Hero navbars cleanly below the ribbon without overlap, and hides in Zen mode and Duo View panes.
+
+`params.ui.language_suggest` defaults to `false` and accepts `false`, `home` (only the home page renders the suggestion ribbon, while interior multilingual pages still load `language-preference.js` so navbar language choices record reader preference for `/`), or `true` (every translated HTML page). The language menu supplies the candidates in the current role and version. Home fallbacks, later blog index pages, frames and comparison panes are excluded. A readable `noindex` translation qualifies. A page or cascade can override the site setting in either direction with `language_suggest: true | false`.
+
+Its message, link, accessible name and close button use the target page’s locale, label and direction. Sites can translate `language_suggest_label`, `language_suggest_message`, `language_suggest_action` and `language_suggest_close` in their own i18n files. The middle two keys take `{{ .Language }}`. Keyboard dismissal returns focus to `#td-main-content`.
+
+`params.ui.announcement` also defaults to `false` and accepts an inline Markdown string or a map `{ id, text, dismissible, tone: neutral|accent|warning, icon }` (localizable under `languages.<lang>.params.ui.announcement` and overridable per page/cascade as `announcement`). Diagnostics identify the site setting or effective page and key. An invalid cascade can warn for several child pages. Blank map text omits the announcement, an invalid tone uses `neutral`, and an invalid icon is dropped. Dismissible announcements carry `data-td-announcement="<id>"`, unhide `[data-td-announcement-close]` via an inline pre-header script (`assets/js/announcement.js`), persist dismissal in `localStorage` under `td-announcement:<id>`, and localize ARIA labels via `ui_announcement_label` and `ui_announcement_close`. Announcements never appear in Print, Markdown, LLMS or RSS outputs.
+
+All three ribbons use system fonts and reserve icon space. Coarse-pointer close targets occupy at least 44 × 44 CSS pixels within their own row. The desktop outline and both rail restore controls track the visible stack. An open mobile Landing menu follows the header when a reader dismisses a ribbon in another tab.
 
 The explicit choice precedes the ordered browser languages. For each preference try the exact normalized target tag, then the same primary language and likely script. A tie favors the current page, then the first peer in site order. Only after all such matches fail may the earliest matching primary language win across scripts. Browsers without likely-script support still try exact tags first. Matching the current page or a dismissed target ends the decision silently.
 
@@ -1028,26 +1036,13 @@ OINK 1.4.0 aligns search/command rows, sidebar corners, and Appearance controls 
 > The archived-version banner predates 1.7.0. OINK v1.7.0 styles it, and warns
 > and omits it when `params.version` is missing.
 
-In an unreleased native version matrix, the shell uses the site's version name. The navbar, footer and palette share page-level version targets and append independently hosted archives. A missing counterpart links to that version's home, marked `data-td-version-home`. Language menus list every language in the current version, including languages with a separately authored home. A peer that publishes only machine output or uses `build.render: link` takes the same home fallback when the home publishes HTML. The picker omits a destination with neither an HTML peer nor an HTML home. Hreflang and source-language notices link only to published HTML peers. Long language and version lists scroll within their navbar and footer menus. The version menu defaults to the localized label and accepts a site override through `params.version_menu`. Each version and language publishes its own search data. The default version keeps the existing filenames.
+In OINK 1.9.0's native version matrix, the shell uses the site's version name. The navbar, footer and palette share page-level version targets and append independently hosted archives. A missing counterpart links to that version's home, marked `data-td-version-home`. Language menus list every language in the current version, including languages with a separately authored home. A peer that publishes only machine output or uses `build.render: link` takes the same home fallback when the home publishes HTML. The picker omits a destination with neither an HTML peer nor an HTML home. Hreflang and source-language notices link only to published HTML peers. Long language and version lists scroll within their navbar and footer menus. The version menu defaults to the localized label and accepts a site override through `params.version_menu`. Each version and language publishes its own search data. The default version keeps the existing filenames.
 
-A cascaded `version_status: archived` identifies the current page as an archived copy. A retired section in the default edition shows this notice without a link. On older editions, both the archive notice and the ordinary version notice link to the default edition’s matching HTML page or its HTML home in that language when available. The archive notice links the translated “latest version” followed by the version name, for example “latest version (v1.9)”. The ordinary notice links the version name. If neither destination exists, the archive notice keeps its warning and an ordinary version notice prints the latest version name as text. Non-default native editions consolidate `<link rel="canonical">` to the role’s default-version HTML counterpart when indexable on the same origin (or the newest intermediate edition with an eligible counterpart when the default one is missing or ineligible, keeping its own URL if none qualifies) and omit non-self-canonical pages from `sitemap.xml` and `hreflang`; cascading `noindex: true` excludes a retired edition completely with `noindex, follow` and self-canonical URLs. For page links to an external archive, OINK appends the role, language and page path to the archive URL, stripping the local deployment and edition directories. A successful `params.version_home` redirect on an older HTML home emits `noindex, nofollow`. Independently built sites retain the following banner contract.
+`params.ui.version_banner` controls version ribbons explicitly and defaults to `false`. Allowed values are `false` (off), `archived` (only pages carrying `version_status: archived`), and `all` or `true` (both archived pages and unarchived non-default native editions); a page or cascade can override with `version_banner: false | archived | all | true`. A cascaded `version_status: archived` identifies the current page as an archived copy. A retired section in the default edition shows this notice without a link when `version_banner` is `archived` or `all`. On older editions, both the archive notice and the ordinary version notice link to the default edition’s matching HTML page or its HTML home in that language when available. The archive notice links the translated “latest version” followed by the version name, for example “latest version (v1.9)”. The ordinary notice links the version name. If neither destination exists, the archive notice keeps its warning and an ordinary version notice prints the latest version name as text. Non-default native editions consolidate `<link rel="canonical">` to the role’s default-version HTML counterpart when indexable on the same origin (or the newest intermediate edition with an eligible counterpart when the default one is missing or ineligible, keeping its own URL if none qualifies) and omit non-self-canonical pages from `sitemap.xml` and `hreflang`; cascading `noindex: true` excludes a retired edition completely with `noindex, follow` and self-canonical URLs. For page links to an external archive, OINK appends the role, language and page path to the archive URL, stripping the local deployment and edition directories. A successful `params.version_home` redirect on an older HTML home emits `noindex, nofollow`. Independently built sites retain the following standalone banner contract.
 
-With `params.archived_version: true`, every HTML shell and Landing page opens
-with `version-banner.html`: a `td-page-notice td-page-notice--primary` element
-with `role="note"`, in which a decorative `fa-box-archive` icon precedes the
-localized `version_banner_archived` sentence and, when
-`params.url_latest_version` passes the shared URL policy, the
-`version_banner_latest` link. The sentence names `params.version`; without one
-the build warns once and omits the banner rather than emitting an empty element.
+Standalone archives enable the notice with the boolean `params.archived_version: true` and supply a version name in `params.version`. An invalid value such as the string `"false"` warns and disables the notice. A missing version name also warns and omits it. A page or cascade can suppress the legacy notice with `version_banner: false`. Native versions use the `params.ui.version_banner` policy. In `.td-ribbons`, `version-banner.html` renders a named `aside.td-ribbon--version` landmark. The decorative archive or branch icon precedes a `p[role="note"]` containing the localized version text and any link.
 
-`alerts.css` styles `td-page-notice` with the callout accent grammar in the
-interface face: a primary-tinted band whose accent rule uses
-`border-inline-start`, so right-to-left pages mirror it. Directly under
-`<main>`, in Landing and default layouts, it keeps the 1050px article measure
-with a 1rem gutter. Forced colors use system colors, and browser print keeps
-the banner in ink without the tint. The Print output's printable-section
-notice shares the class and stays screen-only; the dedicated Print output does
-not render the archive banner.
+`ribbons.css` styles `.td-ribbon--version` with the active preset's neutral/copper surface and hairline (`var(--td-callout-tint, 6%)` — 0% tint on GitHub), forced-color system colors, and an ink-only border line on browser print. The dedicated Print output omits version ribbons; its own printable-section notice continues to use `.td-page-notice` in `alerts.css`.
 
 ### Audience spaces (roles) {#roles}
 

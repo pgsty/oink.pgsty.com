@@ -226,8 +226,8 @@ Print 给主题生成的标签页容器、面板 ID 加上来源页面的命名�
 
 ### 图表操作 {#diagram-controls}
 
-> [!NOTE] 尚未发布的图表控件
-> 本节所述的角落控件和查看器反馈已纳入 OINK 1.9.0。
+> [!NOTE] 自 OINK 1.9.0 起提供
+> 本节所述的角落控件和查看器反馈已随 OINK 1.9.0 发布。
 
 Mermaid 和本地 PlantUML 共用放大按钮。Markmap 提供适应窗口与下载，Draw.io
 在可编辑图片上提供编辑按钮，地图提供缩放。正文中的按钮在从左向右排版时位于
@@ -294,7 +294,7 @@ FileTree 围栏参数 `wrap` 接受 `true` 或 `false`，默认 `false`；设置
 
 ECharts 输入是声明式 JSON/YAML；回调使用
 `window.OinkEchartsFunctions` 中的 `$fn:<name>`，绝不执行嵌入脚本。
-开发版的延迟加载器通过 `window.echarts.init` 函数判断引擎是否就绪，图表页的标题可以使用 `id="echarts"`。
+OINK 1.9.0 的延迟加载器通过 `window.echarts.init` 函数判断引擎是否就绪，图表页的标题可以使用 `id="echarts"`。
 
 > [!NOTE] 自 OINK 1.7.0 起提供
 > 围栏的 `theme` 不是 ECharts 内置的 `dark` 时，指向 `window.OinkEchartsThemes`

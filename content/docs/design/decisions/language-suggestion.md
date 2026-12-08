@@ -10,12 +10,13 @@ aliases:
   - /docs/design/proposals/language-suggestion/
 ---
 
-> [!NOTE] Accepted for development, 2026-12-04
+> [!NOTE] Accepted, 2026-12-04 (shipped in OINK 1.9.0; unified top-ribbon slot and opt-in defaults refined in Unreleased)
 > The [shell contract](/docs/design/shell/#language-suggestion) defines when a suggestion appears. The [runtime contract](/docs/design/architecture/#language-suggestion-runtime) defines storage and rendering. The [multilingual guide](/docs/customize/i18n/#language-suggestion) covers site configuration.
+> v1.9.0 accepts a boolean site switch and enables suggestions by default. The documentation site exercises the unreleased behavior with its local `make dev`, `make check` and browser fixtures.
 
-## Offer the translation at the article {#placement}
+## Offer the translation in the top ribbon {#placement}
 
-A reader may arrive from search without having used the language menu. OINK offers a direct link to the same page in a preferred language. The notice uses that language for the sentence, link and close button. Site owners can disable it globally, on a section or on one page. The notice follows a blog hero and precedes a version notice. The language menu keeps its home-page fallback for manual navigation.
+A reader may arrive from search or land on the homepage without having used the language menu. OINK offers a direct link to the same page in a preferred language inside the unified full-width top ribbon above the site navbar (`.td-ribbons` / `.td-ribbon--language`), so it never collides with hero artwork or stacks boxed callouts above article headings. The notice uses the target language for the sentence, link and close button. Site-wide `params.ui.language_suggest` defaults to `false` (opt-in) and accepts `false`, `home` (Apple-style homepage suggestion while interior navbar language choices still record reader preference), or `true` (all translated pages). A page or cascade can override the site setting in either direction with `language_suggest: true | false`. The language menu keeps its home-page fallback for manual navigation.
 
 ## Resolve competing language preferences {#matching}
 
@@ -25,9 +26,9 @@ For each preference, try its exact normalized tag and then the same language and
 
 Closing the Chinese suggestion on an English page silences that target across the origin. It gives no evidence that the reader wants an English suggestion on a Chinese page. Choosing Chinese later clears that dismissal. Each target has an independent record so tabs can dismiss different languages concurrently. Separate language domains keep independent preferences. A silent or unreadable store never prevents normal navigation.
 
-## Render with the article {#first-paint}
+## Render before the navbar {#first-paint}
 
-An inline script after inert translation templates can insert the chosen notice before the parser reaches the article heading. A streamed navbar or hero may already have painted. The acceptance criterion concerns the first layout of the following article. The notice uses system fonts and wraps at narrow widths. An early close works while the page’s external scripts are still loading. Returning from the back/forward cache rechecks the stored decision.
+An inline script after inert translation templates inside `.td-ribbons` inserts the chosen ribbon immediately after the skip link and before the parser reaches the site navbar or article heading. The navbar and article therefore lay out cleanly below the ribbon on first paint without layout shift. The ribbon uses system fonts and wraps cleanly at narrow widths. An early close works while the page’s external scripts are still loading. Returning from the back/forward cache rechecks the stored decision.
 
 ## Evidence checked on 2026-12-04 {#industry}
 

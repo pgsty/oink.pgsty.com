@@ -2,6 +2,7 @@
 title: 目录页脚避让
 type: docs
 sidebar_enabled: false
+footer_style: fat
 ---
 
 ## 目录页脚避让 1

@@ -1,6 +1,7 @@
 ---
 title: 日本語
 type: docs
+language_suggest: true
 ---
 
 ## First section {#first}

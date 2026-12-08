@@ -6,7 +6,7 @@
   "license": "Apache-2.0",
   "private": true,
   "scripts": {
-    "_build": "npm run _hugo-dev --",
+    "_build": "npm run _hugo-dev -- --config \"${OINK_SITE_CONFIG:-hugo.yml}\"",
     "_check:afdocs": "npx afdocs check --config agent-docs.config.yml --format scorecard",
     "check:afdocs:dev": "mkdir -p tmp && bash -o pipefail -c 'npm run -s _check:afdocs -- http://localhost:1313 | tee tmp/afdocs-scorecard.txt'",
     "_check:markdown-style": "node scripts/check-markdown-style.mjs",

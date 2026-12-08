@@ -141,9 +141,10 @@ test('version Duo View sets the archived Chinese manual beside the current one a
   const source = page.frameLocator('iframe[data-td-compare-frame="0"]');
   const target = page.frameLocator('iframe[data-td-compare-frame="1"]');
   await expect(source.locator('.td-content').first()).toContainText('github.com/pgsty/oink@v1.8.0');
-  await expect(source.locator('.td-page-notice')).toContainText('v1.8');
+  await expect(source.locator('.td-ribbon--version')).toContainText('v1.8');
+  await expect(source.locator('.td-ribbon--version')).toBeHidden();
   await expect(target.locator('.td-content').first()).toContainText('github.com/pgsty/oink@v1.9.0');
-  await expect(target.locator('.td-page-notice')).toHaveCount(0);
+  await expect(target.locator('.td-ribbon--version')).toHaveCount(0);
   await expect(sync).toBeEnabled();
   await expect(target.locator('html')).toHaveAttribute('lang', 'zh-CN');
   await dialog.locator('[data-td-compare-language]').click();
@@ -236,7 +237,7 @@ test.describe('at 320px on a touch screen', () => {
     await dialog.locator('.td-compare__tab').nth(1).tap();
     const target = page.frameLocator('[data-td-compare-frame="1"]');
     await expect(target.locator('.td-content').first()).toContainText('github.com/pgsty/oink@v1.9.0');
-    await expect(target.locator('.td-page-notice')).toHaveCount(0);
+    await expect(target.locator('.td-ribbon--version')).toHaveCount(0);
     const body = await dialog.locator('[data-td-compare-side="1"] .td-compare__body').boundingBox();
     expect(body.height).toBeGreaterThanOrEqual(160);
   });

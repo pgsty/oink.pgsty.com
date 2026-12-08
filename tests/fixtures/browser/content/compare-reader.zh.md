@@ -1,6 +1,7 @@
 ---
 title: 译文对照
 type: docs
+language_suggest: true
 ---
 
 [文档首页](/zh/docs/)

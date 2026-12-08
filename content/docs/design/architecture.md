@@ -446,9 +446,9 @@ Large third-party UMD files stay separate. Unused feature runtimes remain absent
 
 A top-level section enables `LLMSFULL` by listing it in its `_index` front matter `outputs`.
 The theme never adds it to site outputs. One renderer creates per-page Markdown and the bundle.
-In the development version the two outputs reuse the rendered document for the same base URL, language, version, role and logical page path.
+In OINK 1.9.0 the two outputs reuse the rendered document for the same base URL, language, version, role and logical page path.
 The bundle concatenates the same semantic Markdown, without `td-` component markup, in sidebar and pager reading order.
-In the development version, section Markdown, `llms.txt` and full-text bundles link to published documents. When a grouping page has no published document, NAVJSON promotes its published children in place. Explicit navigation trees follow the same rule. The AGENTS entry uses its published Markdown output or its page URL.
+In OINK 1.9.0, section Markdown, `llms.txt` and full-text bundles link to published documents. When a grouping page has no published document, NAVJSON promotes its published children in place. Explicit navigation trees follow the same rule. The AGENTS entry uses its published Markdown output or its page URL.
 Enabling `LLMSFULL` below the top level warns and emits nothing.
 Builds remain usable; the warning and absence of the disabled output are checked directly.
 
@@ -849,9 +849,13 @@ each editor's own sanitizer and are not covered by automated tests.
 
 ## Language suggestion runtime {#language-suggestion-runtime}
 
-Hugo renders one inert template per real translation using the target page’s `.Render` i18n context. A synchronous inline script selects a template before parsing the following content. Navigation or a hero may already have painted on a streamed response. The notice uses system fonts to keep line breaks stable during site font loading. Its copy is marked `data-nosnippet`. Print, Markdown, LLMS, RSS and the search index omit the feature.
+These ribbon settings are available in the unreleased theme. The documentation site previews them with `make dev`. Its production build pins v1.9.0.
 
-The script compares tags locally. Showing a suggestion starts no network request, writes no storage and sets no cookie. The close listener is ready when the notice is inserted. An enhanced language control, including the active language button, the action link, the palette and the keyboard shortcut, records an explicit choice. Enabled multilingual pages use a core bundle that also supports these controls on pages with no translation. The inline decision has identical bytes across languages within a build.
+Hugo renders one inert template per real translation inside `.td-ribbons` above the site navbar using the target page’s `.Render` i18n context. A synchronous inline script selects a template before parsing the site navbar and main content, so the navbar and article lay out cleanly below the ribbon on first paint. The ribbon uses system fonts to keep line breaks stable during site font loading. Its copy is marked `data-nosnippet`. Print, Markdown, LLMS, RSS and the search index omit the feature.
+
+The script compares tags locally. Showing a suggestion starts no network request, writes no storage and sets no cookie. The close listener is ready when the ribbon is inserted. An enhanced language control, including the active language button, the action link, the palette and the keyboard shortcut, records an explicit choice. When `params.ui.language_suggest` is `home` or `true` (or enabled on a page), multilingual pages load the language-core bundle so manual choices in the navbar on interior pages still record the reader's preference for `/` and other opted-in pages. The inline decision has identical bytes across languages within a build.
+
+The first child of a dismissible announcement is its synchronous inline script. It reads `td-announcement:<id>` before the copy is parsed, removes a dismissed notice immediately and enables the close button on a visible one. Static announcements need no script. An unreadable store leaves the notice visible. A failed write still closes it for this visit. The script stands down in frames and comparison panes and reconciles on `storage` and bfcache restoration. Keyboard dismissal of either ribbon focuses `#td-main-content`. If main has yet to arrive, focus returns after parsing unless the reader has focused another control.
 
 Preferences are scoped to the source origin. The key `td-language-suggest` stores the chosen canonical base tag in lowercase and its timestamp. Each `td-language-suggest.dismissed.<tag>` holds the dismissal timestamp for that exact target. Closing a suggestion for `zh-CN` leaves `zh-TW` eligible. Regional variants with distinct target tags are independent as well. Choosing a language clears its old dismissal. Records expire 365 days after the corresponding action. Unreadable storage suppresses the notice. A failed write still lets the reader close it for that document. A storage event or a persisted `pageshow` removes a stale notice without introducing a new one mid-article. Language domains do not transfer choices.
 

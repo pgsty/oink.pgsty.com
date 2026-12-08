@@ -64,6 +64,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: node scripts/check-vendor-docs.mjs "$RUNNER_TEMP/oink/VENDOR.json"
       - run: npm test
+        env:
+          OINK_SITE_CONFIG: hugo.yml,tests/fixtures/ribbons.yml
       - name: Check the Space sample and Design bookmarks
         run: make spec-check theme_dir="$RUNNER_TEMP/oink"
 

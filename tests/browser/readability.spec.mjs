@@ -79,8 +79,6 @@ for (const locale of ['', '/zh']) {
     expect(after.scrollY).toBe(before.scrollY);
     await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
     await expectFooterClearance(page);
-    await page.locator('[data-td-footer-toggle]').evaluate(el => el.click());
-    await expectFooterClearance(page);
   });
 
   for (const width of [1440, 390]) {
@@ -160,6 +158,8 @@ test('TOC without a sidebar clears the footer; flow and mobile keep their own la
   await page.goto('/tests/footer-clearance/');
   await expect(page.locator('.td-shell-sidebar__panel')).toHaveCount(0);
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
+  await expectFooterClearance(page);
+  await page.locator('[data-td-footer-toggle]').evaluate(el => el.click());
   await expectFooterClearance(page);
   await page.setViewportSize({ width: 390, height: 900 });
   await expect(page.locator('.td-shell-toc__panel')).toBeHidden();

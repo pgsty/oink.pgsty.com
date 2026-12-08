@@ -1,6 +1,7 @@
 ---
 title: Translation comparison
 type: docs
+language_suggest: true
 ---
 
 [Documentation home](/docs/)
