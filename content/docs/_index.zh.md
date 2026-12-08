@@ -24,7 +24,6 @@ cascade:
   theme_color_dark: '#5da2dd'
   type: docs
   navbar_autohide: false
-  footer_style: fat
   comments: true
   feedback: false
   search_boost: 1.35
@@ -33,12 +32,12 @@ cascade:
 OINK 是一款面向技术文档的 Hugo 主题，适合产品手册、项目官网、书籍与 API
 参考，单语多语皆可。你只写 Markdown，执行一次 `hugo`，就得到一个静态站点：导航树、本地全文搜索、深浅色模式与打印视图一应俱全。主题用到的脚本、字体与样式都随主题分发，构建不需要 Node.js、npm，也不访问 CDN。
 
-这份手册介绍准备发布的 **OINK 1.9**。[快速上手](/zh/docs/start/)带你在本地运行文档站。正在使用稳定版？请看 [1.8 手册](/v1.8/zh/docs/)。
+这份手册对应当前的 **OINK 1.9** 版本。[快速上手](/zh/docs/start/)带你在本地运行文档站；如果站点仍固定在 1.8，可切换到归档的 [1.8 手册](/v1.8/zh/docs/)。
 
 ## 从哪里开始 {#five-entries}
 
 - [快速上手](/zh/docs/start/) — 克隆文档站本地跑起来、用 AI Agent 建站，或为开源项目加装文档。
-- [组件总览](/zh/docs/components/) — 提示块、标签页、图表、卡片等组件，源码与效果并排展示。
+- [组件参考](/zh/docs/components/) — 提示块、标签页、图表、卡片等组件，源码与效果并排展示。
 - [OINK 上手教程](/zh/book/) — 用一句提示词建站，再用十章动手练习逐层掌握它。
 - [案例](/zh/case/) — 看生产站点怎样解决导航、迁移与首页设计问题。
 {.cards}
@@ -50,7 +49,7 @@ OINK 是一款面向技术文档的 Hugo 主题，适合产品手册、项目官
 | 判断 OINK 是否适合我的项目     | [OINK 是什么](/zh/docs/about/)         |
 | 写一页文档                     | [编写页面](/zh/docs/write/pages/)      |
 | 把目录树变成侧栏               | [组织内容](/zh/docs/write/organize/)   |
-| 查组件写法                     | [组件总览](/zh/docs/components/)       |
+| 查组件写法                     | [组件参考](/zh/docs/components/)       |
 | 发布博客、书籍或图片相册       | [博客与文章](/zh/docs/write/blog/) · [书籍出版](/zh/docs/write/book/) · [Expo 相册](/zh/docs/write/expo/) |
 | 修改站名、Logo、配色与字体     | [品牌外观](/zh/docs/customize/brand/)  |
 | 查某个配置键及其默认值         | [配置总览](/zh/docs/customize/config/) |
@@ -59,4 +58,4 @@ OINK 是一款面向技术文档的 Hugo 主题，适合产品手册、项目官
 | 升级 OINK 或从 Docsy 迁移      | [版本升级](/zh/docs/admin/upgrade/)    |
 | 排查构建报错或功能不生效       | [排错与检查](/zh/docs/admin/troubleshooting/) |
 
-侧栏底部的 **设计** 与 **CLI** 记录 OINK 自身如何构建与维护，搭建站点用不到它们。
+侧栏底部的 **设计** 记录 OINK 自身如何构建与维护，搭建站点用不到它。

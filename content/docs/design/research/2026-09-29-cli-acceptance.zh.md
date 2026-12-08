@@ -16,8 +16,7 @@ last_verified: 2026-09-29
 ## 输入与方法 {#inputs}
 
 CLI 位于独立的 `oink-cli` Go 仓库。已接受的边界见
-[CLI 与结果契约](/zh/docs/design/decisions/cli/)，可复现的用户步骤见
-[CLI 简介](/zh/docs/cli/)。Hugo 继续作为外部渲染器，生成站点保留普通
+[CLI 与结果契约](/zh/docs/design/decisions/cli/)。Hugo 继续作为外部渲染器，生成站点保留普通
 Hugo 输入。
 
 | 输入 | 观察到的基线 |

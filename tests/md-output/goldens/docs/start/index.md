@@ -148,8 +148,6 @@ Backlinks:
 - [Six years to Oink](/blog/oink-release/)
 - [Start from a prompt](/book/01-start/)
 - [Ship](/book/10-ship/)
-- [Le Shi Handbook](/case/le-shi/)
-- [Leafz](/case/leafz/)
 - [Docs](/docs/)
 - [Introduction](/docs/about/)
 - [Highlights](/docs/about/features/)

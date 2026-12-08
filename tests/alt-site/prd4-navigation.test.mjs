@@ -74,20 +74,20 @@ for (const [deployment, baseURL, prefix] of [
       '/case',
       '/blog',
       '/release',
-      '/docs/cli',
+      '/docs/design',
       '/zh/docs',
       '/zh/book',
       '/zh/case',
       '/zh/blog',
       '/zh/release',
-      '/zh/docs/cli',
+      '/zh/docs/design',
     ]) {
       documentAt(outDir, route);
     }
 
     for (const [languagePath, labels, panelCount] of [
-      ['', ['Docs', 'Get started', 'Book', 'Case', 'Blog', 'Release', 'CLI'], 1],
-      ['/zh', ['文档', '快速上手', '教程', '案例', '博客', '发布', 'CLI'], 1],
+      ['', ['Docs', 'Get started', 'Book', 'Case', 'Blog', 'Release', 'Design'], 1],
+      ['/zh', ['文档', '快速上手', '教程', '案例', '博客', '发布', '设计契约'], 1],
     ]) {
       const home = documentAt(outDir, languagePath || '/');
       const desktop = navbarEntries(home);
@@ -142,9 +142,14 @@ for (const [deployment, baseURL, prefix] of [
 
       const tutorial = desktop.find((entry) => entry.label === labels[1]);
       assert.equal(tutorial.level, 1);
-      const cli = desktop.find((entry) => entry.label === 'CLI');
-      assert.equal(cli.level, 1);
-      assert.equal(cli.href, `${prefix}${languagePath}/docs/cli/`);
+      const design = desktop.find((entry) => entry.label === labels[6]);
+      assert.equal(design.level, 1);
+      assert.equal(design.href, `${prefix}${languagePath}/docs/design/`);
+      assert.equal(
+        desktop.some((entry) => entry.label === 'CLI'),
+        false,
+        'Unreleased CLI draft must stay out of the navbar menu',
+      );
       // Menu descriptions are configuration data only; panels render rows of
       // one icon and one title.
       assert.equal(tutorial.description, '');

@@ -33,7 +33,6 @@ aliases:
 | 全局资源 `assets/images/…` | `![…](images/logo/oink.webp)` | 多页共用、还要做处理（缩放 / 裁切）的图 |
 | 静态目录 `static/images/…` | `![…](/images/hero-light.webp)` | 不需要处理的大图、下载物；主题拿不到尺寸时可以用 `width`/`height` 补 |
 | 远程 URL | `![…](https://example.com/a.png)` | 少用：构建期不会下载，也不能处理 |
-{.wide}
 
 相对路径依次按页面资源、当前分区资源、全局资源查找，都找不到时按静态路径发布。主题不检查静态路径和远程 URL 是否存在，路径写错时浏览器里会出现一张破图。要求处理（`command=`）的图片如果找不到可处理的资源，构建会告警，并发布未经处理的原图。
 

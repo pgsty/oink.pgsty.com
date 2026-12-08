@@ -34,7 +34,6 @@ cascade:
   theme_color_dark: '#5da2dd'
   type: docs
   navbar_autohide: false
-  footer_style: fat
   comments: true
   feedback: false
   search_boost: 1.35
@@ -46,7 +45,7 @@ Markdown, run `hugo`, and get a static site with a navigation tree, local
 full-text search, light and dark modes, and a print view. The theme ships every
 script, font and stylesheet it uses, so the build needs no Node.js, npm or CDN.
 
-This manual covers the upcoming **OINK 1.9** release. [Get started](/docs/start/) to run the documentation site locally. Using the stable release? Read the [1.8 manual](/v1.8/docs/).
+This manual covers **OINK 1.9** (current release). [Get started](/docs/start/) to run the documentation site locally, or switch to the archived [1.8 manual](/v1.8/docs/) if your site is still pinned to 1.8.
 
 ## Where to start {#five-entries}
 
@@ -72,5 +71,5 @@ This manual covers the upcoming **OINK 1.9** release. [Get started](/docs/start/
 | Upgrade OINK or migrate from Docsy           | [Upgrade](/docs/admin/upgrade/)                |
 | Fix a build error or a missing feature       | [Troubleshooting](/docs/admin/troubleshooting/) |
 
-**Design** and **CLI**, at the bottom of the sidebar, document how OINK itself
-is built and maintained. You do not need them to build a site.
+**Design**, at the bottom of the sidebar, documents how OINK itself
+is built and maintained. You do not need it to build a site.

@@ -15,7 +15,7 @@ columns:
     links:
       - { label: 快速上手, url: docs/start/ }
       - { label: 创作内容, url: docs/write/ }
-      - { label: 组件介绍, url: docs/components/ }
+      - { label: 组件参考, url: docs/components/ }
       - { label: 定制站点, url: docs/customize/ }
   - title: 维护管理
     links:

@@ -34,7 +34,6 @@ implementation_status: local-candidate-not-released
 配置预处理仅在临时副本中重定位 workspace、replacement 与缓存路径。默认值、
 配置合并、语言选择、验证和渲染语义仍由 Hugo 负责。
 
-[CLI 简介](/zh/docs/cli/)提供概览与本地构建步骤。
 [带日期的验收记录](/zh/docs/design/research/2026-09-29-cli-acceptance/)将已执行
 检查、未解决限制和发布状态分开说明。
 [维护验收记录](/zh/docs/design/research/2026-10-03-cli-maintenance-acceptance/)

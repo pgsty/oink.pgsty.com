@@ -41,7 +41,6 @@ language selection, validation, and rendering semantics.
 The public [architecture contract](/docs/design/architecture/) continues to own
 theme behavior; this page owns the initial CLI boundary and result envelope.
 
-The [CLI introduction](/docs/cli/) provides a short overview and local build steps.
 The [dated acceptance record](/docs/design/research/2026-09-29-cli-acceptance/)
 separates executed checks from open limitations and release states. The
 [maintenance acceptance record](/docs/design/research/2026-10-03-cli-maintenance-acceptance/)

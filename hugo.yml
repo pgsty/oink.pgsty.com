@@ -162,14 +162,6 @@ languages:
           params:
             icon: fa-solid fa-compass-drafting
             description: Maintainer contracts for architecture, components, shell, landing, and migration
-        - identifier: docs-cli
-          parent: docs
-          name: CLI
-          pageRef: /docs/cli
-          weight: 80
-          params:
-            icon: fa-solid fa-terminal
-            description: Draft introduction to the unreleased OINK CLI
         - identifier: book
           name: Book
           pageRef: /book
@@ -254,7 +246,7 @@ languages:
             description: 页面、目录、博客、书籍、发布页与 API 文档
         - identifier: docs-components
           parent: docs
-          name: 组件
+          name: 组件参考
           pageRef: /docs/components
           weight: 40
           params:
@@ -284,14 +276,6 @@ languages:
           params:
             icon: fa-solid fa-compass-drafting
             description: 面向维护者的架构、组件、阅读壳、落地页与迁移契约
-        - identifier: docs-cli
-          parent: docs
-          name: CLI
-          pageRef: /docs/cli
-          weight: 80
-          params:
-            icon: fa-solid fa-terminal
-            description: 尚未正式发布的 OINK CLI 草案介绍
         - identifier: book
           name: 教程
           pageRef: /book
@@ -362,6 +346,9 @@ params:
     compare: true
     # Copy version link on versioned manual pages (/v1.9/docs/...).
     version_link: true
+    # Keep the slim footline across Docs, Book, Blog, Case and Release; only the
+    # home page opts into the multi-column fat footer in its front matter.
+    footer_style: slim
     preset: paper
     typography: technical
     preset_menu: [paper, slate, github, ink, news, terminal]

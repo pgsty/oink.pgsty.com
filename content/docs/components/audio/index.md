@@ -58,7 +58,6 @@ Audio files are looked up in the same order as images and video:
 | Global resource `assets/…` | `![…](audio/episode.mp3)` | The same extensions |
 | Static directory `static/…` | `![…](/audio/episode.mp3)` | The same extensions |
 | Object storage or a CDN | `![…](https://cdn.example.com/episode-12.mp3)` | The same extensions |
-{.wide}
 
 Hugo defines no `audio/*` media type of its own. If your site declares one in
 `mediaTypes`, a page or global resource of that type is audio whatever its

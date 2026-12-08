@@ -14,7 +14,7 @@ Markdown, run `hugo`, and get a static site with a navigation tree, local
 full-text search, light and dark modes, and a print view. The theme ships every
 script, font and stylesheet it uses, so the build needs no Node.js, npm or CDN.
 
-This manual covers the upcoming **OINK 1.9** release. [Get started](/docs/start/) to run the documentation site locally. Using the stable release? Read the [1.8 manual](/v1.8/docs/).
+This manual covers **OINK 1.9** (current release). [Get started](/docs/start/) to run the documentation site locally, or switch to the archived [1.8 manual](/v1.8/docs/) if your site is still pinned to 1.8.
 
 ## Where to start {#five-entries}
 
@@ -40,8 +40,8 @@ This manual covers the upcoming **OINK 1.9** release. [Get started](/docs/start/
 | Upgrade OINK or migrate from Docsy           | [Upgrade](/docs/admin/upgrade/)                |
 | Fix a build error or a missing feature       | [Troubleshooting](/docs/admin/troubleshooting/) |
 
-**Design** and **CLI**, at the bottom of the sidebar, document how OINK itself
-is built and maintained. You do not need them to build a site.
+**Design**, at the bottom of the sidebar, documents how OINK itself
+is built and maintained. You do not need it to build a site.
 
 ---
 
@@ -51,7 +51,7 @@ Section pages:
 - [Get started](/docs/start/): Clone the OINK docs site to run a full site locally in two minutes, then build your own personal or project site with an AI agent, from scratch, or inside a project's docs/ folder.
 - [Authoring](/docs/write/): Write documentation pages, blog posts, books, image albums, release pages and API references, and arrange them into a sidebar.
 - [Components](/docs/components/): Pick the component that fits what you are writing and look up its shortest syntax, its form and whether it loads a script.
-- [Customization](/docs/customize/): Configure the site brand, navigation, layout, search, languages, versions, print output, and agent output.
+- [Customization](/docs/customize/): Configure the site brand, navigation, layout, search, languages, versions, audience spaces, print output, and agent output.
 - [Operations](/docs/admin/): Take a finished site from your machine to a live address and keep it running there.
 - [Design and development](/docs/design/): Find OINK architecture and component contracts, accepted design decisions, research notes, and proposals.
 - [OINK CLI](/docs/cli/): Learn what the optional OINK command-line tool does and how to build its unreleased local candidate.

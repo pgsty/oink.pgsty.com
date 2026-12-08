@@ -164,9 +164,20 @@ A YouTube, Bilibili or Vimeo URL renders as a card:
 ![Pigsty: an OSChina interview](https://www.bilibili.com/video/BV1o3411w7hP)
 {caption="OSChina talks with this site's author about Pigsty, 2022"}
 
+Supplying a local `poster` turns a YouTube card into a framed preview while
+still making zero requests to YouTube until a reader clicks:
+
+````markdown {title="Source"}
+![OINK: Build a website with pure Markdown in one prompt](https://www.youtube.com/watch?v=5E_SHbJt438)
+{poster="oink-intro-poster.webp" caption="OINK overview on YouTube: clicking loads youtube-nocookie.com in place"}
+````
+
+![OINK: Build a website with pure Markdown in one prompt](https://www.youtube.com/watch?v=5E_SHbJt438)
+{poster="oink-intro-poster.webp" caption="OINK overview on YouTube: clicking loads youtube-nocookie.com in place"}
+
 The card is one link to the watch page, showing the `poster` or a plain
 surface, a play glyph, the bracket text and the platform name. The browser loads any poster you supply from its URL.
-The card fetches no platform thumbnail or player before activation. This site has opted Bilibili in, so a click on the card above loads
+The card fetches no platform thumbnail or player before activation. This site has opted Bilibili and YouTube in, so a click on either card above loads
 the player in place; see [the next section](#embeds).
 
 The accepted URLs:

@@ -179,7 +179,7 @@ image_zoom: true
 
 反链：
 
-- [组件](/zh/docs/components/)
+- [组件参考](/zh/docs/components/)
 - [卡片](/zh/docs/components/cards/)
 - [文件树](/zh/docs/components/filetree/)
 - [图片](/zh/docs/components/image/)

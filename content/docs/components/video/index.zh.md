@@ -109,7 +109,17 @@ YouTube、Bilibili 或 Vimeo 的链接渲染为一张卡片：
 ![Pigsty：开源中国专访](https://www.bilibili.com/video/BV1o3411w7hP)
 {caption="开源中国与本站作者聊 Pigsty，2022 年"}
 
-卡片是一个指向观看页的链接，显示 `poster` 或一块素色底面、一个播放图标、方括号文字和平台名称。浏览器会从指定的地址加载作者提供的海报。点击播放前，卡片不向视频平台请求缩略图或播放器。本站启用了 Bilibili，点击上面的卡片会就地加载播放器，见[下一节](#embeds)。
+搭配本地 `poster` 海报图，YouTube 卡片在点击前同样不向平台发起任何请求，点击后直接就地播放：
+
+````markdown {title="源码"}
+![OINK：一句提示词，用纯 Markdown 搭建现代网站](https://www.youtube.com/watch?v=5E_SHbJt438)
+{poster="oink-intro-poster.webp" caption="OINK 官方 YouTube 介绍视频：点击后经 youtube-nocookie.com 就地播放"}
+````
+
+![OINK：一句提示词，用纯 Markdown 搭建现代网站](https://www.youtube.com/watch?v=5E_SHbJt438)
+{poster="oink-intro-poster.webp" caption="OINK 官方 YouTube 介绍视频：点击后经 youtube-nocookie.com 就地播放"}
+
+卡片是一个指向观看页的链接，显示 `poster` 或一块素色底面、一个播放图标、方括号文字和平台名称。浏览器会从指定的地址加载作者提供的海报。点击播放前，卡片不向视频平台请求缩略图或播放器。本站启用了 Bilibili 与 YouTube，点击上面的任意卡片都会就地加载播放器，见[下一节](#embeds)。
 
 接受的 URL：
 

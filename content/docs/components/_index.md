@@ -32,50 +32,50 @@ for it: **none**, **per page** (only on pages that use it), or **site switch**
 
 ### Writing & structure {#writing}
 
-| Component | Use it for | Shortest form | Form | Runtime |
+| Component | Shortest form | Form | Runtime | Use it for |
 | --- | --- | --- | --- | --- |
-| [Callouts](/docs/components/callout/) | A prerequisite, warning or aside the reader must not miss | `> [!NOTE]` | native | none |
-| [Code Blocks](/docs/components/code/) | Commands and source with a filename, exact copy, folding and line links | ```` ```sh ```` | fence | per page |
-| [Tabs](/docs/components/tabs/) | The same instructions for several platforms or languages | attribute `{tab="Linux"}` | native + shortcode | per page |
-| [Tables](/docs/components/table/) | Comparisons and matrices, full-width, captioned or numbered | `{.full-width}` | native | tabs or `.expand` only |
-| [Fields](/docs/components/fields/) | Parameter lists with type, required and default chips | `{.fields meta="type default"}` | native + shortcode | none |
-| [Steps](/docs/components/steps/) | A procedure the reader carries out in order | `{.steps}` | native + shortcode | none |
-| [Badge](/docs/components/badge/) | A one- or two-word status beside a name, such as Beta | `{{</* badge text="Beta" */>}}` | shortcode | none |
-| [Kbd](/docs/components/kbd/) | Key names and keyboard shortcuts | `{{</* kbd "Ctrl" "K" */>}}` | shortcode | none |
-| [Includes](/docs/components/include/) | Reuse a file, print a site parameter, keep a note out of the output | `{{</* include file="parts/x.md" */>}}` | shortcode | none |
-{.wide}
+| [Callouts](/docs/components/callout/) | `> [!NOTE]` | native | none | A prerequisite, warning or aside the reader must not miss |
+| [Code Blocks](/docs/components/code/) | ```` ```sh ```` | fence | per page | Commands and source with a filename, exact copy, folding and line links |
+| [Tabs](/docs/components/tabs/) | `{tab="Linux"}` | native + shortcode | per page | The same instructions for several platforms or languages |
+| [Tables](/docs/components/table/) | `{.full-width}` | native | tabs or `.expand` only | Comparisons and matrices, full-width, captioned or numbered |
+| [Fields](/docs/components/fields/) | `{.fields meta="type default"}` | native + shortcode | none | Parameter lists with type, required and default chips |
+| [Steps](/docs/components/steps/) | `{.steps}` | native + shortcode | none | A procedure the reader carries out in order |
+| [Badge](/docs/components/badge/) | `{{</* badge text="Beta" */>}}` | shortcode | none | A one- or two-word status beside a name, such as Beta |
+| [Kbd](/docs/components/kbd/) | `{{</* kbd "Ctrl" "K" */>}}` | shortcode | none | Key names and keyboard shortcuts |
+| [Includes](/docs/components/include/) | `{{</* include file="parts/x.md" */>}}` | shortcode | none | Reuse a file, print a site parameter, keep a note out of the output |
+{.fields}
 
 ### Diagrams, charts & math {#diagrams}
 
-| Component | Use it for | Shortest form | Form | Runtime |
+| Component | Shortest form | Form | Runtime | Use it for |
 | --- | --- | --- | --- | --- |
-| [Mermaid](/docs/components/mermaid/) | Flowcharts, sequence diagrams and Gantt charts drawn from text | ```` ```mermaid ```` | fence | per page |
-| [PlantUML](/docs/components/plantuml/) | UML diagrams, rendered in the browser or by your own server | ```` ```plantuml ```` | fence | site switch |
-| [Draw.io](/docs/components/drawio/) | Diagrams readers can open in the Draw.io editor; needs an editor address | `![alt](arch.drawio.svg)` | native | site switch |
-| [ECharts](/docs/components/echarts/) | Bar, line and pie charts declared as data | ```` ```echarts ```` | fence | per page |
-| [Infographic](/docs/components/infographic/) | AntV infographics that show order, hierarchy or comparison | ```` ```infographic ```` | fence | per page |
-| [Markmap](/docs/components/markmap/) | A Markdown outline drawn as a mind map | ```` ```markmap ```` | fence | site switch |
-| [FileTree](/docs/components/filetree/) | A directory layout with an aligned comment beside each entry | ```` ```filetree ```` | fence | per page |
-| [Math](/docs/components/math/) | Inline and display formulas, rendered by KaTeX at build time | `$$ … $$` | native | none |
-| [Maps](/docs/components/map/) | Places as a list, plus an interactive map when enabled | ```` ```map ```` | fence | site switch |
-{.wide}
+| [Mermaid](/docs/components/mermaid/) | ```` ```mermaid ```` | fence | per page | Flowcharts, sequence diagrams and Gantt charts drawn from text |
+| [PlantUML](/docs/components/plantuml/) | ```` ```plantuml ```` | fence | site switch | UML diagrams, rendered in the browser or by your own server |
+| [Draw.io](/docs/components/drawio/) | `![alt](arch.drawio.svg)` | native | site switch | Diagrams readers can open in the Draw.io editor; needs an editor address |
+| [ECharts](/docs/components/echarts/) | ```` ```echarts ```` | fence | per page | Bar, line and pie charts declared as data |
+| [Infographic](/docs/components/infographic/) | ```` ```infographic ```` | fence | per page | AntV infographics that show order, hierarchy or comparison |
+| [Markmap](/docs/components/markmap/) | ```` ```markmap ```` | fence | site switch | A Markdown outline drawn as a mind map |
+| [FileTree](/docs/components/filetree/) | ```` ```filetree ```` | fence | per page | A directory layout with an aligned comment beside each entry |
+| [Math](/docs/components/math/) | `$$ … $$` | native | none | Inline and display formulas, rendered by KaTeX at build time |
+| [Maps](/docs/components/map/) | ```` ```map ```` | fence | site switch | Places as a list, plus an interactive map when enabled |
+{.fields}
 
 ### Media & showcase {#media}
 
-| Component | Use it for | Shortest form | Form | Runtime |
+| Component | Shortest form | Form | Runtime | Use it for |
 | --- | --- | --- | --- | --- |
-| [Images](/docs/components/image/) | Screenshots and figures with captions, sizing, zoom and numbering | `![alt](oink.webp)` | native | site switch |
-| [Gallery](/docs/components/gallery/) | A set of images browsed in one shared zoom dialog | ```` ```gallery ```` | fence | site switch |
-| [Video](/docs/components/video/) | Video files, looping demos, YouTube and Bilibili cards | `![name](demo.mp4)` | native | per page; players need a site switch |
-| [Audio](/docs/components/audio/) | Podcast episodes and voice samples in a titled player | `![name](episode.mp3)` | native | per page |
-| [Asciinema](/docs/components/asciinema/) | Terminal sessions replayed as selectable text | `{{</* asciinema file="images/x.cast" */>}}` | shortcode | per page |
-| [Social](/docs/components/social/) | Quote a social post without contacting its platform | ``> [!SOCIAL] Name `@handle` `` | native | none |
-| [Cards](/docs/components/cards/) | A few parallel destinations for the reader to choose from | `{.cards}` | native + shortcode | none |
-| [Timeline](/docs/components/timeline/) | Dated or ordered events on an axis | `{.timeline}` on a definition list | native | none |
-| [Update](/docs/components/update/) | Changelog entries that stay headings in the table of contents | `## v1.7 {.update date="2026-11-28"}` | native | none |
-{.wide}
+| [Images](/docs/components/image/) | `![alt](oink.webp)` | native | site switch | Screenshots and figures with captions, sizing, zoom and numbering |
+| [Gallery](/docs/components/gallery/) | ```` ```gallery ```` | fence | site switch | A set of images browsed in one shared zoom dialog |
+| [Video](/docs/components/video/) | `![name](demo.mp4)` | native | per page; players need a site switch | Video files, looping demos, YouTube and Bilibili cards |
+| [Audio](/docs/components/audio/) | `![name](episode.mp3)` | native | per page | Podcast episodes and voice samples in a titled player |
+| [Asciinema](/docs/components/asciinema/) | `{{</* asciinema file="images/x.cast" */>}}` | shortcode | per page | Terminal sessions replayed as selectable text |
+| [Social](/docs/components/social/) | ``> [!SOCIAL] Name `@handle` `` | native | none | Quote a social post without contacting its platform |
+| [Cards](/docs/components/cards/) | `{.cards}` | native + shortcode | none | A few parallel destinations for the reader to choose from |
+| [Timeline](/docs/components/timeline/) | `{.timeline}` on a definition list | native | none | Dated or ordered events on an axis |
+| [Update](/docs/components/update/) | `## v1.7 {.update date="2026-11-28"}` | native | none | Changelog entries that stay headings in the table of contents |
+{.fields}
 
-A few entries in the *Runtime* column depend on what is on the page:
+A few *Runtime* entries depend on what is on the page:
 
 - A code block loads `code-block.js` only when some block on the page has a
   copy or fold control. A file tree loads `filetree.js` only when it has a

@@ -213,5 +213,5 @@ This order is the review's reading of the evidence. No maintainer has decided it
 - The manual is not public, and its Print and search settings are its own.
 - No build used Hugo 0.171.0.
 - Absence was established by searching source text, not by testing behavior. No browser, accessibility or visual review was part of this.
-- The CLI was read only through its [introduction](/docs/cli/). Its link, translation and style checks may cover part of what authors need.
+- The unreleased CLI was read only through its [contract](/docs/design/decisions/cli/). Its link, translation and style checks may cover part of what authors need.
 - Other frameworks were read one page at a time for the statements cited. Nothing here measures how often readers want a missing feature.

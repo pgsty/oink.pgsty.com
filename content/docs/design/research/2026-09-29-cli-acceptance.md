@@ -16,8 +16,7 @@ last_verified: 2026-09-29
 ## Inputs and method {#inputs}
 
 The CLI belongs to the independent `oink-cli` Go repository. The
-[CLI and result contract](/docs/design/decisions/cli/) defines its accepted boundary. The
-[CLI introduction](/docs/cli/) gives reproducible user steps. Hugo remains an
+[CLI and result contract](/docs/design/decisions/cli/) defines its accepted boundary. Hugo remains an
 external renderer. Generated sites contain normal Hugo inputs.
 
 | Input | Observed baseline |

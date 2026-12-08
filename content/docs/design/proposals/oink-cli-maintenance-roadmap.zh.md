@@ -15,7 +15,7 @@ proposal_date: 2026-10-03
 
 > [!NOTE] 已实现需求记录
 > 本记录保留 R1–R8 的原始需求排期与锚点。当前 CLI 行为归属
-> [CLI 契约](/zh/docs/design/decisions/cli/)与[CLI 简介](/zh/docs/cli/)，历史验收证据归属
+> [CLI 契约](/zh/docs/design/decisions/cli/)，历史验收证据归属
 > [2026-10-04 增补](/zh/docs/design/research/2026-10-03-cli-maintenance-acceptance-r6-r8/#a18)。
 > 条件性扩展 E1–E4 尚未启动。
 

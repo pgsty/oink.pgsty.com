@@ -11,7 +11,7 @@ proposal_date: 2026-09-29
 ---
 
 > [!WARNING] Local first-stage candidate; later roadmap remains draft
-> The independent Go repository `pgsty/oink-cli` and first-stage development were authorized on 2026-09-29. Its six commands now have a local `0.1.0-dev` implementation, with final local acceptance recorded separately. Current behavior belongs to the [CLI decision and result contract](/docs/design/decisions/cli/) and [CLI introduction](/docs/cli/). Theme 1.2, its tooling descriptor, Docsy migration, version lifecycle, OpenAPI, MCP, and Studio remain proposals.
+> The independent Go repository `pgsty/oink-cli` and first-stage development were authorized on 2026-09-29. Its six commands now have a local `0.1.0-dev` implementation, with final local acceptance recorded separately. Current behavior belongs to the [CLI decision and result contract](/docs/design/decisions/cli/). Theme 1.2, its tooling descriptor, Docsy migration, version lifecycle, OpenAPI, MCP, and Studio remain proposals.
 
 | Record | Value |
 | --- | --- |
@@ -133,7 +133,7 @@ No new visual component family is required for 1.2. Correctness, accessibility, 
 
 ## First CLI release: proposed 0.1 {#cli-first}
 
-The commands below are implemented in the local `0.1.0-dev` candidate. Their current flags, result semantics, and limits are defined by the [CLI contract](/docs/design/decisions/cli/) and [CLI introduction](/docs/cli/).
+The commands below are implemented in the local `0.1.0-dev` candidate. Their current flags, result semantics, and limits are defined by the [CLI contract](/docs/design/decisions/cli/).
 
 | Command | User outcome | First-release boundary |
 | --- | --- | --- |

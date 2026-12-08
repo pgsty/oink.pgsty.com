@@ -16,7 +16,7 @@ proposal_date: 2026-10-03
 > [!NOTE] Implemented requirements record
 > This dated requirements record preserves the original R1–R8 planning scope
 > and anchors. Current CLI behavior belongs to the
-> [CLI contract](/docs/design/decisions/cli/) and [CLI introduction](/docs/cli/),
+> [CLI contract](/docs/design/decisions/cli/),
 > and historical acceptance evidence belongs to the
 > [2026-10-04 supplement](/docs/design/research/2026-10-03-cli-maintenance-acceptance-r6-r8/#a18).
 > Conditional extensions E1–E4 remain inactive.

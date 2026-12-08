@@ -6,9 +6,7 @@ weight: 80
 type: docs
 icon: fa-solid fa-terminal
 comments: false
-aliases:
-  - /docs/start/cli/
-  - /docs/start/cli-overview/
+draft: true
 ---
 
 `oink` is an optional command-line tool for OINK sites. It checks the links,

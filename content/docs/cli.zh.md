@@ -6,9 +6,7 @@ weight: 80
 type: docs
 icon: fa-solid fa-terminal
 comments: false
-aliases:
-  - /docs/start/cli/
-  - /docs/start/cli-overview/
+draft: true
 ---
 
 `oink` 是面向 OINK 站点的可选命令行工具：检查 Hugo 实际产物中的链接、锚点与翻译关系，从 Starter 创建站点，并在写入之前预览主题升级。站点仍由 Hugo 渲染，用 `oink` 管理的项目依然是普通的 Hugo 仓库。
