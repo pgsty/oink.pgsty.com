@@ -11,6 +11,7 @@ sections:
     partial: landing/sections/case-cards.html
   - type: command-box
     key: quickstart
+    partial: landing/sections/quickstart.html
   - type: faq
     key: faq
 
@@ -30,7 +31,7 @@ hero:
       url: docs/start/
       icon: fa-solid fa-rocket
       style: primary
-    - label: 1.9.0 发布说明
+    - label: 1.9 发布说明
       url: release/1.9.0/
       icon: fa-solid fa-book-open
       style: ghost
@@ -141,7 +142,7 @@ capabilities:
         - '[Code Group](docs/components/tabs/)、[FileTree](docs/components/filetree/) 与 [Fields](docs/components/fields/) 覆盖日常写作'
         - '[Gallery](docs/components/gallery/)、[Image Zoom](docs/components/image/) 与图表组件用于视觉说明'
         - '[组件](docs/components/)在 HTML、Markdown 与打印下均有确定输出'
-      value: 重型组件引擎只在用到它们的页面按需接近加载。
+      value: 重型组件引擎只在用到它们的页面按需加载。
       visual:
         type: components
         aria_label: 浏览短代码与内容组件
@@ -274,7 +275,7 @@ cases:
   eyebrow: 案例
   title: 生产站点案例
   # Items come from content/case/ — see layouts/_partials/landing/sections/case-cards.html
-  text: 第三方社区项目与 PGSTY 生态 79 个真实站点，完整收录于[案例库](case/)。
+  text: 第三方社区项目与 PGSTY 生态 70 个真实站点，完整收录于[案例库](case/)。
   columns: 3
   groups:
     - key: community
@@ -282,7 +283,7 @@ cases:
     - key: ecosystem
       title: PGSTY 生态
   footer_cta:
-    label: 浏览全部 79 个案例
+    label: 浏览全部 70 个案例
     url: case/
     icon: fa-solid fa-layer-group
   footer_guide:
@@ -299,6 +300,10 @@ quickstart:
     参考 OINK 文档（https://oink.pgsty.com/zh/docs/）及其中的各种样例，充分利用 OINK 的特性。
     站点信息：【名称、目录、内容与受众、主题、栏目、形式、风格偏好、域名、托管平台……】
   note: '想让每次会话都自动带上这份技能，见[用 AI agent 建站](docs/start/#agent-skill)。'
+  video:
+    youtube_id: 5E_SHbJt438
+    poster: images/oink-intro-poster.webp
+    title: OINK：一句提示词，用纯 Markdown 搭建网站
 
 faq:
   eyebrow: 选型之前
@@ -321,7 +326,7 @@ faq:
         见[升级与迁移](docs/admin/upgrade/)。
     - question: OINK 只适合大型文档树吗？
       answer: >-
-        不是。[79 个案例站点](docs/about/showcase/)里既有两页的小工具和个人博客，
+        不是。[70 个案例站点](docs/about/showcase/)里既有两页的小工具和个人博客，
         也有近五千页的八语种文档中心、在线书籍与 Expo 影像档案馆。外壳向下缩放和向上扩展一样自然。
     - question: 中文与其它非拉丁文字的内容怎么处理？
       answer: >-

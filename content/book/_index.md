@@ -21,7 +21,6 @@ cascade:
   theme_color_dark: '#fb923c'
   type: book
   navbar_autohide: false
-  footer_style: fat
   comments: false
   feedback: false
   book_draft_banner: true

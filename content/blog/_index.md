@@ -9,7 +9,6 @@ icon: fa-solid fa-blog
 aliases: [/blog/oink/]
 sidebar_root_for: self
 sidebar_root_link_self: true
-footer_style: fat
 comments: true
 blog_index: cards
 blog_index_toggle: true
@@ -30,7 +29,6 @@ cascade:
   images: [/images/oink.webp]
   # The other featured-image mode: a framed 16:9 banner above the title.
   featured_image: banner
-  footer_style: fat
   comments: true
   reading_time: true
   # At the end of each post, readers can also scan or copy its permalink.

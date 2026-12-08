@@ -1,0 +1,59 @@
+{{- /* Quickstart prompt box with an accompanying scroll-activated muted video.
+
+       - type: command-box
+         key: quickstart
+         partial: landing/sections/quickstart.html
+
+     Mirrors the theme's command-box section and places a single clean 16:9
+     YouTube embed right below the prompt note. Zero external requests fire at
+     initial load; when scrolled into view, assets/js/home-video.js mounts the
+     privacy-enhanced player muted and lets YouTube's own controls handle sound,
+     pause, and fullscreen. */ -}}
+{{- $page := .page -}}{{- $ok := true -}}{{- $data := .data -}}{{- $id := .id -}}
+{{- $scope := printf "landing-%s" $id -}}
+{{- $code := strings.TrimSpace (printf "%v" ($data.code | default "")) -}}
+{{- $interactive := eq (lower ($page.Store.Get "tdOutputFormat" | default "html")) "html" -}}
+{{- if not $code }}{{ warnf "%s: command-box.code is required; skipping the section" $page.Path }}{{ $ok = false }}{{ end -}}
+{{- if $interactive }}{{ $page.Store.Set "hasLanding" true }}{{ end -}}
+{{- if $ok -}}
+<section id="{{ $id }}" class="td-landing-section td-landing-command-box-section{{ with $data.class }} {{ . }}{{ end }}"{{ with $data.title }} aria-labelledby="{{ $id }}-title"{{ end }}>
+  <div class="td-site-container">
+    {{- partial "landing/heading.html" (dict "page" $page "data" $data "id" $id "compact" true) }}
+    <div class="td-landing-command-box"{{ if $interactive }} data-td-reveal{{ end }}>
+      <pre tabindex="0"><code{{ with $data.lang }} class="language-{{ . }}"{{ end }}>{{ $code }}</code></pre>
+      {{- if $interactive }}
+      <button type="button" data-td-copy-text="{{ $code }}" data-td-label-copied="{{ T "ui_code_copied" }}" aria-label="{{ T "ui_code_copy_label" }}" title="{{ T "ui_code_copy_label" }}"><i class="fa-regular fa-copy" aria-hidden="true"></i><span class="td-landing-copy-label" aria-hidden="true">{{ T "ui_code_copy_label" }}</span><span data-td-copy-status aria-live="polite"></span></button>
+      {{- end }}
+    </div>
+    {{- with $data.note }}<p class="td-landing-command-box__note">{{ partial "landing/markdown.html" (dict "page" $page "scope" (printf "%s-command-box-field-1" $scope) "value" .) }}</p>{{ end }}
+    {{- with $data.video -}}
+      {{- $videoID := strings.TrimSpace (printf "%v" (.youtube_id | default "")) -}}
+      {{- if $videoID -}}
+        {{- $watchURL := .watch_url | default (printf "https://www.youtube.com/watch?v=%s" $videoID) -}}
+        {{- $poster := "" -}}
+        {{- with .poster }}{{ $poster = partial "landing/url.html" (dict "page" $page "value" .) }}{{ end -}}
+        {{- $title := .title | default $data.title | default "OINK overview video" -}}
+    <div class="td-home-video" data-home-video data-youtube-id="{{ $videoID }}" data-frame-title="{{ $title }}">
+      <div class="td-home-video__stage">
+        {{- with $poster }}
+        <img class="td-home-video__poster" src="{{ . }}" alt="{{ $title }}" width="1280" height="720" loading="lazy" decoding="async">
+        {{- end }}
+        <a class="td-home-video__trigger" href="{{ $watchURL }}" target="_blank" rel="noopener noreferrer" data-home-video-trigger aria-label="{{ $title }}">
+          <span class="td-home-video__play" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
+        </a>
+        <div class="td-home-video__frame" data-home-video-frame aria-hidden="true"></div>
+      </div>
+      <p class="td-home-video__print-url">{{ $title }} · {{ $watchURL }}</p>
+    </div>
+        {{- if $interactive -}}
+          {{- with resources.Get "js/home-video.js" -}}
+            {{- $js := . | js.Build (dict "minify" hugo.IsProduction) -}}
+            {{- if hugo.IsProduction }}{{ $js = $js | fingerprint }}{{ end -}}
+<script src="{{ $js.RelPermalink }}" defer{{ if hugo.IsProduction }} integrity="{{ $js.Data.Integrity }}"{{ end }}></script>
+          {{- end -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+  </div>
+</section>
+{{- end -}}

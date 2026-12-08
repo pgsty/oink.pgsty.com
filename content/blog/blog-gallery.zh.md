@@ -10,6 +10,7 @@ categories: [设计]
 tags: [Oink, 画廊]
 series: [building-oink]
 series_weight: 40
+images: [/images/blog/blog-gallery.webp]
 featured_image: none
 ---
 

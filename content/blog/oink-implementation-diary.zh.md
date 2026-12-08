@@ -11,6 +11,7 @@ categories: [工程实践]
 tags: [Oink, 迁移]
 series: [building-oink]
 series_weight: 20
+images: [/images/blog/oink-implementation-diary.webp]
 ---
 
 OINK 源于一个现实痛点：手头的多个生产文档站本就同源，却把公共实现拆成了散落各处的复制文件。虽然前台外观看着一致，日常维护却要在多个仓库里来回同步。

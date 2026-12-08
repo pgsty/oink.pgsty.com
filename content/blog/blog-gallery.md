@@ -10,6 +10,7 @@ categories: [Design]
 tags: [Oink, Gallery]
 series: [building-oink]
 series_weight: 40
+images: [/images/blog/blog-gallery.webp]
 featured_image: none
 ---
 

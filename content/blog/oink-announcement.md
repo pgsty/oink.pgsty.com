@@ -13,6 +13,7 @@ categories: [Engineering]
 tags: [Oink, Architecture]
 series: [building-oink]
 series_weight: 10
+images: [/images/blog/oink-announcement.webp]
 ---
 
 Today we are publishing the OINK implementation preview: a directly evolved

@@ -12,6 +12,7 @@ categories: [Engineering]
 tags: [Oink, Migration]
 series: [building-oink]
 series_weight: 20
+images: [/images/blog/oink-implementation-diary.webp]
 ---
 
 OINK began with an awkward observation: several production documentation sites

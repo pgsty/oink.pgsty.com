@@ -9,7 +9,6 @@ icon: fa-solid fa-blog
 aliases: [/blog/oink/]
 sidebar_root_for: self
 sidebar_root_link_self: true
-footer_style: fat
 comments: true
 blog_index: cards
 blog_index_toggle: true
@@ -29,7 +28,6 @@ cascade:
   images: [/images/oink.webp]
   # 另一种题图模式：标题上方展示 16:9 带框横幅。
   featured_image: banner
-  footer_style: fat
   comments: true
   reading_time: true
   # 读者也可以在文章末尾扫码打开本文，或复制永久链接。

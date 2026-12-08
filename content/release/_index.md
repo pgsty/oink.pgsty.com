@@ -10,18 +10,18 @@ icon: fa-solid fa-tags
 aliases: [/blog/release/]
 sidebar_root_for: self
 sidebar_root_link_self: true
-footer_style: fat
 comments: true
 backlinks: false
 navbar_autohide: false
 blog_index: table
 blog_index_toggle: true
-# The whole section reads immersively: a hero opening drawn from the section
-# image, no sidebar or breadcrumb, and a clouds-free flow rail. The index
-# carries the keys itself (a cascade never applies to the page declaring it)
-# and passes the same recipe to every note below.
-images: [/images/releasenote.webp]
+# The whole section reads immersively: a hero opening, no sidebar or
+# breadcrumb, and a clouds-free flow rail. The index carries its own editorial
+# hero art (/images/release-hero.webp), while individual release notes keep
+# their classic /images/releasenote.webp artwork via cascade.
+images: [/images/release-hero.webp]
 featured_image: hero
+body_class: td-release
 sidebar_enabled: false
 toc_taxonomies: false
 # Section identity: Release notes read in emerald green.
@@ -35,18 +35,9 @@ cascade:
   toc_style: flow
   toc_taxonomies: false
   sidebar_enabled: false
-  footer_style: fat
   comments: true
   reading_time: true
   share: [x, bluesky, mastodon, reddit, hackernews, email, copy]
   feedback: false
   search_boost: 0.9
 ---
-
-> [!NOTE] Versioned history
-> Each release note records the requirements and validation of that version at release time. For current Hugo and Go requirements, see the [toolchain contract](/docs/design/architecture/#hugo-toolchain).
-
-[OINK 1.9.0](/release/1.9.0/) adds versioned manuals and audience spaces. Readers can search their edition, compare a page with another version or translation, and share a link to the version they are reading.
-
-For the changes contributed in 1.3.1, see its
-[reading repairs and contributor credits](/release/1.3.1/#thanks).

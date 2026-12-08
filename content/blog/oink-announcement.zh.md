@@ -12,6 +12,7 @@ categories: [工程实践]
 tags: [Oink, 架构]
 series: [building-oink]
 series_weight: 10
+images: [/images/blog/oink-announcement.webp]
 ---
 
 今天，我们发布 OINK 实现预览：它从 Docsy 直接演进而来，提供统一的产品页面骨架、仅依赖 Hugo 的站点构建、本地优先的浏览器依赖、通用多语言框架，以及一组从 PGSTY 文档站提炼出的可复用内容组件。
