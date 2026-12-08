@@ -8,7 +8,7 @@
 - [navigation.json](http://localhost/navigation.json)
 - [Docs](http://localhost/docs/index.md): Build a technical content site. Use shared navigation, multilingual support, and search for documentation, blogs, books, and API references.
 - [Book](http://localhost/book/index.md): Get a working OINK site from one prompt, then learn its features one layer at a time, from a single page to a published bilingual site.
-- [Case](http://localhost/case/index.md): Seventy-nine real sites across third-party open-source projects, enterprise teams, personal blogs, books, and the PGSTY ecosystem built with Oink.
+- [Case](http://localhost/case/index.md): Seventy vetted real sites across third-party open-source projects, enterprise teams, books, personal blogs, and the PGSTY ecosystem built with Oink.
 - [Blog](http://localhost/blog/index.md): Oink engineering notes, design stories, and reading shell guides
 - [Release](http://localhost/release/index.md): Oink release notes, Hugo-only build requirements, and versioned upgrade history
 
@@ -61,7 +61,7 @@
   - [Timeline](http://localhost/docs/components/timeline/index.md): Turn a Markdown definition list into a vertical timeline of dated or ordered events, for milestones, incident write-ups, product history or an agenda.
   - [Update](http://localhost/docs/components/update/index.md): Write a changelog, a "What's new" page or weekly notes as ordinary headings marked `{.update}`, with an optional date and tags under each entry.
   - [Presentation](http://localhost/docs/components/presentation/index.md): Cards, disclosures, tabs, and compact procedures across OINK's six visual presets.
-- [Customization](http://localhost/docs/customize/index.md): Configure the site brand, navigation, layout, search, languages, versions, print output, and agent output.
+- [Customization](http://localhost/docs/customize/index.md): Configure the site brand, navigation, layout, search, languages, versions, audience spaces, print output, and agent output.
   - [Configuration](http://localhost/docs/customize/config/index.md): Find every site parameter that the theme reads, with its type, default, description, and related guide.
   - [Brand and appearance](http://localhost/docs/customize/brand/index.md): Give the site your name, logo, favicon, accent color and fonts, choose a visual preset, and add your own CSS.
   - [Home and landing pages](http://localhost/docs/customize/home/index.md): Build the home page, or any product or pricing page, from sections listed in a YAML data file, with no template to write.

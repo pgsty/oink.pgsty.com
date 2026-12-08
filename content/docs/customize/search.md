@@ -77,7 +77,10 @@ first download holds only titles, headings, field entries, descriptions and
 keywords, and the palette answers from those at once. It then fetches the page
 text in the background when that file is 8 MiB or smaller, or waits for the
 reader to choose **Search page text** when it is larger or the browser asks to
-save data (`Save-Data`). To leave page text out altogether, use `summary`.
+save data (`Save-Data`). To leave page text out altogether, use `summary`. On
+multi-version or multi-space builds, each edition writes its own scoped index
+(with prefixed roles confining theirs under `/<role>/`), and production builds
+prepare page records in parallel across render workers.
 
 ## Adjusting ranking {#ranking}
 

@@ -93,14 +93,19 @@ on its own.
 
 ## Multilingual sites and 32 interface locales {#multilingual}
 
+The top ribbon and home-only mode described here are unreleased. v1.9.0 already offers language suggestions and enables them by default.
+
 OINK uses Hugo's own multilingual model: translation routing, a language
 picker ordered by weight, fallback for untranslated pages, right-to-left
 scripts, and canonical and alternate links for search engines. The interface
 comes in 32 language packs with identical keys, covering all 31 locale file
 names Docsy supports plus a generic `zh`. Each pack is written natively, with
 no English placeholders; `zh` and `zh-cn` are Simplified Chinese and `zh-tw`
-is Traditional Chinese. With `params.ui.compare: true`, readers can open an
-existing translation beside the current page and scroll both together.
+is Traditional Chinese. Multilingual sites can opt into polite top-ribbon language suggestions
+(`params.ui.language_suggest: home` or `true`, off by default) when a translation matches the
+reader's browser locale. With `params.ui.compare: true`, readers can open an
+existing translation (`B`) or another version (`V`) beside the current page in
+Duo View and scroll both together.
 
 → [Languages](/docs/customize/i18n/) · [Duo view](/docs/customize/i18n/#bilingual-view)
 
@@ -129,17 +134,18 @@ to search, and a query that starts with `>` lists only commands.
 
 ## Keyboard navigation {#keyboard}
 
-Twenty-nine single-key shortcuts are on by default (ten for navigation, nine for
-actions and ten for the view), and can be turned off for a site, a section or a single
+Thirty single-key shortcuts are on by default (ten for navigation, nine for
+actions and eleven for the view), and can be turned off for a site, a section or a single
 page. `w` and `s` move through the sidebar tree and `a` and `d` collapse and
 expand it, `q` and `e` go to the previous and next page, `k` and `j` jump to the
 previous and next heading, `h` lists the pages you read recently and `g` goes
 home. Other keys search, edit or print the page, hand it to ChatGPT or Claude,
-fold or unfold everything at once, switch the preset, color mode and
-language, open the duo view, toggle Zen Mode, and widen or narrow the reading
-column. Every shortcut stands aside while you type in a text field or compose
-with an input method. Press `'`, or click the question-mark button in the
-footer, to see all twenty-nine in three columns; keys a page cannot use are dimmed.
+fold or unfold everything at once, switch the space, preset, color mode and
+language, open translation or version Duo View, toggle Zen Mode, and widen or
+narrow the reading column. Every shortcut stands aside while you type in a text
+field or compose with an input method. Press `'`, or click the question-mark
+button in the footer, to see all thirty in three columns; keys a page cannot
+use are dimmed.
 
 → [Keyboard navigation](/docs/customize/keyboard/)
 
@@ -185,15 +191,18 @@ sends the page's URL to a third party. A site turns them on with
 
 → [AI-agent support](/docs/customize/agents/)
 
-## Versions {#versions}
+## Versions and audience spaces {#versions}
 
-Configure `params.versions` to add a version menu to the navbar. An archived
-version shows a banner that links to the current one, and the site decides
-whether the menu jumps to the matching page or to each version's home. Each
-version is a separately built and deployed static site, so no runtime service
-is involved.
+Publish multiple versions of a manual in one Hugo build using native Hugo
+versions, or connect separately built static archive sites under
+`params.versions`—or mix both in the same version menu. Search, links,
+translations, canonical SEO, and exports follow the reader's edition, archived
+pages show a banner linking to the latest release, and `params.ui.version_link`
+adds a version-specific share action. Add Hugo `roles` to publish separate
+audience spaces (such as public docs beside internal specs) with asymmetric
+language and version matrices.
 
-→ [Versions](/docs/customize/versions/)
+→ [Versions](/docs/customize/versions/) · [Spaces (roles)](/docs/customize/roles/)
 
 ## See for yourself {#verify}
 

@@ -16,12 +16,12 @@ search_keywords: [命令面板, command palette, Cmd+K, Ctrl+K, 快捷键, 页�
 | <kbd>⌘</kbd> / <kbd>Ctrl</kbd> + <kbd>K</kbd> | 完整搜索态；再按一次关闭 |
 | <kbd>/</kbd> | 完整搜索态 |
 | <kbd>&#92;</kbd> | 纯命令态（等于预填了 `>`） |
-| <kbd>f</kbd> / <kbd>c</kbd> | 同上两者，由[键盘导航](/zh/docs/customize/keyboard/)提供 |
+| <kbd>f</kbd> / <kbd>c</kbd> | 完整搜索态（`f`）与纯命令态（单空间站点的 `c`；多角色站点上 <kbd>c</kbd> 用于切换[受众空间](/zh/docs/customize/roles/)），由[键盘导航](/zh/docs/customize/keyboard/)提供 |
 | 在框里输入 `>` 开头的查询 | 纯命令态 |
 
-在不便按到 <kbd>&#92;</kbd> 的键盘布局上，改按 <kbd>c</kbd> 或输入 `>` 即可。
+在不便按到 <kbd>&#92;</kbd> 的键盘布局上，在搜索框里输入 `>` 即可，单空间站点也可以改按 <kbd>c</kbd>。
 
-<kbd>/</kbd>、<kbd>&#92;</kbd>、<kbd>f</kbd>、<kbd>c</kbd> 都是裸单键，会给输入让行：焦点位于 input、textarea、select 或 `contenteditable` 中，以及正在用输入法组字时，按键作为普通字符输入。带修饰键的 <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>K</kbd> 可以在输入框里打开面板，但同样会给输入法组字让行。
+<kbd>/</kbd>、<kbd>&#92;</kbd>、<kbd>f</kbd> 以及（单空间站点的）<kbd>c</kbd> 都是裸单键，会给输入让行：焦点位于 input、textarea、select 或 `contenteditable` 中，以及正在用输入法组字时，按键作为普通字符输入。带修饰键的 <kbd>⌘</kbd>/<kbd>Ctrl</kbd> + <kbd>K</kbd> 可以在输入框里打开面板，但同样会给输入法组字让行。
 所有打开面板的快捷键都会让行于其他已打开的原生对话框或可见的 ARIA 对话框，
 包括固定定位的对话框；隐藏的 ARIA 对话框不会阻止快捷键。
 
@@ -38,14 +38,14 @@ search_keywords: [命令面板, command palette, Cmd+K, Ctrl+K, 快捷键, 页�
 **由以下配置决定**：`params.ui.quick_links`。
 {{< /card >}}
 {{< card title="页面操作" icon="fa-solid fa-file-lines" badge="2" >}}
-复制 Markdown、在 ChatGPT / Claude 中打开、查看 Markdown 源码、查看修改历史、编辑本页、新建子页、提交文档／项目议题、打印整节、打开双列视图（`compare_translations`）。
+复制 Markdown、复制此版本链接（`copy_version_link`）、在 ChatGPT / Claude 中打开、查看 Markdown 源码、查看修改历史、编辑本页、新建子页、提交文档／项目议题、打印整节、打开双列视图（`compare_translations` / `compare_versions`）。
 
-**由以下配置决定**：仓库配置、`assistant_links`、本页是否有 Markdown 输出；双列视图还取决于 `params.ui.compare` 与同源译文。
+**由以下配置决定**：仓库配置、`assistant_links`、`params.ui.version_link`（非共享的版本化页面）、本页是否有 Markdown 输出；双列视图还取决于 `params.ui.compare` 与同源译文或原生版本对应页。
 {{< /card >}}
 {{< card title="偏好设置" icon="fa-solid fa-sliders" badge="3" >}}
 切换空间（多角色站点） → 切换语言 → 切换版本 → 切换风格 → 切换主题。
 
-**由以下配置决定**：站点是否配了多版本、多语言、视觉预设菜单（`preset_menu`）与深浅色菜单。
+**由以下配置决定**：站点是否配了多角色（空间）、多语言、多版本、视觉预设菜单（`preset_menu`）与深浅色菜单。
 {{< /card >}}
 {{< card title="命令" icon="fa-solid fa-terminal" badge="4" >}}
 复制链接（`copy_link`）、打开仓库（`open_github`）、打开[浏览历史](/zh/docs/customize/keyboard/#history)，之后是站点自定义命令。
@@ -99,11 +99,12 @@ languages:
               keywords: [缺陷, 支持, 路线图]
 ```
 
-上面是本站在用的那一条。字段共七个。写入其它键或无效记录时会告警并丢弃该命令：
+上面是本站在用的那一条。字段共八个。写入其它键或无效记录时会告警并丢弃该命令：
 
 - `id` 必填，小写字母开头，只能用小写字母、数字、下划线和短横线；不能与内建动作 ID 重名。
 - `title` 显示在面板里；`description` 是它下面那行小字；`icon` 是一对 Font Awesome class。
 - `keywords` 是数组，参与匹配但不显示，用于收纳读者可能输入的检索词。
+- `roles` 可选，由 Hugo 角色名组成的白名单，将该命令限定在指定[受众空间](/zh/docs/customize/roles/#scoping)内显示。
 - `url` 与 `action` **有且只能有一个**。`url` 只接受 `http`/`https` 的完整地址、站内路径，或 `#` 开头的页内锚点；带主机名的地址在新标签打开。`action` 引用一个内建动作 ID。
 
 > [!WARNING] 不要用 `action:` 给内建动作起别名
@@ -152,7 +153,7 @@ params:
           icon: fa-solid fa-comments
 ```
 
-`{url}`、`{title}`、`{markdown_url}` 三个占位符会被替换成当前页面的值。
+`{url}`、`{title}`、`{markdown_url}` 三个占位符会被替换成当前页面的值。多角色站点中，每条链接还可以声明可选的 `roles` 白名单（例如 `roles: [spec]`），仅在指定[受众空间](/zh/docs/customize/roles/#scoping)中显示。
 
 「编辑本页」「查看修改历史」「提 issue」这些动作是否可用，取决于仓库相关的配置，见[仓库与页面信息](/zh/docs/customize/repository/)；「复制 Markdown」「查看 Markdown 源码」需要页面开了 `markdown` 输出，见 [Agent 支持](/zh/docs/customize/agents/)。
 
@@ -163,7 +164,7 @@ params:
 - **页面结果** 来自本地搜索索引。索引未生成或下载失败时，面板照常打开、照常执行命令，页面那部分显示「页面索引暂不可用，操作仍可使用」。
 - **命令与动作** 来自页面里内嵌的一段 JSON 清单，不需要网络。
 
-打印态不装配面板，打印输出里没有它；关闭 `offline_search` 后同样没有面板，此时 <kbd>f</kbd> 与 <kbd>c</kbd> 静默，不影响正常输入。
+打印态不装配面板，打印输出里没有它；关闭 `offline_search` 后同样没有面板，此时 <kbd>f</kbd>（以及单空间站点的 <kbd>c</kbd>）静默，不影响正常输入。
 
 ## 使用当前查询的站点操作 {#search-tail}
 

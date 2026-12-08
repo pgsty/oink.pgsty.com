@@ -30,4 +30,4 @@ no_list: true
 | 做一个发布下载页：版本卡片、资产表、校验和 | [发布与下载页](/zh/docs/write/releases/) |
 | 发布 OpenAPI 参考 | [API 文档](/zh/docs/write/openapi/) |
 | 用两种语言写作：成对文件、对齐的锚点、未翻译的页面 | [多语言](/zh/docs/customize/i18n/) |
-| 查某个组件的语法与参数 | [组件总览](/zh/docs/components/) |
+| 查某个组件的语法与参数 | [组件参考](/zh/docs/components/) |

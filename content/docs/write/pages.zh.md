@@ -110,7 +110,7 @@ ID 用短横线连接的小写英文单词，在页面内唯一。
 | 公式 | `math` 围栏，或用 `$$` 包住的块级公式 | [公式](/zh/docs/components/math/) |
 | 图片与媒体 | 独立成段的图片／视频／音频后面跟一行 `{caption="…"}` | [图片](/zh/docs/components/image/) · [视频](/zh/docs/components/video/) · [音频](/zh/docs/components/audio/) |
 
-少数 Markdown 表达不了的组件使用短代码：徽章、按键（裸 `<kbd>` 同样渲染为键帽）、引用文件、终端录像，以及 Book 的图表式例系列，语法见[组件总览](/zh/docs/components/)。
+少数 Markdown 表达不了的组件使用短代码：徽章、按键（裸 `<kbd>` 同样渲染为键帽）、引用文件、终端录像，以及 Book 的图表式例系列，语法见[组件参考](/zh/docs/components/)。
 
 这些写法可以组合使用。下面在步骤里放了代码围栏和提示块：
 
@@ -154,7 +154,7 @@ ID 用短横线连接的小写英文单词，在页面内唯一。
 
 三种写法都指向带尾部斜杠的目录式路由（`/zh/docs/write/pages/`），这是 Hugo 默认的发布方式。双语站点中，链接指向逻辑页面，而不是某个 `.zh.md` 文件，两种语言使用相同的片段 ID。
 
-在开发版主题中，中英文源文件都可以写逻辑路径，例如 `/docs/install/`。链接钩子在当前版本和语言中查找目标，保留查询参数和片段，遇到缺页时告警并写明链接所在的文件。同目录文件可以写成 `install.md`，`../install/` 这类相对 URL 按浏览器的方式解析。跨目录的链接优先写逻辑绝对路径，方便移动源文件。页面改址后，把旧地址加入 `aliases`，同时将站内链接更新到新地址；仍然使用别名的链接保持原地址，经重定向到达改址后的页面。要链接到页面的 Markdown 输出，写它的发布路由，例如 `/docs/install/index.md`。对页面包来说，这个路径同时是它的源文件，因此会打开页面本身。
+中英文源文件都可以直接写逻辑路径，例如 `/docs/install/`。链接钩子在当前版本和语言中查找目标，保留查询参数和片段，遇到缺页时告警并写明链接所在的文件。同目录文件可以写成 `install.md`，`../install/` 这类相对 URL 按浏览器的方式解析。跨目录的链接优先写逻辑绝对路径，方便移动源文件。页面改址后，把旧地址加入 `aliases`，同时将站内链接更新到新地址；仍然使用别名的链接保持原地址，经重定向到达改址后的页面。要链接到页面的 Markdown 输出，写它的发布路由，例如 `/docs/install/index.md`。对页面包来说，这个路径同时是它的源文件，因此会打开页面本身。
 
 外链在当前标签页打开。裸 HTML 会保留你写的地址。站点自己的 `layouts/_markup/render-link.html` 会覆盖主题钩子，在其中调用 `partial "content/site-link.html" (dict "page" .PageInner "value" .Destination)` 并使用返回的 `href`，即可沿用主题的解析规则。在原生多版本站点中，跨语言链接可显式加上语言前缀。Hugo 的 `ref` 指定语言时可能丢失当前版本。详见[多版本](/zh/docs/customize/versions/#native-versions)。
 
@@ -210,6 +210,6 @@ hugo --printPathWarnings
 
 - [组织内容](/zh/docs/write/organize/) — 目录结构如何决定侧栏
 - [页面参数](/zh/docs/write/frontmatter/) — front matter 全表
-- [组件总览](/zh/docs/components/) — 每个组件的语法与参数
+- [组件参考](/zh/docs/components/) — 每个组件的语法与参数
 - [多语言](/zh/docs/customize/i18n/) — 双语对等文件与缺译回退
 - [本地预览](/zh/docs/admin/preview/) — `hugo server` 的常用开关

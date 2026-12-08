@@ -117,7 +117,7 @@ OINK 把西文字体作为本地字体随主题分发、从你自己的站点加
 | Ink | Palatino | Palatino，章节为斜体 | 标题与界面用楷体，正文用仿宋，缺少时为宋体 |
 | News | 系统衬线字体 | 粗重的 Times New Roman | 通篇宋体，标题用最粗的一档 |
 | Terminal | IBM Plex Mono，打印时用 IBM Plex Sans | IBM Plex Mono | 通篇黑体 |
-{.wide}
+{.fields}
 
 Paper 与 Slate 的代码字体是 IBM Plex Mono，字标是 Chakra Petch。Plex Sans 与 Inter 包含拉丁、西里尔、希腊与越南语字符。中文的强调与引文在读者装有楷体时改用楷体，汉字不会被强行倾斜；Terminal 则改为给强调文字着色。
 
@@ -340,13 +340,13 @@ Hugo 只压缩这个文件、不编译它，所以要写 CSS 而不是 SCSS：`/
 | `--td-brand-silk` | 次要文字 |
 | `--td-brand-line-strong` | 加重的分隔线 |
 | `--td-brand-shadow-sm`、`--td-brand-shadow-md` | 阴影 |
-{.wide}
+{.fields}
 
 无论改了哪些颜色，都要在两种模式下检查悬停、聚焦、禁用与选中状态：正文对比度至少 4.5:1，大号文字至少 3:1。
 
 ### 站点自有外壳的样式 {#bundles}
 
-自带版式的页面（例如手工搭建的首页）可以只借用主题的一部分样式，而不引入阅读外壳。这类布局不加载每个 OINK 页面都用的 `main` 样式表，而是按名称取一份较小的样式表：
+自带版式的页面（例如手工搭建的首页）可以只借用主题的一部分样式，而不引入阅读外壳。常规 OINK 页面调用 `partial "head-css.html" .`，按页加载核心 `main` 样式表以及所需布局或预设包（`landing-page`、`expo`、`experimental-presets`，并在打开双列视图时动态加载 `compare`）。站点自有外壳则可以按名称取一份较小的样式表：
 
 | 名称 | 内容 |
 | --- | --- |

@@ -329,7 +329,7 @@ analytics service.
 
 ## Content Security Policy {#csp}
 
-The language suggestion adds one inline decision script on pages with published translations. All languages share its bytes. Include its hash from the final HTML when using a hash-based policy.
+The unreleased ribbon slot has two independent inline scripts. An enabled language suggestion with a published translation emits one. A dismissible announcement emits the other. Each has identical bytes across locales within a build. Hash the exact bytes between the script tags in the final published HTML and add each required hash to `script-src`. A static announcement or version notice needs no extra hash. If scripts are blocked, announcement text and links remain visible, the close button stays hidden and the language suggestion stays inactive.
 
 The theme's scripts, fonts and icons are all served from your own origin, but
 `script-src 'self'; style-src 'self'` alone still blocks parts of an ordinary

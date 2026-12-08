@@ -8,19 +8,9 @@ LLMS index: [llms.txt](/llms.txt)
 
 ---
 
-> [!NOTE] Versioned history
-> Each release note records the requirements and validation of that version at release time. For current Hugo and Go requirements, see the [toolchain contract](/docs/design/architecture/#hugo-toolchain).
-
-[OINK 1.9.0](/release/1.9.0/) adds versioned manuals and audience spaces. Readers can search their edition, compare a page with another version or translation, and share a link to the version they are reading.
-
-For the changes contributed in 1.3.1, see its
-[reading repairs and contributor credits](/release/1.3.1/#thanks).
-
----
-
 Section pages:
 
-- [OINK 1.9.0 — Versioned manuals and audience spaces](/release/1.9.0/): Publish versioned manuals, audience spaces, Duo View and language suggestions, with upgrade notes for site owners.
+- [OINK 1.9.0 — Native multi-version manuals, audience spaces, and version Duo View](/release/1.9.0/): Publish multi-version manuals and audience spaces in one Hugo build, compare versions side by side in Duo View, offer polite language suggestions, unify version-aware SEO and JSON-LD, support six Git forges, and split CSS and search builds for faster delivery.
 - [OINK 1.8.0 — Six visual styles, unified media controls, and native social callouts](/release/1.8.0/): Expand the visual system to six styles with dedicated dark modes (Paper, Slate, GitHub, Ink, News, Terminal), replace native audio/video strips with one themed progress bar, and quote social posts as native `> [!SOCIAL]` callouts.
 - [OINK 1.7.0 — Six components, typeset copy, and 29 shortcuts](/release/1.7.0/): Add Timeline, Update, Video, Audio, Social, and Map components; introduce typeset rich-text copy, a sheet of 29 shortcuts with browsing history and reading-width steps, and preset-specific CJK typography.
 - [OINK 1.6.0 — Plain CSS and BM25 local search](/release/1.6.0/): Replace Sass with plain CSS for Hugo 0.170+ compatibility, remove Bootstrap JS and Lunr, introduce scanning BM25 local search with split indexes and field anchors, and upgrade bundled runtimes.

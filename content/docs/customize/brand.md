@@ -172,7 +172,7 @@ the reader's system, and the theme ships no Chinese font file. Each
 | Ink | Palatino | Palatino; italic for sections | Kai headings and chrome over Fangsong text, or Song where they are missing |
 | News | A system serif | Times New Roman, heavy | Song throughout, heaviest in headlines |
 | Terminal | IBM Plex Mono, IBM Plex Sans in print | IBM Plex Mono | Hei throughout |
-{.wide}
+{.fields}
 
 Code is IBM Plex Mono and the wordmark Chakra Petch in Paper and Slate. Plex
 Sans and Inter include Latin, Cyrillic, Greek and Vietnamese. Chinese emphasis
@@ -477,7 +477,7 @@ to outrank Paper's dark palette.
 | `--td-brand-silk` | Secondary text |
 | `--td-brand-line-strong` | Strong rules |
 | `--td-brand-shadow-sm`, `--td-brand-shadow-md` | Shadows |
-{.wide}
+{.fields}
 
 Whatever you recolor, check hover, focus, disabled and selected states in both
 modes: body text needs 4.5:1 contrast and large text 3:1.
@@ -485,9 +485,11 @@ modes: body text needs 4.5:1 contrast and large text 3:1.
 ### Styles for a site-owned shell {#bundles}
 
 A page with its own layout, such as a hand-built home page, can use parts of
-the theme's styling without the reading shell. Instead of `main`, the
-stylesheet every OINK page loads, such a layout asks for a smaller stylesheet
-by name:
+the theme's styling without the reading shell. Ordinary OINK pages call
+`partial "head-css.html" .`, which loads the `main` stylesheet plus layout or
+preset bundles (`landing-page`, `expo`, `experimental-presets`) only where
+needed (and fetches `compare` dynamically when Duo View opens). A custom shell
+instead asks for a smaller stylesheet by name:
 
 | Name | Contents |
 | --- | --- |

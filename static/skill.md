@@ -31,8 +31,10 @@ What you have to work with:
   callouts, steps, cards, tabs, annotated code, diagrams and charts, timelines,
   changelog entries, themed video and audio players, quoted posts (`> [!SOCIAL]`), maps;
 - local search with a command palette, 30 keyboard shortcuts with local
-  browsing history, typeset rich-text copy, 32 interface languages, Duo View
-  for translations, versions, and taxonomies;
+  browsing history, typeset rich-text copy, 32 interface languages, polite
+  language suggestions, Duo View for translations and versions, native
+  multi-version builds and audience spaces, six-forge repository links, QR
+  sharing, and taxonomies;
 - six visual presets (Paper default, Slate, GitHub, Ink, News, Terminal) with
   distinct dark modes and preset-specific CJK system typography, print, and
   Markdown and `llms.txt` outputs for agents.
@@ -45,7 +47,7 @@ one page, and its translation if there is one) before scaling up.
 
 ## Learn from real sites
 
-The [case library](https://oink.pgsty.com/case/) documents 79 production OINK
+The [case library](https://oink.pgsty.com/case/) documents 70 production OINK
 sites. Each write-up explains the design, its trade-offs, and which parts the
 site built itself rather than taking from the theme; those parts are not OINK
 features and may not suit your project. Each name below links to its write-up
@@ -171,20 +173,21 @@ running the rest.
 - [Sanbei's Blog](https://oink.pgsty.com/case/sanbei-blog/)
   ([site](https://sanbei101.github.io/blog/), [source](https://github.com/sanbei101/blog)):
   dated essays beside a structured guide section.
-- [blog.xjkj.org](https://oink.pgsty.com/case/xjkj-blog/)
-  ([site](https://blog.xjkj.org/), [source](https://github.com/wzemc/blog)):
-  no hero at all; the card-grid post index is the front door.
-- [hongyu](https://oink.pgsty.com/case/hongyu-docs/)
-  ([site](https://le0shy.github.io/my-docs/), [source](https://github.com/Le0shy/my-docs)):
-  essays, a knowledge base, and book and film reviews in one site.
+- [Zhang Muchuan](https://oink.pgsty.com/case/zhangmuchuan/)
+  ([site](https://ayusne.github.io/zhangmuchuan/), [source](https://github.com/AyuSne/zhangmuchuan)):
+  a bespoke Paper, Ink, and Vermilion essay and translation blog.
+- [KK's Blog](https://oink.pgsty.com/case/spin6lock/)
+  ([site](https://spin6lock.github.io/), [source](https://github.com/spin6lock/spin6lock.github.io)):
+  no hero at all; a 217-post chronological list migrated from Jekyll is the front door.
+- [Yongjie Xue](https://oink.pgsty.com/case/yongjiexue/)
+  ([site](https://www.yongjiexue.io/), [source](https://github.com/yongjiexue88/yongjiexue88.github.io)):
+  a multi-column distributed systems, database, and AI blog.
 - [Vianlex's Wiki](https://oink.pgsty.com/case/vianlex-wiki/)
   ([site](https://vianlex.github.io/), [source](https://github.com/vianlex/vianlex.github.io)):
   a 150-page knowledge base entered through landing cards.
-- [Le Shi Handbook](https://oink.pgsty.com/case/le-shi/)
-  ([site](https://le-shi.github.io/), [source](https://github.com/le-shi/le-shi.github.io))
-  and [Homelab IaC](https://oink.pgsty.com/case/homelab-iac/)
+- [Homelab IaC](https://oink.pgsty.com/case/homelab-iac/)
   ([site](https://blue126.github.io/IaC/), [source](https://github.com/blue126/IaC)):
-  personal operations manuals; the second lives beside its infrastructure code.
+  a Proxmox cluster operations manual co-located with its Terraform and Ansible code.
 
 ### Albums, archives, and exhibitions
 
@@ -253,7 +256,7 @@ are relative to `/docs/`.
 | adding languages, or Duo View | `customize/i18n/` |
 | setting up search and the command palette | `customize/search/`, `customize/panel/` |
 | linking to the repository; crediting upstream sources | `customize/repository/` |
-| tagging pages; publishing several product versions | `customize/taxonomy/`, `customize/versions/` |
+| tagging pages; publishing several product versions or audience spaces | `customize/taxonomy/`, `customize/versions/`, `customize/roles/` |
 | printing a page or a whole section | `customize/print/` |
 | serving Markdown and `llms.txt` to agents | `customize/agents/` |
 | looking up keyboard shortcuts | `customize/keyboard/` |

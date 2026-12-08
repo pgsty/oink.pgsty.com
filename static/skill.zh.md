@@ -18,7 +18,7 @@ OINK 是本地优先的 Hugo 模块主题，硬分叉自 Docsy。一个 OINK 站
 - Docs、Book、Blog、Swagger 四种阅读外壳，以及 Expo 相册；
 - 用 YAML 数据拼出来的首页和落地页，有 22 种区块可选；
 - 内容组件，大多是纯 Markdown 加一行属性：提示框、步骤、卡片、标签页、带注释的代码、图表、时间线、更新日志条目、主题化视频和音频播放器、帖子引用（`> [!SOCIAL]`）、地图；
-- 带命令面板的本地搜索、30 个键盘快捷键与本地浏览历史、排版富文本复制、32 种界面语言、对照译文的双列视图、多版本、分类标签；
+- 带命令面板的本地搜索、30 个键盘快捷键与本地浏览历史、排版富文本复制、32 种界面语言、无打扰语言建议条、对照译文与版本的双列视图、原生多版本与受众空间、六大代码平台仓库链接、二维码分享与分类标签；
 - 六套外观预设（默认 Paper、Slate、GitHub、Ink、News、Terminal）及各自独立的深色模式与系统中文排版、打印，以及给 agent 读的 Markdown 和 `llms.txt` 输出。
 
 它不提供 CMS、登录、数据库或自动翻译。
@@ -27,7 +27,7 @@ OINK 是本地优先的 Hugo 模块主题，硬分叉自 Docsy。一个 OINK 站
 
 ## 参考真实站点
 
-[案例库](https://oink.pgsty.com/zh/case/)收录了 79 个线上运行的 OINK 站点。每篇介绍都讲了设计思路和取舍，并分清哪些是站点自己写的、哪些来自主题；站点自己写的部分不是 OINK 功能，未必适合你的项目。下面每个名字都链接到它的介绍（URL 后加 `index.md` 可读 Markdown），后面跟着线上站点，源码公开的还附上源码。
+[案例库](https://oink.pgsty.com/zh/case/)收录了 70 个线上运行的 OINK 站点。每篇介绍都讲了设计思路和取舍，并分清哪些是站点自己写的、哪些来自主题；站点自己写的部分不是 OINK 功能，未必适合你的项目。下面每个名字都链接到它的介绍（URL 后加 `index.md` 可读 Markdown），后面跟着线上站点，源码公开的还附上源码。
 
 挑最接近的一两个，先像读者一样逛一遍线上站点，再读源码。借鉴组织思路，配置要按自己的情况改；其余的由用户的内容和品味决定。
 
@@ -74,10 +74,11 @@ Book 外壳会给章节、图和表编号，解析交叉引用，并支持整书
 - [vonng.com](https://oink.pgsty.com/zh/case/vonng-com/)（[站点](https://vonng.com/)、[源码](https://github.com/Vonng/vonng.com)）：1,344 页的双语博客，有专栏和作者展示。
 - [Nekonull's Garden](https://oink.pgsty.com/zh/case/nekonull/)（[站点](https://nekonull.me/)、[源码](https://github.com/jerrylususu/jerrylususu.github.io)）：长文、短分享和 TIL 笔记，首页以排版为主。
 - [Sanbei's Blog](https://oink.pgsty.com/zh/case/sanbei-blog/)（[站点](https://sanbei101.github.io/blog/)、[源码](https://github.com/sanbei101/blog)）：按日期发布的文章，旁边是一个结构化的指南栏目。
-- [blog.xjkj.org](https://oink.pgsty.com/zh/case/xjkj-blog/)（[站点](https://blog.xjkj.org/)、[源码](https://github.com/wzemc/blog)）：没有 Hero，卡片网格的文章索引就是首页。
-- [hongyu](https://oink.pgsty.com/zh/case/hongyu-docs/)（[站点](https://le0shy.github.io/my-docs/)、[源码](https://github.com/Le0shy/my-docs)）：随笔、知识库和书影评论放在同一个站点里。
+- [张暮川](https://oink.pgsty.com/zh/case/zhangmuchuan/)（[站点](https://ayusne.github.io/zhangmuchuan/)、[源码](https://github.com/AyuSne/zhangmuchuan)）：在 Paper 基础上打造「纸·墨·朱」视觉的随笔与译文博客。
+- [KK 的博客](https://oink.pgsty.com/zh/case/spin6lock/)（[站点](https://spin6lock.github.io/)、[源码](https://github.com/spin6lock/spin6lock.github.io)）：没有 Hero，217 篇从 Jekyll 迁移的工程博文直入时间线首页。
+- [Yongjie Xue](https://oink.pgsty.com/zh/case/yongjiexue/)（[站点](https://www.yongjiexue.io/)、[源码](https://github.com/yongjiexue88/yongjiexue88.github.io)）：多专栏分布式系统、数据库与 AI 工程博客。
 - [Vianlex's Wiki](https://oink.pgsty.com/zh/case/vianlex-wiki/)（[站点](https://vianlex.github.io/)、[源码](https://github.com/vianlex/vianlex.github.io)）：150 页的个人知识库，从首页卡片进入。
-- [Le Shi 系统手册](https://oink.pgsty.com/zh/case/le-shi/)（[站点](https://le-shi.github.io/)、[源码](https://github.com/le-shi/le-shi.github.io)）和 [Homelab IaC](https://oink.pgsty.com/zh/case/homelab-iac/)（[站点](https://blue126.github.io/IaC/)、[源码](https://github.com/blue126/IaC)）：个人运维手册；后者和它管理的基础设施代码放在一起。
+- [Homelab IaC](https://oink.pgsty.com/zh/case/homelab-iac/)（[站点](https://blue126.github.io/IaC/)、[源码](https://github.com/blue126/IaC)）：与 Terraform / Ansible 基础设施代码同源维护的 Proxmox 集群运维手册。
 
 ### 相册、档案馆与展览
 
@@ -121,7 +122,7 @@ Book 外壳会给章节、图和表编号，解析交叉引用，并支持整书
 | 增加语言，或使用双列视图 | `customize/i18n/` |
 | 配置搜索和命令面板 | `customize/search/`、`customize/panel/` |
 | 关联代码仓库，标注上游来源 | `customize/repository/` |
-| 给页面打标签，发布多个产品版本 | `customize/taxonomy/`、`customize/versions/` |
+| 给页面打标签，发布多个产品版本或受众空间 | `customize/taxonomy/`、`customize/versions/`、`customize/roles/` |
 | 打印一页或整个分区 | `customize/print/` |
 | 给 agent 提供 Markdown 和 `llms.txt` | `customize/agents/` |
 | 查键盘快捷键 | `customize/keyboard/` |

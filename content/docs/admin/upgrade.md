@@ -83,7 +83,37 @@ between install methods are in
 
 ## Upgrading to 1.9.0 {#preparing-1-9-0}
 
-Check version-prefixed links at your host, test your navigation in each language, and review custom head and comparison templates. The [1.9.0 release notes](/release/1.9.0/#upgrade) list the changes for existing sites.
+Review the [1.9.0 release notes](/release/1.9.0/) and check these items before
+pinning `v1.9.0`:
+
+- **Custom `head.html` overrides.** Stylesheets are now split by layout and
+  feature (`expo`, `landing-page`, `experimental-presets`, and on-demand
+  `compare` for Duo View). If your site replaces `head.html`, call
+  `partial "head-css.html" .` on every page so each layout gets the right
+  bundles.
+- **Custom `compare/targets.html` overrides.** Existing translation targets may
+  omit `version`; cross-version targets must pass their actual version name.
+- **Version links (`params.ui.version_link`).** Configure version-prefixed
+  routes or redirects at your host before turning on **Copy version link**
+  (`copy_version_link`), and mark cross-edition sections (`blog`, `case`,
+  `release`) with `version_shared: true`.
+- **Keyboard shortcuts and Schema.org JSON-LD.** Update any site help text that
+  lists single-key shortcuts: **C** switches spaces (or opens commands on a
+  single-space site), **V** opens version Duo View (or cycles versions), and
+  **`\`** opens commands directly. Structured data now emits one `<head>`
+  JSON-LD `@graph` instead of `itemscope`/`itemprop` microdata.
+- **Local search and link checks.** Rebuild a nested reading page with local
+  search enabled and verify a body-phrase query; review any new
+  `params.links.missing` warnings.
+
+### Custom `render-link.html` overrides {#native-version-upgrade}
+
+If your site overrides `layouts/_markup/render-link.html`, pass its `.PageInner`
+and `.Destination` to `content/site-link.html` when adopting native versions.
+Render the returned `href` and preserve its `latest`, `version` or `missing`
+state in `data-td-link`. A site override takes precedence over the module hook.
+See [Writing links](/docs/write/pages/#links) and
+[Versions](/docs/customize/versions/#native-versions).
 
 ## What to do after upgrading {#after-upgrade}
 
@@ -141,10 +171,6 @@ hugo --gc --minify
 
 Republishing the previous deployment itself is covered in
 [Deploy](/docs/admin/deploy/#rollback).
-
-## Development version {#native-version-upgrade}
-
-If your site overrides `layouts/_markup/render-link.html`, pass its `.PageInner` and `.Destination` to `content/site-link.html` when adopting native versions. Render the returned `href` and preserve its `latest`, `version` or `missing` state in `data-td-link`. A site override takes precedence over the module hook. See [Writing links](/docs/write/pages/#links) and [Versions](/docs/customize/versions/#native-versions).
 
 ## Upgrade to 1.8.0 {#preparing-1-8-0}
 

@@ -17,6 +17,21 @@ from the same repository.
 > sitemap and asks crawlers to skip its pages. Enforce authentication for
 > `/<role>/*` at the reverse proxy or CDN.
 
+## Three dimensions and when to use spaces {#when-to-use}
+
+Hugo arranges the three site dimensions in a fixed URL prefix order:
+`/<role>/<version>/<lang>/…`. Each default dimension omits its prefix unless
+you set `defaultContentRoleInSubdir: true`,
+`defaultContentVersionInSubdir: true`, or
+`defaultContentLanguageInSubdir: true`.
+
+Choose **spaces (`roles`)** inside one Hugo project when multiple audiences
+share the same theme setup, components, or cross-references—for example,
+public docs beside an `/enterprise/` edition or an internal `/spec/` working
+copy gated by your proxy. Choose **separate Hugo repositories** when audiences
+have independent release cadences, untrusted contributors, or strict build-time
+isolation requirements that should not rely on reverse-proxy rules.
+
 ## Asymmetric spaces in one project {#setup}
 
 Different spaces rarely share the exact same languages and versions. A public
@@ -102,8 +117,13 @@ under `languages.<lang>.params.ui.roles.<role>`):
 | `icon` | string | `""` | Optional Font Awesome class pair, such as `fa-solid fa-lock` |
 | `listed` | boolean | `true` | Include this space in public role switchers and `switch_role` choices |
 | `index` | boolean | `true` | When `false`, emits `<meta name="robots" content="noindex, nofollow">` and an empty `<urlset>` in `sitemap.xml` |
+{.fields meta="type default"}
 
-`params.ui.role_menu` overrides the localized **Space** menu title.
+`params.ui.role_menu` overrides the localized **Space** menu title. Hugo's own
+top-level keys `roles`, `defaultContentRole`, and `defaultContentRoleInSubdir`
+define the spaces and their path prefixes. Readers switch spaces from the
+navbar compass, the footer utility bar (first icon, ahead of language and
+version), the command palette (`switch_role`), or by pressing {{< kbd "C" >}}.
 
 ## Scoped menus, commands, links, and versions {#scoping}
 
@@ -201,8 +221,17 @@ and fragment. Old Markdown addresses link to the current source. Existing
 print URLs and feed subscriptions still work. Unmounted English and historical
 SPEC pages return 404.
 
-Docs offers the v1.9 development manual and the archived v1.8 manual in both
+Docs offers the current v1.9 manual and the archived v1.8 manual in both
 languages, the two versions the site declares in `hugo.yml`. Open
 `/en/docs/start/from-scratch/` and switch versions to read each installation
 guide. Press **V** to compare them side by side. Run `make spec-check` and
 `make spec-browser` to verify this configuration.
+
+## Related {#related}
+
+- [Versions](/docs/customize/versions/) — native multi-version manuals and `version_shared`
+- [Languages](/docs/customize/i18n/) — multilingual sites and Duo View ({{< kbd "B" >}} / {{< kbd "V" >}})
+- [Navigation and menus](/docs/customize/navigation/) — navbar and footer controls, `params.roles` on menus
+- [Command palette](/docs/customize/panel/) — `switch_role` and `roles`-scoped custom commands
+- [Keyboard navigation](/docs/customize/keyboard/) — {{< kbd "C" >}} space switching and {{< kbd "V" >}} version comparison
+- [Configuration](/docs/customize/config/#languages-versions) — full reference for `roles`, `versions`, and `params.ui.roles`

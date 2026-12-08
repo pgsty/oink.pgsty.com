@@ -232,7 +232,8 @@ keyboard_nav: false
 
 ## 相关 {#related}
 
-- [命令面板](/zh/docs/customize/panel/)：{{< kbd "/" >}}、{{< kbd "F" >}}、{{< kbd `\` >}} 和 {{< kbd "C" >}} 打开的对话框
+- [命令面板](/zh/docs/customize/panel/)：{{< kbd "/" >}}、{{< kbd "F" >}}、{{< kbd `\` >}} 以及单空间站点上 {{< kbd "C" >}} 打开的对话框
+- [多版本](/zh/docs/customize/versions/)与[受众空间](/zh/docs/customize/roles/)：{{< kbd "V" >}} 与 {{< kbd "C" >}} 切换的版本与空间
 - [全文检索](/zh/docs/customize/search/)：命令面板里页面结果的来源
 - [布局与页面类型](/zh/docs/customize/layout/)：哪些页面有侧栏和目录，从而决定哪些键有效
 - [按键](/zh/docs/components/kbd/)：在自己的页面里书写键帽

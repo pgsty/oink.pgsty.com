@@ -57,7 +57,17 @@ git add themes/oink
 
 ## 升级到 1.9.0 {#preparing-1-9-0}
 
-请在托管端验证带版本前缀的链接，用各个语言检查导航，并复核自定义的页头与对照模板。[1.9.0 发布说明](/zh/release/1.9.0/#upgrade)列出了已有站点需要关注的变化。
+固定 `v1.9.0` 之前，先阅读 [1.9.0 发布说明](/zh/release/1.9.0/)并核对以下事项：
+
+- **自定义 `head.html` 覆盖**：样式表现按布局与交互拆分（`expo`、`landing-page`、`experimental-presets`，以及打开双列视图时按需加载的 `compare`）。覆写过 `head.html` 的站点请按页调用 `partial "head-css.html" .`，确保各布局拿到正确的样式包。
+- **自定义 `compare/targets.html` 覆盖**：原有译文条目可继续省略 `version`；跨版本对照条目应提供实际版本名。
+- **复制版本链接（`params.ui.version_link`）**：开启「复制此版本链接」（`copy_version_link`）前，先在托管端配好带版本前缀的路由或跳转，并将跨版本共享的栏目（如博客、案例、发布注记）设为 `version_shared: true`。
+- **快捷键与 Schema.org JSON-LD**：同步站点自定义文档中提到的快捷键：**C** 切换受众空间（单空间站点打开命令面板）、**V** 打开版本双列对照（无对等页时循环切版本）、**`\`** 直接呼出命令面板。结构化数据现改为 `<head>` 中的单一 JSON-LD `@graph`，不再输出旧式 `itemscope`/`itemprop` 微数据。
+- **本地搜索与断链诊断**：开启本地搜索后重建一个深层阅读页并验证正文短语检索，同时审阅新增的 `params.links.missing` 断链告警。
+
+### 自定义 `render-link.html` 覆盖 {#native-version-upgrade}
+
+如果站点覆盖了 `layouts/_markup/render-link.html`，在采用原生版本时，将钩子的 `.PageInner` 和 `.Destination` 传给 `content/site-link.html`。使用返回的 `href`，遇到 `latest`、`version` 或 `missing` 时将状态写入 `data-td-link`。站点自己的钩子优先于主题钩子。参见[链接写法](/zh/docs/write/pages/#links)和[多版本](/zh/docs/customize/versions/#native-versions)。
 
 ## 升级后必做 {#after-upgrade}
 
@@ -104,10 +114,6 @@ hugo --gc --minify
 - 升级分支和验证中积累的结论都留着。回滚是为了先恢复线上，不是丢掉已经完成的升级工作。
 
 重新发布上一个部署本身，见[发布上线](/zh/docs/admin/deploy/#rollback)。
-
-## 开发版 {#native-version-upgrade}
-
-如果站点覆盖了 `layouts/_markup/render-link.html`，在采用原生版本时，将钩子的 `.PageInner` 和 `.Destination` 传给 `content/site-link.html`。使用返回的 `href`，遇到 `latest`、`version` 或 `missing` 时将状态写入 `data-td-link`。站点自己的钩子优先于主题钩子。参见[链接写法](/zh/docs/write/pages/#links)和[多版本](/zh/docs/customize/versions/#native-versions)。
 
 ## 升级到 1.8.0 {#preparing-1-8-0}
 
@@ -313,7 +319,7 @@ python3 bin/migrations/oink06.py migrate --site ~/sites/handbook --only callout,
 | `{{%/* _param x */%}}`、`iframe`、`conditional-text`、`blocks/*`、`netlify`、不带 kind 的 `xref` | 工具只报告，需要手工处理 | `reportonly` |
 {.fields}
 
-每种新写法的样子和参数，见[组件](/zh/docs/components/)中对应的页面。
+每一种新写法的样子和参数，见[组件参考](/zh/docs/components/)中对应的页面。
 
 ## 从 Docsy 迁移 {#from-docsy}
 
@@ -365,4 +371,4 @@ python3 bin/migrations/oink06.py migrate --site ~/sites/handbook --only callout,
 - [排错与检查](/zh/docs/admin/troubleshooting/) — 升级后如何读构建报错
 - [本地预览](/zh/docs/admin/preview/) — 清缓存与对着本地主题预览
 - [从零建站与其它安装方式](/zh/docs/start/from-scratch/) — 四种安装方式的取舍
-- [组件总览](/zh/docs/components/) — 每个组件的当前写法
+- [组件参考](/zh/docs/components/) — 每个组件的当前写法

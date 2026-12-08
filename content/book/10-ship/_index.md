@@ -102,7 +102,7 @@ until you decide otherwise. To move to a new release, read its notes first,
 then pin the exact tag:
 
 ```bash
-hugo mod get github.com/pgsty/oink@v1.8.0
+hugo mod get github.com/pgsty/oink@v1.9.0
 hugo mod tidy
 hugo mod graph | grep github.com/pgsty/oink
 ```
@@ -152,6 +152,6 @@ answers the questions this book did not:
 
 - [Components](/docs/components/) — One page per component, with every option and its output in print and Markdown.
 - [Customization](/docs/customize/) — Navigation, search, languages, versions and print, setting by setting.
-- [Case library](/case/) — Forty-odd production sites, each with what it demonstrates and how.
+- [Case library](/case/) — Seventy production sites, each with what it demonstrates and how.
 - [Get started](/docs/start/#agent-skill) — The OINK skill, to install for your agent.
 {.cards}

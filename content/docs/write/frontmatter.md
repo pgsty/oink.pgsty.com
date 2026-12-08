@@ -110,9 +110,12 @@ or when a section index should list its children differently.
 | `theme_color_dark` | string | derived | The dark-mode accent. A page that overrides only `theme_color` under a cascade that sets this key inherits the cascade's dark value, so override both. `theme_color: false` opts the page out of an inherited section color |
 | `page_context_menu` | boolean | site value (`true`) | The page action menu on the title row: copy Markdown, edit this page, print and so on |
 | `page_context_menu.assistant_links` | boolean | site value (`false`) | The ChatGPT and Claude items, written `page_context_menu: { assistant_links: false }`. A page can only turn them off; it cannot turn them on when the site has not |
+| `announcement` | `false`, string or map | site value (`false`) | **Unreleased.** Overrides `params.ui.announcement` on this page or cascade (`false` hides a site-wide announcement; string or map sets a page/section announcement) |
+| `language_suggest` | boolean | site value (`false`) | **Unreleased.** Overrides `params.ui.language_suggest` in either direction on this page or cascade (`true` or `false`) |
+| `version_banner` | `false`, `archived`, `all` or `true` | site value (`false`) | **Unreleased.** Overrides `params.ui.version_banner` on this page or cascade; `false` also suppresses a standalone `params.archived_version` ribbon on that page |
 | `version_link` | boolean | site value (`false`) | Overrides `params.ui.version_link` ("Copy version link") for this page |
 | `version_shared` | boolean | inherited (`false`) | Marks an unversioned section (`_index.md`) or page in the default edition as shared across native versions, so older manuals can link to it without an explicit version prefix and `copy_version_link` is omitted. A page's own value or nearest `cascade` wins; to close a subtree under a cascaded `true`, cascade `false`. See [Versions](/docs/customize/versions/#native-versions) |
-| `version_status` | `archived` | unset | Displays the archived-page banner for this page in a role with multiple native versions |
+| `version_status` | `archived` | unset | Marks this page or cascaded edition as archived; displays the archived-version ribbon when `params.ui.version_banner` is `archived` or `all` |
 | `repo` | URL, map or `false` | site `params.repo` | Overrides repository fields (`url`, `project_url`, `platform`, `project_platform`, `branch`, `subdir`, `path_base`, `label`, `urls`) for this page or cascade; `repo: false` drops all repository links on the page. See [Repository links](/docs/customize/repository/) |
 {.fields meta="type default"}
 

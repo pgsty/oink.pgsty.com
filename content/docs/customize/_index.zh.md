@@ -1,7 +1,7 @@
 ---
 title: 定制站点
 linkTitle: 定制站点
-description: 站点级配置：品牌、导航、布局、搜索、多语言、多版本、打印与 Agent 输出。
+description: 站点级配置：品牌、导航、布局、搜索、多语言、多版本、受众空间、打印与 Agent 输出。
 weight: 50
 icon: fa-solid fa-sliders
 cascade:
@@ -30,6 +30,7 @@ no_list: true
 | 快捷键 | [键盘导航](/zh/docs/customize/keyboard/) |
 | 站点发布哪些语言 | [多语言](/zh/docs/customize/i18n/) |
 | 同时维护多个版本的文档，或归档横幅 | [多版本](/zh/docs/customize/versions/) |
+| 在同一项目里区分公开文档与内部规范空间 | [受众空间](/zh/docs/customize/roles/) |
 | 标签与分类 | [分类体系](/zh/docs/customize/taxonomy/) |
 | 「编辑当前页面」、最后修改时间与贡献者 | [仓库与页面信息](/zh/docs/customize/repository/) |
 | 打印单页或整章 | [打印支持](/zh/docs/customize/print/) |

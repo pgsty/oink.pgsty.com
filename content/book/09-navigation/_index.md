@@ -79,7 +79,7 @@ params:
           keywords: [install, first steps]
 ```
 
-The keyboard reaches everything without the mouse. Twenty-nine single-key
+The keyboard reaches everything without the mouse. Thirty single-key
 shortcuts are on by default and stand aside while you type in a field; these
 are the ones readers use most:
 
@@ -90,7 +90,7 @@ are the ones readers use most:
 | {{< kbd "H" >}} | The pages you read recently |
 | {{< kbd "X" >}} | The next language |
 | {{< kbd "Z" >}} | Zen Mode, the article alone |
-| {{< kbd "'" >}} | All twenty-nine shortcuts |
+| {{< kbd "'" >}} | All thirty shortcuts |
 {#tbl-common-keys num="9-1" caption="The keyboard shortcuts readers use most."}
 
 Press {{< kbd "E" >}} now to go to Chapter 10, or {{< kbd "'" >}} to see the
@@ -154,7 +154,29 @@ translation gets an **Open duo view** button beside the page actions: the page
 on one side, its translation on the other, scrolling together section by
 section. It is the quickest way to review a translation, because a missing
 paragraph shows up as a gap. This chapter has a Chinese edition, so press
-{{< kbd "B" >}} to try it, and {{< kbd "B" >}} again to close it.
+{{< kbd "B" >}} to try it, and {{< kbd "B" >}} again to close it. On a site
+with multiple native versions, press {{< kbd "V" >}} to compare two editions of
+the same page side by side.
+
+## Multiple versions and audience spaces {#versions-roles}
+
+When Acme DB ships a second major release, you do not need to duplicate the
+repository to keep the old manual online. Declare Hugo's top-level `versions`
+map and `defaultContentVersion`, mount each release's directory under
+`module.mounts`, and mark cross-edition sections such as `/blog/` with
+`version_shared: true`. OINK scopes logical links, local search, backlinks,
+and Markdown exports to the reader's active version, adds **Copy version link**
+when `params.ui.version_link: true` is set, and lets readers switch editions or
+press {{< kbd "V" >}} to compare them side by side. See
+[Versions](/docs/customize/versions/).
+
+If the same repository also carries an `/enterprise/` edition or an internal
+`/spec/` handbook, Hugo's `roles` add a third dimension—**audience spaces**—beside
+languages and versions. Configure each space under `params.ui.roles.<role>`,
+scope shared menus and commands with `roles`, and press {{< kbd "C" >}} to
+switch between listed spaces. Unlisted spaces stay out of public switchers and
+keep their own search index and browsing history inside `/<role>/`. See
+[Spaces (roles)](/docs/customize/roles/).
 
 ## Check your work {#checkpoint}
 

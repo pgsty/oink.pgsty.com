@@ -1,7 +1,7 @@
 ---
 title: Customization
 linkTitle: Customization
-description: Configure the site brand, navigation, layout, search, languages, versions, print output, and agent output.
+description: Configure the site brand, navigation, layout, search, languages, versions, audience spaces, print output, and agent output.
 weight: 50
 icon: fa-solid fa-sliders
 search_keywords: [customization, configuration, site settings, brand, navigation, layout, search, languages]
@@ -36,6 +36,7 @@ stylesheets under `assets/`. To write a page and set its front matter, see
 | Keyboard shortcuts | [Keyboard navigation](/docs/customize/keyboard/) |
 | The languages the site publishes | [Languages](/docs/customize/i18n/) |
 | Several versions of the docs, or the archive banner | [Versions](/docs/customize/versions/) |
+| Public docs and internal specs in one project | [Spaces (roles)](/docs/customize/roles/) |
 | Tags and categories | [Taxonomies](/docs/customize/taxonomy/) |
 | "Edit this page", last-modified dates and contributors | [Repository links and page info](/docs/customize/repository/) |
 | Printing a page or a whole chapter | [Print](/docs/customize/print/) |

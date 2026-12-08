@@ -20,6 +20,12 @@ Hugo 的 `roles` 在 `languages` 与 `versions` 之外提供了第三个站点�
 > [!IMPORTANT] 访问控制由网关或 CDN 负责
 > Hugo 生成静态文件。`listed: false` 在公开空间菜单中隐藏该角色。搜索索引按角色隔离。`index: false` 清空该角色的站点地图，并要求爬虫跳过其页面。`/<role>/*` 的身份认证由反向代理或 CDN 执行。
 
+## 三维站点矩阵与适用场景 {#when-to-use}
+
+Hugo 按固定顺序拼接三个站点维度的路径前缀：`/<role>/<version>/<lang>/…`。每个维度的默认值默认省略前缀，除非显式启用 `defaultContentRoleInSubdir: true`、`defaultContentVersionInSubdir: true` 或 `defaultContentLanguageInSubdir: true`。
+
+当不同受众共用同一套主题配置、组件或交叉引用时，适合在同一项目中使用 **受众空间（`roles`）**——例如公开文档与 `/enterprise/` 企业版手册，或在反向代理后托管的 `/spec/` 内部规范工作副本。如果不同受众有完全独立的发布节奏、作者权限边界不互通，或需要不依赖网关规则的构建级物理隔离，则应拆成 **独立的 Hugo 站点**。
+
 ## 在同一项目中组合不对称空间 {#setup}
 
 公开文档可以同时维护中英文的 `v4.2` 与 `v4.1`，内部 `spec` 空间只在 `v4.2` 下用中文编写。默认角色保留配置的站点，包括用 Landing 数据生成的首页。其他角色根据已发布的内容确定可用语言和版本、各自的默认值及入口页。
@@ -96,8 +102,9 @@ params:
 | `icon` | string | `""` | 可选的 Font Awesome 图标类名对，如 `fa-solid fa-lock` |
 | `listed` | boolean | `true` | 是否在公开空间切换菜单与 `switch_role` 选项中列出该空间 |
 | `index` | boolean | `true` | 设为 `false` 时自动输出 `<meta name="robots" content="noindex, nofollow">` 并清空该空间的 `sitemap.xml` |
+{.fields meta="type default"}
 
-`params.ui.role_menu` 可覆盖默认的「空间」菜单标题。
+`params.ui.role_menu` 可覆盖默认的「空间」菜单标题。空间本身与路径前缀由 Hugo 顶层键 `roles`、`defaultContentRole` 和 `defaultContentRoleInSubdir` 定义。读者可以通过顶栏圆规菜单、页脚底栏（位于语言与版本之前的首位图标）、命令面板（`switch_role`）或快捷键 {{< kbd "C" >}} 切换空间。
 
 ## 按空间过滤菜单、命令、链接与版本列表 {#scoping}
 
@@ -154,4 +161,13 @@ hugo --environment internal --destination "$output_dir" >"$build_log" 2>&1 &&
 
 伴生站选取 `content/docs/design/` 中的 `*.zh.md`，并关闭其他槽位。SPEC 的圆规菜单通往普通文档，搜索与打印只包含工作稿。旧 `/spec/zh/` 与 Design 书签逐页转入新地址，保留查询参数与锚点。旧 Markdown 地址给出当前原文链接，旧打印页和 RSS 订阅也保留。未启用的英文和历史 SPEC 页面返回 404。
 
-普通文档有 v1.9 开发版和归档的 v1.8 两版，各有中英文，即站点在 `hugo.yml` 中声明的两个版本。打开 `/docs/start/from-scratch/`，用版本菜单阅读各版本的安装指南，按 **V** 并排对照。运行 `make spec-check` 与 `make spec-browser` 验证这个组合。
+普通文档提供当前的 v1.9 手册和归档的 v1.8 手册，各有中英文，即站点在 `hugo.yml` 中声明的两个版本。打开 `/docs/start/from-scratch/`，用版本菜单阅读各版本的安装指南，按 **V** 并排对照。运行 `make spec-check` 与 `make spec-browser` 验证这个组合。
+
+## 相关 {#related}
+
+- [多版本](/zh/docs/customize/versions/) — 原生多版本手册与 `version_shared`
+- [多语言](/zh/docs/customize/i18n/) — 多语言站点与双列视图（{{< kbd "B" >}} / {{< kbd "V" >}}）
+- [导航与菜单](/zh/docs/customize/navigation/) — 顶栏与页脚控件、菜单上的 `params.roles`
+- [命令面板](/zh/docs/customize/panel/) — `switch_role` 与按 `roles` 过滤的自定义命令
+- [键盘导航](/zh/docs/customize/keyboard/) — {{< kbd "C" >}} 切换空间与 {{< kbd "V" >}} 版本对照
+- [配置总览](/zh/docs/customize/config/#languages-versions) — `roles`、`versions` 与 `params.ui.roles` 的完整定义

@@ -382,7 +382,8 @@ prefix.
 
 ## Related {#related}
 
-- [Command palette](/docs/customize/panel/): the dialog behind {{< kbd "/" >}}, {{< kbd "F" >}}, {{< kbd `\` >}} and {{< kbd "C" >}}
+- [Command palette](/docs/customize/panel/): the dialog behind {{< kbd "/" >}}, {{< kbd "F" >}}, {{< kbd `\` >}}, and {{< kbd "C" >}} on single-space sites
+- [Versions](/docs/customize/versions/) and [Spaces (roles)](/docs/customize/roles/): the editions and audience spaces reached by {{< kbd "V" >}} and {{< kbd "C" >}}
 - [Search](/docs/customize/search/): where the palette's page results come from
 - [Layouts and page types](/docs/customize/layout/): which pages have a sidebar and an outline, and so which keys apply
 - [Kbd](/docs/components/kbd/): writing keycaps in your own pages

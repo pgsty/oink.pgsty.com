@@ -19,13 +19,12 @@ the page has no palette, index, or search engine. See [Search](/docs/customize/s
 | <kbd>⌘</kbd> / <kbd>Ctrl</kbd> + <kbd>K</kbd> | Full search mode. Press again to close |
 | <kbd>/</kbd> | Full search mode |
 | <kbd>&#92;</kbd> | Command-only mode (equivalent to a prefilled `>`) |
-| <kbd>f</kbd> / <kbd>c</kbd> | The same two, provided by [keyboard navigation](/docs/customize/keyboard/) |
+| <kbd>f</kbd> / <kbd>c</kbd> | Full search (`f`), and command-only mode (`c` on single-space sites; on multi-role sites <kbd>c</kbd> switches [space](/docs/customize/roles/)) via [keyboard navigation](/docs/customize/keyboard/) |
 | Typing a query beginning with `>` in the box | Command-only mode |
 
-On layouts where <kbd>&#92;</kbd> is hard to reach, use <kbd>c</kbd>
-or type `>` instead.
+On layouts where <kbd>&#92;</kbd> is hard to reach, type `>` in the search box, or use <kbd>c</kbd> on a single-space site.
 
-<kbd>/</kbd>, <kbd>&#92;</kbd>, <kbd>f</kbd>, and <kbd>c</kbd> are bare single keys.
+<kbd>/</kbd>, <kbd>&#92;</kbd>, <kbd>f</kbd>, and (on single-space sites) <kbd>c</kbd> are bare single keys.
 They do not open the palette during typing. This applies to focus in an input,
 textarea, select, or `contenteditable`, and to input-method composition. The
 keys type ordinary characters instead. The modified
@@ -49,14 +48,14 @@ A few entry points chosen from the navbar's top-level menu.
 **Decided by:** `params.ui.quick_links`.
 {{< /card >}}
 {{< card title="Page actions" icon="fa-solid fa-file-lines" badge="2" >}}
-Copy Markdown, Open in ChatGPT / Claude, view Markdown source, view history, edit this page, create a child page, create docs/project issue, print the section, open the duo view (`compare_translations`).
+Copy Markdown, copy version link (`copy_version_link`), Open in ChatGPT / Claude, view Markdown source, view history, edit this page, create a child page, create docs/project issue, print the section, open the duo view (`compare_translations` / `compare_versions`).
 
-**Decided by:** repository configuration, `assistant_links`, whether this page has a Markdown output, and for the duo view `params.ui.compare` plus a same-origin translation.
+**Decided by:** repository configuration, `assistant_links`, `params.ui.version_link` (on non-shared versioned pages), whether this page has a Markdown output, and for the duo view `params.ui.compare` plus a same-origin translation or native version counterpart.
 {{< /card >}}
 {{< card title="Preferences" icon="fa-solid fa-sliders" badge="3" >}}
 Switch Space (on multi-role sites) → switch language → switch version → switch style → switch theme.
 
-**Decided by:** whether the site configures versions, languages, the preset menu (`preset_menu`), and the light/dark menu.
+**Decided by:** whether the site configures roles, languages, versions, the preset menu (`preset_menu`), and the light/dark menu.
 {{< /card >}}
 {{< card title="Commands" icon="fa-solid fa-terminal" badge="4" >}}
 Copy link (`copy_link`), open the repository (`open_github`), open the [browsing history](/docs/customize/keyboard/#history), then the site's own commands.
@@ -124,12 +123,13 @@ params:
           keywords: [bug, support, roadmap]
 ```
 
-This site uses the command above. Commands have seven fields. An unsupported
+This site uses the command above. Commands have eight fields. An unsupported
 key or invalid record warns and discards that command:
 
 - `id` is required. It must start with a lowercase letter and contain only lowercase letters, digits, underscores, and hyphens. It must not duplicate a built-in action ID.
 - `title` supplies the displayed title. The `description` supplies the smaller line below it. The `icon` is one Font Awesome class pair.
 - `keywords` is an array of possible reader search terms. It participates in matching but is not displayed.
+- `roles` is an optional list of Hugo role names that limits the command to those [spaces](/docs/customize/roles/#scoping).
 - `url` and `action` are **mutually exclusive and one is required**. The `url` accepts a full `http`/`https` address, site path, or in-page anchor beginning with `#`. An address with a host opens in a new tab. The `action` references a built-in action ID.
 
 > [!WARNING] Do not alias a built-in action with `action:`
@@ -194,7 +194,9 @@ params:
 ```
 
 The three placeholders `{url}`, `{title}` and `{markdown_url}` are replaced with
-the current page's values.
+the current page's values. On a multi-role site, each entry also accepts an
+optional `roles` allowlist (such as `roles: [spec]`) to limit it to specific
+[spaces](/docs/customize/roles/#scoping).
 
 Whether "edit this page", "view history" and "open an issue" are available
 depends on repository configuration. See
@@ -210,8 +212,8 @@ The dialog uses two independent data sources:
 - **Commands and actions** come from a JSON manifest embedded in the page and need no network.
 
 The theme does not assemble the palette for print output. If `offline_search`
-is off, there is also no palette. The keys <kbd>f</kbd> and <kbd>c</kbd> then
-do nothing and do not affect normal typing.
+is off, there is also no palette. The key <kbd>f</kbd> (and <kbd>c</kbd> on a
+single-space site) then does nothing and does not affect normal typing.
 
 ## Query-aware site actions {#search-tail}
 

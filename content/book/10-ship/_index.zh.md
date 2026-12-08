@@ -68,7 +68,7 @@ Starter 在 `.github/workflows/` 中带了两个工作流。选定托管平台�
 站点在 `go.mod` 中固定到一个 OINK 版本，所以在你决定升级之前，它的构建结果始终不变。要换到新版本，先读它的发布说明，再固定到确切的标签：
 
 ```bash
-hugo mod get github.com/pgsty/oink@v1.8.0
+hugo mod get github.com/pgsty/oink@v1.9.0
 hugo mod tidy
 hugo mod graph | grep github.com/pgsty/oink
 ```
@@ -107,8 +107,8 @@ hugo mod graph | grep github.com/pgsty/oink
 
 你已经亲手把 OINK 站点的每一层都搭建过一遍。接下来，本书没有回答的问题可以去参考文档里找：
 
-- [组件](/zh/docs/components/) — 每个组件一页，列出全部选项，以及它在打印版和 Markdown 中的输出。
+- [组件参考](/zh/docs/components/) — 每个组件一页，列出全部选项，以及它在打印版和 Markdown 中的输出。
 - [定制站点](/zh/docs/customize/) — 导航、搜索、多语言、版本与打印，逐项讲解每个设置。
-- [案例库](/zh/case/) — 四十多个生产站点，各自展示了什么、又是怎样实现的。
+- [案例库](/zh/case/) — 七十个生产站点，各自展示了什么、又是怎样实现的。
 - [快速上手](/zh/docs/start/#agent-skill) — 为你的 agent 安装 OINK 技能。
 {.cards}
