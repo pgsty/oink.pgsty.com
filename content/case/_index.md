@@ -2,7 +2,7 @@
 title: OINK Case
 version_shared: true
 linkTitle: Case
-description: Seventy vetted real sites across third-party open-source projects, enterprise teams, books, personal blogs, and the PGSTY ecosystem built with Oink.
+description: Seventy-one vetted real sites across third-party open-source projects, enterprise teams, books, personal blogs, and the PGSTY ecosystem built with Oink.
 search_keywords: [OINK cases, showcase, production sites, community sites, Apache HugeGraph, Pigsty, Hugo examples]
 weight: 40
 type: blog
@@ -52,7 +52,7 @@ cascade:
   sidebar_expand_levels: 3
 ---
 
-Seventy live OINK sites—including 39 independent third-party community
+Seventy-one live OINK sites—including 40 independent third-party community
 projects (such as Apache HugeGraph, Cortrix, GPUWorks, Red Hat AI Services,
 CheeseSec Docs, Xue, Stashix, Tasklane, AGW, CASSA, SSG Book, and Designing
 Virtual Worlds) and 31 PGSTY and Vonng ecosystem sites spanning

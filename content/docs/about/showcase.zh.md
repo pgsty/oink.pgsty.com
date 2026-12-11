@@ -8,12 +8,13 @@ aliases:
   - /docs/about/examples/
 ---
 
-设计一个 OINK 站点，最快的办法是找一个形态相近的线上站点，看看它是怎么搭起来的。[案例库](/zh/case/)收录了 70 个经过筛选的线上站点：39 个独立社区项目，31 个来自 PGSTY 与 Vonng 生态，本站也在其中。每个案例都链接到线上站点（源码公开的还会链接到源码仓库），讲清设计思路与取舍，并区分哪些是站点自己写的代码、哪些是主题提供的能力。先从案例了解整体架构，再顺着其中的链接去指南里查具体配置。页数之类的统计数字来自撰写案例时的快照。
+设计一个 OINK 站点，最快的办法是找一个形态相近的线上站点，看看它是怎么搭起来的。[案例库](/zh/case/)收录了 71 个经过筛选的线上站点：40 个独立社区项目，31 个来自 PGSTY 与 Vonng 生态，本站也在其中。每个案例都链接到线上站点（源码公开的还会链接到源码仓库），讲清设计思路与取舍，并区分哪些是站点自己写的代码、哪些是主题提供的能力。先从案例了解整体架构，再顺着其中的链接去指南里查具体配置。页数之类的统计数字来自撰写案例时的快照。
 
 ## 如何选择起点 {#choosing-a-starting-point}
 
 - 品牌感强的开源项目：参考 [Apache HugeGraph](/zh/case/apache-hugegraph/)、[Cortrix](/zh/case/cortrix/)、[Xue](/zh/case/xue/)、[Stashix](/zh/case/stashix/)、[Tasklane](/zh/case/tasklane/) 或 [Barn](/zh/case/barn/)。
 - 常规产品手册：从 [GPUWorks](/zh/case/gpuworks/)、[CheeseSec 文档](/zh/case/cheesesec-docs/)、[AGW](/zh/case/agw/)、[PIG](/zh/case/pig/) 或 [SOW](/zh/case/sow/) 开始。
+- 与应用代码同仓维护的多版本文档：参考 [Engity 的 Bifröst](/zh/case/bifroest/)。
 - 大规模多语言或迁移而来的语料：对比 [PG.CENTER](/zh/case/doc-pg-center/)、[SILO](/zh/case/silo/)、[OPIC 算力平台](/zh/case/opic/) 与 [Red Hat CAI](/zh/case/redhat-cai/)。
 - 书籍与课程库：对比深色风格的 [SSG Book](/zh/case/ssg-book/)、[《设计虚拟世界》](/zh/case/vgbaike-dvw/)、双列核读的 [并行处理器编程第 5 版](/zh/case/pmpp5-zh/)、精简的 [TPME](/zh/case/tpme/) 与完整的 [DDIA](/zh/case/ddia/)；单语版本可参考 [《PG 技术内幕》](/zh/case/pg-internal/)。
 - 个人博客与数字花园：对比 [老冯云数](/zh/case/vonng-com/)、[张暮川](/zh/case/zhangmuchuan/)、[Yongjie Xue](/zh/case/yongjiexue/)、[Nekonull's Garden](/zh/case/nekonull/) 与 [KK 的博客](/zh/case/spin6lock/)。
@@ -180,6 +181,10 @@ Proxmox 集群 Terraform 与 Ansible 运维手册，与基础设施代码同源�
 ### [Zhangyi 技术笔记](/zh/case/zhangyi-page/) {#zhangyi-page}
 
 部署于 Cloudflare Pages 的双语个人工程笔记站，展示固定 Hugo 构建脚本与人机同源 Markdown 发布。
+
+### [Engity 的 Bifröst](/zh/case/bifroest/) {#bifroest}
+
+这款 SSH 服务器与网关将 Hugo 站点放在应用仓库的 `docs/` 目录下，配有定制品牌首页，并通过版本菜单链接到各发布版本的手册。
 
 ## 发行版文档 {#pigsty-sites}
 

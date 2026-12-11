@@ -280,7 +280,7 @@ cases:
   eyebrow: Showcase
   title: Built with OINK
   # Items come from content/case/ — see layouts/_partials/landing/sections/case-cards.html
-  text: Community projects and PGSTY sites in production — browse all 70 in the [Case library](case/).
+  text: Community projects and PGSTY sites in production — browse all 71 in the [Case library](case/).
   columns: 3
   groups:
     - key: community
@@ -288,7 +288,7 @@ cases:
     - key: ecosystem
       title: PGSTY Ecosystem
   footer_cta:
-    label: Browse all 70 cases
+    label: Browse all 71 cases
     url: case/
     icon: fa-solid fa-layer-group
   footer_guide:
@@ -336,7 +336,7 @@ faq:
         migration](docs/admin/upgrade/).
     - question: Is OINK only for large documentation trees?
       answer: >-
-        No. The [70 showcase sites](docs/about/showcase/) run from a two-page
+        No. The [71 showcase sites](docs/about/showcase/) run from a two-page
         interactive utility and personal blogs to an eight-language, 5,000-page
         documentation hub, books, and Expo albums. The shell scales down as well
         as up.
