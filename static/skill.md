@@ -47,7 +47,7 @@ one page, and its translation if there is one) before scaling up.
 
 ## Learn from real sites
 
-The [case library](https://oink.pgsty.com/case/) documents 70 production OINK
+The [case library](https://oink.pgsty.com/case/) documents 71 production OINK
 sites. Each write-up explains the design, its trade-offs, and which parts the
 site built itself rather than taking from the theme; those parts are not OINK
 features and may not suit your project. Each name below links to its write-up

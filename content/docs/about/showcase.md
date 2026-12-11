@@ -9,8 +9,8 @@ aliases:
 ---
 
 The quickest way to design an OINK site is to find a live one shaped like
-yours and see how it was built. The [case library](/case/) documents 70 of
-them: 39 vetted independent community sites and 31 from the PGSTY and Vonng
+yours and see how it was built. The [case library](/case/) documents 71 of
+them: 40 vetted independent community sites and 31 from the PGSTY and Vonng
 ecosystem, this documentation site included. Each case links to the live site
 (and to its source repository where that is public), explains the design and
 its trade-offs, and separates the code the site wrote itself from what the
@@ -28,6 +28,8 @@ when the case was written.
 - A conventional product manual: start with [GPUWorks](/case/gpuworks/),
   [CheeseSec Docs](/case/cheesesec-docs/), [AGW](/case/agw/), [PIG](/case/pig/)
   or [SOW](/case/sow/).
+- Versioned documentation alongside application code: see
+  [Engity's Bifröst](/case/bifroest/).
 - A large multilingual or migrated corpus: compare
   [PG.CENTER](/case/doc-pg-center/), [SILO](/case/silo/), [OPIC](/case/opic/)
   and [Red Hat CAI](/case/redhat-cai/).
@@ -253,6 +255,12 @@ shared Giscus comments across hosts, and Obsidian-to-OINK notes.
 
 Bilingual personal engineering log on Cloudflare Pages demonstrating pinned Hugo
 builds and dual human/agent Markdown publishing.
+
+### [Engity's Bifröst](/case/bifroest/) {#bifroest}
+
+This SSH server and gateway keeps its Hugo site under `docs/` in the
+application repository, with a branded landing page and a menu that links to
+release-specific manuals.
 
 ## Distribution documentation {#pigsty-sites}
 
