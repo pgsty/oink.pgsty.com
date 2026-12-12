@@ -171,6 +171,37 @@ test('Mermaid 12 supports an explicit ELK layout with entirely local assets', as
   expect(external).toEqual([]);
 });
 
+test('Markmap keeps the keyboard note open during focus scrolling', async ({ page }) => {
+  await offline(page);
+  await page.goto('/tests/dependency-notes/');
+  // Warm the notes chunk on the first, already visible map. A cold network
+  // request can let the scroll finish before the second map opens its note.
+  const first = page.getByRole('button', { name: 'Details: Rich notes' });
+  await first.press('Enter');
+  await expect(page.getByRole('dialog', { name: 'Details: Rich notes' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(first).toBeFocused();
+
+  // The trigger is already visible when the reader presses Enter. Keep the
+  // activation in the same frame so driver latency cannot finish the scroll.
+  const trigger = page.getByRole('button', { name: 'Details: Independent notes' });
+  await trigger.evaluate(async element => {
+    const frame = () => new Promise(requestAnimationFrame);
+    element.scrollIntoView({ block: 'center', behavior: 'instant' });
+    element.focus({ preventScroll: true });
+    await frame();
+    window.scrollBy({ top: -120, behavior: 'smooth' });
+    await frame();
+    await frame();
+    element.dispatchEvent(new KeyboardEvent('keydown', {
+      key: 'Enter', bubbles: true, cancelable: true,
+    }));
+  });
+  await expect(page.getByRole('dialog', { name: 'Details: Independent notes' })).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+});
+
 test('Markmap rich notes follow appearance, keep focus, sanitize content and stay out of print', async ({ page }) => {
   const external = await offline(page);
   const errors = [];

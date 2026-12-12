@@ -98,7 +98,8 @@ OINK has 29 shortcodes:
 > Mermaid 12 retains the previous theme/layout/look defaults. See the
 > [dependency contract](/docs/design/architecture/#unreleased-dependencies).
 > The text/background tokens become `--mm-text` and `--mm-bg`. SVG links have
-> accessible names; notes support keyboard opening and Escape with focus return.
+> accessible names. Keyboard activation stops any scroll started by focusing a
+> note trigger so the note stays open. Escape returns focus to the trigger.
 > Open notes follow appearance changes and stay out of browser print. A failed
 > note chunk restores that map's complete source and focus. It unregisters that map's note handler from the surface coordinator.
 > Note links use the article's link color and have an underline.
