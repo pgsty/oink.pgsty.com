@@ -74,6 +74,7 @@ action, which now supplies the link’s accessible name.
 - **[Landing cards](/docs/customize/home/#landing-cards)** now use the whole card as the link. Keep `url` or `href`. Move any essential wording from `link_label` into the title or description, then remove rules for the old action row from your card styles. Test links in the description separately.
 - **[Home page navigation](/docs/customize/keyboard/#reading)** counts the notices as part of the first section. Press **J** from the top to reach the second section, then **K** to return to the top.
 - **[Markmap notes](/docs/components/markmap/#notes)** stay open when you press Enter or Space while the page is still scrolling to the marker. Existing outlines need no changes.
+- **Chapter links and footnotes.** Use `../` for the parent of the published page. To navigate from the source directory, name the file explicitly, for example `../_index.md`. Long footnotes can stay in Markdown and LLMS exports.
 
 ## Upgrading the Hugo Module {#hugo-module}
 

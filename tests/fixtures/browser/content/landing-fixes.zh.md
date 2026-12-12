@@ -49,4 +49,16 @@ sections:
         second 11
         second 12
         ```
+  - type: cards
+    id: action-names
+    data:
+      items:
+        - {title: '   ', desc: '**安装文档**', url: /docs/start/}
+        - {text: 发行说明, url: /release/}
+  - type: metrics
+    id: metric-actions
+    data:
+      items:
+        - {label: 版本数, value: 2, link_label: '   ', url: /docs/customize/versions/}
+        - {label: 历史, value: 1, link_label: 查看发布记录, url: /release/}
 ---

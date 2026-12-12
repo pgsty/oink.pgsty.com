@@ -510,6 +510,12 @@ Formula-free Print documents do not load those styles.
 
 ## Native version links {#version-links}
 
+In the development build, dot-only directory links resolve from the published
+reader URL, including in Print. On `/chapter/lesson/`, `./` points to the
+lesson and `../` to `/chapter/`. Queries and fragments survive. Explicit
+source paths such as `../_index.md` still start in the source directory.
+Markdown and LLMS preserve footnote text and resolve links within it.
+
 A root-relative link first resolves in the reader’s language. If that language
 has no matching page or route, an article, alias or document published at the
 exact address in the default language can satisfy the link. The target must

@@ -21,6 +21,19 @@ async function viewportSize(root) {
   }));
 }
 
+test('empty Landing titles and action labels leave named links and no empty headings', async ({ page }) => {
+  await page.goto('/zh/tests/landing-fixes/');
+  const cards = page.locator('#action-names');
+  await expect(cards.getByRole('heading')).toHaveCount(0);
+  const metrics = page.locator('#metric-actions');
+  for (const [root, name] of [[cards, '安装文档'], [cards, '发行说明'], [metrics, '版本数'], [metrics, '查看发布记录']]) {
+    const link = root.getByRole('link', { name, exact: true });
+    await expect(link).toHaveCount(1);
+    await link.focus();
+    await expect(link).toBeFocused();
+  }
+});
+
 for (const width of [360, 1440]) {
   test.describe(`${width}px Landing content`, () => {
     test.use({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });

@@ -57,6 +57,10 @@ link, a separate link with a visually hidden label avoids nested anchors.
 Inline links in the description stay independently clickable. Cards without
 a destination have no hover lift. This layout omits the `link_label` row.
 
+The development build omits blank card headings. Separate card links and
+icon-only actions take their accessible name from the first nonempty title,
+name, label, question, description or text, then from the destination URL.
+
 `download` uses the shortcode's `data/download/<key>.yaml` schema.
 It adds no second channel, version, publication, or interpolation model.
 HTML lists each channel under its own heading, with its download links or

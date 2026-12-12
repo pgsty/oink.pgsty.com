@@ -53,6 +53,7 @@ params:
 - **[落地页卡片](/zh/docs/customize/home/#landing-cards)** 整张可点击。保留 `url` 或 `href`，把 `link_label` 里的关键信息移到标题或说明中，移除针对卡片底部操作行的自定义样式。逐一点击说明里的链接，确认它们仍能打开各自的目标。
 - **[首页键盘导航](/zh/docs/customize/keyboard/#reading)** 把顶部通知算作首屏的一部分。在页首按 **J** 直达第二个分区，再按 **K** 回到页首。
 - **[思维导图的节点注释](/zh/docs/components/markmap/#notes)** 修复了打开后立即关闭的问题。即使页面还在滚动，也可以按 Enter 或空格打开注释。已有大纲无须修改。
+- **章节链接和脚注**。从子页用 `../` 返回上一级发布目录。如果原意是按源文件的位置定位章节，使用明确的文件名，如 `../_index.md`。长脚注可直接保留在 Markdown 和 LLMS 导出中。
 
 ## 升级 Hugo Module {#hugo-module}
 
