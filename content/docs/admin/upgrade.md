@@ -63,6 +63,12 @@ You can also narrow the scope of each notice.
 - Use [`version_banner: archived`](/docs/customize/versions/#archived-banner) to warn only on pages marked `version_status: archived`. Standalone archives can keep `params.archived_version: true`.
 - A [site announcement](/docs/customize/navigation/#announcement) is optional. If you use a strict [Content Security Policy](/docs/admin/deploy/#csp), refresh script hashes after rebuilding.
 
+If you [customize the suggestion](/docs/customize/i18n/#suggestion-copy),
+keep one `{{ .Language }}` in each of `language_suggest_message` and
+`language_suggest_action`. The language name now links to the translation
+inside the sentence. Move any essential visible instructions out of the
+action, which now supplies the link’s accessible name.
+
 ### Check the home page and mind maps {#reader-checks}
 
 - **[Landing cards](/docs/customize/home/#landing-cards)** now use the whole card as the link. Keep `url` or `href`. Move any essential wording from `link_label` into the title or description, then remove rules for the old action row from your card styles. Test links in the description separately.

@@ -16,7 +16,22 @@ aliases:
 
 ## Offer the translation in the top ribbon {#placement}
 
-A reader may arrive from search or land on the homepage without having used the language menu. OINK offers a direct link to the same page in a preferred language inside the unified full-width top ribbon above the site navbar (`.td-ribbons` / `.td-ribbon--language`), so it never collides with hero artwork or stacks boxed callouts above article headings. The notice uses the target language for the sentence, link and close button. Site-wide `params.ui.language_suggest` defaults to `false` (opt-in) and accepts `false`, `home` (Apple-style homepage suggestion while interior navbar language choices still record reader preference), or `true` (all translated pages). A page or cascade can override the site setting in either direction with `language_suggest: true | false`. The language menu keeps its home-page fallback for manual navigation.
+A reader arriving from search may not know that a translation exists.
+The suggestion always opens the same page in the preferred language.
+Only the language menu offers a link to the other home page when a
+translation is missing.
+
+In v1.9.0 the message and the separate action can repeat the language
+name. The unreleased ribbon above the navbar links the name once, in the
+sentence itself. This saves space on a phone and lets translators choose
+word order and spacing. The [action text](/docs/customize/i18n/#suggestion-copy)
+still identifies the destination when a screen reader lists links out of
+context. The message, action and close button use the target language.
+
+The ribbon defaults to off. Sites can enable it on the home page or on all
+translated pages. In home-only mode a choice in the language menu on any
+page still informs the next home page visit. Page and cascade settings can
+override the site choice in either direction.
 
 ## Resolve competing language preferences {#matching}
 

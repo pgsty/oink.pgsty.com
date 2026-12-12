@@ -854,7 +854,24 @@ All three top-of-site notices — announcements (`params.ui.announcement`), lang
 
 `params.ui.language_suggest` defaults to `false` and accepts `false`, `home` (only the home page renders the suggestion ribbon, while interior multilingual pages still load `language-preference.js` so navbar language choices record reader preference for `/`), or `true` (every translated HTML page). The language menu supplies the candidates in the current role and version. Home fallbacks, later blog index pages, frames and comparison panes are excluded. A readable `noindex` translation qualifies. A page or cascade can override the site setting in either direction with `language_suggest: true | false`.
 
-Its message, link, accessible name and close button use the target page’s locale, label and direction. Sites can translate `language_suggest_label`, `language_suggest_message`, `language_suggest_action` and `language_suggest_close` in their own i18n files. The middle two keys take `{{ .Language }}`. Keyboard dismissal returns focus to `#td-main-content`.
+The ribbon uses the target page’s language and writing direction. Its single
+sentence links the language name once. The link and language menu share the
+trimmed `languages.<lang>.label`, falling back to the language key for a
+missing or blank label. The translation controls word order, spacing and
+punctuation. Long translations can wrap.
+
+The [two plain-text translations](/docs/customize/i18n/#suggestion-copy)
+each take one `{{ .Language }}` placeholder. A missing or repeated placeholder
+warns for that key and locale. Each key has its own fallback.
+
+- `language_suggest_message` positions the link. An invalid message leaves
+  only the link. The surrounding text is hidden from assistive technology
+  so the reading action is announced once.
+- `language_suggest_action` supplies the link’s accessible name. An invalid
+  action omits `aria-label`, leaving the visible language name as the link name.
+
+`language_suggest_label` names the ribbon. `language_suggest_close` names its
+close button. Keyboard dismissal returns focus to `#td-main-content`.
 
 `params.ui.announcement` also defaults to `false` and accepts an inline Markdown string or a map `{ id, text, dismissible, tone: neutral|accent|warning, icon }` (localizable under `languages.<lang>.params.ui.announcement` and overridable per page/cascade as `announcement`). Diagnostics identify the site setting or effective page and key. An invalid cascade can warn for several child pages. Blank map text omits the announcement, an invalid tone uses `neutral`, and an invalid icon is dropped. Dismissible announcements carry `data-td-announcement="<id>"`, unhide `[data-td-announcement-close]` via an inline pre-header script (`assets/js/announcement.js`), persist dismissal in `localStorage` under `td-announcement:<id>`, and localize ARIA labels via `ui_announcement_label` and `ui_announcement_close`. Announcements never appear in Print, Markdown, LLMS or RSS outputs.
 

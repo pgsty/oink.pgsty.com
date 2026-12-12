@@ -356,9 +356,11 @@ An English value may remain only as a reviewed product name, punctuation token, 
 There are no generated English fallback blocks.
 `zh` and `zh-cn` use Simplified Chinese. `zh-tw` uses Traditional Chinese.
 
-Every Hugo release the theme supports accepts `locale: zh` for the generic `zh` language
-alongside regional Chinese catalogs. A site may also select `locale: zh-CN`.
-Neither choice changes the `i18n/zh.yaml` filename.
+For the `zh` language key, override the catalog matching the configured
+locale. Use `i18n/zh.yaml` for `locale: zh` and `i18n/zh-cn.yaml` for
+`locale: zh-CN`. A matching regional entry takes precedence over the
+generic translation. This also applies to the target page’s language
+suggestion rendered on another language’s page.
 
 Runtime placeholders such as `%s`, `{count}`, and `{{ .Count }}` may move for natural grammar. Their bytes must stay identical.
 Values are strings or Hugo plural-message maps. Plural maps use supported locale categories: `zero`, `one`, `two`, `few`, `many`, and `other`.

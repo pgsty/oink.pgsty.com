@@ -712,7 +712,14 @@ v1.9.0 在页面内显示语言建议与版本提示。布尔值 `params.ui.lang
 
 `params.ui.language_suggest` 默认为 `false`，接受 `false`、`home`（仅首页显示建议条，同时在多语言内页保留 `language-preference.js` 以便顶栏语言切换继续记录读者偏好）或 `true`（所有已翻译 HTML 页面）。候选来自语言菜单，限定在同一角色和版本。首页回退、博客索引的后续分页、框架和对照窗格均跳过。可阅读的 `noindex` 译文仍可提示。页面或级联配置可用 `language_suggest: true | false` 双向覆盖站点设置。
 
-提示语、链接、无障碍名称和关闭按钮都使用译文的语言、显示名称和书写方向。站点可在自己的 i18n 文件中覆盖 `language_suggest_label`、`language_suggest_message`、`language_suggest_action` 和 `language_suggest_close`。中间两个键接受 `{{ .Language }}`。用键盘关闭后，焦点回到 `#td-main-content`。
+建议条使用目标语言和对应的书写方向。整句只出现一次语言名，点击它即可打开译文。链接和语言菜单都使用去掉首尾空白的 `languages.<lang>.label`，省略或留空时回退到语言代码。各语言的译文决定语序、空格和标点，长句可自然换行。
+
+[两条纯文本文案](/zh/docs/customize/i18n/#suggestion-copy)各用一个 `{{ .Language }}` 占位符。占位符缺失或重复时，告警指出对应的键和语言，两条文案各自回退。
+
+- `language_suggest_message` 决定链接位置。提示语无效时只显示链接。链接前后的文字对辅助技术隐藏，避免重复朗读切换操作。
+- `language_suggest_action` 提供链接的无障碍名称。操作文案无效时省略 `aria-label`，用链接上可见的语言名作为无障碍名称。
+
+`language_suggest_label` 和 `language_suggest_close` 分别为建议条和关闭按钮命名。用键盘关闭后，焦点回到 `#td-main-content`。
 
 `params.ui.announcement` 同样默认为 `false`，接受行内 Markdown 字符串或映射 `{ id, text, dismissible, tone: neutral|accent|warning, icon }`（支持在 `languages.<lang>.params.ui.announcement` 下按语言本地化，并支持页面或级联通过 `announcement` 覆盖）。告警注明站点配置或生效页面及其配置键。级联中的无效字段可能在多个子页产生告警。空文案会省略公告，非法 tone 回退到 `neutral`，非法图标类对只移除图标。可关闭的公告带有 `data-td-announcement="<id>"`，由顶栏前的同步行内脚本（`assets/js/announcement.js`）显示 `[data-td-announcement-close]`，并将关闭状态按 `td-announcement:<id>` 写入 `localStorage`；无障碍标签来自全部 32 份语言包的 `ui_announcement_label` 与 `ui_announcement_close`。公告条不出现在 Print、Markdown、LLMS 或 RSS 输出中。
 

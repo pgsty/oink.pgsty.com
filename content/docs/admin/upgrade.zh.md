@@ -46,6 +46,8 @@ params:
 - 只在标有 `version_status: archived` 的页面提示归档，用 [`version_banner: archived`](/zh/docs/customize/versions/#archived-banner)。独立构建的归档站可继续使用 `params.archived_version: true`。
 - 需要发布[全站公告](/zh/docs/customize/navigation/#announcement)时再单独配置。若站点采用严格的[内容安全策略](/zh/docs/admin/deploy/#csp)，重新构建后记得更新脚本哈希。
 
+如果[自定义了语言建议](/zh/docs/customize/i18n/#suggestion-copy)，请在 `language_suggest_message` 和 `language_suggest_action` 中各保留一个 `{{ .Language }}`。现在点击提示语里的语言名即可打开译文。原先操作链接中需要读者看到的说明请移到提示语里，操作文案现在只用作链接的无障碍名称。
+
 ### 检查首页和思维导图 {#reader-checks}
 
 - **[落地页卡片](/zh/docs/customize/home/#landing-cards)** 整张可点击。保留 `url` 或 `href`，把 `link_label` 里的关键信息移到标题或说明中，移除针对卡片底部操作行的自定义样式。逐一点击说明里的链接，确认它们仍能打开各自的目标。
