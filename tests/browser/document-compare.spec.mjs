@@ -340,8 +340,14 @@ test('compare: Escape first belongs to the IME in either pane', async ({ page })
     await input.dispatchEvent('keydown', { key: 'Escape', isComposing: true });
     // Safari ends the composition first, then reports the Escape that
     // dismissed the candidates as keyCode 229 without isComposing.
-    await input.dispatchEvent('compositionend');
-    await input.dispatchEvent('keydown', { key: 'Escape', keyCode: 229 });
+    // Dispatch the pair in one browser task. A round trip to the test runner
+    // can outlast the 100 ms window for the same Escape keystroke.
+    await input.evaluate(field => {
+      field.dispatchEvent(new CompositionEvent('compositionend', { bubbles: true }));
+      field.dispatchEvent(new KeyboardEvent('keydown', {
+        bubbles: true, cancelable: true, key: 'Escape', keyCode: 229,
+      }));
+    });
     await input.dispatchEvent('compositionstart');
     await input.dispatchEvent('keydown', { key: 'Escape', keyCode: 229, isComposing: true });
     await expect(page.locator(reader)).toBeVisible();

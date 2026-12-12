@@ -25,6 +25,7 @@ test('history counts a restored page as the latest visit and can clear a lone vi
   await page.goto('/docs/components/audio/');
   await page.goto('/docs/components/video/');
   await page.evaluate(() => history.back());
+  await expect(page).toHaveURL(/\/docs\/components\/audio\/$/);
   await expect.poll(() => page.evaluate(() => window.restoredVisit)).toBe(true);
   await page.goto('/docs/components/table/');
   expect((await visits()).slice(0, 3)).toEqual(['/docs/components/table/', '/docs/components/audio/', '/docs/components/video/']);
@@ -68,6 +69,7 @@ test('a restored article honors the language dismissal made on a later page', as
   await page.goto('/');
   await page.locator('.td-language-suggest [data-td-language-close]').click();
   await page.evaluate(() => history.back());
+  await expect(page).toHaveURL(/\/tests\/compare-reader\/$/);
   await expect.poll(() => page.evaluate(() => window.restoredArticle)).toBe(true);
   await expect(page.locator('.td-language-suggest')).toHaveCount(0);
 });
@@ -82,6 +84,7 @@ test('a restored announcement honors dismissal on a translation sharing its ID',
   await page.goto('/zh' + article);
   await page.locator('[data-td-announcement-close]').click();
   await page.evaluate(() => history.back());
+  await expect(page).toHaveURL(article);
   await expect.poll(() => page.evaluate(() => window.restoredArticle)).toBe(true);
   await expect(page.locator('.td-ribbon--announcement')).toHaveCount(0);
   await expect(page.locator('.td-ribbon--version')).toBeVisible();

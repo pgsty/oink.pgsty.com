@@ -1,6 +1,7 @@
 ---
 title: Top ribbon announcement fixture
 type: docs
+comments: false
 language_suggest: true
 version_status: archived
 navbar_autohide: false

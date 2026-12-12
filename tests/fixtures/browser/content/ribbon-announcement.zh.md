@@ -1,6 +1,7 @@
 ---
 title: 顶部公告测试页
 type: docs
+comments: false
 language_suggest: true
 version_status: archived
 navbar_autohide: false

@@ -130,20 +130,21 @@ test('hover and activation on the sticky version trigger preserve the reading po
   expect(await page.evaluate(() => scrollY)).toBe(1800);
 });
 
-test('a lone footer version control keeps long labels and the last link reachable', async ({ page }) => {
-  await page.setViewportSize({ width: 320, height: 640 });
-  await page.goto('/docs/customize/config/');
-  const version = page.locator('.td-shell-footline__version');
-  await version.evaluate(wrapper => {
-    wrapper.parentElement.replaceChildren(wrapper);
-    const list = wrapper.querySelector('ul');
-    const item = list.querySelector('a').closest('li');
-    for (let index = 0; index < 40; index++) list.append(item.cloneNode(true));
-    item.querySelector('a').textContent = 'PostgreSQL'.repeat(20);
-  });
-  await version.getByRole('button').click();
-  for (const direction of ['ltr', 'rtl']) {
+for (const direction of ['ltr', 'rtl']) {
+  test(`a lone footer version control keeps long labels and the last link reachable (${direction})`, async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.route('https://giscus.app/**', route => route.abort());
+    await page.goto('/docs/customize/config/');
     await page.locator('html').evaluate((root, dir) => { root.dir = dir; }, direction);
+    const version = page.locator('.td-shell-footline__version');
+    await version.evaluate(wrapper => {
+      wrapper.parentElement.replaceChildren(wrapper);
+      const list = wrapper.querySelector('ul');
+      const item = list.querySelector('a').closest('li');
+      for (let index = 0; index < 40; index++) list.append(item.cloneNode(true));
+      item.querySelector('a').textContent = 'PostgreSQL'.repeat(20);
+    });
+    await version.getByRole('button').click();
     const list = version.getByRole('list');
     const box = await list.boundingBox();
     expect(box.x).toBeGreaterThanOrEqual(0);
@@ -151,8 +152,8 @@ test('a lone footer version control keeps long labels and the last link reachabl
     expect(await list.evaluate(node => node.scrollWidth)).toBe(await list.evaluate(node => node.clientWidth));
     await list.getByRole('link').last().focus();
     await expect(list.getByRole('link').last()).toBeInViewport();
-  }
-});
+  });
+}
 
 test('Book TOC and component lists keep their own spacing', async ({ page }) => {
   await page.goto('/book/');

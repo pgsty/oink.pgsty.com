@@ -316,6 +316,9 @@ async function withPausedPage({ page, request, baseURL }, boundary, inspect) {
     release();
     server.closeAllConnections();
     await new Promise(resolve => server.close(resolve));
+    // Fonts can still be loading when the parser assertions finish. Let the
+    // asset handlers finish before Playwright disposes the request fixture.
+    await page.unrouteAll({ behavior: 'wait' });
   }
 }
 
