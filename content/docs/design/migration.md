@@ -86,7 +86,12 @@ params:
 
 `preset_menu: true` offers the stable styles and the site default; the explicit list also opts into GitHub, Ink, News and Terminal. Maintained sites adopt the six-style list from OINK 1.8.0 onward; sites pinned to 1.7.0 keep the four styles it has. These settings persist across later pin upgrades. Review sites with a custom shell separately: configuration alone does not add appearance controls to templates that bypass OINK's shell.
 
-The maintainer checkout also supports `--check-appearance` together with `--check`. It checks the fresh rendered home pages, including localized entries, for Paper as the default and all six style controls. Sites that disable Home are checked at their documentation entries; redirect aliases are omitted. Browser interaction and each site's owning checks remain separate.
+Use `--check-appearance` with `--check` to verify the Paper default and all six
+style controls on the rendered home pages in each language. With
+`defaultContentVersionInSubdir: true`, the checker starts in the default
+edition's directory. It skips redirect aliases and uses the documentation
+entry when Home is disabled. Browser interaction and each site's own checks
+remain separate.
 
 Preserve unrelated work. Update current theme-version references in site READMEs and configuration.
 Run each site's owning checks and visual review.
