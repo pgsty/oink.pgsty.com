@@ -96,3 +96,73 @@ for (const width of [360, 1440]) {
     }
   });
 }
+
+for (const [language, term] of [['', 'failover'], ['/zh', '高可用']]) {
+  const path = `${language}/case/doc-pg-center/`;
+  test(`${language || '/en'} home links to the full PG.CENTER directory on the case page`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(`${language}/`);
+    const directory = page.locator('[data-pgcenter-directory]');
+    await expect(directory).toHaveCount(0);
+    await expect(page.locator('script[src*="pgcenter-filter"], link[href*="/css/pgcenter."]')).toHaveCount(0);
+    await page.locator(`#cases a[href="${path}#directory"]`).click();
+    await expect(page).toHaveURL(`${path}#directory`);
+    await expect(page.locator('#directory')).toBeInViewport();
+    await expectUniqueIDs(page);
+    const projects = directory.locator('li:visible');
+    const groups = directory.locator('[data-group]:visible');
+    const input = directory.getByRole('searchbox');
+    await expect(input).toBeVisible();
+    await expect(groups).toHaveCount(3);
+    await expect(projects).toHaveCount(33);
+    await expect(directory.locator('nav a[hreflang]')).toHaveCount(8);
+    await expect(directory.locator('a.td-pgcenter__project[href^="https://doc.pg.center/"]')).toHaveCount(25);
+    const editions = directory.locator('.td-pgcenter__editions a');
+    await expect(editions).toHaveCount(35);
+    await expect(directory.getByRole('link', { name: 'Pigsty v4.7' })).toHaveAttribute('href',
+      `https://doc.pigsty.io/v4.7${language}/docs/`);
+    for (const width of [320, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      expect(await directory.evaluate(el => el.scrollWidth <= el.clientWidth + 1)).toBeTruthy();
+      const undersized = await editions.evaluateAll(links => links.filter(link => {
+        const box = link.getBoundingClientRect();
+        return box.width < 24 || box.height < 24;
+      }).map(link => link.getAttribute('aria-label')));
+      expect(undersized).toEqual([]);
+    }
+    await input.fill(`Patroni ${term}`);
+    await expect(projects).toHaveCount(1);
+    await expect(groups).toHaveCount(1);
+    await expect(projects).toContainText('Patroni');
+    await expect(directory.getByRole('status')).toContainText('1');
+    await input.press('Escape');
+    await expect(input).toHaveValue('');
+    await input.pressSequentially('jks');
+    await expect(input).toHaveValue('jks');
+    await expect(page).toHaveURL(`${path}#directory`);
+    await expect(projects).toHaveCount(0);
+    await expect(directory.getByRole('status')).toHaveText(language ? '没有匹配的项目。' : 'No matching projects.');
+    await directory.getByRole('button').click();
+    await expect(input).toBeFocused();
+    await expect(projects).toHaveCount(33);
+    await input.fill('ＢＭ２５');
+    await expect(projects).toHaveCount(1);
+    await expect(projects).toContainText('pg_search');
+    await page.emulateMedia({ media: 'print' });
+    await expect(input).toBeHidden();
+    await expect(projects).toHaveCount(33);
+    await page.emulateMedia({ media: 'screen' });
+    await expect(projects).toHaveCount(1);
+  });
+
+  test.describe(`${language || '/en'} PG.CENTER without scripts`, () => {
+    test.use({ javaScriptEnabled: false });
+    test('all projects remain readable without inert controls', async ({ page }) => {
+      await page.goto(path);
+      const directory = page.locator('[data-pgcenter-directory]');
+      await expect(directory.locator('input')).toBeHidden();
+      await expect(directory.locator('li:visible')).toHaveCount(33);
+      await expect(directory.getByRole('link', { name: 'pgAdmin v9.20' })).toBeVisible();
+    });
+  });
+}

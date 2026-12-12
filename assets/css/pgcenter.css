@@ -1,0 +1,218 @@
+/* PG.CENTER case directory. The reading column can be much narrower than
+   the viewport when a sidebar or an outline is open. */
+.td-pgcenter {
+  container-type: inline-size;
+  margin-block: 1rem 2rem;
+  overflow-wrap: anywhere;
+  --pgc-blue: #234d67;
+  --pgc-rust: #8c4726;
+  --pgc-green: #355d40;
+}
+
+[data-bs-theme='dark'] .td-pgcenter {
+  --pgc-blue: #9abece;
+  --pgc-rust: #e4a77e;
+  --pgc-green: #a4c8a6;
+}
+
+.td-pgcenter [hidden] {
+  display: none;
+}
+
+.td-pgcenter__filter {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding-inline: 0.8rem 0.25rem;
+  border: 1px solid var(--bs-border-color);
+  border-radius: var(--td-radius-sm, 6px);
+  background: var(--bs-body-bg);
+  color: var(--bs-secondary-color);
+}
+
+[data-td-preset='news'] .td-pgcenter__filter {
+  border-radius: 0;
+}
+
+.td-pgcenter__filter:focus-within {
+  outline: 2px solid var(--pgc-blue);
+  outline-offset: 2px;
+}
+
+.td-pgcenter__filter input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--bs-body-color);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.td-pgcenter__filter input:focus {
+  outline: none;
+}
+
+.td-pgcenter__filter input::placeholder {
+  color: var(--bs-secondary-color);
+  opacity: 1;
+}
+
+.td-pgcenter__filter input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+}
+
+.td-pgcenter__filter button {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.td-pgcenter__filter button:hover,
+.td-pgcenter__row:is(:hover, :focus-within) {
+  background: var(--bs-secondary-bg);
+}
+
+.td-pgcenter .td-pgcenter__status {
+  margin: 0;
+  color: var(--bs-secondary-color);
+  font-size: 0.9rem;
+}
+
+.td-pgcenter .td-pgcenter__status:not(:empty) {
+  margin-block-start: 0.5rem;
+}
+
+.td-pgcenter__groups {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+  margin-block: 1.25rem;
+}
+
+@container (min-width: 42rem) {
+  .td-pgcenter__groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.td-pgcenter__group {
+  --pgc-ink: var(--pgc-blue);
+}
+
+.td-pgcenter__group[data-group='tools'] {
+  --pgc-ink: var(--pgc-rust);
+}
+
+.td-pgcenter__group[data-group='extensions'] {
+  --pgc-ink: var(--pgc-green);
+}
+
+.td-pgcenter .td-pgcenter__group h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  padding-block: 0.7rem;
+  border-block-start: 2px solid;
+  border-block-end: 1px solid var(--bs-border-color);
+  color: var(--pgc-ink);
+  font-size: 1.05rem;
+}
+
+.td-pgcenter .td-pgcenter__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.td-pgcenter__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.25rem;
+  border-block-end: 1px solid var(--bs-border-color);
+}
+
+.td-pgcenter .td-pgcenter__project {
+  flex: 1 1 7rem;
+  min-inline-size: 0;
+  padding-block: 0.55rem;
+  color: var(--bs-body-color);
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+.td-pgcenter__project strong {
+  display: block;
+  font-size: 0.95rem;
+}
+
+.td-pgcenter__project small {
+  display: block;
+  margin-block-start: 0.15rem;
+  color: var(--bs-secondary-color);
+  font-size: 0.82rem;
+}
+
+.td-pgcenter__editions,
+.td-pgcenter__languages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 0.85rem;
+  font-size: 0.9rem;
+}
+
+.td-pgcenter .td-pgcenter__editions a {
+  display: grid;
+  place-items: center;
+  min-inline-size: 2rem;
+  min-block-size: 2rem;
+  padding-block: 0.45rem;
+  color: var(--pgc-ink);
+  font: 0.78rem/1.4 var(--bs-font-monospace);
+  text-decoration: none;
+}
+
+@media (pointer: coarse) {
+  .td-pgcenter .td-pgcenter__editions a {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+  }
+}
+
+.td-pgcenter .td-pgcenter__project:is(:hover, :focus-visible) strong,
+.td-pgcenter .td-pgcenter__editions a:is(:hover, :focus-visible) {
+  color: var(--pgc-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.td-pgcenter__languages a {
+  padding-block: 0.25rem;
+}
+
+@media print {
+  .td-pgcenter__filter,
+  .td-pgcenter__status {
+    display: none;
+  }
+
+  .td-pgcenter__groups,
+  .td-pgcenter .td-pgcenter__group[hidden] {
+    display: block !important;
+  }
+
+  .td-pgcenter .td-pgcenter__row[hidden] {
+    display: flex !important;
+  }
+
+  .td-pgcenter__row {
+    break-inside: avoid;
+  }
+}

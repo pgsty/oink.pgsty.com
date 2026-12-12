@@ -10,7 +10,7 @@
      Community / Third-party (`case_group: community`) and PGSTY Ecosystem
      (`case_group: ecosystem`), ordered by `weight`.
 
-     Data keys: eyebrow / title / text / columns / groups / footer_cta / footer_guide. */ -}}
+     Data keys: eyebrow / title / text / columns / groups / footer_cta / footer_guide / directory. */ -}}
 {{- $page := .page -}}
 {{- $data := .data -}}
 {{- $id := .id -}}
@@ -111,7 +111,7 @@
         {{- end }}
       </div>
       {{- end }}
-      {{- if or $data.footer_cta $data.footer_guide }}
+      {{- if or $data.footer_cta $data.footer_guide $data.directory }}
     <div class="td-case-mini__footer">
       {{- with $data.footer_cta }}
       {{- $ctaUrl := partial "landing/case-action.html" (dict "page" $page "value" .url) -}}
@@ -121,12 +121,14 @@
         <span aria-hidden="true">→</span>
       </a>
       {{- end }}
-      {{- with $data.footer_guide }}
+      {{- range slice $data.footer_guide $data.directory }}
+      {{- with . }}
       {{- $guideUrl := partial "landing/case-action.html" (dict "page" $page "value" .url) -}}
       <a class="td-case-mini__guide-link" href="{{ $guideUrl.href }}"{{ with $guideUrl.linkAttr }} {{ . }}{{ end }}>
         <span>{{ .label }}</span>
         <span aria-hidden="true">→</span>
       </a>
+      {{- end }}
       {{- end }}
     </div>
       {{- end }}

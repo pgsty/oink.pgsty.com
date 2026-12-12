@@ -4,6 +4,7 @@ linkTitle: PG.CENTER
 description: >-
   PG.CENTER indexes 33 PostgreSQL projects and hosts 306 manual editions for 25 of them. Its eight languages include right-to-left Arabic.
 images: [featured.webp]
+page_width: wide
 site_url: https://doc.pg.center/
 case_group: ecosystem
 case_featured: true
@@ -24,5 +25,9 @@ other eight on their own sites.
 - Filter the directory by task or project, then open the project or a specific edition.
 - Use separate BM25 indexes to search within one manual and version.
 - Switch among eight languages, including Arabic with a right-to-left layout.
+
+## Project directory {#directory}
+
+{{< pgcenter-directory >}}
 
 → [Multilingual configuration](/docs/customize/i18n/) · [Versions and spaces](/docs/customize/versions/) · [All OINK cases](/case/)

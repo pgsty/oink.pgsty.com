@@ -294,6 +294,9 @@ cases:
   footer_guide:
     label: Case Guide
     url: docs/about/showcase/
+  directory:
+    label: PG.CENTER project directory
+    url: 'case/doc-pg-center/#directory'
 
 quickstart:
   eyebrow: Get started

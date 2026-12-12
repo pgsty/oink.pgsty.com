@@ -1,0 +1,63 @@
+{{- /* The case owns its heading and stable #directory link. */ -}}
+{{- $catalog := hugo.Data.pgcenter -}}
+{{- $lang := .Page.Language.Lang -}}
+{{- $prefix := cond (eq $lang "zh") "zh/" "" -}}
+{{- $labels := index $catalog.labels $lang | default $catalog.labels.en -}}
+{{- $format := partial "content/markup-format.html" .Page -}}
+{{- if eq $format "markdown" -}}
+  {{- range $catalog.groups -}}
+    {{- printf "\n**%s**\n\n" (index $labels.groups .key) -}}
+    {{- range .items -}}
+      {{- printf "- [%s](%s) · %s" .name (replace .url "{lang}" $prefix) (index .topic $lang) -}}
+      {{- range .editions | default (slice .) -}}
+        {{- printf " · [%s](%s)" .version (replace .version_url "{lang}" $prefix) -}}
+      {{- end -}}
+      {{- "\n" -}}
+    {{- end -}}
+  {{- end -}}
+{{- else if eq $format "rss" -}}
+  <a href="https://doc.pg.center/{{ $prefix }}">PG.CENTER</a>
+{{- else -}}
+<div class="td-pgcenter" data-pgcenter-directory>
+  {{- if eq $format "html" }}
+  <div class="td-pgcenter__filter" role="search" aria-label="{{ $labels.filter }}" hidden>
+    <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+    <label class="visually-hidden" for="pgcenter-filter">{{ $labels.filter }}</label>
+    <input id="pgcenter-filter" type="search" placeholder="{{ $labels.filter }}" aria-controls="pgcenter-groups" autocomplete="off" spellcheck="false">
+    <button type="button" aria-label="{{ $labels.reset }}" title="{{ $labels.reset }}" hidden>
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </div>
+  <p class="td-pgcenter__status" role="status" data-results="{{ $labels.results }}" data-empty="{{ $labels.empty }}"></p>
+  {{- end }}
+  <div class="td-pgcenter__groups" id="pgcenter-groups">
+    {{- range $catalog.groups }}
+    <section class="td-pgcenter__group" data-group="{{ .key }}" aria-labelledby="pgcenter-{{ .key }}">
+      <h3 id="pgcenter-{{ .key }}"><i class="{{ .icon }}" aria-hidden="true"></i>{{ index $labels.groups .key }}</h3>
+      <ul class="td-pgcenter__list">
+        {{- range .items }}
+        {{- $name := .name }}
+        <li class="td-pgcenter__row">
+          <a class="td-pgcenter__project" href="{{ replace .url "{lang}" $prefix }}">
+            <strong><bdi>{{ $name }}</bdi></strong>
+            <small>{{ index .topic $lang }}</small>
+          </a>
+          <span class="td-pgcenter__editions">
+            {{- range .editions | default (slice .) }}
+            <a href="{{ replace .version_url "{lang}" $prefix }}" aria-label="{{ $name }} {{ .version }}"><bdi>{{ .version }}</bdi></a>
+            {{- end }}
+          </span>
+        </li>
+        {{- end }}
+      </ul>
+    </section>
+    {{- end }}
+  </div>
+  <nav class="td-pgcenter__languages" aria-label="{{ $labels.languages }}">
+    <span><i class="fa-solid fa-globe" aria-hidden="true"></i> {{ $labels.languages }}</span>
+    {{- range $catalog.languages }}
+    <a href="{{ .url }}" lang="{{ .locale }}" hreflang="{{ .locale }}"><bdi>{{ .label }}</bdi></a>
+    {{- end }}
+  </nav>
+</div>
+{{- end -}}

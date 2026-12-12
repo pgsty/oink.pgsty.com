@@ -289,6 +289,9 @@ cases:
   footer_guide:
     label: 案例导览
     url: docs/about/showcase/
+  directory:
+    label: PG.CENTER 项目目录
+    url: 'case/doc-pg-center/#directory'
 
 quickstart:
   eyebrow: 快速开始

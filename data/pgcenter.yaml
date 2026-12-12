@@ -1,0 +1,275 @@
+# Snapshot of https://doc.pg.center/ and /zh/ on 2026-12-12.
+# On refresh, compare both directories, check the linked releases (including
+# Pigsty's own release archive), and update the dated case and showcase totals.
+# {lang} expands to "" for English and "zh/" for Simplified Chinese.
+labels:
+  en:
+    filter: Filter by project or purpose
+    reset: Clear filter
+    results: 'Matching projects: %d'
+    empty: No matching projects.
+    languages: Read PG.CENTER in
+    groups: {kernels: Database kernels, tools: Operations tools, extensions: Extensions}
+  zh:
+    filter: 按项目名称或用途筛选
+    reset: 清除筛选
+    results: '找到 %d 个项目'
+    empty: 没有匹配的项目。
+    languages: PG.CENTER 阅读语言
+    groups: {kernels: 数据库内核, tools: 运维工具, extensions: 扩展}
+
+groups:
+  - key: kernels
+    icon: fa-solid fa-microchip
+    items:
+      - name: PostgreSQL
+        url: https://pg.center/{lang}docs/
+        version: v19.0
+        version_url: https://pg.center/{lang}docs/19/index.html
+        topic:
+          en: Core database manual
+          zh: 数据库核心手册
+      - name: IvorySQL
+        url: https://doc.pg.center/ivorysql/{lang}
+        version: v6.0
+        version_url: https://doc.pg.center/ivorysql/{lang}v6.0/
+        topic:
+          en: Oracle compatibility
+          zh: Oracle 兼容
+      - name: Babelfish
+        url: https://doc.pg.center/babelfish/{lang}
+        version: v6
+        version_url: https://doc.pg.center/babelfish/{lang}v6/
+        topic:
+          en: SQL Server compatibility
+          zh: SQL Server 兼容
+      - name: PolarDB
+        url: https://doc.pg.center/polardb/{lang}
+        version: v17
+        version_url: https://doc.pg.center/polardb/{lang}v17/
+        topic:
+          en: Shared-storage clusters
+          zh: 共享存储集群
+      - name: Percona TDE
+        url: https://doc.pg.center/pg_tde/{lang}
+        version: v2.3
+        version_url: https://doc.pg.center/pg_tde/{lang}v2.3/
+        topic:
+          en: Transparent data encryption
+          zh: 透明数据加密
+      - name: OrioleDB
+        url: https://doc.pg.center/orioledb/{lang}
+        version: v1.10
+        version_url: https://doc.pg.center/orioledb/{lang}v1.10/
+        topic:
+          en: Pluggable storage engine
+          zh: 可插拔存储引擎
+      - name: OpenHalo
+        url: https://doc.pg.center/openhalo/{lang}
+        version: v19.0
+        version_url: https://doc.pg.center/openhalo/{lang}v19.0/
+        topic:
+          en: MySQL wire protocol
+          zh: MySQL 协议兼容
+      - name: AgensGraph
+        url: https://doc.pg.center/agensgraph/{lang}
+        version: v2.18
+        version_url: https://doc.pg.center/agensgraph/{lang}v2.18/
+        topic:
+          en: Property graphs and Cypher
+          zh: 属性图与 Cypher 查询
+      - name: Cloudberry
+        url: https://doc.pg.center/cloudberry/{lang}
+        version: v2.2
+        version_url: https://doc.pg.center/cloudberry/{lang}v2.2/
+        topic:
+          en: MPP analytics
+          zh: MPP 并行分析
+      - name: pgEDGE Spock
+        url: https://doc.pg.center/pgedge/{lang}
+        version: v6.0
+        version_url: https://doc.pg.center/pgedge/{lang}v6.0/
+        topic:
+          en: Multi-master replication
+          zh: 多主逻辑复制
+      - name: Mimus
+        url: https://mimus.pgsty.com/{lang}
+        version: v19.0.1
+        version_url: https://mimus.pgsty.com/{lang}release/19.0.1/
+        topic:
+          en: Multi-protocol access
+          zh: 多协议数据库接入
+
+  - key: tools
+    icon: fa-solid fa-wrench
+    items:
+      - name: Pigsty
+        url: https://doc.pigsty.io/{lang}
+        version: v4.7
+        version_url: https://doc.pigsty.io/v4.7/{lang}docs/
+        topic:
+          en: Database deployment
+          zh: 数据库部署与运维
+      - name: Patroni
+        url: https://doc.pg.center/patroni/{lang}
+        version: v4.1
+        version_url: https://doc.pg.center/patroni/{lang}v4.1/
+        topic:
+          en: High availability and failover
+          zh: 高可用与故障切换
+      - name: PgBouncer
+        url: https://doc.pg.center/pgbouncer/{lang}
+        version: v1.26
+        version_url: https://doc.pg.center/pgbouncer/{lang}v1.26/
+        topic:
+          en: Connection pooling
+          zh: 数据库连接池
+      - name: pgBackRest
+        url: https://doc.pg.center/pgbackrest/{lang}
+        version: v2.60
+        version_url: https://doc.pg.center/pgbackrest/{lang}v2.60/
+        topic:
+          en: Backup and recovery
+          zh: 备份与恢复
+      - name: pgBadger
+        url: https://doc.pg.center/pgbadger/{lang}
+        version: v13
+        version_url: https://doc.pg.center/pgbadger/{lang}v13/
+        topic:
+          en: PostgreSQL log analysis
+          zh: 数据库日志分析
+      - name: pig
+        url: https://pig.pgsty.com/{lang}
+        version: v1.12.0
+        version_url: https://pig.pgsty.com/{lang}release/pig-1.12.0/
+        topic:
+          en: Package management CLI
+          zh: 软件包管理命令行
+      - name: PG Exporter
+        url: https://exp.pgsty.com/{lang}
+        version: v1.7.0
+        version_url: https://exp.pgsty.com/{lang}release/v1.7.0/
+        topic:
+          en: Prometheus metrics
+          zh: Prometheus 监控指标
+      - name: HAProxy
+        url: https://doc.pg.center/haproxy/{lang}
+        version: v3.4
+        version_url: https://doc.pg.center/haproxy/{lang}v3.4/
+        topic:
+          en: Proxy and load balancing
+          zh: 代理与负载均衡
+      - name: etcd
+        url: https://doc.pg.center/etcd/{lang}
+        version: v3.7
+        version_url: https://doc.pg.center/etcd/{lang}v3.7/
+        topic:
+          en: Distributed key-value store
+          zh: 分布式键值存储
+      - name: pgAdmin
+        url: https://doc.pg.center/pgadmin/{lang}
+        version: v9.20
+        version_url: https://doc.pg.center/pgadmin/{lang}v9.20/
+        topic:
+          en: Graphical administration
+          zh: 图形化管理工具
+      - name: PgDog
+        url: https://doc.pg.center/pgdog/{lang}
+        version: v0.1.68
+        version_url: https://doc.pg.center/pgdog/{lang}v0.1.68/
+        topic:
+          en: Query routing and sharding
+          zh: 查询路由与分片
+
+  - key: extensions
+    icon: fa-solid fa-puzzle-piece
+    items:
+      - name: PostGIS
+        url: https://doc.pg.center/postgis/{lang}
+        version: v3.7
+        version_url: https://doc.pg.center/postgis/{lang}v3.7/
+        topic:
+          en: Geospatial data
+          zh: 地理空间数据
+      - name: TimescaleDB
+        url: https://doc.pg.center/timescale/{lang}
+        version: v2.32
+        version_url: https://doc.pg.center/timescale/{lang}v2.32/
+        topic:
+          en: Time-series analytics
+          zh: 时序数据分析
+      - name: Citus
+        url: https://doc.pg.center/citus/{lang}
+        version: v14
+        version_url: https://doc.pg.center/citus/{lang}v14/
+        topic:
+          en: Distributed tables and queries
+          zh: 分布式表与查询
+      - name: Apache AGE
+        url: https://doc.pg.center/age/{lang}
+        version: v1.8
+        version_url: https://doc.pg.center/age/{lang}pg18-v1.8/
+        topic:
+          en: Graph queries with Cypher
+          zh: Cypher 图查询
+      - name: DocumentDB
+        url: https://doc.pg.center/documentdb/{lang}
+        version: v1.2
+        version_url: https://doc.pg.center/documentdb/{lang}v1.2/
+        topic:
+          en: BSON document data
+          zh: BSON 文档数据
+      - name: pg_search
+        url: https://doc.pg.center/pg_search/{lang}
+        version: v0.27
+        version_url: https://doc.pg.center/pg_search/{lang}v0.27/
+        topic:
+          en: BM25 full-text search
+          zh: BM25 全文检索
+      - name: PGroonga
+        url: https://doc.pg.center/pgroonga/{lang}
+        version: v4.1
+        version_url: https://doc.pg.center/pgroonga/{lang}v4.1/
+        topic:
+          en: Multilingual full-text search
+          zh: 多语言全文检索
+      - name: PG Anonymizer
+        url: https://doc.pg.center/pg_anon/{lang}
+        version: v3.3
+        version_url: https://doc.pg.center/pg_anon/{lang}v3.3/
+        topic:
+          en: Data masking
+          zh: 数据脱敏
+      - name: VectorChord
+        url: https://vchord.pgsty.com/{lang}
+        version: v1.5.0
+        version_url: https://vchord.pgsty.com/{lang}release/vchord-1.5.0/
+        topic:
+          en: Vector and text search
+          zh: 向量与全文检索
+      - name: Mooncake
+        url: https://mooncake.pgsty.com/{lang}
+        version: v0.3.4
+        version_url: https://mooncake.pgsty.com/{lang}release/pg-mooncake-0.3.4/
+        topic:
+          en: Columnar storage and Iceberg
+          zh: 列式存储与 Iceberg
+      - name: PGSTY SUITE
+        url: https://ext.pgsty.com/{lang}
+        editions:
+          - {version: acdat v0.1.1, version_url: 'https://ext.pgsty.com/{lang}docs/acdat/'}
+          - {version: pgs3 v0.1.2, version_url: 'https://ext.pgsty.com/{lang}docs/pgs3/'}
+          - {version: opencc v0.1.0, version_url: 'https://ext.pgsty.com/{lang}docs/opencc/'}
+        topic:
+          en: PGSTY extension manuals
+          zh: PGSTY 自研扩展
+
+languages:
+  - { label: English, locale: en, url: https://doc.pg.center/ }
+  - { label: 简体中文, locale: zh-CN, url: https://doc.pg.center/zh/ }
+  - { label: Français, locale: fr-FR, url: https://doc.pg.center/fr/ }
+  - { label: 日本語, locale: ja-JP, url: https://doc.pg.center/ja/ }
+  - { label: Deutsch, locale: de-DE, url: https://doc.pg.center/de/ }
+  - { label: Русский, locale: ru-RU, url: https://doc.pg.center/ru/ }
+  - { label: العربية, locale: ar, url: https://doc.pg.center/ar/ }
+  - { label: Español, locale: es-ES, url: https://doc.pg.center/es/ }

@@ -4,6 +4,7 @@ linkTitle: PG.CENTER
 description: >-
   PG.CENTER 收录 33 个 PostgreSQL 项目，托管其中 25 个项目的 306 个手册版本。提供八种语言入口，支持阿拉伯语从右向左排版。
 images: [featured.webp]
+page_width: wide
 site_url: https://doc.pg.center/
 case_group: ecosystem
 case_featured: true
@@ -21,5 +22,9 @@ tags: [文档, 多语言, 大型站点]
 - 按用途或项目名筛选目录，打开项目主页或指定版本。
 - 按手册和版本拆分 BM25 索引，限定检索范围。
 - 在八种语言之间切换，包括从右向左排版的阿拉伯语。
+
+## 项目目录 {#directory}
+
+{{< pgcenter-directory >}}
 
 → [多语言配置](/zh/docs/customize/i18n/) · [多版本与受众空间](/zh/docs/customize/versions/) · [全部 OINK 案例](/zh/case/)
