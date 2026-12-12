@@ -305,7 +305,7 @@ params:
   # end of this file overrides both for the archived manual.
   version: v1.9
   tdVersion:
-    latest: v1.9.0
+    latest: v1.9.1
 
   productionURL: &productionURL https://oink.pgsty.com
   copyright:
