@@ -46,7 +46,16 @@ Markdown output uses a four-backtick `markdown` fence. RSS omits it. Pane labels
 
 `hero.align` accepts `start` or `center`. Center alignment supports only text.
 Combining center alignment with an image warns, falls back to `start`, and preserves the image.
-`cards` renders each item in two compact bands: a header row pairing the optional icon or image badge with the heading block (`h3` title above an optional `meta` subtitle), followed by an optional `desc` (or `text`) body below. When an item sets `url` (or `href`), the `h3` link stretches across the whole card while inline links in the description remain clickable above the overlay; unlinked cards stay static without hover lift, and no separate bottom action link is rendered.
+
+In v1.9.0 a linked `cards` item ends with a separate action link. The
+[unreleased card layout](/docs/customize/home/#landing-cards) pairs the
+optional media badge with the `h3` and places `meta` below the title, then
+`desc` (or `text`) below the header. A valid `url` or `href` stretches the
+heading link over the card. If the title is missing or already contains a
+link, a separate link with a visually hidden label avoids nested anchors.
+Inline links in the description stay independently clickable. Cards without
+a destination have no hover lift. This layout omits the `link_label` row.
+
 `download` uses the shortcode's `data/download/<key>.yaml` schema.
 It adds no second channel, version, publication, or interpolation model.
 HTML lists each channel under its own heading, with its download links or

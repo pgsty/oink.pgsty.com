@@ -98,8 +98,7 @@ OINK has 29 shortcodes:
 > Mermaid 12 retains the previous theme/layout/look defaults. See the
 > [dependency contract](/docs/design/architecture/#unreleased-dependencies).
 > The text/background tokens become `--mm-text` and `--mm-bg`. SVG links have
-> accessible names. Keyboard activation stops any scroll started by focusing a
-> note trigger so the note stays open. Escape returns focus to the trigger.
+> accessible names. Escape closes an open note and returns focus to its trigger.
 > Open notes follow appearance changes and stay out of browser print. A failed
 > note chunk restores that map's complete source and focus. It unregisters that map's note handler from the surface coordinator.
 > Note links use the article's link color and have an underline.
@@ -347,6 +346,11 @@ sets the canvas instead. Site light/dark changes leave authored `light`, `dark`,
 `hand-drawn`, palettes, and SVG styles intact. The default dark text therefore
 remains readable without recoloring author content. Authors remain responsible for
 contrast when explicitly choosing transparent backgrounds or custom text colors.
+
+**Unreleased Markmap fix.** When Enter or Space activates a [note marker](/docs/components/markmap/#notes),
+stop any smooth page scroll started by focus before opening the note. A later
+scroll event would otherwise close it immediately. Escape restores focus to
+the marker. Pointer activation keeps its existing behavior.
 
 Markmap node text on screens follows the article text color (`--bs-body-color`)
 via `--markmap-text-color`, dynamically adapting to light/dark mode changes,

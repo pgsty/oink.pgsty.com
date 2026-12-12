@@ -849,7 +849,11 @@ each editor's own sanitizer and are not covered by automated tests.
 
 ## Language suggestion runtime {#language-suggestion-runtime}
 
-These ribbon settings are available in the unreleased theme. The documentation site previews them with `make dev`. Its production build pins v1.9.0.
+In v1.9.0 the language suggestion renders inside the page. **The ribbon layout
+and announcement script below are unreleased.** The documentation site uses
+`language_suggest: true` and `version_banner: archived` in its base configuration.
+The sibling preview sets `language_suggest: home`. See the
+[shell contract](/docs/design/shell/#language-suggestion) for precedence.
 
 Hugo renders one inert template per real translation inside `.td-ribbons` above the site navbar using the target page’s `.Render` i18n context. A synchronous inline script selects a template before parsing the site navbar and main content, so the navbar and article lay out cleanly below the ribbon on first paint. The ribbon uses system fonts to keep line breaks stable during site font loading. Its copy is marked `data-nosnippet`. Print, Markdown, LLMS, RSS and the search index omit the feature.
 

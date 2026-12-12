@@ -694,7 +694,7 @@ HTML 由选中的节点重建，不使用浏览器带样式的序列化结果：
 
 ## 语言建议条运行时 {#language-suggestion-runtime}
 
-未发布的主题支持以下通知带配置。文档站使用 `make dev` 预览，生产构建仍固定在 v1.9.0。
+v1.9.0 在页面内显示语言建议。**下文的顶部通知布局与公告脚本尚未发布。** 文档站的基础配置使用 `language_suggest: true` 和 `version_banner: archived`，用同级主题预览时改为 `language_suggest: home`。覆盖规则见[外壳契约](/zh/docs/design/shell/#language-suggestion)。
 
 Hugo 在站点顶栏上方的 `.td-ribbons` 中，于目标页面的 `.Render` 翻译上下文里为每个真实译文生成一个惰性模板。同步行内脚本在顶栏与正文解析前选定并插入模板，使顶栏和正文首次排版即落在通知带下方。建议条使用系统字体，避免站点字体加载使文案重新折行。文案标记为 `data-nosnippet`。打印、Markdown、LLMS、RSS 和搜索索引均无建议条输出。
 
