@@ -78,8 +78,17 @@ test('release-tag and current-version addresses redirect to their manuals', asyn
     ['/v1.9/zh/', '/zh/', 302],
     ['/v1.9/docs/start/', '/docs/start/', 302],
     ['/v1.9.0/docs/start/', '/docs/start/', 302],
+    ['/v1.9.1/docs/start/', '/docs/start/', 302],
+    ['/v1.9.1/zh/docs/start/', '/zh/docs/start/', 302],
+    ['/v1.9.1/index.md', '/index.md', 302],
+    ['/v1.9.1/navigation.json', '/navigation.json', 302],
+    ['/v1.9.1/zh/llms.txt', '/zh/llms.txt', 302],
   ]) {
-    const response = await request.get(old, { maxRedirects: 0 });
+    // Hugo applies file redirects to navigations. API requests omit this browser header.
+    const response = await request.get(old, {
+      maxRedirects: 0,
+      headers: { 'Sec-Fetch-Mode': 'navigate' },
+    });
     expect(response.status(), old).toBe(status);
     expect(response.headers().location).toBe(target);
     expect((await request.get(target)).ok()).toBeTruthy();

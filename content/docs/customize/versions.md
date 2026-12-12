@@ -86,7 +86,7 @@ You can append a separately hosted archive under `params.versions`. If its URL i
 | `defaultContentVersionInSubdir` | boolean | `false` | Hugo top-level key; set `true` to serve the default version under `/<version>/` as well |
 | `params.version_home` | logical path | `""` | Redirect older native edition homes to this path (for example `/docs`) in the same language and version |
 | `params.links.missing` | `warn` \| `error` \| `ignore` | `warn` | Build diagnostic when a logical link cannot resolve inside the active version |
-| `params.ui.version_banner` | `false`, `archived`, `all` or `true` | `false` | **Unreleased.** Choose which editions show a [version notice](#version-policy). v1.9.0 shows notices automatically |
+| `params.ui.version_banner` | `false`, `archived`, `all` or `true` | `false` | Choose which editions show a [version notice](#version-policy). v1.9.0 shows notices automatically |
 | `params.ui.version_link` | boolean | `false` | Adds **Copy version link** (`copy_version_link`) to versioned pages not marked `version_shared: true` |
 | `params.ui.compare` | boolean | `false` | Enables side-by-side **Duo View** across languages ({{< kbd "B" >}}) and native versions ({{< kbd "V" >}}) |
 | `version_shared` | boolean (front matter) | `false` | Marks an unversioned section or page in the default edition as shared across versions |
@@ -168,8 +168,8 @@ a version's home page costs the reader less than a 404.
 
 ## Version and archive notices {#archived-banner}
 
-In **v1.9.0**, a non-default edition in a native build automatically tells
-readers which version they are reading. Mark an edition `version_status: archived`
+Use `params.ui.version_banner: all` to tell readers when they are viewing
+a non-default edition. Mark an edition `version_status: archived`
 with [`cascade`](#native-versions) when you stop maintaining it. The notice
 then identifies it as a snapshot. You can also mark a retired section in the
 default edition.
@@ -196,9 +196,9 @@ Without `params.version` the build warns and omits the notice. An invalid
 `params.ui.noindex: true` if you also want this archive excluded from search
 results.
 
-### Choose which pages show a notice (unreleased) {#version-policy}
+### Choose which pages show a notice {#version-policy}
 
-In the development build, native version notices move above the navbar and
+In OINK 1.9.1, native version notices move above the navbar and
 default to off. To show only archive warnings, merge this setting into the
 [example with two editions](#native-versions).
 

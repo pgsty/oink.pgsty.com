@@ -5,11 +5,11 @@ description: 导航权威、沉浸式博客、搜索、操作、分类法、索�
 weight: 30
 icon: fa-solid fa-window-maximize
 search_keywords: [OINK 外壳, 导航契约, 搜索, 操作, 博客展示, 作者, 系列, 翻页]
-contract_status: v1.9.0
+contract_status: v1.9.1
 ---
 
-> [!NOTE] OINK 1.9.0
-> 本契约适用于 [OINK 1.9.0](/zh/release/1.9.0/)。
+> [!NOTE] OINK 1.9.1
+> 本契约适用于 [OINK 1.9.1](/zh/release/1.9.1/)。
 
 ## 权威来源与导航 {#authorities-and-navigation}
 
@@ -706,7 +706,7 @@ OINK 没有归档外壳、任意深度飞出菜单、第二个导航权威、查
 
 v1.9.0 在页面内显示语言建议与版本提示。布尔值 `params.ui.language_suggest` 默认为 `true`。页面可以关闭语言建议，但全站关闭后单页无法重新开启。
 
-**尚未发布。** 下文的布局与行为适用于[新的通知设置](/zh/docs/customize/config/#notices)。
+**OINK 1.9.1** 下文的布局与行为适用于[新的通知设置](/zh/docs/customize/config/#notices)。
 
 站点顶部的三类通知——公告条（`params.ui.announcement`）、语言建议条（`params.ui.language_suggest`）与版本提示条（`params.ui.version_banner`）——共用同一处顶部全宽通知带槽位（`layouts/_partials/ribbons.html`，类名为 `.td-ribbons` / `.td-ribbon`，样式位于 `assets/css/td/ribbons.css`），在所有交互式 HTML `baseof*.html` 布局中紧跟 `skip-link.html`、位于站点顶栏之前渲染。槽位严格按 `announcement → language-suggest → version-banner` 排序，三者均为空时不输出外层容器；全面继承全部六套视觉预设在明暗模式下的表面、细线与强调色 token；在桌面端（`>= 768px`）自动让开固定侧栏宽度并随侧栏折叠收起；让 Hero 页顶栏自然下移而不遮挡主图；在专注模式（Zen）和双列视图窗格中隐藏。
 
@@ -845,7 +845,7 @@ OINK 1.4.0 统一搜索／命令行、侧栏圆角与外观控件的尺寸规则
 
 v1.9.0 的 `version-banner.html` 自动在非默认原生版本和标有 `version_status: archived` 的页面上输出 `.td-page-notice`。
 
-**尚未发布。** `params.ui.version_banner` 显式控制版本通知带，默认为 `false`。可选值为 `false`（关闭）、`archived`（仅在带有 `version_status: archived` 的页面显示）以及 `all` 或 `true`（归档页与非默认原生版本均显示）；页面或级联可用 `version_banner: false | archived | all | true` 覆盖。通过级联设置 `version_status: archived` 会标明当前页是归档快照。启用 `version_banner: archived` 或 `all` 时，默认版中的归档栏目只显示这条提示；旧版的归档横幅和普通版本提示都优先链接到默认版的 HTML 对应页，其次是该语言的 HTML 首页。归档横幅的链接文字由本地化的“最新版本”和版本名组成，例如“最新版本 (v1.9)”。普通版本提示中的链接显示版本名。两个目标都缺失时，归档横幅仍显示警示，普通版本提示用纯文本显示最新版名称。原生非默认版本默认将 `<link rel="canonical">` 归并至当前角色默认版本的同源可索引 HTML 对应页（默认版没有合格对应页时，回退到其间最新、同语言且同源的可索引 HTML 对应页；没有合格目标时维持自指向 canonical），并从本版 `sitemap.xml` 与 `hreflang` 中自动剔除非自指向页面；若对退役版本级联 `noindex: true`，则直接输出 `noindex, follow` 与自指向 canonical 以彻底排除收录。逐页跳转到外部归档时，主题在归档地址后拼接角色、语言和页面路径，并去掉本站的部署与版本目录。`params.version_home` 成功跳转时，旧版 HTML 首页桩输出 `noindex, nofollow`。独立构建的站点沿用下面的单站横幅规则。
+**OINK 1.9.1** `params.ui.version_banner` 显式控制版本通知带，默认为 `false`。可选值为 `false`（关闭）、`archived`（仅在带有 `version_status: archived` 的页面显示）以及 `all` 或 `true`（归档页与非默认原生版本均显示）；页面或级联可用 `version_banner: false | archived | all | true` 覆盖。通过级联设置 `version_status: archived` 会标明当前页是归档快照。启用 `version_banner: archived` 或 `all` 时，默认版中的归档栏目只显示这条提示；旧版的归档横幅和普通版本提示都优先链接到默认版的 HTML 对应页，其次是该语言的 HTML 首页。归档横幅的链接文字由本地化的“最新版本”和版本名组成，例如“最新版本 (v1.9)”。普通版本提示中的链接显示版本名。两个目标都缺失时，归档横幅仍显示警示，普通版本提示用纯文本显示最新版名称。原生非默认版本默认将 `<link rel="canonical">` 归并至当前角色默认版本的同源可索引 HTML 对应页（默认版没有合格对应页时，回退到其间最新、同语言且同源的可索引 HTML 对应页；没有合格目标时维持自指向 canonical），并从本版 `sitemap.xml` 与 `hreflang` 中自动剔除非自指向页面；若对退役版本级联 `noindex: true`，则直接输出 `noindex, follow` 与自指向 canonical 以彻底排除收录。逐页跳转到外部归档时，主题在归档地址后拼接角色、语言和页面路径，并去掉本站的部署与版本目录。`params.version_home` 成功跳转时，旧版 HTML 首页桩输出 `noindex, nofollow`。独立构建的站点沿用下面的单站横幅规则。
 
 独立归档站用布尔值 `params.archived_version: true` 开启版本提示，并在 `params.version` 中提供版本名。字符串 `"false"` 等无效值会告警并关闭提示。缺少版本名也会告警并省略提示。页面或级联的 `version_banner: false` 可关闭旧开关启用的提示。原生版本按 `params.ui.version_banner` 选择页面。`version-banner.html` 在 `.td-ribbons` 中输出带本地化名称的 `aside.td-ribbon--version`。装饰图标 `fa-box-archive` 或 `fa-code-branch` 后面是 `p[role="note"]`，其中包含版本说明及可用的链接。
 

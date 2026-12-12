@@ -16,15 +16,15 @@ search_keywords:
     proposal,
     PRD,
   ]
-contract_status: v1.9.0
+contract_status: v1.9.1
 cascade:
   target: {kind: '{home,section,page}'}
   search_boost: 0.6
   categories: [Design]
 ---
 
-> [!NOTE] OINK 1.9.0
-> This contract applies to [OINK 1.9.0](/release/1.9.0/).
+> [!NOTE] OINK 1.9.1
+> This contract applies to [OINK 1.9.1](/release/1.9.1/).
 
 This section explains how OINK works and why it has its present shape. It brings
 together current contracts, the reasoning behind accepted decisions, evidence

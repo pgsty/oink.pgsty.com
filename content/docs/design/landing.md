@@ -5,11 +5,11 @@ description: The maintainer contract for landing data, the built-in section regi
 weight: 40
 icon: fa-solid fa-panorama
 search_keywords: [OINK landing contract, landing sections, homepage data, progressive enhancement, landing outputs]
-contract_status: v1.9.0
+contract_status: v1.9.1
 ---
 
-> [!NOTE] OINK 1.9.0
-> This contract applies to [OINK 1.9.0](/release/1.9.0/).
+> [!NOTE] OINK 1.9.1
+> This contract applies to [OINK 1.9.1](/release/1.9.1/).
 
 The [architecture](/docs/design/architecture/) and [component](/docs/design/components/) contracts define shared rules.
 The [migration contract](/docs/design/migration/) defines migration rules.
@@ -49,7 +49,7 @@ Combining center alignment with an image warns, falls back to `start`, and prese
 When the first enabled section is a built-in Hero with local artwork, HTML preloads its visible image. A single image uses a link. For distinct light and dark images, the head script uses the resolved color mode, including a stored choice. The hint follows `media.hide_below` and the deployment path. Print, external artwork and custom section renderers omit it.
 
 In v1.9.0 a linked `cards` item ends with a separate action link. The
-[unreleased card layout](/docs/customize/home/#landing-cards) pairs the
+[1.9.1 card layout](/docs/customize/home/#landing-cards) pairs the
 optional media badge with the `h3` and places `meta` below the title, then
 `desc` (or `text`) below the header. A valid `url` or `href` stretches the
 heading link over the card. If the title is missing or already contains a
@@ -57,7 +57,7 @@ link, a separate link with a visually hidden label avoids nested anchors.
 Inline links in the description stay independently clickable. Cards without
 a destination have no hover lift. This layout omits the `link_label` row.
 
-The development build omits blank card headings. Separate card links and
+OINK 1.9.1 omits blank card headings. Separate card links and
 icon-only actions take their accessible name from the first nonempty title,
 name, label, question, description or text, then from the destination URL.
 

@@ -10,9 +10,9 @@ aliases:
   - /docs/design/proposals/language-suggestion/
 ---
 
-> [!NOTE] Accepted, 2026-12-04 (shipped in OINK 1.9.0; unified top-ribbon slot and opt-in defaults refined in Unreleased)
+> [!NOTE] Accepted, 2026-12-04 (shipped in OINK 1.9.0; unified top-ribbon slot and opt-in defaults refined in 1.9.1)
 > The [shell contract](/docs/design/shell/#language-suggestion) defines when a suggestion appears. The [runtime contract](/docs/design/architecture/#language-suggestion-runtime) defines storage and rendering. The [multilingual guide](/docs/customize/i18n/#language-suggestion) covers site configuration.
-> v1.9.0 accepts a boolean site switch and enables suggestions by default. The documentation site exercises the unreleased behavior with its local `make dev`, `make check` and browser fixtures.
+> OINK 1.9.1 defaults to off. The documentation site offers suggestions on its home page.
 
 ## Offer the translation in the top ribbon {#placement}
 
@@ -22,7 +22,7 @@ Only the language menu offers a link to the other home page when a
 translation is missing.
 
 In v1.9.0 the message and the separate action can repeat the language
-name. The unreleased ribbon above the navbar links the name once, in the
+name. The 1.9.1 ribbon above the navbar links the name once, in the
 sentence itself. This saves space on a phone and lets translators choose
 word order and spacing. The [action text](/docs/customize/i18n/#suggestion-copy)
 still identifies the destination when a screen reader lists links out of

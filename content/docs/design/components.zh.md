@@ -5,11 +5,11 @@ description: OINK 创作原语、校验、Book、发布行为与输出降级的�
 weight: 20
 icon: fa-solid fa-cubes-stacked
 search_keywords: [OINK 组件契约, shortcode API, Markdown 组件, Book, 发布, 校验]
-contract_status: v1.9.0
+contract_status: v1.9.1
 ---
 
-> [!NOTE] OINK 1.9.0
-> 本契约适用于 [OINK 1.9.0](/zh/release/1.9.0/)。
+> [!NOTE] OINK 1.9.1
+> 本契约适用于 [OINK 1.9.1](/zh/release/1.9.1/)。
 
 教程与完整示例位于面向读者的[组件](/zh/docs/components/)专栏。本页定义这些
 指南所依赖的 API 与行为。
@@ -312,7 +312,7 @@ OINK 1.4.0 中，Infographic SVG 跟随容器宽度缩放，覆盖横竖屏及�
 使默认深色文字保持可读，无须重新着色。作者明确选择透明背景或自定义文字颜色时，
 仍须自行检查对比度。
 
-**尚未发布的 Markmap 修复。** 按 Enter 或空格激活[注释标记](/zh/docs/components/markmap/#notes)时，先停止聚焦引发的页面平滑滚动，再打开注释，避免后续滚动事件立即关闭注释。按 Escape 后焦点回到标记，鼠标点击的行为保持不变。
+**1.9.1 中的 Markmap 修复。** 按 Enter 或空格激活[注释标记](/zh/docs/components/markmap/#notes)时，先停止聚焦引发的页面平滑滚动，再打开注释，避免后续滚动事件立即关闭注释。按 Escape 后焦点回到标记，鼠标点击的行为保持不变。
 
 Markmap 节点文字在屏幕显示下通过 `--markmap-text-color` 继承页面正文颜色
 （`--bs-body-color`），在明暗模式切换、预设风格变更或恢复用户偏好时均可实时同步，

@@ -8,7 +8,7 @@ The bilingual maintainer contracts under `content/docs/design/` are the
 canonical prose source for OINK architecture, components, reading shells,
 Landing pages, and migration boundaries.
 
-The current manual and bilingual release notes cover OINK 1.9.0.
+The current manual and bilingual release notes cover OINK 1.9.1.
 Use the sibling theme checkout to preview native versions, audience spaces,
 Duo View and language suggestions. Production builds resolve the published
 module in `go.mod`. The OINK CLI has its own release cycle.
@@ -30,10 +30,10 @@ English as its default language.
 Run `make spec-check` for the static output in `tmp/spaces/public/`, and
 `make spec-browser` for desktop and mobile interaction checks.
 
-## OINK 1.9.0
+## OINK 1.9.1
 
-Read the release notes in [English](content/release/1.9.0.md) or
-[简体中文](content/release/1.9.0.zh.md). The [upgrade guide](https://oink.pgsty.com/docs/admin/upgrade/)
+Read the release notes in [English](content/release/1.9.1.md) or
+[简体中文](content/release/1.9.1.zh.md). The [upgrade guide](https://oink.pgsty.com/docs/admin/upgrade/)
 covers site-owned templates and configuration. The release-pin check verifies
 the installation tag and Go module together.
 
@@ -109,7 +109,7 @@ commit on release day, `b1d2cb9`, which `hugo.yml` names as the edition's
 `manuscript`. `scripts/check-versions.py` runs in `make check` and fails if any
 file there changes. Fix mistakes in the current manual instead.
 
-The published v1.9.0 module renders the version menu on both manuals and the
+The published v1.9.1 module renders the version menu on both manuals and the
 archive notice on v1.8 pages.
 
 To archive the current manual when a release ships:

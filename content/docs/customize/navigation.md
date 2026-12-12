@@ -153,9 +153,8 @@ counts, most-used first. The entry is written like any other; see
 
 ## Top announcement ribbon {#announcement}
 
-**Development build only.** To announce maintenance above the navbar, set
-`params.ui.announcement` to a single line of Markdown. The [v1.9.0 release](/release/1.9.0/)
-does not read this key.
+To announce maintenance above the navbar, set
+`params.ui.announcement` to a single line of Markdown.
 
 ```yaml {title="hugo.yml"}
 params:

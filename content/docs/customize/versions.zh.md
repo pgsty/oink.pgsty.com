@@ -75,7 +75,7 @@ cascade:
 | `defaultContentVersionInSubdir` | boolean | `false` | Hugo 顶层键；设为 `true` 时默认版本同样挂在 `/<version>/` 下 |
 | `params.version_home` | 逻辑路径 | `""` | 将原生历史版本的首页跳转到同版本、同语言的指定路径（如 `/docs`） |
 | `params.links.missing` | `warn` \| `error` \| `ignore` | `warn` | 站内逻辑链接在当前版本缺失时的构建诊断策略 |
-| `params.ui.version_banner` | `false`、`archived`、`all` 或 `true` | `false` | **尚未发布。** 选择哪些版本显示[版本提示](#version-policy)。v1.9.0 自动显示提示 |
+| `params.ui.version_banner` | `false`、`archived`、`all` 或 `true` | `false` | 选择哪些版本显示[版本提示](#version-policy)。v1.9.0 自动显示提示 |
 | `params.ui.version_link` | boolean | `false` | 在未标 `version_shared: true` 的版本化页面上添加「复制此版本链接」（`copy_version_link`） |
 | `params.ui.compare` | boolean | `false` | 启用跨语言（{{< kbd "B" >}}）与跨原生版本（{{< kbd "V" >}}）的并排双列视图 |
 | `version_shared` | boolean（front matter） | `false` | 将默认版本中的非版本化栏目或页面声明为跨版本共享 |
@@ -141,7 +141,7 @@ params:
 
 ## 版本与归档提示 {#archived-banner}
 
-在 **v1.9.0** 的原生多版本站点中，非默认版本会自动提示读者正在阅读哪一版。某个版本停止维护后，用 [`cascade`](#native-versions) 给它加上 `version_status: archived`，提示就会改为说明这是归档快照。默认版本中已停止维护的栏目也可以单独标记。
+设置 `params.ui.version_banner: all`，即可在原生多版本站点的非默认版本上提示读者正在阅读哪一版。某个版本停止维护后，用 [`cascade`](#native-versions) 给它加上 `version_status: archived`，提示就会改为说明这是归档快照。默认版本中已停止维护的栏目也可以单独标记。
 
 打开 [1.8 归档手册](/v1.8/zh/docs/) 可以看到实际效果。提示中的链接优先打开默认版本的对应页，缺少对应页时打开该语言的默认版本首页。两者都没有时，仍会显示归档提示。
 
@@ -158,9 +158,9 @@ params:
 
 缺少 `params.version` 时，构建会告警并省略整条提示。`url_latest_version` 无效时，构建会告警，只省略链接。若还希望搜索引擎停止收录这个归档站，请设置 `params.ui.noindex: true`。
 
-### 选择提示范围（尚未发布） {#version-policy}
+### 选择提示范围 {#version-policy}
 
-开发版将原生多版本提示移到顶栏上方，默认关闭。若只想显示归档提示，请把下面的配置合并到[双版本示例](#native-versions)中。
+1.9.1 将原生多版本提示移到顶栏上方，默认关闭。若只想显示归档提示，请把下面的配置合并到[双版本示例](#native-versions)中。
 
 ```yaml {title="hugo.yml"}
 params:

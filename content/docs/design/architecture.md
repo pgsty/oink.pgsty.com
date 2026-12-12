@@ -5,27 +5,27 @@ description: Repository assembly, configuration, diagnostics, localization, outp
 weight: 10
 icon: fa-solid fa-sitemap
 search_keywords: [OINK architecture, repository boundary, runtime, i18n, Docsy locales, output formats, security, accessibility, performance]
-contract_status: v1.9.0
+contract_status: v1.9.1
 ---
 
-> [!NOTE] OINK 1.9.0
-> This contract applies to [OINK 1.9.0](/release/1.9.0/).
+> [!NOTE] OINK 1.9.1
+> This contract applies to [OINK 1.9.1](/release/1.9.1/).
 
 ## Hugo toolchain {#hugo-toolchain}
 
-**OINK v1.9.0** uses plain CSS and is tested on **Hugo 0.170+** (no Sass
+**OINK v1.9.1** uses plain CSS and is tested on **Hugo 0.170+** (no Sass
 compiler or Extended edition). It does not test older Hugo releases in CI:
 development and checks use the installed Hugo, and CI installs `latest`.
 Neither `theme.toml` nor `module.hugoVersion` declares a minimum Hugo version
 (dropped in v1.8.0; the v1.7.0 tag still carried one, which Hugo reported only
 as a warning). See
-[Runtime dependencies and 1.9.0 baseline](#unreleased-dependencies).
+[Runtime dependencies and 1.9.1 baseline](#unreleased-dependencies).
 
 Do not enable `--panicOnWarning` or `HUGO_PANICONWARNING`. Warnings remain
 visible and are reviewed. Invalid-input tests verify their specific warning
 and safe fallback output directly.
 
-OINK v1.9.0 contains no Sass: its stylesheet is plain CSS that Hugo
+OINK v1.9.1 contains no Sass: its stylesheet is plain CSS that Hugo
 concatenates; see [Plain CSS stylesheet delivery](#stylesheet-delivery).
 Ordinary consumers need no Dart Sass, LibSass, or other Sass executable—a site
 build needs only the Hugo binary. Releases up to v1.5.1 compiled main and ReDoc
@@ -63,7 +63,7 @@ The [shell contract](/docs/design/shell/) defines immersive pages as a blog pres
 Layouts must render through `content/render.html` before `scripts.html` because render hooks and shortcodes register capability flags in the Page Store.
 Override the narrowest partial. Keep similar base templates separate when merging them would change Hugo lookup precedence.
 
-## Runtime dependencies and 1.9.0 baseline {#unreleased-dependencies}
+## Runtime dependencies and 1.9.1 baseline {#unreleased-dependencies}
 
 The [Hugo toolchain](#hugo-toolchain) applies to development and CI. The stylesheet
 is plain CSS that Hugo concatenates, and the consumer SCSS hooks are retired;
@@ -510,7 +510,7 @@ Formula-free Print documents do not load those styles.
 
 ## Native version links {#version-links}
 
-In the development build, dot-only directory links resolve from the published
+In OINK 1.9.1, dot-only directory links resolve from the published
 reader URL, including in Print. On `/chapter/lesson/`, `./` points to the
 lesson and `../` to `/chapter/`. Queries and fragments survive. Explicit
 source paths such as `../_index.md` still start in the source directory.
@@ -859,11 +859,8 @@ each editor's own sanitizer and are not covered by automated tests.
 
 ## Language suggestion runtime {#language-suggestion-runtime}
 
-In v1.9.0 the language suggestion renders inside the page. **The ribbon layout
-and announcement script below are unreleased.** The documentation site uses
-`language_suggest: true` and `version_banner: archived` in its base configuration.
-The sibling preview sets `language_suggest: home`. See the
-[shell contract](/docs/design/shell/#language-suggestion) for precedence.
+The documentation site uses `language_suggest: home` and `version_banner: archived`.
+See the [shell contract](/docs/design/shell/#language-suggestion) for precedence.
 
 Hugo renders one inert template per real translation inside `.td-ribbons` above the site navbar using the target page’s `.Render` i18n context. A synchronous inline script selects a template before parsing the site navbar and main content, so the navbar and article lay out cleanly below the ribbon on first paint. The ribbon uses system fonts to keep line breaks stable during site font loading. Its copy is marked `data-nosnippet`. Print, Markdown, LLMS, RSS and the search index omit the feature.
 

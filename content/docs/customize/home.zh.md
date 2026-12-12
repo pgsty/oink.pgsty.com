@@ -191,7 +191,7 @@ cards:
       url: docs/monitoring/
 ```
 
-在 **v1.9.0** 中，`url`（或 `href`）会在说明下方生成一个操作链接。**开发版** 把图标放在标题旁，`meta` 移到标题下方。点击整张卡片即可打开目标页，说明里的「恢复演练」仍可单独点击。没有 `url` 或 `href` 的卡片不显示悬停效果。用过 `link_label` 的站点请看[升级检查项](/zh/docs/admin/upgrade/#reader-checks)。
+在 **v1.9.0** 中，`url`（或 `href`）会在说明下方生成一个操作链接。**1.9.1** 把图标放在标题旁，`meta` 移到标题下方。点击整张卡片即可打开目标页，说明里的「恢复演练」仍可单独点击。没有 `url` 或 `href` 的卡片不显示悬停效果。用过 `link_label` 的站点请看[升级检查项](/zh/docs/admin/upgrade/#reader-checks)。
 
 目录很长时，可以从首页直达详情页中的某一节。例如本站首页用 `case/doc-pg-center/#directory` 打开 [PG.CENTER 项目目录](/zh/case/doc-pg-center/#directory)。项目清单和筛选功能都放在案例页，首页只保留入口。
 

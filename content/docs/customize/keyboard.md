@@ -61,7 +61,7 @@ far it goes, and you can press again before it finishes. Deep inside a section,
 scrolls a short step instead.
 
 On the home page, {{< kbd "J" >}} and {{< kbd "K" >}} move between Landing
-sections. In the development build, [notices above the navbar](/docs/customize/config/#notices)
+sections. In OINK 1.9.1, [notices above the navbar](/docs/customize/config/#notices)
 belong to the first section. Press {{< kbd "J" >}} once from the top to reach
 the second section and {{< kbd "K" >}} to return to the top, notices included.
 

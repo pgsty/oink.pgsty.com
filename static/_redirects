@@ -22,6 +22,16 @@
 /v1.9.0/zh/index.md /zh/index.md 302
 /v1.9.0/zh/llms.txt /zh/llms.txt 302
 /v1.9.0/zh/navigation.json /zh/navigation.json 302
+/v1.9.1 / 302
+/v1.9.1/ / 302
+/v1.9.1/index.md /index.md 302
+/v1.9.1/llms.txt /llms.txt 302
+/v1.9.1/navigation.json /navigation.json 302
+/v1.9.1/zh /zh/ 302
+/v1.9.1/zh/ /zh/ 302
+/v1.9.1/zh/index.md /zh/index.md 302
+/v1.9.1/zh/llms.txt /zh/llms.txt 302
+/v1.9.1/zh/navigation.json /zh/navigation.json 302
 /v1.9/docs /docs/ 302
 /v1.9/_print/docs /_print/docs/ 302
 /v1.9/zh/docs /zh/docs/ 302
@@ -30,6 +40,10 @@
 /v1.9.0/_print/docs /_print/docs/ 302
 /v1.9.0/zh/docs /zh/docs/ 302
 /v1.9.0/zh/_print/docs /zh/_print/docs/ 302
+/v1.9.1/docs /docs/ 302
+/v1.9.1/_print/docs /_print/docs/ 302
+/v1.9.1/zh/docs /zh/docs/ 302
+/v1.9.1/zh/_print/docs /zh/_print/docs/ 302
 
 /v1.8.0/* /v1.8/:splat 301
 /v1.9/docs/* /docs/:splat 302
@@ -40,3 +54,7 @@
 /v1.9.0/_print/docs/* /_print/docs/:splat 302
 /v1.9.0/zh/docs/* /zh/docs/:splat 302
 /v1.9.0/zh/_print/docs/* /zh/_print/docs/:splat 302
+/v1.9.1/docs/* /docs/:splat 302
+/v1.9.1/_print/docs/* /_print/docs/:splat 302
+/v1.9.1/zh/docs/* /zh/docs/:splat 302
+/v1.9.1/zh/_print/docs/* /zh/_print/docs/:splat 302

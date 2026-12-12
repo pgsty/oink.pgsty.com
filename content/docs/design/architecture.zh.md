@@ -5,18 +5,18 @@ description: 仓库装配、配置、诊断、本地化、输出、性能、安�
 weight: 10
 icon: fa-solid fa-sitemap
 search_keywords: [OINK 架构, 仓库边界, 运行时, i18n, Docsy 语言, 输出格式, 安全, 无障碍, 性能]
-contract_status: v1.9.0
+contract_status: v1.9.1
 ---
 
-> [!NOTE] OINK 1.9.0
-> 本契约适用于 [OINK 1.9.0](/zh/release/1.9.0/)。
+> [!NOTE] OINK 1.9.1
+> 本契约适用于 [OINK 1.9.1](/zh/release/1.9.1/)。
 
 ## Hugo 工具链 {#hugo-toolchain}
 
-**OINK v1.9.0** 使用纯 CSS，已在 **Hugo 0.170+** 上测试（无需 Sass 编译器，也不区分 Extended 版）。
+**OINK v1.9.1** 使用纯 CSS，已在 **Hugo 0.170+** 上测试（无需 Sass 编译器，也不区分 Extended 版）。
 CI 跟随 `latest` 构建，不测试更老版本 Hugo 的兼容性；开发和检查使用本机安装的 Hugo。
 `theme.toml` 与 `module.hugoVersion` 均不再声明最低 Hugo 版本（自 v1.8.0 起移除；v1.7.0 标签仍保留过该声明，Hugo 对此只发出告警）。
-详见[运行时依赖与 1.9.0 基线](#unreleased-dependencies)。
+详见[运行时依赖与 1.9.1 基线](#unreleased-dependencies)。
 
 禁止启用 `--panicOnWarning` 或 `HUGO_PANICONWARNING`。告警保持可见并接受审阅。
 无效输入测试直接检查对应告警和安全降级产物。
@@ -57,7 +57,7 @@ Hugo 类型 `docs`、`book`、`blog` 与 `swagger` 选择阅读外壳；
 会在 Page Store 中登记能力标志。覆盖时应选择范围最窄的 partial；若合并会改变
 Hugo 的查找优先级，即使几个基础模板看起来相似，也应保持分离。
 
-## 运行时依赖与 1.9.0 基线 {#unreleased-dependencies}
+## 运行时依赖与 1.9.1 基线 {#unreleased-dependencies}
 
 开发和 CI 均遵循 [Hugo 工具链](#hugo-toolchain)契约。
 样式表是由 Hugo 拼接的纯 CSS，消费站点的 SCSS 钩子已退役，
@@ -435,7 +435,7 @@ EPUB 嵌入本地媒体时会保留文件名字面的百分号序列，因此以
 
 ## 原生多版本链接 {#version-links}
 
-开发版按页面的发布地址解析只包含点目录的相对链接。例如在 `/chapter/lesson/` 上，
+1.9.1 按页面的发布地址解析只包含点目录的相对链接。例如在 `/chapter/lesson/` 上，
 `./` 指向本页，`../` 指向 `/chapter/`，查询参数与片段标识随链接保留。
 显式源文件路径（如 `../_index.md`）仍以源文件所在目录为起点。打印页沿用阅读页的地址。
 Markdown 和 LLMS 导出保留脚注正文，只解析其中的链接。
@@ -701,7 +701,7 @@ HTML 由选中的节点重建，不使用浏览器带样式的序列化结果：
 
 ## 语言建议条运行时 {#language-suggestion-runtime}
 
-v1.9.0 在页面内显示语言建议。**下文的顶部通知布局与公告脚本尚未发布。** 文档站的基础配置使用 `language_suggest: true` 和 `version_banner: archived`，用同级主题预览时改为 `language_suggest: home`。覆盖规则见[外壳契约](/zh/docs/design/shell/#language-suggestion)。
+文档站采用 `language_suggest: home` 和 `version_banner: archived`。覆盖规则见[外壳契约](/zh/docs/design/shell/#language-suggestion)。
 
 Hugo 在站点顶栏上方的 `.td-ribbons` 中，于目标页面的 `.Render` 翻译上下文里为每个真实译文生成一个惰性模板。同步行内脚本在顶栏与正文解析前选定并插入模板，使顶栏和正文首次排版即落在通知带下方。建议条使用系统字体，避免站点字体加载使文案重新折行。文案标记为 `data-nosnippet`。打印、Markdown、LLMS、RSS 和搜索索引均无建议条输出。
 

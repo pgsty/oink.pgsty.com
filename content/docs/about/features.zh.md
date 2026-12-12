@@ -48,7 +48,7 @@ aliases:
 
 OINK 沿用 Hugo 原生的多语言模型：译文路由、按权重排序的语言选择器、缺译回退、从右到左书写的文字，以及供搜索引擎使用的 canonical 与 alternate 链接。界面文案有 32 份语言包，键完全一致，覆盖 Docsy 支持的全部 31 个 locale 文件名，再加通用的 `zh`。每份语言包都由目标语言写成，没有英文占位；`zh` 与 `zh-cn` 是简体中文，`zh-tw` 是繁体中文。
 
-偏好中文的读者打开英文页时，如果该页已有中文译文，OINK v1.9.0 会显示[译文链接](/zh/docs/customize/i18n/#language-suggestion)，由读者决定是否切换。开启 `params.ui.compare: true` 后，读者可以在双列视图中并排打开已有译文（`B`）或同一页面的其它版本（`V`）并同步滚动。
+设置 `params.ui.language_suggest: true` 后，偏好中文的读者打开已有中文译文的英文页时会看到[译文链接](/zh/docs/customize/i18n/#language-suggestion)，由读者决定是否切换。开启 `params.ui.compare: true` 后，读者可以在双列视图中并排打开已有译文（`B`）或同一页面的其它版本（`V`）并同步滚动。
 
 → [多语言](/zh/docs/customize/i18n/) · [双列视图](/zh/docs/customize/i18n/#bilingual-view)
 

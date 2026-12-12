@@ -7,15 +7,15 @@ weight: 70
 icon: fa-solid fa-compass-drafting
 no_list: true
 search_keywords: [OINK 设计, 维护者契约, 架构, 决策, 研究, 提案, PRD]
-contract_status: v1.9.0
+contract_status: v1.9.1
 cascade:
   target: {kind: '{home,section,page}'}
   search_boost: 0.6
   categories: [设计契约]
 ---
 
-> [!NOTE] OINK 1.9.0
-> 本契约适用于 [OINK 1.9.0](/zh/release/1.9.0/)。
+> [!NOTE] OINK 1.9.1
+> 本契约适用于 [OINK 1.9.1](/zh/release/1.9.1/)。
 
 本专栏是 OINK 可长期维护的设计记录。站内其它专栏按任务讲解如何搭建站点；
 这里集中说明现行不变量、这些选择背后的理由、用于比较方案的证据，以及仍处于

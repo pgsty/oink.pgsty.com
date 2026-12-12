@@ -128,4 +128,4 @@ history, Apache-2.0 obligations and attribution; see
 
 Found a problem or want to send a fix? The
 [contribution guide](/docs/about/contributing/) says where it goes. The
-[1.9.0 release notes](/release/1.9.0/) describe the changes in this release.
+[1.9.1 release notes](/release/1.9.1/) describe the changes in this release.

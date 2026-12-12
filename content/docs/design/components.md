@@ -5,11 +5,11 @@ description: The maintainer contract for OINK authoring primitives, validation, 
 weight: 20
 icon: fa-solid fa-cubes-stacked
 search_keywords: [OINK component contract, shortcode API, Markdown components, Book, release, validation]
-contract_status: v1.9.0
+contract_status: v1.9.1
 ---
 
-> [!NOTE] OINK 1.9.0
-> This contract applies to [OINK 1.9.0](/release/1.9.0/).
+> [!NOTE] OINK 1.9.1
+> This contract applies to [OINK 1.9.1](/release/1.9.1/).
 
 The reader-facing [Components](/docs/components/) section provides tutorials and complete examples.
 This page defines the API and behavior used by those guides.
@@ -347,7 +347,7 @@ sets the canvas instead. Site light/dark changes leave authored `light`, `dark`,
 remains readable without recoloring author content. Authors remain responsible for
 contrast when explicitly choosing transparent backgrounds or custom text colors.
 
-**Unreleased Markmap fix.** When Enter or Space activates a [note marker](/docs/components/markmap/#notes),
+**Markmap fix in 1.9.1.** When Enter or Space activates a [note marker](/docs/components/markmap/#notes),
 stop any smooth page scroll started by focus before opening the note. A later
 scroll event would otherwise close it immediately. Escape restores focus to
 the marker. Pointer activation keeps its existing behavior.

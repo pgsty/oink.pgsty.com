@@ -97,11 +97,18 @@ def check_redirects(public, archived):
     config = (SITE / "hugo.yml").read_text()
     current = re.search(r"^defaultContentVersion: (v\d+\.\d+)$", config, re.M)[1]
     redirects = (public / "_redirects").read_text().splitlines()
+    def patch_tags(series):
+        # Keep every published patch URL working as the pin and archive advance.
+        return sorted({series + ".0"} | {
+            "v" + p.stem for p in (SITE / "content/release").glob("*.md")
+            if re.fullmatch(re.escape(series) + r"\.\d+", "v" + p.stem)
+        })
+
     for series in archived:
-        patch = series + ".0"
-        if f"/{patch}/* /{series}/:splat 301" not in redirects or f"/{patch} /{series}/ 301" not in redirects:
-            fail(f"{patch} must redirect (301) to its archived manual")
-    for alias in (current, current + ".0"):
+        for patch in patch_tags(series):
+            if f"/{patch}/* /{series}/:splat 301" not in redirects or f"/{patch} /{series}/ 301" not in redirects:
+                fail(f"{patch} must redirect (301) to its archived manual")
+    for alias in [current, *patch_tags(current)]:
         if f"/{alias} / 302" not in redirects or f"/{alias}/zh/ /zh/ 302" not in redirects:
             fail(f"{alias} home must temporarily redirect (302) to the default site")
         if (f"/{alias}/docs/* /docs/:splat 302" not in redirects
@@ -109,6 +116,11 @@ def check_redirects(public, archived):
             fail(f"{alias} manual paths must temporarily redirect (302) to the default manual")
         if any(line.startswith(f"/{alias}/* ") for line in redirects):
             fail(f"{alias} must scope current-version redirects to manual paths, never whole-site /*")
+        for language in ("", "zh/"):
+            for name in ("index.md", "llms.txt", "navigation.json"):
+                path = f"/{language}{name}"
+                if f"/{alias}{path} {path} 302" not in redirects:
+                    fail(f"{alias}{path} must temporarily redirect (302) to {path}")
     # A host may apply a redirect before it serves a file. No rule may cover a
     # file an archived edition publishes, by its name or its directory.
     rules = [fields[0] for fields in (line.partition(" #")[0].split() for line in redirects)

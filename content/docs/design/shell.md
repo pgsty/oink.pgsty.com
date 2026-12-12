@@ -5,11 +5,11 @@ description: Navigation authorities, immersive blog presentation, search, action
 weight: 30
 icon: fa-solid fa-window-maximize
 search_keywords: [OINK shell, navigation contract, search, actions, blog presentation, authors, series, pager]
-contract_status: v1.9.0
+contract_status: v1.9.1
 ---
 
-> [!NOTE] OINK 1.9.0
-> This contract applies to [OINK 1.9.0](/release/1.9.0/).
+> [!NOTE] OINK 1.9.1
+> This contract applies to [OINK 1.9.1](/release/1.9.1/).
 
 ## Authorities and navigation {#authorities-and-navigation}
 
@@ -847,7 +847,7 @@ In v1.9.0, language suggestions and version notices render inside the page.
 The boolean `params.ui.language_suggest` defaults to `true`. A page can opt
 out but cannot turn a disabled site setting back on.
 
-**Unreleased.** The [new notice settings](/docs/customize/config/#notices)
+**OINK 1.9.1.** The [new notice settings](/docs/customize/config/#notices)
 apply to the following layout and behavior.
 
 All three top-of-site notices — announcements (`params.ui.announcement`), language suggestions (`params.ui.language_suggest`), and version banners (`params.ui.version_banner`) — share one unified top utility ribbon slot (`layouts/_partials/ribbons.html`, `.td-ribbons` / `.td-ribbon`, styled in `assets/css/td/ribbons.css`) rendered immediately after `skip-link.html` and before the navbar in every interactive HTML `baseof*.html` layout. The slot orders ribbons strictly `announcement → language-suggest → version-banner`, omits the wrapper when all three are empty, inherits each preset's semantic surface/hairline/accent tokens across all six presets in light and dark modes, pads past the fixed desktop sidebar (`>= 768px`, collapsing cleanly with `data-td-shell-sidebar='collapsed'`), shifts Hero navbars cleanly below the ribbon without overlap, and hides in Zen mode and Duo View panes.
@@ -1065,7 +1065,7 @@ In OINK 1.9.0's native version matrix, the shell uses the site's version name. T
 In v1.9.0, `version-banner.html` automatically renders a `.td-page-notice`
 on native non-default editions and pages marked `version_status: archived`.
 
-**Unreleased.** `params.ui.version_banner` controls version ribbons explicitly and defaults to `false`. Allowed values are `false` (off), `archived` (only pages carrying `version_status: archived`), and `all` or `true` (both archived pages and unarchived non-default native editions); a page or cascade can override with `version_banner: false | archived | all | true`. A cascaded `version_status: archived` identifies the current page as an archived copy. A retired section in the default edition shows this notice without a link when `version_banner` is `archived` or `all`. On older editions, both the archive notice and the ordinary version notice link to the default edition’s matching HTML page or its HTML home in that language when available. The archive notice links the translated “latest version” followed by the version name, for example “latest version (v1.9)”. The ordinary notice links the version name. If neither destination exists, the archive notice keeps its warning and an ordinary version notice prints the latest version name as text. Non-default native editions consolidate `<link rel="canonical">` to the role’s default-version HTML counterpart when indexable on the same origin (or the newest intermediate edition with an eligible counterpart when the default one is missing or ineligible, keeping its own URL if none qualifies) and omit non-self-canonical pages from `sitemap.xml` and `hreflang`; cascading `noindex: true` excludes a retired edition completely with `noindex, follow` and self-canonical URLs. For page links to an external archive, OINK appends the role, language and page path to the archive URL, stripping the local deployment and edition directories. A successful `params.version_home` redirect on an older HTML home emits `noindex, nofollow`. Independently built sites retain the following standalone banner contract.
+**OINK 1.9.1.** `params.ui.version_banner` controls version ribbons explicitly and defaults to `false`. Allowed values are `false` (off), `archived` (only pages carrying `version_status: archived`), and `all` or `true` (both archived pages and unarchived non-default native editions); a page or cascade can override with `version_banner: false | archived | all | true`. A cascaded `version_status: archived` identifies the current page as an archived copy. A retired section in the default edition shows this notice without a link when `version_banner` is `archived` or `all`. On older editions, both the archive notice and the ordinary version notice link to the default edition’s matching HTML page or its HTML home in that language when available. The archive notice links the translated “latest version” followed by the version name, for example “latest version (v1.9)”. The ordinary notice links the version name. If neither destination exists, the archive notice keeps its warning and an ordinary version notice prints the latest version name as text. Non-default native editions consolidate `<link rel="canonical">` to the role’s default-version HTML counterpart when indexable on the same origin (or the newest intermediate edition with an eligible counterpart when the default one is missing or ineligible, keeping its own URL if none qualifies) and omit non-self-canonical pages from `sitemap.xml` and `hreflang`; cascading `noindex: true` excludes a retired edition completely with `noindex, follow` and self-canonical URLs. For page links to an external archive, OINK appends the role, language and page path to the archive URL, stripping the local deployment and edition directories. A successful `params.version_home` redirect on an older HTML home emits `noindex, nofollow`. Independently built sites retain the following standalone banner contract.
 
 Standalone archives enable the notice with the boolean `params.archived_version: true` and supply a version name in `params.version`. An invalid value such as the string `"false"` warns and disables the notice. A missing version name also warns and omits it. A page or cascade can suppress the legacy notice with `version_banner: false`. Native versions use the `params.ui.version_banner` policy. In `.td-ribbons`, `version-banner.html` renders a named `aside.td-ribbon--version` landmark. The decorative archive or branch icon precedes a `p[role="note"]` containing the localized version text and any link.
 

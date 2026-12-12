@@ -341,7 +341,7 @@ your own built output.
 Features you enable add their own requirements:
 
 - [Language suggestions](/docs/customize/i18n/#language-suggestion) use an inline script on pages that offer a translation. Blocking it hides the suggestion.
-- In the development build, a [dismissible announcement](/docs/customize/navigation/#announcement) uses a separate inline script. Allow each script with its own hash in `script-src`. If blocked, the announcement and links remain visible without a close button. Static announcements and version notices need no additional hash.
+- In OINK 1.9.1, a [dismissible announcement](/docs/customize/navigation/#announcement) uses a separate inline script. Allow each script with its own hash in `script-src`. If blocked, the announcement and links remain visible without a close button. Static announcements and version notices need no additional hash.
 - Inline HTML and scripts that authors write under `renderer.unsafe: true` are the site's to review.
 - [ECharts `$fn:` callbacks](/docs/components/echarts/#callbacks) and [custom themes](/docs/components/echarts/#theme): the site registers its functions on `window.OinkEchartsFunctions` and its themes on `window.OinkEchartsThemes`, so the registering script's origin belongs in `script-src`.
 - [Analytics scripts](/docs/admin/analytics/#other-analytics): the script you insert, and the host it reports to.

@@ -38,15 +38,15 @@ They tell you which content needs editing, which configuration keys are gone
 and which defaults changed, so a page that looks different after the upgrade
 comes with an explanation.
 
-## After v1.9.0 (unreleased) {#after-1-9}
+## Upgrading to 1.9.1 {#after-1-9}
 
-These changes apply when you [preview a newer theme checkout](/docs/admin/preview/#theme-workspace).
-If `hugo mod graph` shows `github.com/pgsty/oink@v1.9.0` without a replacement,
-use the [v1.9.0 upgrade steps](#preparing-1-9-0).
+[1.9.1](/release/1.9.1/) includes new features and
+changed defaults. If upgrading from 1.8 or earlier, also review the
+[1.9.0 upgrade steps](#preparing-1-9-0).
 
 ### Keep existing notices {#ribbon-upgrade}
 
-The development build moves notices above the navbar and turns off language
+OINK 1.9.1 moves notices above the navbar and turns off language
 suggestions and native version notices by default. If you relied on both
 v1.9.0 defaults, merge these settings into your existing `params.ui`.
 

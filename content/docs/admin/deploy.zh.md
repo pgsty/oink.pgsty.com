@@ -263,7 +263,7 @@ hugo --gc --minify --environment staging --baseURL "$PREVIEW_URL"
 启用的功能会各自带来额外要求：
 
 - 启用[语言建议](/zh/docs/customize/i18n/#language-suggestion)且有译文可选时，页面会输出一段行内脚本。浏览器拦截它时，建议不会出现。
-- 开发版中，[可关闭的公告](/zh/docs/customize/navigation/#announcement)使用另一段独立的行内脚本。两段脚本各有自己的哈希，需分别加入 `script-src`。如果公告脚本被拦截，文案和链接仍然可用，关闭按钮会隐藏。静态公告与版本提示无须额外的哈希。
+- 1.9.1 中，[可关闭的公告](/zh/docs/customize/navigation/#announcement)使用另一段独立的行内脚本。两段脚本各有自己的哈希，需分别加入 `script-src`。如果公告脚本被拦截，文案和链接仍然可用，关闭按钮会隐藏。静态公告与版本提示无须额外的哈希。
 - 作者在 `renderer.unsafe: true` 下写的行内 HTML 与脚本，由站点自行审查。
 - [ECharts 的 `$fn:` 回调](/zh/docs/components/echarts/#callbacks)与[自定义主题](/zh/docs/components/echarts/#theme)：站点把函数注册到 `window.OinkEchartsFunctions`、把主题定义在 `window.OinkEchartsThemes`，注册脚本的来源要加入 `script-src`。
 - [分析脚本](/zh/docs/admin/analytics/#other-analytics)：你插入的脚本，以及它上报的主机。

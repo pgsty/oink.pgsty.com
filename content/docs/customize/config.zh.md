@@ -246,13 +246,13 @@ favicon 没有参数：主题按约定文件名在 `static/` 里查找（`favico
 
 ## 页面通知 {#notices}
 
-如果站点固定在 v1.9.0，复制开发版配置前请先查看[升级说明](/zh/docs/admin/upgrade/#ribbon-upgrade)。下表中标有“尚未发布”的配置只适用于开发版。
+从 1.9.0 升级时，请查看[如何保留原有提示](/zh/docs/admin/upgrade/#ribbon-upgrade)。
 
 | 参数 | 类型 | 默认值 | 说明 |
 | --- | --- | --- | --- |
-| `params.ui.language_suggest` | 布尔 | true | v1.9.0 按读者偏好推荐[已发布的译文](/zh/docs/customize/i18n/#language-suggestion)。开发版默认改为 `false`，另可设为 `home` |
-| `params.ui.announcement` | `false`、字符串或映射 | false | **尚未发布。** 在顶栏上方显示[公告](/zh/docs/customize/navigation/#announcement)。映射接受 `text`、`id`、`dismissible`、`tone` 和 `icon` |
-| `params.ui.version_banner` | `false`、`archived`、`all` 或 `true` | false | **尚未发布。** 选择只在归档页显示[版本提示](/zh/docs/customize/versions/#version-policy)，或同时覆盖非默认版本。v1.9.0 自动显示这两类提示 |
+| `params.ui.language_suggest` | 布尔或 `home` | false | 按读者偏好推荐[已发布的译文](/zh/docs/customize/i18n/#language-suggestion)。设为 `home` 时只在首页推荐 |
+| `params.ui.announcement` | `false`、字符串或映射 | false | 在顶栏上方显示[公告](/zh/docs/customize/navigation/#announcement)。映射接受 `text`、`id`、`dismissible`、`tone` 和 `icon` |
+| `params.ui.version_banner` | `false`、`archived`、`all` 或 `true` | false | 选择只在归档页显示[版本提示](/zh/docs/customize/versions/#version-policy)，或同时覆盖非默认版本。v1.9.0 自动显示这两类提示 |
 {.fields meta="type default"}
 
 ## 侧栏 {#sidebar}

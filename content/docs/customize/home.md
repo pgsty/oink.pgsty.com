@@ -223,7 +223,7 @@ cards:
 ```
 
 In **v1.9.0**, `url` (or `href`) adds an action link below the description.
-In the **development build**, the icon sits next to the title, `meta` moves
+In **OINK 1.9.1**, the icon sits next to the title, `meta` moves
 below it and the entire card opens its destination. The restore link in the
 description still opens its own page. Cards without `url` or `href` have no hover effect. If you use `link_label`, see [the upgrade checklist](/docs/admin/upgrade/#reader-checks).
 

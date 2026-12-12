@@ -101,7 +101,7 @@ names Docsy supports plus a generic `zh`. Each pack is written natively, with
 no English placeholders; `zh` and `zh-cn` are Simplified Chinese and `zh-tw`
 is Traditional Chinese.
 
-When a reader opens an English page and prefers Chinese, OINK v1.9.0 offers a
+With `params.ui.language_suggest: true`, a reader who prefers Chinese sees a
 [link to its Chinese translation](/docs/customize/i18n/#language-suggestion)
 if one exists. The reader decides whether to switch.
 With `params.ui.compare: true`, readers can open an

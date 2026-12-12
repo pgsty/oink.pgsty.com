@@ -112,7 +112,7 @@ menus:
 
 ## 顶部公告条 {#announcement}
 
-**仅开发版支持。** 要在顶栏上方发布维护通知，给 `params.ui.announcement` 写一行 Markdown 即可。[v1.9.0 正式版](/zh/release/1.9.0/) 不读取这个配置项。
+要在顶栏上方发布维护通知，给 `params.ui.announcement` 写一行 Markdown 即可。
 
 ```yaml {title="hugo.yml"}
 params:

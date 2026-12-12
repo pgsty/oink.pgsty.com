@@ -306,14 +306,13 @@ parameter; see [Navigation and menus](/docs/customize/navigation/#footer).
 
 ## Notices {#notices}
 
-Check the [upgrade guide](/docs/admin/upgrade/#ribbon-upgrade) before copying
-settings from the unreleased development build into a site pinned to v1.9.0.
+Upgrading from 1.9.0? See [how to keep existing notices](/docs/admin/upgrade/#ribbon-upgrade).
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| `params.ui.language_suggest` | boolean | true | In v1.9.0, offer a [published translation](/docs/customize/i18n/#language-suggestion) in the reader’s preferred language. The development build defaults to `false` and also accepts `home` |
-| `params.ui.announcement` | `false`, string or map | false | **Unreleased.** Show an [announcement](/docs/customize/navigation/#announcement) above the navbar. A map accepts `text`, `id`, `dismissible`, `tone` and `icon` |
-| `params.ui.version_banner` | `false`, `archived`, `all` or `true` | false | **Unreleased.** Show [version notices](/docs/customize/versions/#version-policy) on archived pages or also on non-default editions. v1.9.0 shows both automatically |
+| `params.ui.language_suggest` | boolean or `home` | false | Offer a [published translation](/docs/customize/i18n/#language-suggestion) in the reader’s preferred language. Use `home` for the home page only |
+| `params.ui.announcement` | `false`, string or map | false | Show an [announcement](/docs/customize/navigation/#announcement) above the navbar. A map accepts `text`, `id`, `dismissible`, `tone` and `icon` |
+| `params.ui.version_banner` | `false`, `archived`, `all` or `true` | false | Show [version notices](/docs/customize/versions/#version-policy) on archived pages or also on non-default editions. v1.9.0 shows both automatically |
 {.fields meta="type default"}
 
 ## Sidebar {#sidebar}

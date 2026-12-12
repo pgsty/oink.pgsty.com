@@ -183,7 +183,7 @@ Click the marker beside **Restore drill**, or use {{< kbd "Tab" >}} to focus
 it and press {{< kbd "Enter" >}} or {{< kbd "Space" >}}. Press {{< kbd "Esc" >}}
 to close the note and return focus to its marker. On v1.9.0, if a note closes
 as soon as it opens, let the page finish scrolling before pressing Enter.
-The [development build](/docs/admin/upgrade/#reader-checks) fixes this.
+[OINK 1.9.1](/docs/admin/upgrade/#reader-checks) fixes this.
 
 ## Mathematics in nodes {#math}
 
