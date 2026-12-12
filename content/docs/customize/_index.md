@@ -29,6 +29,7 @@ stylesheets under `assets/`. To write a page and set its front matter, see
 | The site name, logo or favicon | [Brand and appearance](/docs/customize/brand/#logo) |
 | Colors, light and dark mode, fonts | [Brand and appearance](/docs/customize/brand/#theme-color) |
 | The navbar menu and its dropdowns | [Navigation and menus](/docs/customize/navigation/#main-menu) |
+| Announcements, language suggestions and version notices | [Notice settings by version](/docs/customize/config/#notices) |
 | Sidebar width, icon density or outline depth | [Layouts and page types](/docs/customize/layout/#sidebar) |
 | The home page and landing pages | [Home and landing pages](/docs/customize/home/) |
 | Full-text search and what it indexes | [Search](/docs/customize/search/) |

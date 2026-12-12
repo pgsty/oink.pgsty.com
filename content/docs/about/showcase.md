@@ -3,7 +3,7 @@ title: Case Guide
 linkTitle: Cases
 description: Find the OINK production case closest to your documentation, book, blog, catalog, or community site.
 weight: 20
-search_keywords: [case guide, showcase, examples, production sites, community sites, Apache HugeGraph, Pigsty, who uses OINK]
+search_keywords: [case guide, showcase, examples, production sites, community sites, PG.CENTER, PostgreSQL manuals, Apache HugeGraph, Pigsty, who uses OINK]
 aliases:
   - /docs/about/examples/
 ---
@@ -280,8 +280,11 @@ structured release data.
 
 ### [PG.CENTER](/case/doc-pg-center/) {#doc-pg-center}
 
-This eight-language directory lists 33 PostgreSQL projects. It hosts 306
-editions for 25 projects and supports right-to-left Arabic.
+The [project directory](/case/doc-pg-center/#directory) lists 33 PostgreSQL
+projects. Filter by project or task, then open a manual or a specific version.
+PG.CENTER hosts 306 editions for 25 projects and links to the other eight on
+their own sites. The portal supports eight languages, including right-to-left
+Arabic.
 
 ## Product documentation {#product-sites}
 

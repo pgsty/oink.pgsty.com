@@ -58,8 +58,12 @@ tree and returns focus to where it was.
 outline and land where an outline click would. Every jump takes 100 ms however
 far it goes, and you can press again before it finishes. Deep inside a section,
 {{< kbd "K" >}} first returns to that section's start. A page without headings
-scrolls a short step instead. On the home page the two keys move between the
-landing sections.
+scrolls a short step instead.
+
+On the home page, {{< kbd "J" >}} and {{< kbd "K" >}} move between Landing
+sections. In the development build, [notices above the navbar](/docs/customize/config/#notices)
+belong to the first section. Press {{< kbd "J" >}} once from the top to reach
+the second section and {{< kbd "K" >}} to return to the top, notices included.
 
 {{< kbd "Q" >}} and {{< kbd "E" >}} follow the order the sidebar shows, not
 dates, and skip collapsed branches, so paging and tree focus always agree. A

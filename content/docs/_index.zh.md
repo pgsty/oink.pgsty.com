@@ -32,7 +32,7 @@ cascade:
 OINK 是一款面向技术文档的 Hugo 主题，适合产品手册、项目官网、书籍与 API
 参考，单语多语皆可。你只写 Markdown，执行一次 `hugo`，就得到一个静态站点：导航树、本地全文搜索、深浅色模式与打印视图一应俱全。主题用到的脚本、字体与样式都随主题分发，构建不需要 Node.js、npm，也不访问 CDN。
 
-这份手册对应当前的 **OINK 1.9** 版本。[快速上手](/zh/docs/start/)带你在本地运行文档站；如果站点仍固定在 1.8，可切换到归档的 [1.8 手册](/v1.8/zh/docs/)。
+这份 **OINK 1.9** 手册以 [v1.9.0](/zh/release/1.9.0/) 为准。试用开发版时，请先看 [v1.9.0 之后的变化](/zh/docs/admin/upgrade/#after-1-9)。仍在使用 1.8 的站点可以查阅 [1.8 归档手册](/v1.8/zh/docs/)。
 
 ## 从哪里开始 {#five-entries}
 
@@ -54,6 +54,7 @@ OINK 是一款面向技术文档的 Hugo 主题，适合产品手册、项目官
 | 修改站名、Logo、配色与字体     | [品牌外观](/zh/docs/customize/brand/)  |
 | 查某个配置键及其默认值         | [配置总览](/zh/docs/customize/config/) |
 | 用两种以上语言发布             | [多语言](/zh/docs/customize/i18n/)     |
+| 同时发布多个版本的手册         | [多版本](/zh/docs/customize/versions/) |
 | 部署到 GitHub Pages、Cloudflare 或自己的服务器 | [发布上线](/zh/docs/admin/deploy/) |
 | 升级 OINK 或从 Docsy 迁移      | [版本升级](/zh/docs/admin/upgrade/)    |
 | 排查构建报错或功能不生效       | [排错与检查](/zh/docs/admin/troubleshooting/) |

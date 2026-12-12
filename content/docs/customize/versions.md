@@ -3,7 +3,7 @@ title: Versions
 linkTitle: Versions
 description: Publish documentation for several product versions side by side, with a version switcher and a banner that marks unmaintained versions as archives.
 weight: 100
-search_keywords: [versions, versioning, version menu, version_menu_pagelinks, archived_version, url_latest_version, archive, subpath deployment]
+search_keywords: [versions, versioning, version menu, version_menu_pagelinks, version_status, version_banner, archived_version, url_latest_version, archive, subpath deployment]
 aliases:
   - /docs/configure/versioning/
 ---
@@ -63,7 +63,15 @@ A link to an alias keeps the alias address in the reader's version, and that ver
 
 The navbar, footer and command palette switch to the matching page, or to the target version's home when that page is absent. With `params.ui.compare: true`, pressing {{< kbd "V" >}} opens **Duo View** side by side with another native version of the same page (including linked version and language menus; press {{< kbd "B" >}} to compare translations). Each version builds and searches its own local index, backlinks, RSS feed, and `llms.txt` exports.
 
-With `version_home: /docs`, opening an older home takes the reader to its local documentation root; omit the setting to keep the Landing page. Older pages consolidate their `<link rel="canonical">` to the matching page in the default version (falling back to the newest intermediate version or self when a page was removed in newer releases, and staying out of the older version's `sitemap.xml` and `hreflang` links whenever canonicalized forward). To display the top version ribbon on older releases, opt in with `params.ui.version_banner` (for example `archived` or `all`) and mark a release or section with `version_status: archived`; add `noindex: true` to its `cascade` if you want search engines to drop that release completely instead of consolidating signals.
+With `version_home: /docs`, an older home opens that edition’s documentation
+root. Omit the setting to keep the Landing page. A reader can see which
+edition they opened from the [version notice](#archived-banner).
+
+An older page points its canonical URL at the matching page in the default
+edition when possible, then the newest eligible intermediate edition, then
+itself. Pages pointing forward stay out of that edition’s sitemap and
+`hreflang` links. If search engines should drop a retired edition completely,
+add `noindex: true` to its `cascade`. The archive label alone does not do this.
 
 ### Mixing native versions with external archives {#native-hybrid}
 
@@ -78,11 +86,11 @@ You can append a separately hosted archive under `params.versions`. If its URL i
 | `defaultContentVersionInSubdir` | boolean | `false` | Hugo top-level key; set `true` to serve the default version under `/<version>/` as well |
 | `params.version_home` | logical path | `""` | Redirect older native edition homes to this path (for example `/docs`) in the same language and version |
 | `params.links.missing` | `warn` \| `error` \| `ignore` | `warn` | Build diagnostic when a logical link cannot resolve inside the active version |
-| `params.ui.version_banner` | `false` \| `archived` \| `all` \| `true` | `false` | Controls the top version ribbon above the navbar (`archived` shows it only on `version_status: archived` pages; `all` / `true` also shows it on non-default editions; overridable per page as `version_banner`) |
+| `params.ui.version_banner` | `false`, `archived`, `all` or `true` | `false` | **Unreleased.** Choose which editions show a [version notice](#version-policy). v1.9.0 shows notices automatically |
 | `params.ui.version_link` | boolean | `false` | Adds **Copy version link** (`copy_version_link`) to versioned pages not marked `version_shared: true` |
 | `params.ui.compare` | boolean | `false` | Enables side-by-side **Duo View** across languages ({{< kbd "B" >}}) and native versions ({{< kbd "V" >}}) |
 | `version_shared` | boolean (front matter) | `false` | Marks an unversioned section or page in the default edition as shared across versions |
-| `version_status` | `archived` (front matter) | unset | Marks a native release or section as archived (typically via `cascade`), enabling the archive ribbon when `params.ui.version_banner` is `archived` or `all` |
+| `version_status` | `archived` (front matter) | unset | Mark a page or a whole edition as archived. See [Version and archive notices](#archived-banner) |
 | `noindex` | boolean (front matter) | `false` | Emits `noindex, follow` and drops pages from `sitemap.xml` / `hreflang`; site-wide default is `params.ui.noindex` |
 {.fields meta="type default"}
 
@@ -158,41 +166,61 @@ links on when the site-wide option is off. Decide by how stable the structure
 is rather than by how far apart the version numbers are: one extra click from
 a version's home page costs the reader less than a 404.
 
-## The version and archive ribbon {#archived-banner}
+## Version and archive notices {#archived-banner}
 
-The `params.ui.version_banner` switch is unreleased. v1.9.0 shows native version notices automatically. Standalone archived sites can use the boolean `params.archived_version: true`.
+In **v1.9.0**, a non-default edition in a native build automatically tells
+readers which version they are reading. Mark an edition `version_status: archived`
+with [`cascade`](#native-versions) when you stop maintaining it. The notice
+then identifies it as a snapshot. You can also mark a retired section in the
+default edition.
 
-Version banners are **off by default** (`params.ui.version_banner: false`) so OINK never injects unsolicited warnings above your content. On a native multi-version site, opt in explicitly under `params.ui.version_banner`:
+Open the [archived 1.8 manual](/v1.8/docs/) to see the notice. Its link leads
+to the corresponding page in the default edition, or to that edition’s home
+in the same language if the page is missing. If neither exists, the warning
+still appears.
 
-```yaml {title="hugo.yml"}
-params:
-  ui:
-    version_banner: archived # false (default) | archived | all
-```
+### Independently built archives {#standalone-archive}
 
-- `false` (default) — no version ribbon is shown.
-- `archived` — shows the slim top ribbon above the navbar only on pages carrying `version_status: archived` (typically set via `cascade` on older editions).
-- `all` (or `true`) — shows the ribbon on archived pages and on unarchived non-default native editions.
-
-Any page or `cascade` can override the site policy with `version_banner: false | archived | all | true`. If you want custom copy instead of the built-in archive wording, leave `version_banner: false` and use [the top announcement ribbon](/docs/customize/navigation/#announcement).
-
-When you stop maintaining an independently built standalone version, `params.archived_version: true` continues to show the top archive ribbon unless a page sets `version_banner: false`:
+On a separately built site, set `params.archived_version: true` and supply
+the version name. Add `url_latest_version` to point readers at the current site.
 
 ```yaml {title="hugo.yml"}
 params:
   archived_version: true
-  version: v1.9
+  version: v4.1
   url_latest_version: https://docs.example.com
 ```
 
-With `archived_version: true`, every page of that standalone site opens with a slim top ribbon above the navbar saying that version v1.9 is an archived snapshot, with a link to
-`url_latest_version`. Add `params.ui.noindex: true` when an independently built
-archive should also stay out of search engines (`noindex, follow` and an empty
-`sitemap.xml`). The text comes in the site's language, so you write none
-of it. The version number in the ribbon is `params.version`; without it the
-build warns and leaves the ribbon out, so set both. A `url_latest_version`
-that fails the theme's URL check warns, and the ribbon appears without the
-link.
+Without `params.version` the build warns and omits the notice. An invalid
+`url_latest_version` drops just the link and produces a warning. Use
+`params.ui.noindex: true` if you also want this archive excluded from search
+results.
+
+### Choose which pages show a notice (unreleased) {#version-policy}
+
+In the development build, native version notices move above the navbar and
+default to off. To show only archive warnings, merge this setting into the
+[example with two editions](#native-versions).
+
+```yaml {title="hugo.yml"}
+params:
+  ui:
+    version_banner: archived
+```
+
+| `params.ui.version_banner` | Pages with a notice |
+| --- | --- |
+| `false` (default) | None in a native build |
+| `archived` | Pages marked `version_status: archived`, including retired sections in the default edition |
+| `all` or `true` | Archived pages and all other pages in non-default editions, as in v1.9.0 |
+
+Use the same values for `version_banner` in front matter or `cascade`. To use
+your own wording, set `version_banner: false` on those pages and add an
+[announcement](/docs/customize/navigation/#announcement).
+
+For a standalone archive, `params.archived_version: true` still enables the
+notice. Only an explicit `version_banner: false` on the page or its cascade
+suppresses it while that switch is on.
 
 ## `params.version` versus `params.versions` {#site-version}
 

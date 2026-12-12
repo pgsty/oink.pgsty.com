@@ -23,6 +23,7 @@ no_list: true
 | 站名、Logo、favicon | [品牌外观](/zh/docs/customize/brand/#logo) |
 | 配色、深浅色模式、字体 | [品牌外观](/zh/docs/customize/brand/#theme-color) |
 | 顶栏菜单与下拉 | [导航与菜单](/zh/docs/customize/navigation/#main-menu) |
+| 公告、语言建议与版本提示 | [各版本的通知设置](/zh/docs/customize/config/#notices) |
 | 侧栏宽度、图标密度、大纲深度 | [布局与页面类型](/zh/docs/customize/layout/#sidebar) |
 | 首页与落地页 | [首页与落地页](/zh/docs/customize/home/) |
 | 全文检索及其索引范围 | [全文检索](/zh/docs/customize/search/) |

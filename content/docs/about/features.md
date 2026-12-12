@@ -93,17 +93,18 @@ on its own.
 
 ## Multilingual sites and 32 interface locales {#multilingual}
 
-The top ribbon and home-only mode described here are unreleased. v1.9.0 already offers language suggestions and enables them by default.
-
 OINK uses Hugo's own multilingual model: translation routing, a language
 picker ordered by weight, fallback for untranslated pages, right-to-left
 scripts, and canonical and alternate links for search engines. The interface
 comes in 32 language packs with identical keys, covering all 31 locale file
 names Docsy supports plus a generic `zh`. Each pack is written natively, with
 no English placeholders; `zh` and `zh-cn` are Simplified Chinese and `zh-tw`
-is Traditional Chinese. Multilingual sites can opt into polite top-ribbon language suggestions
-(`params.ui.language_suggest: home` or `true`, off by default) when a translation matches the
-reader's browser locale. With `params.ui.compare: true`, readers can open an
+is Traditional Chinese.
+
+When a reader opens an English page and prefers Chinese, OINK v1.9.0 offers a
+[link to its Chinese translation](/docs/customize/i18n/#language-suggestion)
+if one exists. The reader decides whether to switch.
+With `params.ui.compare: true`, readers can open an
 existing translation (`B`) or another version (`V`) beside the current page in
 Duo View and scroll both together.
 

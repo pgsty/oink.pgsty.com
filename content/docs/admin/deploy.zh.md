@@ -258,12 +258,12 @@ hugo --gc --minify --environment staging --baseURL "$PREVIEW_URL"
 
 ## 内容安全策略 {#csp}
 
-未发布的顶部通知带有两段独立的同步行内脚本。启用语言建议且有可用译文时输出一段，可关闭的公告输出另一段，两者各有自己的 CSP 哈希。同一构建中，每段脚本在各语言页的字节一致。请从最终发布的 HTML 提取实际 `<script>` 与 `</script>` 之间的字节，分别计算哈希并加入 `script-src`。仅显示静态公告或版本提示不需要额外哈希。脚本被拦截时，公告仍显示文案和链接，关闭按钮和语言建议保持隐藏。
-
 主题的脚本、字体与图标都由站点自己的源提供，但只写 `script-src 'self'; style-src 'self'` 仍会拦掉普通 OINK 页面的一部分。主题会输出几段行内脚本，在首次绘制前设置配色模式和页面外壳的状态；还有初始画布、主题色与字体角色的行内样式，以及部分组件上的 `style` 属性；Markmap 另外会加行内配置与样式。OINK 不提供现成的策略，也不生成 CSP 哈希或注入 nonce，策略需要根据你自己的构建产物来定。
 
 启用的功能会各自带来额外要求：
 
+- 启用[语言建议](/zh/docs/customize/i18n/#language-suggestion)且有译文可选时，页面会输出一段行内脚本。浏览器拦截它时，建议不会出现。
+- 开发版中，[可关闭的公告](/zh/docs/customize/navigation/#announcement)使用另一段独立的行内脚本。两段脚本各有自己的哈希，需分别加入 `script-src`。如果公告脚本被拦截，文案和链接仍然可用，关闭按钮会隐藏。静态公告与版本提示无须额外的哈希。
 - 作者在 `renderer.unsafe: true` 下写的行内 HTML 与脚本，由站点自行审查。
 - [ECharts 的 `$fn:` 回调](/zh/docs/components/echarts/#callbacks)与[自定义主题](/zh/docs/components/echarts/#theme)：站点把函数注册到 `window.OinkEchartsFunctions`、把主题定义在 `window.OinkEchartsThemes`，注册脚本的来源要加入 `script-src`。
 - [分析脚本](/zh/docs/admin/analytics/#other-analytics)：你插入的脚本，以及它上报的主机。

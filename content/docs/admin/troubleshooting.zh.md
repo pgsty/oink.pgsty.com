@@ -56,6 +56,7 @@ ERROR error building site: assemble: failed to create page from pageMetaSource /
 | 症状 | 原因 | 修法 |
 | --- | --- | --- |
 | 译文页面不出现 | 四种可能，按顺序查 | ① `hugo.yml` 里有 `languages.zh` 且设了 `weight`；② 文件名是 `page.zh.md`，`zh` 必须小写；③ 译文 front matter 没有 `draft: true`，`date` 不在未来；④ 影响路由的元数据与源文件一致 |
+| 语言菜单能切到译文，却没有语言建议 | 已保存的语言选择或关闭记录、页面设置、CSP 都可能隐藏建议 | 用全新的浏览器配置文件，把目标语言调到首位再访问。核对[语言建议设置](/zh/docs/customize/i18n/#language-suggestion)和[行内脚本策略](/zh/docs/admin/deploy/#csp) |
 | 语言切换跳到了首页 | Hugo 没找到对应译文 | 页面没有译文时，切换器回退到目标语言首页。补上译文文件，两个页面就能互相跳转 |
 | 锚点链接打开了页面却不定位 | 译文标题文字不同，自动生成的 ID 也不同 | 在译文标题上显式写英文 ID：`## 安装 {#installation}`。标题里含短代码或行内 HTML 时，去看英文页渲染出来的 HTML，不要凭文字猜 ID |
 | 菜单或首页分区没翻译 | 这些内容在配置和数据文件里，不在页面里 | 菜单在 `languages.<lang>.menus`，首页分区在 `data/home/<lang>.yaml`，界面字符串在 `i18n/<lang>.yaml`，见[多语言](/zh/docs/customize/i18n/) |

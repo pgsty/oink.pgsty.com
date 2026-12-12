@@ -38,25 +38,36 @@ They tell you which content needs editing, which configuration keys are gone
 and which defaults changed, so a page that looks different after the upgrade
 comes with an explanation.
 
-## Moving beyond v1.9.0 with top notices {#ribbon-upgrade}
+## After v1.9.0 (unreleased) {#after-1-9}
 
-The unreleased theme turns off language suggestions and native version notices
-by default. To keep the pages that showed notices in v1.9.0, merge these
-settings into your existing configuration when upgrading.
+These changes apply when you [preview a newer theme checkout](/docs/admin/preview/#theme-workspace).
+If `hugo mod graph` shows `github.com/pgsty/oink@v1.9.0` without a replacement,
+use the [v1.9.0 upgrade steps](#preparing-1-9-0).
 
-```yaml {title="hugo.yaml"}
+### Keep existing notices {#ribbon-upgrade}
+
+The development build moves notices above the navbar and turns off language
+suggestions and native version notices by default. If you relied on both
+v1.9.0 defaults, merge these settings into your existing `params.ui`.
+
+```yaml {title="hugo.yml"}
 params:
   ui:
     language_suggest: true
     version_banner: all
 ```
 
-Choose `home` for [language suggestions](/docs/customize/i18n/#language-suggestion)
-only on the homepage, or `archived` for [version notices](/docs/customize/versions/#archived-banner)
-only on pages marked `version_status: archived`. Check page and cascade overrides,
-which can turn either feature on or off. Standalone archives can keep
-`params.archived_version: true`. Test an older manual and a translated page
-using the production configuration before deploying.
+You can also narrow the scope of each notice.
+
+- Use [`language_suggest: home`](/docs/customize/i18n/#language-suggestion) to offer translations only on the home page. Check existing page and `cascade` values because `true` can now enable a suggestion even when the site turns it off.
+- Use [`version_banner: archived`](/docs/customize/versions/#archived-banner) to warn only on pages marked `version_status: archived`. Standalone archives can keep `params.archived_version: true`.
+- A [site announcement](/docs/customize/navigation/#announcement) is optional. If you use a strict [Content Security Policy](/docs/admin/deploy/#csp), refresh script hashes after rebuilding.
+
+### Check the home page and mind maps {#reader-checks}
+
+- **[Landing cards](/docs/customize/home/#landing-cards)** now use the whole card as the link. Keep `url` or `href`. Move any essential wording from `link_label` into the title or description, then remove rules for the old action row from your card styles. Test links in the description separately.
+- **[Home page navigation](/docs/customize/keyboard/#reading)** counts the notices as part of the first section. Press **J** from the top to reach the second section, then **K** to return to the top.
+- **[Markmap notes](/docs/components/markmap/#notes)** stay open when you press Enter or Space while the page is still scrolling to the marker. Existing outlines need no changes.
 
 ## Upgrading the Hugo Module {#hugo-module}
 

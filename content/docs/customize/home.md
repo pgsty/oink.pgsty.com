@@ -199,24 +199,41 @@ CSS.
 | `download` | One or more `data/download/` records |
 | `bar-chart` | Numeric comparison drawn without chart JavaScript |
 
-## Common sections {#section-examples}
+## Card grids {#landing-cards}
 
-`cards` sets its column count with `columns`. Each card puts an optional icon
-and title header (with an optional short `meta` subtitle under the title) over
-an optional one- or two-line `desc`; setting `url` makes the whole card the
-link, with no separate button row:
+Choose `columns` for the grid and give each destination a title and `url`.
+Use `meta` for a short label and `desc` for a sentence that helps readers
+choose. A card without a destination can still describe a feature.
 
 ```yaml {title="data/home/en.yaml"}
+sections: [cards]
 cards:
-  title: Use cases
-  columns: 4
+  title: Database operations
+  columns: 2
   items:
+    - title: Backups
+      meta: Operations guide
+      icon: fa-solid fa-database
+      desc: "Schedule backups and [test a restore](/docs/restore/)."
+      url: docs/backup/
     - title: Monitoring
-      meta: Metrics
       icon: fa-solid fa-chart-line
-      desc: Keep a year of per-second metrics queryable in milliseconds.
-      url: docs/use-cases/monitoring/
+      desc: Track replication lag and disk usage.
+      url: docs/monitoring/
 ```
+
+In **v1.9.0**, `url` (or `href`) adds an action link below the description.
+In the **development build**, the icon sits next to the title, `meta` moves
+below it and the entire card opens its destination. The restore link in the
+description still opens its own page. Cards without `url` or `href` have no hover effect. If you use `link_label`, see [the upgrade checklist](/docs/admin/upgrade/#reader-checks).
+
+For a large catalog, link to a section of a dedicated page. This site’s
+home page uses `case/doc-pg-center/#directory` to open the
+[PG.CENTER project directory](/case/doc-pg-center/#directory).
+The case study loads the filter and lists the projects. The home page only
+needs the link.
+
+## Common sections {#section-examples}
 
 `capabilities` gives each capability a row of its own with a visual panel
 beside it. `visual.type` is one of `shell`, `components`, `code`, `image` or

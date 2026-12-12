@@ -90,12 +90,12 @@ cascade:
 | `theme_color_dark` | 字符串 | 派生 | 暗色模式下的强调色。上层 cascade 设了这个键时，只覆盖 `theme_color` 的页面会继承 cascade 的暗色，所以两个要一起写。`theme_color: false` 让页面不再继承分区色 |
 | `page_context_menu` | 布尔 | 站点值（`true`） | 标题行的页面操作菜单：复制 Markdown、编辑本页、打印等 |
 | `page_context_menu.assistant_links` | 布尔 | 站点值（`false`） | ChatGPT 与 Claude 两项，写成 `page_context_menu: { assistant_links: false }`。页面只能关掉它们，站点没开时页面无法单独开启 |
-| `announcement` | `false`、字符串或 map | 站点值（`false`） | **未发布。** 为本页或级联覆盖 `params.ui.announcement`（`false` 隐藏全站公告；字符串或 map 设置页面／栏目公告） |
-| `language_suggest` | 布尔 | 站点值（`false`） | **未发布。** 为本页或级联双向覆盖 `params.ui.language_suggest`（`true` 或 `false`） |
-| `version_banner` | `false`、`archived`、`all` 或 `true` | 站点值（`false`） | **未发布。** 为本页或级联覆盖 `params.ui.version_banner`；设为 `false` 也可在单页关闭独立站点的 `params.archived_version` 通知带 |
+| `language_suggest` | 布尔 | 站点值（v1.9.0 为 `true`） | 设为 `false` 可以隐藏[语言建议](/zh/docs/customize/i18n/#language-suggestion)。只有开发版允许用 `true` 覆盖全站的 `false` |
+| `announcement` | `false`、字符串或映射 | 站点值（`false`） | **尚未发布。** 用 `false` 隐藏[全站公告](/zh/docs/customize/navigation/#announcement)，或用字符串、带 `text` 的映射替换整条公告 |
+| `version_banner` | `false`、`archived`、`all` 或 `true` | 站点值（`false`） | **尚未发布。** 覆盖[版本提示范围](/zh/docs/customize/versions/#version-policy)。显式写 `false` 也能隐藏独立站点的归档提示 |
 | `version_link` | 布尔 | 站点值（`false`） | 为本页覆盖 `params.ui.version_link`（「复制此版本链接」） |
 | `version_shared` | 布尔 | 继承祖先（`false`） | 将默认版本中的非版本化栏目（`_index.md`）或页面声明为跨版本共享，允许旧版手册不带版本前缀引用它，并自动省略 `copy_version_link`。页面自身的值或最近的 `cascade` 优先；要在级联的 `true` 下关闭子树，须级联 `false`，见[多版本](/zh/docs/customize/versions/#native-versions) |
-| `version_status` | `archived` | 未设置 | 将本页或级联版本标记为归档快照；在 `params.ui.version_banner` 为 `archived` 或 `all` 时显示归档通知带 |
+| `version_status` | `archived` | 未设置 | 将页面或版本标为[归档快照](/zh/docs/customize/versions/#archived-banner)，不改变搜索引擎的收录设置 |
 | `repo` | URL、map 或 `false` | 站点 `params.repo` | 按字段覆写本页或级联的仓库配置（`url`、`project_url`、`platform`、`project_platform`、`branch`、`subdir`、`path_base`、`label`、`urls`）；`repo: false` 关闭本页全部仓库链接，见[仓库与页面信息](/zh/docs/customize/repository/) |
 {.fields meta="type default"}
 

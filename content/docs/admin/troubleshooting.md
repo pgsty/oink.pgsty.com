@@ -59,6 +59,7 @@ ERROR error building site: assemble: failed to create page from pageMetaSource /
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | A translated page does not appear | Four possibilities, in order | ① `hugo.yml` has `languages.zh` with a `weight`; ② the filename is `page.zh.md`, with `zh` lowercase; ③ the translation's front matter has no `draft: true` and no future `date`; ④ routing metadata matches the source file |
+| I can switch to a translation but get no suggestion | A saved choice or dismissal, page settings or CSP may suppress it | Try a fresh browser profile that prefers the other language. Check [language settings](/docs/customize/i18n/#language-suggestion) and [inline scripts](/docs/admin/deploy/#csp) |
 | Switching language lands on the home page | Hugo found no translation | The switcher falls back to the target language's home page when a page has no translation. Add the translation file to link the two pages |
 | An anchor link opens the page but does not scroll | The translated heading text differs, so the generated ID does too | Set the English ID explicitly on the translated heading: `## 安装 {#installation}`. If a heading contains a shortcode or inline HTML, read its ID from the English page's rendered HTML instead of guessing |
 | Menus or home page sections are untranslated | They live in configuration and data files, not pages | Menus are in `languages.<lang>.menus`, home sections in `data/home/<lang>.yaml`, interface strings in `i18n/<lang>.yaml`. See [Languages](/docs/customize/i18n/) |

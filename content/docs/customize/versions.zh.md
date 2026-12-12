@@ -3,7 +3,7 @@ title: 多版本
 linkTitle: 多版本
 description: 为产品的多个版本并列发布文档，配上版本切换菜单，并用横幅把不再维护的版本标为归档。
 weight: 100
-search_keywords: [多版本, 版本管理, versions, version-menu, version-menu-pagelinks, archived-version, url-latest-version, 归档, 版本菜单, 子路径部署]
+search_keywords: [多版本, 版本管理, versions, version-menu, version-menu-pagelinks, version-status, version-banner, 版本提示, archived-version, url-latest-version, 归档, 版本菜单, 子路径部署]
 aliases:
   - /docs/configure/versioning/
 ---
@@ -58,7 +58,9 @@ cascade:
 
 顶栏、页脚和命令面板都能切到另一版本的对应页；目标版本没有这一页时，读者会落到该版本首页。开启 `params.ui.compare: true` 后，按 {{< kbd "V" >}} 可在双列视图中与同一页面的另一原生版本并排对照（附带联动的版本与语言菜单；按 {{< kbd "B" >}} 可对照译文）。每个版本独立构建本地搜索索引、反向链接、RSS 订阅源和 `llms.txt` 导出。
 
-设置 `version_home: /docs` 后，打开旧版首页会跳到该版本、该语言的文档根页；省略它即可保留落地页。旧版页面默认将 `<link rel="canonical">` 归并至默认版本的同源对应页（若新版已删除该页，则自动回退到其间保留该页的最新版本或本页自身，并在向前归并时自动退出旧版 `sitemap.xml` 与 `hreflang` 列表）。需要给历史版本显示顶部版本通知带时，通过 `params.ui.version_banner`（如 `archived` 或 `all`）显式开启，并配合 `version_status: archived` 标出归档版本或栏目；若希望搜索引擎彻底不再收录某个退役版本，可在同一条 `cascade` 中一并加上 `noindex: true`。
+设置 `version_home: /docs` 后，打开旧版首页会跳到该版本、该语言的文档根页。省略它即可保留落地页。读者可以通过[版本提示](#archived-banner)确认自己正在阅读哪一版。
+
+旧版页面的规范链接优先指向默认版本的对应页。如果没有合适的目标，就选中间版本里最新的合格对应页，最后才指向自身。规范链接指向新版的页面会退出旧版的站点地图和 `hreflang` 列表。如果希望搜索引擎彻底停止收录某一版，请在该版本的 `cascade` 中加上 `noindex: true`。单独标记归档不会停止收录。
 
 ### 混用原生版本与外部归档 {#native-hybrid}
 
@@ -73,11 +75,11 @@ cascade:
 | `defaultContentVersionInSubdir` | boolean | `false` | Hugo 顶层键；设为 `true` 时默认版本同样挂在 `/<version>/` 下 |
 | `params.version_home` | 逻辑路径 | `""` | 将原生历史版本的首页跳转到同版本、同语言的指定路径（如 `/docs`） |
 | `params.links.missing` | `warn` \| `error` \| `ignore` | `warn` | 站内逻辑链接在当前版本缺失时的构建诊断策略 |
-| `params.ui.version_banner` | `false` \| `archived` \| `all` \| `true` | `false` | 控制顶栏上方的版本通知带（`archived` 仅在 `version_status: archived` 页面显示；`all` / `true` 同时涵盖非默认版本；单页可用 `version_banner` 覆盖） |
+| `params.ui.version_banner` | `false`、`archived`、`all` 或 `true` | `false` | **尚未发布。** 选择哪些版本显示[版本提示](#version-policy)。v1.9.0 自动显示提示 |
 | `params.ui.version_link` | boolean | `false` | 在未标 `version_shared: true` 的版本化页面上添加「复制此版本链接」（`copy_version_link`） |
 | `params.ui.compare` | boolean | `false` | 启用跨语言（{{< kbd "B" >}}）与跨原生版本（{{< kbd "V" >}}）的并排双列视图 |
 | `version_shared` | boolean（front matter） | `false` | 将默认版本中的非版本化栏目或页面声明为跨版本共享 |
-| `version_status` | `archived`（front matter） | 未设置 | 将原生版本或栏目声明为归档快照（通常通过 `cascade` 施加），在 `params.ui.version_banner` 为 `archived` 或 `all` 时显示归档通知带 |
+| `version_status` | `archived`（前置元数据） | 未设置 | 将页面或整个版本标为归档，见[版本与归档提示](#archived-banner) |
 | `noindex` | boolean（front matter） | `false` | 输出 `noindex, follow` 并将页面移出 `sitemap.xml` 与 `hreflang`；全站默认键为 `params.ui.noindex` |
 {.fields meta="type default"}
 
@@ -137,34 +139,44 @@ params:
 
 `pagelinks: false` 是唯一的单条目设置；全站选项关闭时，单个条目无法单独开启逐页跳转。判断依据是文档结构是否稳定，而不是版本号相差多远：从版本首页多点一次，对读者来说比 404 好得多。
 
-## 版本与归档通知带 {#archived-banner}
+## 版本与归档提示 {#archived-banner}
 
-`params.ui.version_banner` 属于未发布版本。v1.9.0 自动显示原生版本提示，独立构建的归档站可用布尔值 `params.archived_version: true`。
+在 **v1.9.0** 的原生多版本站点中，非默认版本会自动提示读者正在阅读哪一版。某个版本停止维护后，用 [`cascade`](#native-versions) 给它加上 `version_status: archived`，提示就会改为说明这是归档快照。默认版本中已停止维护的栏目也可以单独标记。
 
-版本通知带 **默认关闭**（`params.ui.version_banner: false`），主题不会在未经配置的情况下擅自向页面插入警示横幅。在原生多版本站点中，通过 `params.ui.version_banner` 显式开启：
+打开 [1.8 归档手册](/v1.8/zh/docs/) 可以看到实际效果。提示中的链接优先打开默认版本的对应页，缺少对应页时打开该语言的默认版本首页。两者都没有时，仍会显示归档提示。
 
-```yaml {title="hugo.yml"}
-params:
-  ui:
-    version_banner: archived # false（默认） | archived | all
-```
+### 独立构建的归档站 {#standalone-archive}
 
-- `false`（默认）—— 不显示版本通知带。
-- `archived` —— 仅在带有 `version_status: archived`（通常通过 `cascade` 施加于历史版本）的页面顶栏上方显示细长归档通知带。
-- `all`（或 `true`）—— 归档页面与未归档的非默认原生版本均显示版本通知带。
-
-任意页面或 `cascade` 可用 `version_banner: false | archived | all | true` 覆盖站点设置。如果希望自定义文案而非内置归档提示，保持 `version_banner: false`，改用[顶部公告条](/zh/docs/customize/navigation/#announcement)即可。
-
-独立构建的历史版本停止维护后，仍可通过 `params.archived_version: true` 在顶栏上方显示归档通知带（单页可通过 `version_banner: false` 关闭）：
+如果旧版手册单独构建，请设置 `params.archived_version: true` 并提供版本名。填写 `url_latest_version` 后，读者就能从提示中打开最新版站点。
 
 ```yaml {title="hugo.yml"}
 params:
   archived_version: true
-  version: v1.9
+  version: v4.1
   url_latest_version: https://docs.example.com
 ```
 
-`archived_version: true` 时，该独立站点的每个页面顶部都会出现一条归档通知带，说明 v1.9 是一份归档快照，并给出指向 `url_latest_version` 的链接；独立构建的归档站若不希望继续被搜索引擎收录，可一并加上 `params.ui.noindex: true`（输出 `noindex, follow` 并清空 `sitemap.xml`）。文案随站点语言显示，无需自己编写。通知带里的版本号取自 `params.version`，没有设置它时构建会告警并且不显示，所以两项都要写。`url_latest_version` 没有通过主题的 URL 检查时会告警，通知带照常显示，只是没有链接。
+缺少 `params.version` 时，构建会告警并省略整条提示。`url_latest_version` 无效时，构建会告警，只省略链接。若还希望搜索引擎停止收录这个归档站，请设置 `params.ui.noindex: true`。
+
+### 选择提示范围（尚未发布） {#version-policy}
+
+开发版将原生多版本提示移到顶栏上方，默认关闭。若只想显示归档提示，请把下面的配置合并到[双版本示例](#native-versions)中。
+
+```yaml {title="hugo.yml"}
+params:
+  ui:
+    version_banner: archived
+```
+
+| `params.ui.version_banner` | 显示提示的页面 |
+| --- | --- |
+| `false`（默认） | 原生多版本站点的所有页面都不显示 |
+| `archived` | 标有 `version_status: archived` 的页面，包括默认版本中已归档的栏目 |
+| `all` 或 `true` | 所有归档页和非默认版本的其余页面，范围与 v1.9.0 相同 |
+
+页面前置元数据或 `cascade` 中的 `version_banner` 接受相同的值。要自己写提示文案，可以在相关页面设置 `version_banner: false`，再添加[公告](/zh/docs/customize/navigation/#announcement)。
+
+独立构建的归档站仍可用 `params.archived_version: true` 开启提示。保留这个开关时，只有在页面或其 `cascade` 中显式写入 `version_banner: false`，才能隐藏该页的归档提示。
 
 ## `params.version` 与 `params.versions` 的区别 {#site-version}
 

@@ -149,10 +149,41 @@ usual.
 - [site source](https://github.com/pgsty/oink.pgsty.com)
 ```
 
-A paragraph, table or fenced code block under a heading or list item becomes
-that node's note. The node shows a marker; clicking it, or pressing Enter or
-Space after tabbing to it, opens the note, and Escape closes it and returns
-focus to the marker.
+## Open a node’s note {#notes}
+
+Keep the task name on the map and put the instructions in a note. Indent a
+paragraph, table or fenced code block under a list item, or put it directly
+under a heading. Leave a blank line before the note.
+
+````markdown {title="Source"}
+```markmap
+# Backup checks
+- Restore drill
+
+  Restore the latest backup to a scratch instance and run the application tests.
+
+- Retention
+
+  Check that the oldest available backup still meets the retention policy.
+```
+````
+
+```markmap
+# Backup checks
+- Restore drill
+
+  Restore the latest backup to a scratch instance and run the application tests.
+
+- Retention
+
+  Check that the oldest available backup still meets the retention policy.
+```
+
+Click the marker beside **Restore drill**, or use {{< kbd "Tab" >}} to focus
+it and press {{< kbd "Enter" >}} or {{< kbd "Space" >}}. Press {{< kbd "Esc" >}}
+to close the note and return focus to its marker. On v1.9.0, if a note closes
+as soon as it opens, let the page finish scrolling before pressing Enter.
+The [development build](/docs/admin/upgrade/#reader-checks) fixes this.
 
 ## Mathematics in nodes {#math}
 

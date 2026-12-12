@@ -45,7 +45,9 @@ Markdown, run `hugo`, and get a static site with a navigation tree, local
 full-text search, light and dark modes, and a print view. The theme ships every
 script, font and stylesheet it uses, so the build needs no Node.js, npm or CDN.
 
-This manual covers **OINK 1.9** (current release). [Get started](/docs/start/) to run the documentation site locally, or switch to the archived [1.8 manual](/v1.8/docs/) if your site is still pinned to 1.8.
+This **OINK 1.9** manual uses [v1.9.0](/release/1.9.0/) as its baseline.
+If you preview a newer theme checkout, see [what changes after v1.9.0](/docs/admin/upgrade/#after-1-9).
+Sites pinned to 1.8 can use the [archived manual](/v1.8/docs/).
 
 ## Where to start {#five-entries}
 
@@ -67,6 +69,7 @@ This manual covers **OINK 1.9** (current release). [Get started](/docs/start/) t
 | Change the name, logo, colors and fonts      | [Brand and appearance](/docs/customize/brand/) |
 | Look up a configuration key and its default  | [Configuration](/docs/customize/config/)       |
 | Publish in two or more languages             | [Languages](/docs/customize/i18n/)             |
+| Publish several editions of a manual        | [Versions](/docs/customize/versions/)          |
 | Deploy to GitHub Pages, Cloudflare or my own server | [Deploy](/docs/admin/deploy/)           |
 | Upgrade OINK or migrate from Docsy           | [Upgrade](/docs/admin/upgrade/)                |
 | Fix a build error or a missing feature       | [Troubleshooting](/docs/admin/troubleshooting/) |

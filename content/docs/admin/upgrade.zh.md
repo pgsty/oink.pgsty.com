@@ -25,18 +25,32 @@ aliases:
 
 它们会告诉你哪些内容要改、哪些配置键已经移除、哪些默认行为变了。这样升级后哪个页面变了样，都能找到原因。
 
-## 从 v1.9.0 升级时保留顶部提示 {#ribbon-upgrade}
+## v1.9.0 之后的变化（尚未发布） {#after-1-9}
 
-尚未发布的新版主题默认关闭语言建议和原生多版本提示。升级时，若要保留 v1.9.0 的提示范围，把下面两项合并到现有配置中。
+以下改动适用于[用主题源码预览](/zh/docs/admin/preview/#theme-workspace)的站点。如果 `hugo mod graph` 显示 `github.com/pgsty/oink@v1.9.0` 且没有本地替换，请看[升级到 1.9.0](#preparing-1-9-0)。
 
-```yaml {title="hugo.yaml"}
+### 保留原有提示 {#ribbon-upgrade}
+
+开发版把通知移到顶栏上方，默认关闭语言建议和原生多版本提示。如果站点一直沿用 v1.9.0 的这两项默认行为，升级时请把以下设置合并到已有的 `params.ui` 中。
+
+```yaml {title="hugo.yml"}
 params:
   ui:
     language_suggest: true
     version_banner: all
 ```
 
-如果只在首页显示[语言建议](/zh/docs/customize/i18n/#language-suggestion)，把第一项改为 `home`。如果只在标有 `version_status: archived` 的页面显示[版本提示](/zh/docs/customize/versions/#archived-banner)，把第二项改为 `archived`。检查页面和 `cascade` 中的覆盖项，它们可以单独开启或关闭这两项功能。独立构建的归档站可以继续使用 `params.archived_version: true`。部署前用生产配置检查一篇旧版手册和一篇带译文的页面。
+也可以按读者需要缩小提示范围。
+
+- 只在首页推荐译文，用 [`language_suggest: home`](/zh/docs/customize/i18n/#language-suggestion)。检查页面和 `cascade` 里的设置。即使全站关闭语言建议，页面上的 `true` 现在也能单独开启。
+- 只在标有 `version_status: archived` 的页面提示归档，用 [`version_banner: archived`](/zh/docs/customize/versions/#archived-banner)。独立构建的归档站可继续使用 `params.archived_version: true`。
+- 需要发布[全站公告](/zh/docs/customize/navigation/#announcement)时再单独配置。若站点采用严格的[内容安全策略](/zh/docs/admin/deploy/#csp)，重新构建后记得更新脚本哈希。
+
+### 检查首页和思维导图 {#reader-checks}
+
+- **[落地页卡片](/zh/docs/customize/home/#landing-cards)** 整张可点击。保留 `url` 或 `href`，把 `link_label` 里的关键信息移到标题或说明中，移除针对卡片底部操作行的自定义样式。逐一点击说明里的链接，确认它们仍能打开各自的目标。
+- **[首页键盘导航](/zh/docs/customize/keyboard/#reading)** 把顶部通知算作首屏的一部分。在页首按 **J** 直达第二个分区，再按 **K** 回到页首。
+- **[思维导图的节点注释](/zh/docs/components/markmap/#notes)** 修复了打开后立即关闭的问题。即使页面还在滚动，也可以按 Enter 或空格打开注释。已有大纲无须修改。
 
 ## 升级 Hugo Module {#hugo-module}
 

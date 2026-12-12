@@ -304,6 +304,18 @@ breadcrumb row:
 The fat footer's columns come from `data/footer/<language>.yaml`, not from a
 parameter; see [Navigation and menus](/docs/customize/navigation/#footer).
 
+## Notices {#notices}
+
+Check the [upgrade guide](/docs/admin/upgrade/#ribbon-upgrade) before copying
+settings from the unreleased development build into a site pinned to v1.9.0.
+
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `params.ui.language_suggest` | boolean | true | In v1.9.0, offer a [published translation](/docs/customize/i18n/#language-suggestion) in the reader’s preferred language. The development build defaults to `false` and also accepts `home` |
+| `params.ui.announcement` | `false`, string or map | false | **Unreleased.** Show an [announcement](/docs/customize/navigation/#announcement) above the navbar. A map accepts `text`, `id`, `dismissible`, `tone` and `icon` |
+| `params.ui.version_banner` | `false`, `archived`, `all` or `true` | false | **Unreleased.** Show [version notices](/docs/customize/versions/#version-policy) on archived pages or also on non-default editions. v1.9.0 shows both automatically |
+{.fields meta="type default"}
+
 ## Sidebar {#sidebar}
 
 How the left navigation tree renders. Its structure comes from the `content/`
@@ -352,9 +364,6 @@ Backlinks sit in the right rail beside the outline.
 | `params.ui.pager_types` | list | [docs, book, blog] | Types that show previous and next links. Turn them off on one page with `pager: false`. An unknown type warns and is dropped |
 | `params.ui.annotation` | boolean | true | The "last modified" and provenance block at the end of the body. Upstream attribution comes from the page's `upstream_link` keys; see [Page parameters](/docs/write/frontmatter/#upstream) |
 | `params.ui.backlinks` | boolean | false | A "Backlinks" group in the right rail listing the pages that link here, worked out at build time from ordinary links. See [Navigation and menus](/docs/customize/navigation/#backlinks) |
-| `params.ui.announcement` | `false`, string or map | false | **Unreleased.** Full-width top announcement ribbon above the navbar. Accepts inline Markdown or `{ id, text, dismissible, tone, icon }`, localizable per language and overridable per page as `announcement`. See [Top announcement ribbon](/docs/customize/navigation/#announcement) |
-| `params.ui.language_suggest` | `false`, `home` or `true` | false | **Unreleased.** Offer a real translation in the reader’s preferred language in the top ribbon (`home` suggests on the home page only). Overridable per page as `language_suggest: true \| false`. See [Language suggestions](/docs/customize/i18n/#language-suggestion) |
-| `params.ui.version_banner` | `false`, `archived`, `all` or `true` | false | **Unreleased.** Top version ribbon on native multi-version sites (`archived` shows it only on `version_status: archived` pages; `all` / `true` also covers non-default editions). Overridable per page as `version_banner`. See [Versions](/docs/customize/versions/#archived-banner) |
 | `params.ui.compare` | boolean | false | Duo View: two panes side by side on Docs, Book and blog pages that have an HTML translation (`B`) or another native version (`V`) in the same space. A language can set it to `false` to opt out. See [Duo view](/docs/customize/i18n/#bilingual-view) |
 | `params.ui.translation_notice` | language code or false | false | The language code of the authoritative version, so that a translated page shows a line pointing back to it. A page opts out with `translation_notice: false` |
 | `params.ui.reading_time` | boolean | false | Reading time under the page title |
@@ -593,7 +602,7 @@ Version and space keys (Hugo top-level matrix keys plus theme `params`):
 | `params.ui.role_menu` | string | `""` | Optional title for the role switcher menu; empty uses localized `Space`. See [Spaces](/docs/customize/roles/) |
 | `params.ui.roles` | map | | Per-role `label`, `icon`, `listed` and `index` settings keyed by Hugo role name |
 | `params.ui.noindex` | boolean | false | Emits `noindex, follow` in production HTML and omits pages from `sitemap.xml` and `hreflang`; overridable per page or `cascade` as `noindex`. See [Analytics and SEO](/docs/admin/analytics/#robots) |
-| `params.archived_version` | boolean | | On standalone archived builds, shows the archived-version top ribbon (overridable per page with `version_banner: false`) |
+| `params.archived_version` | boolean | false | Show an [archive notice](/docs/customize/versions/#standalone-archive) on an independently built site. Requires `params.version` |
 | `params.url_latest_version` | string | | Link to the current version inside that banner |
 | `params.time_format_blog` | string | 2006-01-02 | Blog date format, overridable per language |
 | `params.time_format_default` | string | 2006-01-02 | Every other date format, overridable per language |

@@ -4,7 +4,7 @@ linkTitle: Navigation and menus
 description: Configure the navbar menu, dropdowns, section switcher, breadcrumbs, page actions, pager, and footer links.
 weight: 40
 search_keywords:
-  [navigation, menu, navbar, dropdown, breadcrumb, pager, footer, page actions]
+  [navigation, menu, navbar, announcement, ribbon, dropdown, breadcrumb, pager, footer, page actions]
 aliases:
   - /docs/configure/navigation/
 ---
@@ -153,28 +153,47 @@ counts, most-used first. The entry is written like any other; see
 
 ## Top announcement ribbon {#announcement}
 
-These ribbon settings are available in the unreleased theme. The documentation site previews them with `make dev`. Its production build pins v1.9.0.
+**Development build only.** To announce maintenance above the navbar, set
+`params.ui.announcement` to a single line of Markdown. The [v1.9.0 release](/release/1.9.0/)
+does not read this key.
 
-Top-of-site notices — announcements, [language suggestions](/docs/customize/i18n/#language-suggestion), and [version banners](/docs/customize/versions/#archived-banner) — share a single quiet full-width ribbon slot immediately above the navbar. All three default to `false` and automatically inherit the active preset's palette and typography across all six presets in light and dark modes.
+```yaml {title="hugo.yml"}
+params:
+  ui:
+    announcement: "Scheduled maintenance on **Sunday** from 02:00 to 03:00 UTC."
+```
 
-To show a site-wide announcement, pass an inline Markdown string or a structured map under `params.ui.announcement` (localizable per language under `languages.<lang>.params.ui.announcement`):
+A string gives you a neutral notice that stays visible. Use a map to let
+readers dismiss it or to translate the message. On a bilingual site, merge
+the language settings into your existing `languages` block.
 
 ```yaml {title="hugo.yml"}
 params:
   ui:
     announcement:
-      id: oink-1.9
-      text: "OINK 1.9 is out — [read the release notes](/release/1.9.0/)."
+      id: api-v2
+      text: "The API now returns `List<T>`. [Read the guide](/docs/)."
       dismissible: true
-      tone: accent        # neutral (default) | accent | warning
+      tone: accent
       icon: fa-solid fa-bullhorn
+languages:
+  zh:
+    params:
+      ui:
+        announcement:
+          text: "API 现在返回 `List<T>`。[查看指南](/docs/)。"
 ```
 
-- A bare string (`announcement: "Scheduled maintenance on Sunday."`) renders a non-dismissible `neutral` ribbon.
-- `dismissible: true` adds a close button that remembers dismissal in `localStorage` under `td-announcement:<id>` (when `id` is omitted, a hash of `text` is used, so editing the copy shows the updated announcement again).
-- Any page or section `cascade` can override `announcement` (including `announcement: false` to hide a site-wide announcement on a specific section or landing page).
+- **Text and links.** Use emphasis, bold, inline code or links. Backticks protect angle brackets in `List<T>`. Raw HTML, images, shortcodes or multiple lines trigger a warning and display literally.
+- **Dismissal.** The translation inherits `id`, so dismissing either message hides both on the same origin. Change the ID to show a new announcement. Omit it to give each distinct text its own dismissal record in `localStorage`.
+- **Appearance.** Choose `neutral` (default), `accent` or `warning` for `tone`. The optional `icon` takes one Font Awesome class pair.
+- **Page exceptions.** Set `announcement: false` in front matter or a section’s `cascade` to hide the notice. A page or cascade map replaces the whole site announcement and needs its own nonempty `text`.
 
-Use one line of copy with emphasis, strong emphasis, inline code or Markdown links. Links follow the site URL policy. Shortcodes, raw HTML, images and block content produce a warning and display literally. A language-specific map can inherit fields such as `text` and `id` from the site map. A page or `cascade` map replaces the whole announcement and needs its own nonblank `text`. The text and links remain readable when JavaScript is disabled or blocked by CSP.
+When all three notices apply, the announcement comes first, followed by the
+[language suggestion](/docs/customize/i18n/#language-suggestion) and the
+[version notice](/docs/customize/versions/#archived-banner). Zen mode and Duo
+View panes hide them. Without JavaScript, readers can still use the announcement
+links. See [CSP for dismissible notices](/docs/admin/deploy/#csp).
 
 ## Navbar controls {#navbar}
 

@@ -170,21 +170,32 @@ hero:
 | `download` | 一条或多条 `data/download/` 记录 |
 | `bar-chart` | 不用图表 JavaScript 绘制的数值对比 |
 
-## 常用分区 {#section-examples}
+## 卡片网格 {#landing-cards}
 
-`cards` 用 `columns` 指定列数。每张卡片上方是紧凑标题栏（可选图标加主标题，主标题下方可配简短的辅助小字 `meta`），下方是可选的一到两行说明 `desc`；填写 `url` 时整张卡片即为链接，底部不单独放按钮：
+用 `columns` 指定列数，给每个入口写上标题和 `url`。可以用 `meta` 标注类别，再用一句 `desc` 帮读者挑选。只想介绍功能的卡片可以省略链接。
 
 ```yaml {title="data/home/zh.yaml"}
+sections: [cards]
 cards:
-  title: 应用场景
-  columns: 4
+  title: 数据库运维
+  columns: 2
   items:
+    - title: 备份
+      meta: 运维指南
+      icon: fa-solid fa-database
+      desc: "配置定期备份，安排[恢复演练](/docs/restore/)。"
+      url: docs/backup/
     - title: 监控
-      meta: 指标
       icon: fa-solid fa-chart-line
-      desc: 一整年的秒级指标，查询仍在毫秒级完成。
-      url: docs/use-cases/monitoring/
+      desc: 跟踪复制延迟与磁盘用量。
+      url: docs/monitoring/
 ```
+
+在 **v1.9.0** 中，`url`（或 `href`）会在说明下方生成一个操作链接。**开发版** 把图标放在标题旁，`meta` 移到标题下方。点击整张卡片即可打开目标页，说明里的「恢复演练」仍可单独点击。没有 `url` 或 `href` 的卡片不显示悬停效果。用过 `link_label` 的站点请看[升级检查项](/zh/docs/admin/upgrade/#reader-checks)。
+
+目录很长时，可以从首页直达详情页中的某一节。例如本站首页用 `case/doc-pg-center/#directory` 打开 [PG.CENTER 项目目录](/zh/case/doc-pg-center/#directory)。项目清单和筛选功能都放在案例页，首页只保留入口。
+
+## 常用分区 {#section-examples}
 
 `capabilities` 让每项能力独占一行，旁边配一块视觉面板。`visual.type` 取 `shell`、`components`、`code`、`image`、`card` 之一。`components` 面板中的条目填写 `url` 时渲染为链接，填写 `preset` 且该预设在 `params.ui.preset_menu` 中提供时渲染为原地风格切换按钮：
 

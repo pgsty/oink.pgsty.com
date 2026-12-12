@@ -3,7 +3,7 @@ title: Case 导览
 linkTitle: 案例
 description: 按文档、书籍、博客、数据目录与社区站点形态，找到最接近自己需求的 OINK 生产案例。
 weight: 20
-search_keywords: [Case 导览, 案例, 示例站点, 生产站点, 社区案例, Apache HugeGraph, Pigsty, 谁在用 OINK]
+search_keywords: [Case 导览, 案例, 示例站点, 生产站点, 社区案例, PG.CENTER, PostgreSQL 手册, Apache HugeGraph, Pigsty, 谁在用 OINK]
 aliases:
   - /docs/about/examples/
 ---
@@ -201,7 +201,7 @@ Proxmox 集群 Terraform 与 Ansible 运维手册，与基础设施代码同源�
 
 ### [PG.CENTER](/zh/case/doc-pg-center/) {#doc-pg-center}
 
-这个八语种目录收录了 33 个 PostgreSQL 项目，托管其中 25 个项目的 306 个手册版本，支持阿拉伯语从右向左排版。
+打开[项目目录](/zh/case/doc-pg-center/#directory)，可以按项目名或用途筛选 33 个 PostgreSQL 项目，再打开手册或指定版本。PG.CENTER 托管其中 25 个项目的 306 个手册版本，其余 8 个项目链接到各自的站点。门户支持八种语言，包括从右向左排版的阿拉伯语。
 
 ## 产品文档 {#product-sites}
 

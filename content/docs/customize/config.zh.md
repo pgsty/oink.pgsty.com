@@ -244,6 +244,17 @@ favicon 没有参数：主题按约定文件名在 `static/` 里查找（`favico
 
 胖页脚的各列来自 `data/footer/<语言>.yaml`，不是参数，见[导航与菜单](/zh/docs/customize/navigation/#footer)。
 
+## 页面通知 {#notices}
+
+如果站点固定在 v1.9.0，复制开发版配置前请先查看[升级说明](/zh/docs/admin/upgrade/#ribbon-upgrade)。下表中标有“尚未发布”的配置只适用于开发版。
+
+| 参数 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- |
+| `params.ui.language_suggest` | 布尔 | true | v1.9.0 按读者偏好推荐[已发布的译文](/zh/docs/customize/i18n/#language-suggestion)。开发版默认改为 `false`，另可设为 `home` |
+| `params.ui.announcement` | `false`、字符串或映射 | false | **尚未发布。** 在顶栏上方显示[公告](/zh/docs/customize/navigation/#announcement)。映射接受 `text`、`id`、`dismissible`、`tone` 和 `icon` |
+| `params.ui.version_banner` | `false`、`archived`、`all` 或 `true` | false | **尚未发布。** 选择只在归档页显示[版本提示](/zh/docs/customize/versions/#version-policy)，或同时覆盖非默认版本。v1.9.0 自动显示这两类提示 |
+{.fields meta="type default"}
+
 ## 侧栏 {#sidebar}
 
 左侧导航树的渲染方式。树的结构由 `content/` 下的目录决定（见[组织内容](/zh/docs/write/organize/)），这些键的实际用法见[布局与页面类型](/zh/docs/customize/layout/#sidebar)。
@@ -285,9 +296,6 @@ favicon 没有参数：主题按约定文件名在 `static/` 里查找（`favico
 | `params.ui.pager_types` | list | [docs, book, blog] | 显示上一页、下一页链接的 type；单页用 `pager: false` 关闭。未知 type 告警并丢弃 |
 | `params.ui.annotation` | boolean | true | 正文末尾的「最后修改」与出处区块；上游署名由页面的 `upstream_link` 一族键决定，见[页面参数](/zh/docs/write/frontmatter/#upstream) |
 | `params.ui.backlinks` | boolean | false | 在右栏以「反链」分组列出链接到本页的页面，构建时从普通链接推算，见[导航与菜单](/zh/docs/customize/navigation/#backlinks) |
-| `params.ui.announcement` | `false`、字符串或 map | false | **未发布。** 顶栏上方的全宽顶部公告条；接受行内 Markdown 或 `{ id, text, dismissible, tone, icon }`，支持按语言本地化及单页 `announcement` 覆盖，见[顶部公告条](/zh/docs/customize/navigation/#announcement) |
-| `params.ui.language_suggest` | `false`、`home` 或 `true` | false | **未发布。** 在顶部通知带按读者偏好提示本页已有的译文（`home` 仅在首页提示）；单页可用 `language_suggest: true \| false` 覆盖，见[语言建议条](/zh/docs/customize/i18n/#language-suggestion) |
-| `params.ui.version_banner` | `false`、`archived`、`all` 或 `true` | false | **未发布。** 原生多版本站点的顶部版本通知带（`archived` 仅显示于 `version_status: archived` 页面；`all` / `true` 同时涵盖非默认版本）；单页可用 `version_banner` 覆盖，见[多版本](/zh/docs/customize/versions/#archived-banner) |
 | `params.ui.compare` | boolean | false | 双列视图：在同空间下为有 HTML 译文（`B`）或其它原生版本（`V`）的 Docs、Book 与博客页面提供并排对照；单个语言可设为 `false` 退出，见[双列视图](/zh/docs/customize/i18n/#bilingual-view) |
 | `params.ui.translation_notice` | 语言代码或 false | false | 权威版本的语言代码，译文页据此显示一行指回原文的说明；页面写 `translation_notice: false` 退出 |
 | `params.ui.reading_time` | boolean | false | 在页面标题下显示阅读时长 |
@@ -504,7 +512,7 @@ outputs:
 | `params.ui.noindex` | boolean | false | 在生产环境 HTML 中输出 `noindex, follow` 并将页面移出 `sitemap.xml` 与 `hreflang`，可按页面或经 `cascade` 用 `noindex` 覆盖，见[分析与 SEO](/zh/docs/admin/analytics/#robots) |
 | `params.version_menu_pagelinks` | boolean | | 切换版本时先尝试目标站点上的同一路径 |
 | `params.versions` | list | | 版本条目可含 `version`、`url`、`kind` 和 `roles`，`name: '---'` 是分隔线 |
-| `params.archived_version` | boolean | | 独立构建的归档站在顶部显示归档通知带（单页可用 `version_banner: false` 关闭） |
+| `params.archived_version` | 布尔 | false | 在独立构建的站点显示[归档提示](/zh/docs/customize/versions/#standalone-archive)，需要同时设置 `params.version` |
 | `params.url_latest_version` | string | | 横幅里指向当前版本的链接 |
 | `params.time_format_blog` | string | 2006-01-02 | 博客日期格式，可按语言覆盖 |
 | `params.time_format_default` | string | 2006-01-02 | 其余日期格式，可按语言覆盖 |

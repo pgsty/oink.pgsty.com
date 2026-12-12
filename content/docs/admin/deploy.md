@@ -329,8 +329,6 @@ analytics service.
 
 ## Content Security Policy {#csp}
 
-The unreleased ribbon slot has two independent inline scripts. An enabled language suggestion with a published translation emits one. A dismissible announcement emits the other. Each has identical bytes across locales within a build. Hash the exact bytes between the script tags in the final published HTML and add each required hash to `script-src`. A static announcement or version notice needs no extra hash. If scripts are blocked, announcement text and links remain visible, the close button stays hidden and the language suggestion stays inactive.
-
 The theme's scripts, fonts and icons are all served from your own origin, but
 `script-src 'self'; style-src 'self'` alone still blocks parts of an ordinary
 OINK page. The theme writes small inline scripts that set the color mode and
@@ -342,6 +340,8 @@ your own built output.
 
 Features you enable add their own requirements:
 
+- [Language suggestions](/docs/customize/i18n/#language-suggestion) use an inline script on pages that offer a translation. Blocking it hides the suggestion.
+- In the development build, a [dismissible announcement](/docs/customize/navigation/#announcement) uses a separate inline script. Allow each script with its own hash in `script-src`. If blocked, the announcement and links remain visible without a close button. Static announcements and version notices need no additional hash.
 - Inline HTML and scripts that authors write under `renderer.unsafe: true` are the site's to review.
 - [ECharts `$fn:` callbacks](/docs/components/echarts/#callbacks) and [custom themes](/docs/components/echarts/#theme): the site registers its functions on `window.OinkEchartsFunctions` and its themes on `window.OinkEchartsThemes`, so the registering script's origin belongs in `script-src`.
 - [Analytics scripts](/docs/admin/analytics/#other-analytics): the script you insert, and the host it reports to.

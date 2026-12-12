@@ -4,7 +4,7 @@ linkTitle: 导航与菜单
 description: 配置顶栏菜单与下拉、栏目切换器、面包屑、页面操作、翻页器和页脚链接。
 weight: 40
 search_keywords:
-  [导航, 菜单, 顶栏, 下拉菜单, 面包屑, 翻页, 页脚, 页面操作, navigation, menu, navbar, breadcrumb, pager, footer]
+  [导航, 菜单, 顶栏, 公告, 顶部通知, announcement, 下拉菜单, 面包屑, 翻页, 页脚, 页面操作, navigation, menu, navbar, breadcrumb, pager, footer]
 aliases:
   - /docs/configure/navigation/
 ---
@@ -112,28 +112,39 @@ menus:
 
 ## 顶部公告条 {#announcement}
 
-未发布的主题支持以下通知带配置。文档站使用 `make dev` 预览，生产构建仍固定在 v1.9.0。
+**仅开发版支持。** 要在顶栏上方发布维护通知，给 `params.ui.announcement` 写一行 Markdown 即可。[v1.9.0 正式版](/zh/release/1.9.0/) 不读取这个配置项。
 
-站点顶部的三类通知——公告条、[语言建议条](/zh/docs/customize/i18n/#language-suggestion)与[版本通知带](/zh/docs/customize/versions/#archived-banner)——共用顶栏上方的一处全宽细长通知带槽位。三者默认均为 `false`，开启后会自动继承全部六套视觉预设在明暗模式下的色板与排版。
+```yaml {title="hugo.yml"}
+params:
+  ui:
+    announcement: "**周日** 02:00 至 03:00（UTC）例行维护。"
+```
 
-要在全站显示公告，可在 `params.ui.announcement`（或分语言的 `languages.<lang>.params.ui.announcement`）中传入行内 Markdown 字符串或映射：
+直接写字符串会显示一条不可关闭的中性公告。如果要让读者关闭公告，或为不同语言提供译文，可以改用映射。双语站点请将语言配置合并到已有的 `languages` 中。
 
 ```yaml {title="hugo.yml"}
 params:
   ui:
     announcement:
-      id: oink-1.9
-      text: "OINK 1.9 现已发布 — [查看发布注记](/zh/release/1.9.0/)。"
+      id: api-v2
+      text: "The API now returns `List<T>`. [Read the guide](/docs/)."
       dismissible: true
-      tone: accent        # neutral（默认） | accent | warning
+      tone: accent
       icon: fa-solid fa-bullhorn
+languages:
+  zh:
+    params:
+      ui:
+        announcement:
+          text: "API 现在返回 `List<T>`。[查看指南](/docs/)。"
 ```
 
-- 直接写字符串（`announcement: "周日凌晨将进行例行维护。"`）会渲染一条不可关闭的 `neutral` 风格公告条。
-- 设为 `dismissible: true` 时提供关闭按钮，按 `td-announcement:<id>` 将关闭状态保存在 `localStorage` 中（省略 `id` 时默认使用文案哈希，修改文案后读者会再次看到新公告）。
-- 任意页面或分区的 `cascade` 都可以覆盖 `announcement`（例如写 `announcement: false` 在指定栏目或落地页隐藏全站公告）。
+- **文案与链接** 支持斜体、粗体、行内代码和链接。用反引号包住 `List<T>` 就能保留尖括号。原始 HTML、图片、短代码或多行内容会触发告警，按原文显示。
+- **关闭记录** 按 `id` 保存在浏览器的 `localStorage` 中。上例的中文公告继承了同一个 `id`，因此同源站点上关闭任一语言的公告，两种语言都不再显示。换新公告时请更换 `id`。省略 `id` 则按文案分别记录。
+- **外观** 由 `tone` 控制，可选 `neutral`（默认）、`accent` 或 `warning`。可选的 `icon` 接受一对 Font Awesome 类名。
+- **页面例外** 可在页面的前置元数据或分区的 `cascade` 中设置 `announcement: false` 隐藏公告。若改用映射，它会替换整条全站公告，必须自带非空的 `text`。
 
-文案限单行，支持强调、加粗、行内代码和 Markdown 链接。链接遵循站点的 URL 规则。短代码、原始 HTML、图片和块级文案会告警，并按原文显示。语言配置中的映射可从全站映射继承 `text`、`id` 等字段。页面或 `cascade` 中的映射覆盖整条公告，必须自带非空 `text`。关闭脚本被 CSP 拦截或读者禁用 JavaScript 时，公告文案和链接仍可阅读。
+三种通知同时出现时，从上到下依次为公告、[语言建议](/zh/docs/customize/i18n/#language-suggestion)和[版本提示](/zh/docs/customize/versions/#archived-banner)。禅意模式和双列视图的窗格会隐藏这些通知。禁用 JavaScript 后仍可阅读公告并打开链接。若关闭按钮没有出现，请检查[内容安全策略](/zh/docs/admin/deploy/#csp)。
 
 ## 顶栏控件 {#navbar}
 
