@@ -152,6 +152,6 @@ answers the questions this book did not:
 
 - [Components](/docs/components/) — One page per component, with every option and its output in print and Markdown.
 - [Customization](/docs/customize/) — Navigation, search, languages, versions and print, setting by setting.
-- [Case library](/case/) — Seventy production sites, each with what it demonstrates and how.
+- [Case library](/case/) — See what each production site demonstrates and how it works.
 - [Get started](/docs/start/#agent-skill) — The OINK skill, to install for your agent.
 {.cards}

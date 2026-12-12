@@ -2,23 +2,24 @@
 title: doc.pg.center
 linkTitle: PG.CENTER
 description: >-
-  PG.CENTER 是覆盖八种语言（含阿拉伯语 RTL）、近五千篇文档的 PostgreSQL 内核与生态组件文档中心。
+  PG.CENTER 收录 33 个 PostgreSQL 项目，托管其中 25 个项目的 306 个手册版本。提供八种语言入口，支持阿拉伯语从右向左排版。
 images: [featured.webp]
 site_url: https://doc.pg.center/
 case_group: ecosystem
 case_featured: true
 weight: 20
-date: 2026-11-22
-search_keywords: [doc.pg.center, PG.CENTER, PostgreSQL 文档, 八语种, RTL, 大型站点]
+date: 2026-12-08
+lastmod: 2026-12-12
+search_keywords: [doc.pg.center, PG.CENTER, PostgreSQL 文档, 八语种, RTL, 多版本]
 tags: [文档, 多语言, 大型站点]
 ---
 
-[doc.pg.center](https://doc.pg.center/) 是 OINK 家族体量最大的多语言站点：近 5,000 篇 Markdown 文档汇集了 Patroni、pgBackRest、PgBouncer、pgBadger、HAProxy、etcd 六套核心生态手册的八种语言版本（英、中、法、日、德、俄、阿、西），以及十一套中英双语 PostgreSQL 内核与衍生数据库文档。
+[doc.pg.center](https://doc.pg.center/zh/) 可以按项目、语言和版本查找 PostgreSQL 手册。截至 2026 年 12 月 12 日，目录共收录 33 个项目。平台托管其中 25 个项目的 306 个手册版本，其余 8 个项目链接到各自的网站。
 
 ## 它展示了什么 {#what-it-demonstrates}
 
-- 验证 OINK 构建性能、自动拆分 BM25 搜索索引与导航树在近 5,000 页、八种文字下的扩展能力。
-- 在同一仓库中同时支持阿拉伯语从右向左（RTL）排版、中日韩字符与拉丁语系界面。
-- 用一套统一的阅读外壳组织十七个独立上游文档集合。
+- 按用途或项目名筛选目录，打开项目主页或指定版本。
+- 按手册和版本拆分 BM25 索引，限定检索范围。
+- 在八种语言之间切换，包括从右向左排版的阿拉伯语。
 
-→ [多语言配置](/zh/docs/customize/i18n/) · [本地搜索](/zh/docs/customize/search/) · [全部 OINK 案例](/zh/case/)
+→ [多语言配置](/zh/docs/customize/i18n/) · [多版本与受众空间](/zh/docs/customize/versions/) · [全部 OINK 案例](/zh/case/)

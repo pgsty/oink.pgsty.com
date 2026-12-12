@@ -109,6 +109,6 @@ hugo mod graph | grep github.com/pgsty/oink
 
 - [组件参考](/zh/docs/components/) — 每个组件一页，列出全部选项，以及它在打印版和 Markdown 中的输出。
 - [定制站点](/zh/docs/customize/) — 导航、搜索、多语言、版本与打印，逐项讲解每个设置。
-- [案例库](/zh/case/) — 七十个生产站点，各自展示了什么、又是怎样实现的。
+- [案例库](/zh/case/) — 看看各个生产站点展示了哪些功能，又是怎样实现的。
 - [快速上手](/zh/docs/start/#agent-skill) — 为你的 agent 安装 OINK 技能。
 {.cards}

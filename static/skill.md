@@ -47,7 +47,7 @@ one page, and its translation if there is one) before scaling up.
 
 ## Learn from real sites
 
-The [case library](https://oink.pgsty.com/case/) documents 70 production OINK
+The [case library](https://oink.pgsty.com/case/) documents 72 production OINK
 sites. Each write-up explains the design, its trade-offs, and which parts the
 site built itself rather than taking from the theme; those parts are not OINK
 features and may not suit your project. Each name below links to its write-up
@@ -105,8 +105,8 @@ actually shipped.
   blog, extension catalog, versions, and pricing.
 - [PG.CENTER](https://oink.pgsty.com/case/doc-pg-center/)
   ([site](https://doc.pg.center/), [source](https://github.com/pgsty/doc.pg.center)):
-  eight languages including Arabic, nearly 5,000 files, upstream manuals side
-  by side.
+  a project directory with versioned manuals and eight language options,
+  including right-to-left Arabic.
 - [Red Hat AI Services](https://oink.pgsty.com/case/redhat-cai/)
   ([site](https://rh-aiservices-bu.github.io/cai/),
   [source](https://github.com/rh-aiservices-bu/cai)): a team portal in nine

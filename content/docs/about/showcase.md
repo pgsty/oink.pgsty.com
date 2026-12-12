@@ -9,8 +9,8 @@ aliases:
 ---
 
 The quickest way to design an OINK site is to find a live one shaped like
-yours and see how it was built. The [case library](/case/) documents 70 of
-them: 39 vetted independent community sites and 31 from the PGSTY and Vonng
+yours and see how it was built. The [case library](/case/) documents 72 of
+them: 39 vetted independent community sites and 33 from the PGSTY and Vonng
 ecosystem, this documentation site included. Each case links to the live site
 (and to its source repository where that is public), explains the design and
 its trade-offs, and separates the code the site wrote itself from what the
@@ -29,12 +29,13 @@ when the case was written.
   [CheeseSec Docs](/case/cheesesec-docs/), [AGW](/case/agw/), [PIG](/case/pig/)
   or [SOW](/case/sow/).
 - A large multilingual or migrated corpus: compare
-  [PG.CENTER](/case/doc-pg-center/), [SILO](/case/silo/), [OPIC](/case/opic/)
-  and [Red Hat CAI](/case/redhat-cai/).
+  [PG.CENTER](/case/doc-pg-center/), [Pigsty Docs Archive](/case/doc-pigsty-io/),
+  [SILO](/case/silo/), [OPIC](/case/opic/) and [Red Hat CAI](/case/redhat-cai/).
 - A book or course library: compare [SSG Book](/case/ssg-book/),
   [Designing Virtual Worlds](/case/vgbaike-dvw/), [PMPP 5th Ed](/case/pmpp5-zh/),
-  [TPME](/case/tpme/) and [DDIA](/case/ddia/), or see
-  [PG Internal](/case/pg-internal/) for a single-language edition.
+  [PG Feature Books](/case/feat-pgsql/), [TPME](/case/tpme/) and
+  [DDIA](/case/ddia/), or see [PG Internal](/case/pg-internal/) for a
+  single-language edition.
 - A personal blog or digital garden: compare [VONNG](/case/vonng-com/),
   [Zhang Muchuan](/case/zhangmuchuan/), [Yongjie Xue](/case/yongjiexue/),
   [Nekonull's Garden](/case/nekonull/) and [KK's Blog](/case/spin6lock/).
@@ -266,6 +267,12 @@ extension catalog, taxonomies, version navigation, and pricing landing pages.
 This Chinese peer is deployed as an independent single-language site. This
 approach is useful when each language corpus has become a separate product.
 
+### [doc.pigsty.io](/case/doc-pigsty-io/) {#doc-pigsty-io}
+
+This historical archive publishes thirty bilingual Pigsty manual editions from
+`v1.0` to `v4.7` in one repository using OINK 1.9 native Hugo versions and
+side-by-side comparison.
+
 ### [pgsty.pro](/case/pgsty-pro/) {#pgsty-pro}
 
 This bilingual version archive renders many release pages from reusable,
@@ -273,9 +280,8 @@ structured release data.
 
 ### [PG.CENTER](/case/doc-pg-center/) {#doc-pg-center}
 
-This eight-language PostgreSQL kernel and component documentation hub spans
-nearly 5,000 Markdown files, exercising split BM25 search indexes and Arabic
-RTL layout in one repository.
+This eight-language directory lists 33 PostgreSQL projects. It hosts 306
+editions for 25 projects and supports right-to-left Arabic.
 
 ## Product documentation {#product-sites}
 
@@ -374,6 +380,12 @@ visual curriculum learning-path roadmap directly in the landing hero.
 
 This 57-lesson bilingual tutorial book pairs syntax-highlighted SQL examples
 with downloadable runnable script bundles.
+
+### [PG Feature Books](/case/feat-pgsql/) {#feat-pgsql-cc}
+
+This twelve-volume bilingual book shelf covers PostgreSQL 9.5 through PostgreSQL
+19 GA across 125 chapters and 1,214 worked examples, mounting each major release
+as its own `type: book` section.
 
 ## Blogs, standards, catalogs, and custom sites {#other-sites}
 

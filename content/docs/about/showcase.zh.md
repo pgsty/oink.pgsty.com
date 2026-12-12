@@ -8,14 +8,14 @@ aliases:
   - /docs/about/examples/
 ---
 
-设计一个 OINK 站点，最快的办法是找一个形态相近的线上站点，看看它是怎么搭起来的。[案例库](/zh/case/)收录了 70 个经过筛选的线上站点：39 个独立社区项目，31 个来自 PGSTY 与 Vonng 生态，本站也在其中。每个案例都链接到线上站点（源码公开的还会链接到源码仓库），讲清设计思路与取舍，并区分哪些是站点自己写的代码、哪些是主题提供的能力。先从案例了解整体架构，再顺着其中的链接去指南里查具体配置。页数之类的统计数字来自撰写案例时的快照。
+设计一个 OINK 站点，最快的办法是找一个形态相近的线上站点，看看它是怎么搭起来的。[案例库](/zh/case/)收录了 72 个经过筛选的线上站点：39 个独立社区项目，33 个来自 PGSTY 与 Vonng 生态，本站也在其中。每个案例都链接到线上站点（源码公开的还会链接到源码仓库），讲清设计思路与取舍，并区分哪些是站点自己写的代码、哪些是主题提供的能力。先从案例了解整体架构，再顺着其中的链接去指南里查具体配置。页数之类的统计数字来自撰写案例时的快照。
 
 ## 如何选择起点 {#choosing-a-starting-point}
 
 - 品牌感强的开源项目：参考 [Apache HugeGraph](/zh/case/apache-hugegraph/)、[Cortrix](/zh/case/cortrix/)、[Xue](/zh/case/xue/)、[Stashix](/zh/case/stashix/)、[Tasklane](/zh/case/tasklane/) 或 [Barn](/zh/case/barn/)。
 - 常规产品手册：从 [GPUWorks](/zh/case/gpuworks/)、[CheeseSec 文档](/zh/case/cheesesec-docs/)、[AGW](/zh/case/agw/)、[PIG](/zh/case/pig/) 或 [SOW](/zh/case/sow/) 开始。
-- 大规模多语言或迁移而来的语料：对比 [PG.CENTER](/zh/case/doc-pg-center/)、[SILO](/zh/case/silo/)、[OPIC 算力平台](/zh/case/opic/) 与 [Red Hat CAI](/zh/case/redhat-cai/)。
-- 书籍与课程库：对比深色风格的 [SSG Book](/zh/case/ssg-book/)、[《设计虚拟世界》](/zh/case/vgbaike-dvw/)、双列核读的 [并行处理器编程第 5 版](/zh/case/pmpp5-zh/)、精简的 [TPME](/zh/case/tpme/) 与完整的 [DDIA](/zh/case/ddia/)；单语版本可参考 [《PG 技术内幕》](/zh/case/pg-internal/)。
+- 大规模多语言或迁移而来的语料：对比 [PG.CENTER](/zh/case/doc-pg-center/)、[Pigsty 历代文档](/zh/case/doc-pigsty-io/)、[SILO](/zh/case/silo/)、[OPIC 算力平台](/zh/case/opic/) 与 [Red Hat CAI](/zh/case/redhat-cai/)。
+- 书籍与课程库：对比深色风格的 [SSG Book](/zh/case/ssg-book/)、[《设计虚拟世界》](/zh/case/vgbaike-dvw/)、双列核读的 [并行处理器编程第 5 版](/zh/case/pmpp5-zh/)、十二卷丛书 [PG 新特性手册](/zh/case/feat-pgsql/)、精简的 [TPME](/zh/case/tpme/) 与完整的 [DDIA](/zh/case/ddia/)；单语版本可参考 [《PG 技术内幕》](/zh/case/pg-internal/)。
 - 个人博客与数字花园：对比 [老冯云数](/zh/case/vonng-com/)、[张暮川](/zh/case/zhangmuchuan/)、[Yongjie Xue](/zh/case/yongjiexue/)、[Nekonull's Garden](/zh/case/nekonull/) 与 [KK 的博客](/zh/case/spin6lock/)。
 - 开放标准、人文档案或可检索的数据集：参考 [Cloud Exit](/zh/case/cloudexit/)、[《冯振彪 · 沙漠之箭》](/zh/case/fzb/) 或 [ext.pgsty.com](/zh/case/pgext-cloud/)。
 - 落地页或交互工具站：从 [pgsty.com](/zh/case/pgsty-com/)、[CASSA](/zh/case/cassa/) 或 [Capslock](/zh/case/capslock/) 开始。
@@ -191,13 +191,17 @@ Proxmox 集群 Terraform 与 Ansible 运维手册，与基础设施代码同源�
 
 独立部署的中文对等站；当两种语言的语料都已成为完整产品时，拆成两个单语站是一种清晰的取舍。
 
+### [doc.pigsty.io](/zh/case/doc-pigsty-io/) {#doc-pigsty-io}
+
+用 OINK 1.9 原生多版本在单仓内归档 Pigsty `v1.0` 至 `v4.7` 共 30 册中英双语手册，支持跨版本与双语并排对照。
+
 ### [pgsty.pro](/zh/case/pgsty-pro/) {#pgsty-pro}
 
 双语版本档案站，从可复用的结构化发布数据渲染大量版本页面。
 
 ### [PG.CENTER](/zh/case/doc-pg-center/) {#doc-pg-center}
 
-覆盖八种语言、近 5,000 篇文档的 PostgreSQL 内核与组件文档中心，验证自动拆分 BM25 索引与阿拉伯语 RTL 排版。
+这个八语种目录收录了 33 个 PostgreSQL 项目，托管其中 25 个项目的 306 个手册版本，支持阿拉伯语从右向左排版。
 
 ## 产品文档 {#product-sites}
 
@@ -278,6 +282,10 @@ PostgreSQL 实时列存与 Apache Iceberg 湖仓扩展双语手册，与同系�
 ### [《PostgreSQL 实例教程》](/zh/case/pgexp-pgsql/) {#pgexp-pgsql-cc}
 
 57 节中英双语 SQL 实战短课书籍，每课配套可运行示例脚本与整书打印支持。
+
+### [《PostgreSQL 新特性手册》](/zh/case/feat-pgsql/) {#feat-pgsql-cc}
+
+覆盖 PostgreSQL 9.5 至 19 正式版的十二卷中英双语特性丛书，共 125 章与 1,214 个实操示例，将每个大版本挂载为独立的顶层 `type: book` 分卷。
 
 ## 博客、标准、目录与自定义站点 {#other-sites}
 

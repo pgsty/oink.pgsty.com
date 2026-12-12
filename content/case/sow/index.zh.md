@@ -3,12 +3,13 @@ title: sow.pgsty.com
 description: >-
   SOW 用于构建与镜像 APT、YUM 软件仓库。双语运维手册与下载页共享结构化发布元数据。
 images: [featured.webp]
-weight: 136
-date: 2026-10-30
+weight: 55
+date: 2026-12-02
 search_keywords: [sow.pgsty.com, SOW, APT, YUM, 下载页]
 tags: [文档, 双语, 下载]
 site_url: https://sow.pgsty.com/
 case_group: ecosystem
+case_featured: true
 ---
 
 [sow.pgsty.com](https://sow.pgsty.com/) 记录 APT 与 YUM 仓库管理器 SOW。

@@ -275,7 +275,7 @@ cases:
   eyebrow: 案例
   title: 生产站点案例
   # Items come from content/case/ — see layouts/_partials/landing/sections/case-cards.html
-  text: 第三方社区项目与 PGSTY 生态 70 个真实站点，完整收录于[案例库](case/)。
+  text: 第三方社区项目与 PGSTY 生态 72 个真实站点，完整收录于[案例库](case/)。
   columns: 3
   groups:
     - key: community
@@ -283,7 +283,7 @@ cases:
     - key: ecosystem
       title: PGSTY 生态
   footer_cta:
-    label: 浏览全部 70 个案例
+    label: 浏览全部 72 个案例
     url: case/
     icon: fa-solid fa-layer-group
   footer_guide:
@@ -326,8 +326,8 @@ faq:
         见[升级与迁移](docs/admin/upgrade/)。
     - question: OINK 只适合大型文档树吗？
       answer: >-
-        不是。[70 个案例站点](docs/about/showcase/)里既有两页的小工具和个人博客，
-        也有近五千页的八语种文档中心、在线书籍与 Expo 影像档案馆。外壳向下缩放和向上扩展一样自然。
+        不是。[72 个案例站点](docs/about/showcase/)里既有两页的小工具和个人博客，
+        也有八语种文档中心、在线书籍与 Expo 影像档案馆。外壳向下缩放和向上扩展一样自然。
     - question: 中文与其它非拉丁文字的内容怎么处理？
       answer: >-
         本地检索采用单一的扫描式 BM25 引擎，对无空格中日韩查询使用重叠二元组、对拉丁词

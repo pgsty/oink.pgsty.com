@@ -3,12 +3,13 @@ title: sow.pgsty.com
 description: >-
   SOW: the repository manager that builds and mirrors APT and YUM software repositories. A bilingual operations manual with a download surface fed by release metadata.
 images: [featured.webp]
-weight: 136
-date: 2026-10-30
+weight: 55
+date: 2026-12-02
 search_keywords: [sow.pgsty.com, SOW, APT, YUM, download page]
 tags: [Docs, Bilingual, Downloads]
 site_url: https://sow.pgsty.com/
 case_group: ecosystem
+case_featured: true
 ---
 
 [sow.pgsty.com](https://sow.pgsty.com/) documents SOW, an APT and YUM repository

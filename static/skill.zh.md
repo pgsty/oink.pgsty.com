@@ -27,7 +27,7 @@ OINK 是本地优先的 Hugo 模块主题，硬分叉自 Docsy。一个 OINK 站
 
 ## 参考真实站点
 
-[案例库](https://oink.pgsty.com/zh/case/)收录了 70 个线上运行的 OINK 站点。每篇介绍都讲了设计思路和取舍，并分清哪些是站点自己写的、哪些来自主题；站点自己写的部分不是 OINK 功能，未必适合你的项目。下面每个名字都链接到它的介绍（URL 后加 `index.md` 可读 Markdown），后面跟着线上站点，源码公开的还附上源码。
+[案例库](https://oink.pgsty.com/zh/case/)收录了 72 个线上运行的 OINK 站点。每篇介绍都讲了设计思路和取舍，并分清哪些是站点自己写的、哪些来自主题；站点自己写的部分不是 OINK 功能，未必适合你的项目。下面每个名字都链接到它的介绍（URL 后加 `index.md` 可读 Markdown），后面跟着线上站点，源码公开的还附上源码。
 
 挑最接近的一两个，先像读者一样逛一遍线上站点，再读源码。借鉴组织思路，配置要按自己的情况改；其余的由用户的内容和品味决定。
 
@@ -48,7 +48,7 @@ OINK 是本地优先的 Hugo 模块主题，硬分叉自 Docsy。一个 OINK 站
 ### 大型、多语言或迁移过来的文档
 
 - [pigsty.io](https://oink.pgsty.com/zh/case/pigsty-io/)（[站点](https://pigsty.io/)、[源码](https://github.com/pgsty/pigsty.io)）和 [pigsty.cc](https://oink.pgsty.com/zh/case/pigsty-cc/)（[站点](https://pigsty.cc/)、[源码](https://github.com/pgsty/pigsty.cc)）：同一个产品的英文和中文主页分成两个站点运行，包括手册、博客、扩展目录、多版本和定价页。
-- [PG.CENTER](https://oink.pgsty.com/zh/case/doc-pg-center/)（[站点](https://doc.pg.center/)、[源码](https://github.com/pgsty/doc.pg.center)）：八种语言（含阿拉伯语），近 5,000 个文件，多份上游手册并列。
+- [PG.CENTER](https://oink.pgsty.com/zh/case/doc-pg-center/)（[站点](https://doc.pg.center/)、[源码](https://github.com/pgsty/doc.pg.center)）：项目目录与多版本手册，提供八种语言入口，支持阿拉伯语从右向左排版。
 - [Red Hat AI Services](https://oink.pgsty.com/zh/case/redhat-cai/)（[站点](https://rh-aiservices-bu.github.io/cai/)、[源码](https://github.com/rh-aiservices-bu/cai)）：九种语言的团队门户。
 - [Cloud Exit](https://oink.pgsty.com/zh/case/cloudexit/)（[站点](https://cloudexit.org/)、[源码](https://github.com/cloudexit/cloudexit.org)）：一份开放标准加公开成本账本，共 690 页中英双语。
 - [SILO](https://oink.pgsty.com/zh/case/silo/)（[站点](https://silo.pgsty.com/)）：大规模上游迁移，导航由一份校验过的清单生成。
