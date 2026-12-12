@@ -38,6 +38,26 @@ They tell you which content needs editing, which configuration keys are gone
 and which defaults changed, so a page that looks different after the upgrade
 comes with an explanation.
 
+## Moving beyond v1.9.0 with top notices {#ribbon-upgrade}
+
+The unreleased theme turns off language suggestions and native version notices
+by default. To keep the pages that showed notices in v1.9.0, merge these
+settings into your existing configuration when upgrading.
+
+```yaml {title="hugo.yaml"}
+params:
+  ui:
+    language_suggest: true
+    version_banner: all
+```
+
+Choose `home` for [language suggestions](/docs/customize/i18n/#language-suggestion)
+only on the homepage, or `archived` for [version notices](/docs/customize/versions/#archived-banner)
+only on pages marked `version_status: archived`. Check page and cascade overrides,
+which can turn either feature on or off. Standalone archives can keep
+`params.archived_version: true`. Test an older manual and a translated page
+using the production configuration before deploying.
+
 ## Upgrading the Hugo Module {#hugo-module}
 
 Pin a published release tag, or an immutable commit you chose deliberately,

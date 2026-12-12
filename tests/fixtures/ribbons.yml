@@ -2,4 +2,3 @@
 params:
   ui:
     language_suggest: home
-    version_banner: archived

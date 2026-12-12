@@ -714,6 +714,8 @@ OINK 没有归档外壳、任意深度飞出菜单、第二个导航权威、查
 
 `params.ui.announcement` 同样默认为 `false`，接受行内 Markdown 字符串或映射 `{ id, text, dismissible, tone: neutral|accent|warning, icon }`（支持在 `languages.<lang>.params.ui.announcement` 下按语言本地化，并支持页面或级联通过 `announcement` 覆盖）。告警注明站点配置或生效页面及其配置键。级联中的无效字段可能在多个子页产生告警。空文案会省略公告，非法 tone 回退到 `neutral`，非法图标类对只移除图标。可关闭的公告带有 `data-td-announcement="<id>"`，由顶栏前的同步行内脚本（`assets/js/announcement.js`）显示 `[data-td-announcement-close]`，并将关闭状态按 `td-announcement:<id>` 写入 `localStorage`；无障碍标签来自全部 32 份语言包的 `ui_announcement_label` 与 `ui_announcement_close`。公告条不出现在 Print、Markdown、LLMS 或 RSS 输出中。
 
+公告中的行内代码可以包含尖括号，例如 `List<T>` 或 `curl <url>`。代码外的原始 HTML、短代码分隔符和换行仍会触发纯文本回退。落地页首页的第一节从文档顶部算起，包含可见的通知条。按 **J** 直接跳到第二节，再按 **K** 回到页顶。后续各节沿用原有锚点偏移。
+
 三条通知均使用系统字体，图标预留固定尺寸。粗指针上的关闭按钮至少 44 × 44 CSS 像素，触控区域位于本行内。桌面目录和两侧展开按钮随仍可见的通知带高度定位，手机端已打开的落地页菜单也会跟随跨标签页关闭操作重新定位。
 
 读者的显式选择排在浏览器偏好列表之前。每项先比规范化的完整标签，再比主语言和推断出的文字。同一档优先当前页，然后按站点顺序选择译文。所有偏好都未命中上述两档时，才允许最早匹配的主语言跨文字回退。无法补全文字的浏览器仍先比较完整标签。命中当前页或已关闭的目标时，本次判定结束，页面保持静默。

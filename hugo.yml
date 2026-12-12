@@ -344,6 +344,10 @@ params:
       loading: lazy
   ui:
     compare: true
+    # Keep the published v1.9.0 boolean. Switch to home with the next pin.
+    language_suggest: true
+    # v1.9.0 displays archive notices automatically. Keep them on after upgrade.
+    version_banner: archived
     # Copy version link on versioned manual pages (/v1.9/docs/...).
     version_link: true
     # Keep the slim footline across Docs, Book, Blog, Case and Release; only the

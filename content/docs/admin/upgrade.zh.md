@@ -25,6 +25,19 @@ aliases:
 
 它们会告诉你哪些内容要改、哪些配置键已经移除、哪些默认行为变了。这样升级后哪个页面变了样，都能找到原因。
 
+## 从 v1.9.0 升级时保留顶部提示 {#ribbon-upgrade}
+
+尚未发布的新版主题默认关闭语言建议和原生多版本提示。升级时，若要保留 v1.9.0 的提示范围，把下面两项合并到现有配置中。
+
+```yaml {title="hugo.yaml"}
+params:
+  ui:
+    language_suggest: true
+    version_banner: all
+```
+
+如果只在首页显示[语言建议](/zh/docs/customize/i18n/#language-suggestion)，把第一项改为 `home`。如果只在标有 `version_status: archived` 的页面显示[版本提示](/zh/docs/customize/versions/#archived-banner)，把第二项改为 `archived`。检查页面和 `cascade` 中的覆盖项，它们可以单独开启或关闭这两项功能。独立构建的归档站可以继续使用 `params.archived_version: true`。部署前用生产配置检查一篇旧版手册和一篇带译文的页面。
+
 ## 升级 Hugo Module {#hugo-module}
 
 固定一个已发布的版本标签，或者一个你主动选定的不可变 commit，不要跟随分支，也不要用 `@latest`，这样同一个站点 commit 每次构建出来的都是同一个站点。固定之前，先确认标签已经发布并且能够解析：

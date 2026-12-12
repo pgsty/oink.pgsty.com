@@ -309,9 +309,9 @@ test('homepage j and k jump between landing sections, g returns to the top, and 
   await page.goto('/', { waitUntil: 'domcontentloaded' });
 
   const sections = page.locator('[data-td-landing] > section[id]');
-  await expect(sections).toHaveCount(7);
-  expect(await sections.nth(0).getAttribute('id')).toBe('hero');
-  expect(await sections.nth(1).getAttribute('id')).toBe('capabilities');
+  expect(await sections.evaluateAll(nodes => nodes.map(node => node.id))).toEqual([
+    'hero', 'capabilities', 'content_types', 'components', 'cases', 'quickstart', 'faq',
+  ]);
 
   await page.keyboard.press('j');
   await expect.poll(() => page.evaluate(() => location.hash)).toBe('#capabilities');
@@ -345,6 +345,29 @@ test('homepage j and k jump between landing sections, g returns to the top, and 
   await expect(page.locator('html')).not.toHaveAttribute('data-td-kbd-zen', '');
   await expect(page.locator('[data-td-header]')).toBeVisible();
 });
+
+for (const [path, locale] of [['/', 'zh-CN'], ['/zh/', 'en-US']]) {
+  test.describe(`homepage with a translation suggestion at ${path}`, () => {
+    test.use({ locale, viewport: { width: 1280, height: 600 }, reducedMotion: 'reduce' });
+    test('j and k include the very top before and after dismissal', async ({ page }) => {
+      await page.goto(path);
+      const ribbon = page.locator('.td-ribbon--language');
+      await expect(ribbon).toBeVisible();
+      for (const visible of [true, false]) {
+        if (!visible) {
+          await ribbon.getByRole('button').click();
+          await expect(ribbon).toHaveCount(0);
+        }
+        await page.keyboard.press('j');
+        await expect(page).toHaveURL(/#capabilities$/);
+        await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(100);
+        await page.keyboard.press('k');
+        await expect(page).toHaveURL(/#hero$/);
+        await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+      }
+    });
+  });
+}
 
 test('content articles carry one pinned navbar without a subnav', async ({
   page,
