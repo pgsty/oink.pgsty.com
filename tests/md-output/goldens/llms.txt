@@ -142,6 +142,7 @@
   - [Language suggestions](http://localhost/docs/design/decisions/language-suggestion/index.md): How OINK offers a real page translation, honors a reader’s language choice and remembers a dismissal.
   - [Keyboard map](http://localhost/docs/design/decisions/keyboard-map/index.md): Record why OINK binds twenty-nine single-key shortcuts in three groups, dims what a page cannot run, and adds local history, fold-all, and a reader width.
   - [Dependency acceptance](http://localhost/docs/design/research/2026-11-11-dependency-acceptance/index.md): Functional, failure-path and browser acceptance of the local dependency migration after OINK 1.5.1.
+  - [1.9.0 candidate acceptance](http://localhost/docs/design/research/2026-12-05-v1-9-0-acceptance/index.md): Repairs, regression results, whole-site costs and release gates for the two local candidates since v1.8.0.
   - [Theme architecture review](http://localhost/docs/design/research/2026-11-30-architecture-review/index.md): Dependency and state ownership in the Hugo module, with reproducible checks and the disposition of each refactoring candidate.
   - [Map basemaps](http://localhost/docs/design/research/2026-12-01-map-basemaps/index.md): What two published OINK reading pages use and what small raster and vector tile experiments showed for PR 61.
   - [Gap review](http://localhost/docs/design/research/2026-12-02-gap-review/index.md): Build cost and page weight on two sites, the Hugo and Docsy capabilities OINK has not adopted, and the reader, version, search, agent and SEO gaps found in the theme source.
