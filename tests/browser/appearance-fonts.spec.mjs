@@ -33,6 +33,7 @@ for (const [typography, override] of [['system', false], ['system', true], ['tec
         await page.addInitScript(p => { localStorage.setItem('td-preset', p); }, preset);
         await page.goto('http://preset-font.test/docs/customize/config/');
         await page.evaluate(() => document.fonts.ready);
+        await expect(page.locator('link[rel=preload][as=font]')).toHaveCount(0);
         await expect(page.locator('html')).toHaveAttribute('data-td-preset', preset);
         await expect(page.locator('html')).toHaveAttribute('data-td-typography', typography);
         if (typography === 'system') expect(fonts.filter(url => /\/(brand|inter|ibm-plex-sans)\//.test(url))).toEqual([]);

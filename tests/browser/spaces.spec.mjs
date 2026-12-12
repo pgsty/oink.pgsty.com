@@ -21,8 +21,12 @@ async function crossMenuSeam(page, trigger, list, upwards = false) {
   const edge = upwards ? settled.y + settled.height : settled.y;
   await page.mouse.move(x, edge + (upwards ? -5 : 5));
   await expect(list).toBeVisible();
-  const anchor = await trigger.boundingBox();
-  return upwards ? anchor.y - edge : edge - (anchor.y + anchor.height);
+  // A viewport scroll moves both elements. Read their final edges in one frame.
+  return trigger.evaluate((button, { menu, upwards }) => {
+    const anchor = button.getBoundingClientRect();
+    const panel = menu.getBoundingClientRect();
+    return upwards ? anchor.top - panel.bottom : panel.top - anchor.bottom;
+  }, { menu: await list.elementHandle(), upwards });
 }
 
 test('Design bookmarks keep the page, query and heading in the working language', async ({ page }) => {

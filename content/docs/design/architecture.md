@@ -420,7 +420,7 @@ stable for the whole output; summary helpers do not restore an earlier format
 value into an RSS render.
 Within Print, Hugo can render Book pages and overlapping aggregates in parallel.
 A cached coordinator for each page creates plain and Book variants in a fixed order. Each caller selects its required form.
-Plain Print keeps page-local headings and routed xref URLs. Book aggregates keep namespaced headings and in-document xrefs.
+Plain Print keeps page-local headings and routed xref URLs. Book aggregates namespace headings and link to included chapters within the document. Xrefs, lists of figures and tables, and Book TOCs link to the published reader page when a nested aggregate omits the target or the target sets `no_print: true`.
 Relative content links resolve against each source page's HTML URL before its body moves into Print.
 This preserves language and deployment prefixes, query strings, and encoded paths in both single-page and aggregate output.
 Only actual `href` attributes are rewritten; matching text in `title` or other non-link attributes is preserved.
@@ -441,7 +441,7 @@ requires no table runtime; RSS tables remain non-focusable static content.
 
 Consumers opt into custom outputs. OINK does not force expensive Book aggregates.
 HTML loads shared action and core layers, plus stable first-party capability chunks selected by page flags.
-Actions and core execute before `hooks/body-end.html`, including on sites that defer optional chunks with a `script-resource.html` override.
+The action registry and core execute synchronously before `hooks/body-end.html`. The stock `script-resource.html` emits optional chunks with `defer`. They execute in document order after parsing and before `DOMContentLoaded`. A body-end hook that uses an optional chunk can register a listener for that event.
 Templated capabilities publish at most one chunk per language. Flags select script tags and never create bundles for feature combinations.
 Print keeps the action layer and only runtimes needed by rendered print features.
 Large third-party UMD files stay separate. Unused feature runtimes remain absent.
@@ -496,7 +496,7 @@ Performance rules:
 - Emit correct markup. Do not scan the DOM to repair it.
 - Group browser work by resource URL, not DOM instance.
 - Keep ordinary outputs opt-in when their aggregate cost is material.
-- Emit no Speculation Rules by default. First, a named production consumer must measure `Sec-Purpose: prefetch` requests, useful navigations, bytes, and CSP impact.
+- Stock HTML, including error and Print pages, emits no Speculation Rules. Sites can run an opt-in experiment through their own head hook. First, a named production consumer must measure `Sec-Purpose: prefetch` requests, useful navigations, bytes, and CSP impact.
   Use a reversible `moderate` experiment.
 - Validate reachable author input. Do not validate hypothetical internal states.
 
@@ -559,6 +559,8 @@ Forced colors retain keyboard focus indication. No global focus-outline reset is
 
 Font roles are `ui`, `body`, `heading`, `code`, `display`, `meta`, `brand`, and `print`. They use `--td-*-font-family` properties.
 An explicit `fonts.ui` changes interface text, prose, and headings in every preset, including Paper. An explicit `fonts.body`, with or without `fonts.ui`, supplies the prose face and the heading face unless `fonts.heading` names its own.
+With stock technical typography, HTML hints the Latin variable UI font for Paper (IBM Plex Sans) or Slate (Inter). A fixed preset emits a preload link. When a preset menu is available, the head script selects one font after restoring the reader’s saved preset. System typography, an explicit `fonts.ui` or `fonts.body`, and Print suppress this hint. The published Font Awesome stylesheet uses `font-display: swap` for its solid, regular, and brand icons.
+
 `params.ui.typography` accepts `technical` or `system`. Both are part of the one stylesheet and need no runtime.
 Since OINK 1.6.0, the stylesheet is plain CSS and reads no consumer Sass variable (1.5.1 and older let legacy Bootstrap/Docsy Sass variables initialize these roles).
 
