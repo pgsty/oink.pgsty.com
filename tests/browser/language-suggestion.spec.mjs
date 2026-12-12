@@ -12,6 +12,29 @@ const PRESETS = ['paper', 'slate', 'github', 'ink', 'news', 'terminal'];
 
 test.use({ locale: 'zh-CN' });
 
+for (const [locale, path, name, action, message] of [
+  ['en-US', '/zh/', 'English', 'Read in English', 'Also available in English.'],
+  ['zh-CN', '/', '简体中文', '阅读简体中文版', '本页也有简体中文版。'],
+]) {
+  test.describe(`suggestion in ${locale}`, () => {
+    test.use({ locale, viewport: { width: 320, height: 640 }, hasTouch: true });
+    test('links the native name once and fits on one line', async ({ page }) => {
+      await page.goto(path);
+      const bar = page.locator(notice);
+      const body = bar.locator('.td-ribbon__body');
+      const link = bar.getByRole('link');
+      await expect(link).toHaveText(name);
+      await expect(link).toHaveAccessibleName(action);
+      await expect(link).toHaveAttribute('hreflang', locale);
+      await expect(link).toHaveAttribute('href', path === '/' ? '/zh/' : '/');
+      expect(await body.innerText()).toBe(message);
+      // The visible sentence must not introduce a second spoken prompt.
+      expect(await body.ariaSnapshot()).toBe(await link.ariaSnapshot());
+      expect(await body.evaluate(el => el.offsetHeight <= Math.ceil(parseFloat(getComputedStyle(el).lineHeight)))).toBe(true);
+    });
+  });
+}
+
 test('the reader can close before the external scripts load, then explicitly reselect a dismissed language', async ({ page }) => {
   let resume;
   const blocked = new Promise(resolve => { resume = resolve; });

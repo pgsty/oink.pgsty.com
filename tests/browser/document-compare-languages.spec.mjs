@@ -301,8 +301,20 @@ test.describe('Arabic language suggestion', () => {
     const bar = page.locator('.td-language-suggest');
     await expect(bar).toHaveAttribute('dir', 'rtl');
     await expect(bar).toHaveAttribute('lang', 'ar');
-    await expect(bar.getByRole('link')).toHaveAttribute('href', '/ar/tests/compare-reader/');
-    expect(await bar.evaluate(el => el.getBoundingClientRect().right <= innerWidth)).toBe(true);
+    const body = bar.locator('.td-ribbon__body');
+    const link = bar.getByRole('link');
+    await expect(link).toHaveText('العربية');
+    await expect(link).toHaveAccessibleName('القراءة باللغة العربية');
+    await expect(link).toHaveAttribute('href', '/ar/tests/compare-reader/');
+    expect(await body.innerText()).toBe('تتوفر هذه الصفحة أيضًا باللغة العربية.');
+    expect(await body.ariaSnapshot()).toBe(await link.ariaSnapshot());
+    // Force wrapping even on a platform with a narrow default Arabic font.
+    await body.evaluate(el => { el.style.fontSize = '200%'; });
+    expect(await body.evaluate(el => {
+      const rect = el.getBoundingClientRect();
+      return rect.height > Math.ceil(parseFloat(getComputedStyle(el).lineHeight))
+        && el.scrollWidth <= el.clientWidth && rect.left >= 0 && rect.right <= innerWidth;
+    })).toBe(true);
     const close = await bar.getByRole('button').boundingBox();
     expect(close.width).toBeGreaterThanOrEqual(44);
     expect(close.height).toBeGreaterThanOrEqual(44);
