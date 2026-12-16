@@ -2,7 +2,7 @@
 title: OINK Case
 version_shared: true
 linkTitle: Case
-description: Seventy-two vetted real sites across third-party open-source projects, enterprise teams, books, personal blogs, and the PGSTY ecosystem built with Oink.
+description: Eighty-one live OINK sites, including product manuals, interactive courses, books, research collections and personal blogs.
 search_keywords: [OINK cases, showcase, production sites, community sites, Apache HugeGraph, Pigsty, Hugo examples]
 weight: 40
 type: blog
@@ -52,11 +52,9 @@ cascade:
   sidebar_expand_levels: 3
 ---
 
-Seventy-two live OINK sites—including 39 independent third-party community
-projects (such as Apache HugeGraph, Cortrix, GPUWorks, Red Hat AI Services,
-CheeseSec Docs, Xue, Stashix, Tasklane, AGW, CASSA, SSG Book, and Designing
-Virtual Worlds) and 33 PGSTY and Vonng ecosystem sites spanning
-docs, books, blogs, catalogs, standards, and Expo archives. Open a card to read
-the case, then follow its live site or source link. Use the
-[Case Guide](/docs/about/showcase/) to compare examples by the kind of site you
-want to build.
+Of the 81 OINK sites here, 47 come from independent community projects and
+34 from the PGSTY and Vonng ecosystem. Try a [GPU exercise](/case/ai-infra-course/),
+explore a [researcher’s publication list](/case/yuhangzang/) or look up
+[how to rent a home in Singapore](/case/sg-guide/). Each card opens a case
+study with a link to the live site. The [Case Guide](/docs/about/showcase/)
+groups examples by the kind of site you want to build.

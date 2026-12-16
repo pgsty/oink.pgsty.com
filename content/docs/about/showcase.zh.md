@@ -8,13 +8,15 @@ aliases:
   - /docs/about/examples/
 ---
 
-设计一个 OINK 站点，最快的办法是找一个形态相近的线上站点，看看它是怎么搭起来的。[案例库](/zh/case/)收录了 72 个经过筛选的线上站点：39 个独立社区项目，33 个来自 PGSTY 与 Vonng 生态，本站也在其中。每个案例都链接到线上站点（源码公开的还会链接到源码仓库），讲清设计思路与取舍，并区分哪些是站点自己写的代码、哪些是主题提供的能力。先从案例了解整体架构，再顺着其中的链接去指南里查具体配置。页数之类的统计数字来自撰写案例时的快照。
+想知道自己的站点可以怎么做，先找一个解决了类似问题的例子。[案例库](/zh/case/)收录了 81 个线上站点，其中 47 个来自独立社区项目，34 个来自 PGSTY 与 Vonng 生态。每篇案例都链接到原站，有公开源码的也附上仓库地址。读完就能知道哪些功能由作者开发，哪些来自 OINK，以及去哪里查配置。页数等统计以撰写案例时为准。
 
 ## 如何选择起点 {#choosing-a-starting-point}
 
 - 品牌感强的开源项目：参考 [Apache HugeGraph](/zh/case/apache-hugegraph/)、[Cortrix](/zh/case/cortrix/)、[Xue](/zh/case/xue/)、[Stashix](/zh/case/stashix/)、[Tasklane](/zh/case/tasklane/) 或 [Barn](/zh/case/barn/)。
 - 常规产品手册：从 [GPUWorks](/zh/case/gpuworks/)、[CheeseSec 文档](/zh/case/cheesesec-docs/)、[AGW](/zh/case/agw/)、[PIG](/zh/case/pig/) 或 [SOW](/zh/case/sow/) 开始。
 - 大规模多语言或迁移而来的语料：对比 [PG.CENTER](/zh/case/doc-pg-center/)、[Pigsty 历代文档](/zh/case/doc-pigsty-io/)、[SILO](/zh/case/silo/)、[OPIC 算力平台](/zh/case/opic/) 与 [Red Hat CAI](/zh/case/redhat-cai/)。
+- 想保留原有的交互课件，可以看 [AI Infra 可视化课程](/zh/case/ai-infra-course/)。要让新旧两版教材同时可读，可以看[《数据分析手册》](/zh/case/data-analysis/)。
+- 想让读者按主题筛选资料，可以看[臧宇航的论文库](/zh/case/yuhangzang/)。想让读者按事项或身份查手册，可以看[《新加坡生活指南》](/zh/case/sg-guide/)。
 - 书籍与课程库：对比深色风格的 [SSG Book](/zh/case/ssg-book/)、[《设计虚拟世界》](/zh/case/vgbaike-dvw/)、双列核读的 [并行处理器编程第 5 版](/zh/case/pmpp5-zh/)、十二卷丛书 [PG 新特性手册](/zh/case/feat-pgsql/)、精简的 [TPME](/zh/case/tpme/) 与完整的 [DDIA](/zh/case/ddia/)；单语版本可参考 [《PG 技术内幕》](/zh/case/pg-internal/)。
 - 个人博客与数字花园：对比 [老冯云数](/zh/case/vonng-com/)、[张暮川](/zh/case/zhangmuchuan/)、[Yongjie Xue](/zh/case/yongjiexue/)、[Nekonull's Garden](/zh/case/nekonull/) 与 [KK 的博客](/zh/case/spin6lock/)。
 - 开放标准、人文档案或可检索的数据集：参考 [Cloud Exit](/zh/case/cloudexit/)、[《冯振彪 · 沙漠之箭》](/zh/case/fzb/) 或 [ext.pgsty.com](/zh/case/pgext-cloud/)。
@@ -49,6 +51,10 @@ Red Hat AI Services 业务部团队门户，在 OINK Paper 风格上配置八种
 
 基于 Zarr v3、WebGL 与 Rust/wasm 的浏览器实时气象与雷达卫星回放项目文档站，借助 Hugo Content Adapter 直接挂载原生仓库 Markdown 并与 `rustdoc` API 同源发布。
 
+### [Engity’s Bifröst](/zh/case/bifroest/) {#bifroest}
+
+首页用字标和城堡图徽突出品牌。初次来访可以按场景选读，动手时有任务指南，查配置时有逐项索引。
+
 ### [Stashix](/zh/case/stashix/) {#stashix}
 
 自托管漫画与电子书库产品站，采用高对比度 Ink 风格配合紫色主题、顶部公告条与深色应用预览。
@@ -56,6 +62,10 @@ Red Hat AI Services 业务部团队门户，在 OINK Paper 风格上配置八种
 ### [Tasklane](/zh/case/tasklane/) {#tasklane}
 
 面向 TypeScript 后台任务运行时的 49 页中文官网与 Diátaxis 架构文档站，采用 OINK Slate 风格与非对称调度图示首屏。
+
+### [GeoLedger](/zh/case/geoledger/) {#geoledger}
+
+首页用一条分支画出地图数据从草稿到发布的过程。即使直接打开架构页，读者也能看到这篇文档对应的产品版本、源码提交和存储格式。
 
 ### [AGW](/zh/case/agw/) {#agw}
 
@@ -101,9 +111,21 @@ Red Hat AI Services 的多仓聚合书架站点，在基于 OINK 封装的共享
 
 89 节面向产品经理的 AI 编程课程文档站，基于 OINK 构建并在课程中专门收录了 OINK 建站实战章节。
 
+### [AI Infra 可视化课程](/zh/case/ai-infra-course/) {#ai-infra-course}
+
+第一课可以亲手跑一场 CPU 和 GPU 赛跑。作者用自写的短代码把原有 HTML 交互课件接入 OINK 的导航和搜索。
+
+### [数据分析手册](/zh/case/data-analysis/) {#data-analysis}
+
+旧版书签仍然有效，读者可以通过归档提示回到新版。除了顺读 44 章，还可以跟着四次作业做完一个研究项目。
+
 ### [kbdiag](/zh/case/kbdiag-docs/) {#kbdiag-docs}
 
 直接基于 OINK Starter 起步构建的 62 页 KingbaseES 命令行诊断工具中英双语手册。
+
+### [OGSQL Parser](/zh/case/ogsql-parser/) {#ogsql-parser}
+
+命令行用户与 Rust 开发者各有自己的入门指南，查规则时共用一份参考手册。切换中英文后，仍然可以按相同的规则编号查找。
 
 ### [ansible-vms](/zh/case/ansible-vms/) {#ansible-vms}
 
@@ -129,6 +151,10 @@ Red Hat AI Services 的多仓聚合书架站点，在基于 OINK 封装的共享
 
 28 章中文系统设计学习指南，通过 Hugo 挂载接入 OINK 书籍外壳并提供本地中文检索。
 
+### [强化学习笔记](/zh/case/rl-notes/) {#rl-notes}
+
+这本 17 章的英文教材把推导过程留在正文里，用术语表解释数学记号，并把各章汇成一张整书打印页。
+
 ### [增长黑客课程笔记](/zh/case/growth-hacker-notes/) {#growth-hacker-notes}
 
 将 41 集视频课程经 FunASR 转写润色后整理为 7 章可检索文字版的 OINK 课程笔记站。
@@ -137,9 +163,17 @@ Red Hat AI Services 的多仓聚合书架站点，在基于 OINK 封装的共享
 
 五卷 229 篇文献阅读站，展示宣纸档案风 Paper 排版、纸本式点线目录、互链注释与本地子集化字体。
 
+### [臧宇航](/zh/case/yuhangzang/) {#yuhangzang}
+
+论文库默认展示代表作，切到完整列表可以按会议筛选，再打开单篇论文。中英文页面和引用文件共用一份论文数据。
+
 ### [张暮川](/zh/case/zhangmuchuan/) {#zhangmuchuan}
 
 在 OINK 之上打造「纸·墨·朱」东方编辑视觉外壳与朱印标识的个人随笔和译文博客，同时完整保留四套视觉预设。
+
+### [Niwde 的技术笔记](/zh/case/niwde/) {#niwde}
+
+文章索引可以在插画卡片和紧凑列表之间切换。从任意一篇 CS336 笔记点进标签页，就能找齐十二篇学习记录。
 
 ### [追风笔记](/zh/case/88ok/) {#88ok}
 
@@ -250,6 +284,10 @@ PostgreSQL 实时列存与 Apache Iceberg 湖仓扩展双语手册，与同系�
 ### [《设计数据密集型应用》](/zh/case/ddia/) {#ddia-vonng-com}
 
 多语言、多版本书籍，也是编号图表、交叉引用、章节导航与索引最完整的案例。
+
+### [新加坡生活指南](/zh/case/sg-guide/) {#sg-guide}
+
+从「准备租房与搬家」和「学生」两个入口出发，都能找到书里的同一篇租房说明。全书可以按章顺读，也能按事项和身份查阅。
 
 ### [《The Product-Minded Engineer》](/zh/case/tpme/) {#tpme-vonng-com}
 

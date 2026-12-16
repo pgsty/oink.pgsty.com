@@ -8,16 +8,12 @@ aliases:
   - /docs/about/examples/
 ---
 
-The quickest way to design an OINK site is to find a live one shaped like
-yours and see how it was built. The [case library](/case/) documents 72 of
-them: 39 vetted independent community sites and 33 from the PGSTY and Vonng
-ecosystem, this documentation site included. Each case links to the live site
-(and to its source repository where that is public), explains the design and
-its trade-offs, and separates the code the site wrote itself from what the
-theme provides. Read
-the case for the architecture, then follow its links to the guides for exact
-configuration. Page counts and similar figures come from the snapshot taken
-when the case was written.
+Find a site that solves the same problem as yours. The [case library](/case/)
+covers 81 live OINK sites, including 47 independent community projects and 34
+sites in the PGSTY and Vonng ecosystem. Each case links to the live site and
+to public source where available. It explains what the author built, what
+OINK provides and which guide to follow for the configuration. Counts reflect
+the site when the case was written.
 
 ## Choosing a starting point {#choosing-a-starting-point}
 
@@ -31,6 +27,12 @@ when the case was written.
 - A large multilingual or migrated corpus: compare
   [PG.CENTER](/case/doc-pg-center/), [Pigsty Docs Archive](/case/doc-pigsty-io/),
   [SILO](/case/silo/), [OPIC](/case/opic/) and [Red Hat CAI](/case/redhat-cai/).
+- For interactive lessons, try the [AI Infra Visual Course](/case/ai-infra-course/).
+  For revised course materials, compare editions of the
+  [Data Analysis Handbook](/case/data-analysis/).
+- For a collection readers can search by topic, see
+  [Yuhang Zang’s publications](/case/yuhangzang/). For a handbook they can
+  browse by task or role, see [Living in Singapore](/case/sg-guide/).
 - A book or course library: compare [SSG Book](/case/ssg-book/),
   [Designing Virtual Worlds](/case/vgbaike-dvw/), [PMPP 5th Ed](/case/pmpp5-zh/),
   [PG Feature Books](/case/feat-pgsql/), [TPME](/case/tpme/) and
@@ -86,6 +88,10 @@ Specifications and developer documentation for a browser weather, radar, and
 satellite viewer using Zarr v3, WebGL, and Rust/wasm—mounting plain repository
 Markdown through a Hugo content adapter alongside `rustdoc` API pages.
 
+### [Engity’s Bifröst](/case/bifroest/) {#bifroest}
+
+The wordmark and crest give the home page its identity. Use cases, task guides and a property index give readers three ways into the manual.
+
 ### [Stashix](/case/stashix/) {#stashix}
 
 This self-hosted comic and manga library website uses OINK's high-contrast Ink
@@ -95,6 +101,10 @@ preset with a custom violet accent, announcement bar, and dark product preview.
 
 TypeScript background-task runtime website and 49-page Diátaxis documentation
 hub on OINK Slate with an asymmetric architecture hero.
+
+### [GeoLedger](/case/geoledger/) {#geoledger}
+
+Trace an edit from draft to publication on the home page. The architecture guide identifies the product release, source commit and storage format it covers.
 
 ### [AGW](/case/agw/) {#agw}
 
@@ -153,10 +163,22 @@ plugin documentation, and release downloads.
 89-lesson Chinese AI coding course documentation site built on OINK, including a
 dedicated curriculum module teaching OINK site building.
 
+### [AI Infra Visual Course](/case/ai-infra-course/) {#ai-infra-course}
+
+Run the CPU and GPU race in the first lesson. A custom shortcode keeps the original interactive HTML inside OINK’s navigation and search.
+
+### [Data Analysis Handbook](/case/data-analysis/) {#data-analysis}
+
+Follow a bookmark to v1.0 and use the archive notice to find v1.1. Alongside the 44 chapters, four assignments build up a single research project.
+
 ### [kbdiag](/case/kbdiag-docs/) {#kbdiag-docs}
 
 62-page bilingual KingbaseES command-line diagnostics manual bootstrapped
 directly from OINK Starter.
+
+### [OGSQL Parser](/case/ogsql-parser/) {#ogsql-parser}
+
+The CLI and Rust guides serve different readers. The shared linter reference keeps the same rule IDs across its English and Chinese editions.
 
 ### [ansible-vms](/case/ansible-vms/) {#ansible-vms}
 
@@ -188,6 +210,10 @@ Parallel Processors* using OINK Duo View across 230 aligned anchors.
 This 28-chapter Chinese study guide mounts numbered chapters directly into
 OINK's Book reading shell with local Chinese search.
 
+### [Reinforcement Learning Notes](/case/rl-notes/) {#rl-notes}
+
+See how a 17-chapter book presents equations, gives readers a glossary for individual symbols and collects the chapters in one print view.
+
 ### [Growth Hacker Notes](/case/growth-hacker-notes/) {#growth-hacker-notes}
 
 Searchable written edition of a 41-episode video course transcribed with FunASR
@@ -199,10 +225,18 @@ and structured into seven chapters on OINK.
 typography, book-style dotted TOCs, clickable endnotes, and locally subsetted
 CJK fonts.
 
+### [Yuhang Zang](/case/yuhangzang/) {#yuhangzang}
+
+Switch from selected work to the full publication list, filter by conference and open an individual paper. The site generates citations and bilingual pages from shared records.
+
 ### [Zhang Muchuan](/case/zhangmuchuan/) {#zhangmuchuan}
 
 Personal essay and translation blog layering a custom Paper, Ink, and Vermilion
 editorial design and seal mark over OINK while keeping all four visual presets.
+
+### [Niwde](/case/niwde/) {#niwde}
+
+Switch between illustrated cards and a compact archive, then follow the CS336 tag to read all twelve course entries together.
 
 ### [Zhuifeng Notes](/case/88ok/) {#88ok}
 
@@ -344,6 +378,10 @@ with a centered hero, visual keymap diagram, docs, blog, and downloads.
 
 This multilingual, multi-edition book is the strongest example of numbered
 figures, cross-references, chapter navigation, and indexes.
+
+### [Living in Singapore](/case/sg-guide/) {#sg-guide}
+
+Start from a task such as moving house or a profile such as student. Both lead back to the same book chapter, giving a five-part handbook several entry points.
 
 ### [The Product-Minded Engineer](/case/tpme/) {#tpme-vonng-com}
 

@@ -22,12 +22,12 @@ your readers' browsers request nothing from third parties.
 OINK began as a fork of [Docsy](https://github.com/google/docsy). It keeps
 Docsy's content model and multilingual behavior and replaces the shell,
 navigation, search and components.
-[Seventy-two production sites](/docs/about/showcase/) run on OINK. The 39
-independent projects include Apache HugeGraph's bilingual documentation,
-Cortrix's AI agent semantic storage docs, GPUWorks' versioned GPU cluster
-manuals and Red Hat AI Services' team portal. The 33 sites in the PGSTY
-and Vonng ecosystem include [PG.CENTER](/case/doc-pg-center/), which
-offers eight languages including Arabic.
+The [case library](/docs/about/showcase/) covers 81 live sites. Its 47
+independent projects range from [Apache HugeGraph’s bilingual manual](/case/apache-hugegraph/)
+to [Yuhang Zang’s publications](/case/yuhangzang/) and an
+[interactive AI infrastructure course](/case/ai-infra-course/). The 34 sites
+in the PGSTY and Vonng ecosystem include [PG.CENTER](/case/doc-pg-center/),
+which offers eight languages including Arabic.
 
 ![OINK turns Markdown content, configuration and local assets into one static documentation site](/images/hero-light.webp)
 {width="900" height="600" caption="One Hugo build produces a static site ready to host"}
@@ -123,7 +123,7 @@ history, Apache-2.0 obligations and attribution; see
 
 - [Get started](/docs/start/) — Clone the Starter, preview it, make it yours one piece at a time, and deploy it.
 - [Components](/docs/components/) — Every component on its own page, source first, then the result.
-- [Showcase](/docs/about/showcase/) — 72 production sites and the OINK features each one uses.
+- [Showcase](/docs/about/showcase/) — 81 live sites and the OINK features each one uses.
 {.cards}
 
 Found a problem or want to send a fix? The
