@@ -10,7 +10,8 @@
     {{- range .items -}}
       {{- printf "- [%s](%s) · %s" .name (replace .url "{lang}" $prefix) (index .topic $lang) -}}
       {{- range .editions | default (slice .) -}}
-        {{- printf " · [%s](%s)" .version (replace .version_url "{lang}" $prefix) -}}
+        {{- $releaseURL := cond (eq $lang "zh") (.version_url_zh | default .version_url) .version_url -}}
+        {{- printf " · [%s](%s)" .version (replace $releaseURL "{lang}" $prefix) -}}
       {{- end -}}
       {{- "\n" -}}
     {{- end -}}
@@ -44,7 +45,8 @@
           </a>
           <span class="td-pgcenter__editions">
             {{- range .editions | default (slice .) }}
-            <a href="{{ replace .version_url "{lang}" $prefix }}" aria-label="{{ $name }} {{ .version }}"><bdi>{{ .version }}</bdi></a>
+            {{- $releaseURL := cond (eq $lang "zh") (.version_url_zh | default .version_url) .version_url }}
+            <a href="{{ replace $releaseURL "{lang}" $prefix }}" aria-label="{{ $name }} {{ .version }}"><bdi>{{ .version }}</bdi></a>
             {{- end }}
           </span>
         </li>

@@ -235,7 +235,7 @@ Proxmox 集群 Terraform 与 Ansible 运维手册，与基础设施代码同源�
 
 ### [PG.CENTER](/zh/case/doc-pg-center/) {#doc-pg-center}
 
-打开[项目目录](/zh/case/doc-pg-center/#directory)，可以按项目名或用途筛选 33 个 PostgreSQL 项目，再打开手册或指定版本。PG.CENTER 托管其中 25 个项目的 306 个手册版本，其余 8 个项目链接到各自的站点。门户支持八种语言，包括从右向左排版的阿拉伯语。
+打开[项目目录](/zh/case/doc-pg-center/#directory)，按项目名或用途筛选 33 个 PostgreSQL 项目。PG.CENTER 托管其中 25 个项目的 319 版中英文手册，另 8 个项目链接到各自的网站。11 版手册支持八种语言，包括从右向左排版的阿拉伯语。
 
 ## 产品文档 {#product-sites}
 

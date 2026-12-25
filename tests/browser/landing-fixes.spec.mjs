@@ -131,7 +131,7 @@ for (const [language, term] of [['', 'failover'], ['/zh', '高可用']]) {
     await expect(directory.locator('nav a[hreflang]')).toHaveCount(8);
     await expect(directory.locator('a.td-pgcenter__project[href^="https://doc.pg.center/"]')).toHaveCount(25);
     const editions = directory.locator('.td-pgcenter__editions a');
-    await expect(editions).toHaveCount(35);
+    await expect(editions).toHaveCount(37);
     await expect(directory.getByRole('link', { name: 'Pigsty v4.7' })).toHaveAttribute('href',
       `https://doc.pigsty.io/v4.7${language}/docs/`);
     for (const width of [320, 768, 1440]) {

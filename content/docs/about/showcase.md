@@ -314,11 +314,10 @@ structured release data.
 
 ### [PG.CENTER](/case/doc-pg-center/) {#doc-pg-center}
 
-The [project directory](/case/doc-pg-center/#directory) lists 33 PostgreSQL
-projects. Filter by project or task, then open a manual or a specific version.
-PG.CENTER hosts 306 editions for 25 projects and links to the other eight on
-their own sites. The portal supports eight languages, including right-to-left
-Arabic.
+Filter the [directory](/case/doc-pg-center/#directory) by project or task.
+PG.CENTER hosts 319 manual editions in English and Simplified Chinese for
+25 projects and links to eight more. Eleven editions support eight languages,
+including right-to-left Arabic.
 
 ## Product documentation {#product-sites}
 

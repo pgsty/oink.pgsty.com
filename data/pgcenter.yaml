@@ -1,4 +1,6 @@
-# Snapshot of https://doc.pg.center/ and /zh/ on 2026-12-12.
+# Verified against https://doc.pg.center/ and /zh/ on 2026-12-25.
+# Show the release number alongside each manual path. Include both the
+# current beta and stable pgEdge manuals, and both HAProxy release lines.
 # On refresh, compare both directories, check the linked releases (including
 # Pigsty's own release archive), and update the dated case and showcase totals.
 # {lang} expands to "" for English and "zh/" for Simplified Chinese.
@@ -38,64 +40,65 @@ groups:
           zh: Oracle 兼容
       - name: Babelfish
         url: https://doc.pg.center/babelfish/{lang}
-        version: v6
+        version: v6.1.0
         version_url: https://doc.pg.center/babelfish/{lang}v6/
         topic:
           en: SQL Server compatibility
           zh: SQL Server 兼容
       - name: PolarDB
         url: https://doc.pg.center/polardb/{lang}
-        version: v17
+        version: v17.12.1.0
         version_url: https://doc.pg.center/polardb/{lang}v17/
         topic:
           en: Shared-storage clusters
           zh: 共享存储集群
       - name: Percona TDE
         url: https://doc.pg.center/pg_tde/{lang}
-        version: v2.3
+        version: v2.3.0
         version_url: https://doc.pg.center/pg_tde/{lang}v2.3/
         topic:
           en: Transparent data encryption
           zh: 透明数据加密
       - name: OrioleDB
         url: https://doc.pg.center/orioledb/{lang}
-        version: v1.10
+        version: v1.10.3
         version_url: https://doc.pg.center/orioledb/{lang}v1.10/
         topic:
           en: Pluggable storage engine
           zh: 可插拔存储引擎
       - name: OpenHalo
         url: https://doc.pg.center/openhalo/{lang}
-        version: v19.0
+        version: v19.0.0
         version_url: https://doc.pg.center/openhalo/{lang}v19.0/
         topic:
           en: MySQL wire protocol
           zh: MySQL 协议兼容
       - name: AgensGraph
         url: https://doc.pg.center/agensgraph/{lang}
-        version: v2.18
+        version: v2.18.6.1
         version_url: https://doc.pg.center/agensgraph/{lang}v2.18/
         topic:
           en: Property graphs and Cypher
           zh: 属性图与 Cypher 查询
       - name: Cloudberry
         url: https://doc.pg.center/cloudberry/{lang}
-        version: v2.2
+        version: v2.2.0-incubating
         version_url: https://doc.pg.center/cloudberry/{lang}v2.2/
         topic:
           en: MPP analytics
           zh: MPP 并行分析
-      - name: pgEDGE Spock
+      - name: pgEdge Spock
         url: https://doc.pg.center/pgedge/{lang}
-        version: v6.0
-        version_url: https://doc.pg.center/pgedge/{lang}v6.0/
+        editions:
+          - {version: v6.0.0-beta.2, version_url: 'https://doc.pg.center/pgedge/{lang}v6.0/'}
+          - {version: v5.0.15, version_url: 'https://doc.pg.center/pgedge/{lang}v5.0/'}
         topic:
           en: Multi-master replication
           zh: 多主逻辑复制
       - name: Mimus
         url: https://mimus.pgsty.com/{lang}
-        version: v19.0.1
-        version_url: https://mimus.pgsty.com/{lang}release/19.0.1/
+        version: v19.0.2
+        version_url: https://github.com/pgsty/mimus/releases/tag/v19.0.2
         topic:
           en: Multi-protocol access
           zh: 多协议数据库接入
@@ -112,56 +115,58 @@ groups:
           zh: 数据库部署与运维
       - name: Patroni
         url: https://doc.pg.center/patroni/{lang}
-        version: v4.1
-        version_url: https://doc.pg.center/patroni/{lang}v4.1/
+        version: v5.0.0
+        version_url: https://doc.pg.center/patroni/{lang}v5.0/
         topic:
           en: High availability and failover
           zh: 高可用与故障切换
       - name: PgBouncer
         url: https://doc.pg.center/pgbouncer/{lang}
-        version: v1.26
+        version: v1.26.2
         version_url: https://doc.pg.center/pgbouncer/{lang}v1.26/
         topic:
           en: Connection pooling
           zh: 数据库连接池
       - name: pgBackRest
         url: https://doc.pg.center/pgbackrest/{lang}
-        version: v2.60
+        version: v2.60.2
         version_url: https://doc.pg.center/pgbackrest/{lang}v2.60/
         topic:
           en: Backup and recovery
           zh: 备份与恢复
       - name: pgBadger
         url: https://doc.pg.center/pgbadger/{lang}
-        version: v13
+        version: v13.4
         version_url: https://doc.pg.center/pgbadger/{lang}v13/
         topic:
           en: PostgreSQL log analysis
           zh: 数据库日志分析
       - name: pig
         url: https://pig.pgsty.com/{lang}
-        version: v1.12.0
-        version_url: https://pig.pgsty.com/{lang}release/pig-1.12.0/
+        version: v1.14.1
+        version_url: https://pig.pgsty.com/{lang}release/pig-1.14.1/
         topic:
           en: Package management CLI
           zh: 软件包管理命令行
       - name: PG Exporter
         url: https://exp.pgsty.com/{lang}
-        version: v1.7.0
-        version_url: https://exp.pgsty.com/{lang}release/v1.7.0/
+        version: v1.8.0
+        version_url: https://github.com/pgsty/pg_exporter/releases/tag/v1.8.0
+        version_url_zh: https://github.com/pgsty/pg_exporter/blob/0feca3588bbb3768b06bed7777060fe71fb39f72/docs/content/release/v1.8.0.zh.md
         topic:
           en: Prometheus metrics
           zh: Prometheus 监控指标
       - name: HAProxy
         url: https://doc.pg.center/haproxy/{lang}
-        version: v3.4
-        version_url: https://doc.pg.center/haproxy/{lang}v3.4/
+        editions:
+          - {version: v3.4.11 LTS, version_url: 'https://doc.pg.center/haproxy/{lang}v3.4/'}
+          - {version: v3.5.2, version_url: 'https://doc.pg.center/haproxy/{lang}v3.5/'}
         topic:
           en: Proxy and load balancing
           zh: 代理与负载均衡
       - name: etcd
         url: https://doc.pg.center/etcd/{lang}
-        version: v3.7
+        version: v3.7.5
         version_url: https://doc.pg.center/etcd/{lang}v3.7/
         topic:
           en: Distributed key-value store
@@ -175,8 +180,8 @@ groups:
           zh: 图形化管理工具
       - name: PgDog
         url: https://doc.pg.center/pgdog/{lang}
-        version: v0.1.68
-        version_url: https://doc.pg.center/pgdog/{lang}v0.1.68/
+        version: v0.1.69
+        version_url: https://doc.pg.center/pgdog/{lang}v0.1.69/
         topic:
           en: Query routing and sharding
           zh: 查询路由与分片
@@ -186,57 +191,57 @@ groups:
     items:
       - name: PostGIS
         url: https://doc.pg.center/postgis/{lang}
-        version: v3.7
+        version: v3.7.1
         version_url: https://doc.pg.center/postgis/{lang}v3.7/
         topic:
-          en: Geospatial data
-          zh: 地理空间数据
+          en: Spatial indexing and analysis
+          zh: 空间索引与分析
       - name: TimescaleDB
         url: https://doc.pg.center/timescale/{lang}
-        version: v2.32
+        version: v2.32.3
         version_url: https://doc.pg.center/timescale/{lang}v2.32/
         topic:
           en: Time-series analytics
           zh: 时序数据分析
       - name: Citus
         url: https://doc.pg.center/citus/{lang}
-        version: v14
-        version_url: https://doc.pg.center/citus/{lang}v14/
+        version: v15.0.0
+        version_url: https://doc.pg.center/citus/{lang}v15/
         topic:
           en: Distributed tables and queries
           zh: 分布式表与查询
       - name: Apache AGE
         url: https://doc.pg.center/age/{lang}
-        version: v1.8
+        version: v1.8.0
         version_url: https://doc.pg.center/age/{lang}pg18-v1.8/
         topic:
-          en: Graph queries with Cypher
-          zh: Cypher 图查询
+          en: Graph queries for PG 18
+          zh: PG 18 图查询
       - name: DocumentDB
         url: https://doc.pg.center/documentdb/{lang}
-        version: v1.2
-        version_url: https://doc.pg.center/documentdb/{lang}v1.2/
+        version: v1.3.0
+        version_url: https://doc.pg.center/documentdb/{lang}v1.3/
         topic:
-          en: BSON document data
-          zh: BSON 文档数据
+          en: BSON documents and queries
+          zh: BSON 文档与查询
       - name: pg_search
         url: https://doc.pg.center/pg_search/{lang}
-        version: v0.27
-        version_url: https://doc.pg.center/pg_search/{lang}v0.27/
+        version: v0.28.4
+        version_url: https://doc.pg.center/pg_search/{lang}v0.28/
         topic:
           en: BM25 full-text search
           zh: BM25 全文检索
       - name: PGroonga
         url: https://doc.pg.center/pgroonga/{lang}
-        version: v4.1
+        version: v4.1.1
         version_url: https://doc.pg.center/pgroonga/{lang}v4.1/
         topic:
           en: Multilingual full-text search
           zh: 多语言全文检索
       - name: PG Anonymizer
         url: https://doc.pg.center/pg_anon/{lang}
-        version: v3.3
-        version_url: https://doc.pg.center/pg_anon/{lang}v3.3/
+        version: v3.4.0
+        version_url: https://doc.pg.center/pg_anon/{lang}v3.4/
         topic:
           en: Data masking
           zh: 数据脱敏
