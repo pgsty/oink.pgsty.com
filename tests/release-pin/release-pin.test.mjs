@@ -167,7 +167,7 @@ test('rejects disagreement between the advertised version and version_menu', () 
   assert.match(result.stderr, /version_menu v0\.2\.1 differs from v0\.3\.0/);
 });
 
-test('CI resolves a public pin with current Hugo and visible warnings', () => {
+test('CI resolves the public module with pinned Hugo and visible warnings', () => {
   // These steps lived in the GitHub Pages deploy workflow until that second,
   // unused publication target was removed -- Cloudflare Pages serves the site.
   const workflow = readFileSync(
@@ -180,7 +180,17 @@ test('CI resolves a public pin with current Hugo and visible warnings', () => {
   assert.match(workflow, /^  HUGO_MODULE_WORKSPACE: off$/m);
   assert.match(workflow, /go mod download github\.com\/pgsty\/oink/);
   assert.match(workflow, /node scripts\/check-release-pin\.mjs/);
-  assert.match(workflow, /hugo-version: latest/);
+  const browser = readFileSync(
+    new URL('.github/workflows/browser-quality.yml', siteDir),
+    'utf8',
+  );
+  // The 1.9.1 templates use file metadata removed in Hugo 0.173.
+  // Keep the site, public module, and browser builds on the same tested version.
+  const hugoPins = (source) =>
+    Array.from(source.matchAll(/^\s*hugo-version:\s*(\S+)/gm), (m) => m[1]);
+  const pinnedHugo = "'0.172.1'";
+  assert.deepEqual(hugoPins(workflow), [pinnedHugo, pinnedHugo]);
+  assert.deepEqual(hugoPins(browser), [pinnedHugo]);
   assert.doesNotMatch(workflow, /extended:\s*true/);
   assert.match(workflow, /--printPathWarnings/);
   assert.doesNotMatch(workflow, /--panicOnWarning|HUGO_PANICONWARNING/);
