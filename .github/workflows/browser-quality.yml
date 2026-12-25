@@ -97,7 +97,7 @@ jobs:
       - name: Install Hugo
         uses: peaceiris/actions-hugo@v3
         with:
-          hugo-version: latest
+          hugo-version: '0.172.1'
       - name: Record build tool versions
         run: |
           go version
