@@ -8,7 +8,7 @@ description: "Oink 建站: build, migrate, and polish Hugo sites on the OINK the
 > Public edition of the OINK site-building skill: <https://oink.pgsty.com/skill.md>
 > · 中文：<https://oink.pgsty.com/skill.zh.md>. Save it as `SKILL.md` in an
 > `oink-site/` skills directory, or hand the URL to any agent. Written
-> 2026-12-26 for the OINK v1.9.2 release candidate.
+> 2026-12-26 for OINK v1.9.2.
 
 This file is a map, not a manual. It tells you what OINK offers, which real
 sites look like the one you are about to build, and which page of the
@@ -21,7 +21,7 @@ OINK is a local-first Hugo Module theme, a hard fork of Docsy. An OINK site is
 an ordinary Hugo repository: a config file, a `go.mod` that pins
 `github.com/pgsty/oink@<tag>`, `content/`, `data/`, and optionally `assets/`
 and `layouts/`. Hugo builds it and Go fetches the module; there is no Node, npm, Sass, or
-CDN step. The v1.9.2 candidate was checked with Hugo 0.172.1 and 0.173.1.
+CDN step. OINK v1.9.2 was checked with Hugo 0.172.1 and 0.173.1.
 
 What you have to work with:
 

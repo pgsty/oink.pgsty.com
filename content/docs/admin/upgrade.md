@@ -46,8 +46,7 @@ the theme before changing content or configuration.
 
 ### Replace the Hugo 0.173-incompatible theme {#hugo-0173}
 
-Update the module after the v1.9.2 tag is published and resolves through the Go
-proxy:
+Upgrade the module to the published v1.9.2 tag:
 
 ```bash {title="Terminal"}
 hugo mod get github.com/pgsty/oink@v1.9.2

@@ -9,10 +9,9 @@ not a projection of a second theme-local document tree.
 
 ## Current baseline
 
-The active manual, Design contracts and bilingual release notes prepare OINK
-v1.9.2. The published-pin build remains at v1.9.1 until the v1.9.2 tag
-resolves on the Go proxy. Update the pin and `tdVersion.latest` together
-with that tag.
+The active manual, Design contracts and bilingual release notes document OINK
+v1.9.2. The published-pin build uses v1.9.2. Keep the module pin and
+`tdVersion.latest` aligned with the stable tag.
 Validate sibling-checkout and published-pin builds separately.
 CLI documentation describes the separate local `0.1.0-dev` candidate. Recheck
 actual tags, module resolution and deployment before making release claims.

@@ -1,4 +1,4 @@
-// The documentation checkout targets the sibling release candidate before its tag exists.
+// The documentation checkout targets the published OINK release.
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 

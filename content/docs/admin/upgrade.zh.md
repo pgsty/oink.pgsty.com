@@ -33,7 +33,7 @@ aliases:
 
 ### 替换不兼容 Hugo 0.173 的主题 {#hugo-0173}
 
-v1.9.2 标签发布并且通过 Go Proxy 解析后，执行：
+将主题模块升级到已发布的 v1.9.2 标签：
 
 ```bash {title="终端"}
 hugo mod get github.com/pgsty/oink@v1.9.2
