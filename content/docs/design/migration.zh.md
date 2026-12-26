@@ -1,15 +1,15 @@
 ---
 title: OINK 迁移边界
 linkTitle: 迁移边界
-description: OINK 迁移所支持的源码、配置与验证边界，包含截至 1.9.1 的升级说明。
+description: OINK 迁移所支持的源码、配置与验证边界，包含截至 1.9.2 的升级说明。
 weight: 50
 icon: fa-solid fa-code-compare
 search_keywords: [OINK 迁移契约, 0.4 迁移, 0.5 迁移, 配置重命名, 迁移工具]
-contract_status: v1.9.1
+contract_status: v1.9.2
 ---
 
-> [!NOTE] OINK 1.9.1
-> 本契约适用于 [OINK 1.9.1](/zh/release/1.9.1/)。
+> [!NOTE] OINK 1.9.2
+> 本契约适用于 [OINK 1.9.2](/zh/release/1.9.2/)。
 
 本页定义维护者迁移工具与配置边界；面向读者的升级步骤见
 [版本升级](/zh/docs/admin/upgrade/)。
@@ -54,11 +54,11 @@ pg-internal profile；它不是通用解析器。
 主题的 `bin/update-consumers.py` 扫描指定根目录下的直属项目及其 `site/` 目录，
 不递归进入归档、生成站点、缓存或主题测试夹具。
 
-OINK 从 1.2.0 起提供此工具。在主题仓库中运行以下命令，清点消费站点，再升级到 1.9.1。
+OINK 从 1.2.0 起提供此工具。在主题仓库中运行以下命令，清点消费站点，再升级到 1.9.2。
 
 ```sh
-python3 bin/update-consumers.py v1.9.1 --roots ~/www ~/pgsty
-python3 bin/update-consumers.py v1.9.1 --roots ~/www ~/pgsty --write --check --check-appearance
+python3 bin/update-consumers.py v1.9.2 --roots ~/www ~/pgsty
+python3 bin/update-consumers.py v1.9.2 --roots ~/www ~/pgsty --write --check --check-appearance
 ```
 
 第一条命令只报告版本采用情况。第二条更新 `go.mod`（含新版本所需的最低 Go 版本指令同步）和 `go.sum` 中的 OINK
@@ -173,6 +173,6 @@ front matter `ui` map 会连同替代项一起报告。
 独立块图片。要使用 `\(...\)`、`\[...\]` 或 `$$...$$`，需要显式启用 passthrough；
 Hugo 不会合并主题的 markup 配置。
 
-针对改动的契约，使用本机安装的 Hugo（已在 `0.170+` 上测试）运行范围最小的源码与输出
-检查；运行时变化时执行 JavaScript 测试，并生产构建根路径与子路径。对于维护范围
+针对改动的契约，使用本机安装的 Hugo 运行范围最小的源码与输出检查；1.9.2 的兼容性回归覆盖
+Hugo 0.172.1 和 0.173.1；运行时变化时执行 JavaScript 测试，并生产构建根路径与子路径。对于维护范围
 内的站点，在桌面与窄视口检查有代表性的 EN/ZH Docs 与 Blog 路由。

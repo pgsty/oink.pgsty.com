@@ -152,13 +152,13 @@ aliases:
 ````markdown {title="源码"}
 > [!DETAILS] 完整的 `hugo version` 输出
 > ```text
-> hugo v0.170.1+withdeploy darwin/arm64
+> hugo v0.173.1+withdeploy darwin/arm64
 > ```
 ````
 
 > [!DETAILS] 完整的 `hugo version` 输出
 > ```text
-> hugo v0.170.1+withdeploy darwin/arm64
+> hugo v0.173.1+withdeploy darwin/arm64
 > ```
 
 ## 自定义图标 {#icon}

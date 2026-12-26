@@ -5,11 +5,11 @@ description: The maintainer contract for landing data, the built-in section regi
 weight: 40
 icon: fa-solid fa-panorama
 search_keywords: [OINK landing contract, landing sections, homepage data, progressive enhancement, landing outputs]
-contract_status: v1.9.1
+contract_status: v1.9.2
 ---
 
-> [!NOTE] OINK 1.9.1
-> This contract applies to [OINK 1.9.1](/release/1.9.1/).
+> [!NOTE] OINK 1.9.2
+> This contract applies to [OINK 1.9.2](/release/1.9.2/).
 
 The [architecture](/docs/design/architecture/) and [component](/docs/design/components/) contracts define shared rules.
 The [migration contract](/docs/design/migration/) defines migration rules.

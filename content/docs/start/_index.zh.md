@@ -29,11 +29,11 @@ aliases:
 
 ## 准备工具 {#tools}
 
-需要 Git、Go 与 Hugo（已在 `0.170+` 上测试）。需要 Go，是因为 Hugo 以 Go 模块的方式拉取主题；整个构建过程不需要 Node.js、npm 或 Sass 编译器。
+需要 Git、Go 与 Hugo。需要 Go，是因为 Hugo 以 Go 模块的方式拉取主题；整个构建过程不需要 Node.js、npm 或 Sass 编译器。OINK 1.9.2 已用 Hugo 0.172.1 和 0.173.1 验证。
 
 ```console
 $ hugo version
-hugo v0.170.1+withdeploy darwin/arm64
+hugo v0.173.1+withdeploy darwin/arm64
 ```
 
 macOS 上执行 `brew install git go hugo` 即可装齐。Linux 与 Windows 请按 [Hugo 安装指南](https://gohugo.io/installation/)和 [Go 下载页](https://go.dev/dl/)安装。

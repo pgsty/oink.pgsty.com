@@ -5,11 +5,11 @@ description: Navigation authorities, immersive blog presentation, search, action
 weight: 30
 icon: fa-solid fa-window-maximize
 search_keywords: [OINK shell, navigation contract, search, actions, blog presentation, authors, series, pager]
-contract_status: v1.9.1
+contract_status: v1.9.2
 ---
 
-> [!NOTE] OINK 1.9.1
-> This contract applies to [OINK 1.9.1](/release/1.9.1/).
+> [!NOTE] OINK 1.9.2
+> This contract applies to [OINK 1.9.2](/release/1.9.2/).
 
 ## Authorities and navigation {#authorities-and-navigation}
 

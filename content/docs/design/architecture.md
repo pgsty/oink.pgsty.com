@@ -5,27 +5,26 @@ description: Repository assembly, configuration, diagnostics, localization, outp
 weight: 10
 icon: fa-solid fa-sitemap
 search_keywords: [OINK architecture, repository boundary, runtime, i18n, Docsy locales, output formats, security, accessibility, performance]
-contract_status: v1.9.1
+contract_status: v1.9.2
 ---
 
-> [!NOTE] OINK 1.9.1
-> This contract applies to [OINK 1.9.1](/release/1.9.1/).
+> [!NOTE] OINK 1.9.2
+> This contract applies to [OINK 1.9.2](/release/1.9.2/).
 
 ## Hugo toolchain {#hugo-toolchain}
 
-**OINK v1.9.1** uses plain CSS and is tested on **Hugo 0.170+** (no Sass
-compiler or Extended edition). It does not test older Hugo releases in CI:
-development and checks use the installed Hugo, and CI installs `latest`.
+**OINK v1.9.2** uses plain CSS and declares no minimum Hugo release. Its
+compatibility regression covers Hugo 0.172.1 and 0.173.1. Development and
+checks use the installed Hugo, and CI installs `latest`.
 Neither `theme.toml` nor `module.hugoVersion` declares a minimum Hugo version
 (dropped in v1.8.0; the v1.7.0 tag still carried one, which Hugo reported only
-as a warning). See
-[Runtime dependencies and 1.9.1 baseline](#unreleased-dependencies).
+as a warning). See [Runtime dependencies and 1.9.2 baseline](#unreleased-dependencies).
 
 Do not enable `--panicOnWarning` or `HUGO_PANICONWARNING`. Warnings remain
 visible and are reviewed. Invalid-input tests verify their specific warning
 and safe fallback output directly.
 
-OINK v1.9.1 contains no Sass: its stylesheet is plain CSS that Hugo
+OINK v1.9.2 contains no Sass: its stylesheet is plain CSS that Hugo
 concatenates; see [Plain CSS stylesheet delivery](#stylesheet-delivery).
 Ordinary consumers need no Dart Sass, LibSass, or other Sass executable—a site
 build needs only the Hugo binary. Releases up to v1.5.1 compiled main and ReDoc
@@ -63,7 +62,7 @@ The [shell contract](/docs/design/shell/) defines immersive pages as a blog pres
 Layouts must render through `content/render.html` before `scripts.html` because render hooks and shortcodes register capability flags in the Page Store.
 Override the narrowest partial. Keep similar base templates separate when merging them would change Hugo lookup precedence.
 
-## Runtime dependencies and 1.9.1 baseline {#unreleased-dependencies}
+## Runtime dependencies and 1.9.2 baseline {#unreleased-dependencies}
 
 The [Hugo toolchain](#hugo-toolchain) applies to development and CI. The stylesheet
 is plain CSS that Hugo concatenates, and the consumer SCSS hooks are retired;

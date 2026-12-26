@@ -10,6 +10,7 @@ LLMS index: [llms.txt](/llms.txt)
 
 Section pages:
 
+- [OINK 1.9.2 — Hugo 0.173 compatibility and safer versioned routing](/release/1.9.2/): Build OINK sites with Hugo 0.173 without private file metadata errors while preserving Hugo 0.172.1 routing, mounts, diagnostics and search behavior.
 - [OINK 1.9.1 — Opt-in notices, simpler language links and whole-card navigation](/release/1.9.1/): Choose when to show notices, link the language name directly, and keep chapter links and footnotes intact across exports.
 - [OINK 1.9.0 — Native multi-version manuals, audience spaces, and version Duo View](/release/1.9.0/): Publish multi-version manuals and audience spaces in one Hugo build, compare versions side by side in Duo View, offer polite language suggestions, unify version-aware SEO and JSON-LD, support six Git forges, and split CSS and search builds for faster delivery.
 - [OINK 1.8.0 — Six visual styles, unified media controls, and native social callouts](/release/1.8.0/): Expand the visual system to six styles with dedicated dark modes (Paper, Slate, GitHub, Ink, News, Terminal), replace native audio/video strips with one themed progress bar, and quote social posts as native `> [!SOCIAL]` callouts.

@@ -182,8 +182,8 @@ for Starter sites.
 Cloudflare's Git integration also works, with Cloudflare running the build:
 set the build command to `hugo --gc --minify --printPathWarnings`, the output
 directory to `public`, and `HUGO_VERSION` to a current release such as
-`0.170.1` (OINK is tested on `0.170+`, while Cloudflare's default image ships
-an older Hugo). Choose one mode per project, Git integration **or** the
+`0.173.1` is one validated choice. OINK 1.9.2 was checked with Hugo 0.172.1
+and 0.173.1, while Cloudflare's default image ships an older Hugo. Choose one mode per project, Git integration **or** the
 Direct Upload workflow, and build preview deployments with their own URL and a
 [non-production environment](#preview-builds).
 
@@ -202,8 +202,8 @@ command = "hugo --gc --minify --printPathWarnings"
 publish = "public"
 
 [build.environment]
-# override the platform's default with a current Hugo release (tested on 0.170+)
-HUGO_VERSION = "0.170.1"
+# override the platform's default with the release your team validates
+HUGO_VERSION = "0.173.1"
 ```
 
 A theme installed as a submodule needs recursive submodule checkout enabled;
@@ -303,7 +303,7 @@ receives the output. The Starter's workflows already contain them.
 - `fetch-depth: 0` on checkout — with `enableGitInfo`, last-modified dates and contributor lists come from Git history, and a shallow clone gives every page the same date.
 - Go, then `go mod download github.com/pgsty/oink` — Hugo needs Go to fetch a theme installed as a Hugo Module. A submodule install checks out with `submodules: recursive` instead, and an offline archive is committed under `themes/oink/`; either way, drop both Go steps.
 - `GOWORK: off` and `HUGO_MODULE_WORKSPACE: off` — keep a developer's Go workspace out of the build, so CI builds the release pinned in `go.mod` and nothing else.
-- Hugo `latest` — OINK uses plain CSS and is tested on Hugo `0.170+`, so CI can follow current releases. A site still pinned to OINK 1.5.1 or older cannot; see [Upgrade](/docs/admin/upgrade/#hugo-extended).
+- Hugo `latest` — OINK uses plain CSS and declares no minimum Hugo release, so CI can follow current releases. A site still pinned to OINK 1.5.1 or older needs the Extended-era instructions in [Upgrade](/docs/admin/upgrade/#hugo-extended).
 - `--environment production` and the real `--baseURL` — the environment decides indexing and analytics (see [below](#preview-builds)), and `baseURL` every absolute link.
 - `--printPathWarnings`, and no `--panicOnWarning` — OINK's warnings are deliberate: a mistyped key or an incomplete integration warns and falls back to a safe default so the site still builds. Turning warnings into errors with `--panicOnWarning` or `HUGO_PANICONWARNING` would fail builds that are fine. Read the warnings in the build log instead.
 

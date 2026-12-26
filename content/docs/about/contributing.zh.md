@@ -4,7 +4,7 @@ linkTitle: 参与贡献
 description: 把问题报告或修复提交到负责它的仓库，并在评审前跑完主题或文档改动所需的检查。
 weight: 40
 icon: fa-solid fa-code-pull-request
-search_keywords: [参与贡献, 贡献者, pull request, 问题报告, 翻译, OINK 1.9.1]
+search_keywords: [参与贡献, 贡献者, pull request, 问题报告, 翻译, OINK 1.9.2]
 ---
 
 欢迎报告问题、纠错、翻译，以及提交范围明确的 pull request。OINK 的工作分布在三个仓库里，第一步是找到负责你要改动的那部分行为的仓库。
@@ -32,7 +32,7 @@ search_keywords: [参与贡献, 贡献者, pull request, 问题报告, 翻译, O
 └── oink.pgsty.com/
 ```
 
-使用本机安装的 Hugo（已在 `0.170+` 上测试）和 Go 即可。主题不声明最低 Hugo 版本，CI 跟随 `latest` 测试，不额外测试更老版本 Hugo 的兼容性。本站的回归测试还需要 Node.js 26.13.0 与 npm 12.2.2 或更新版本，但主题与站点的构建都用不到它们。动手之前，请先阅读各仓库的 `AGENTS.md`、本站的 `WRITING.md` 与 `TRANSLATION.md`，以及你要改动部分对应的[设计契约](/zh/docs/design/)。
+使用本机安装的 Hugo 和 Go 即可。主题不声明 Hugo 最低版本，CI 跟随 `latest` 测试；OINK 1.9.2 的兼容性回归覆盖 Hugo 0.172.1 和 0.173.1。本站的回归测试还需要 Node.js 26.13.0 与 npm 12.2.2 或更新版本，但主题与站点的构建都用不到它们。动手之前，请先阅读各仓库的 `AGENTS.md`、本站的 `WRITING.md` 与 `TRANSLATION.md`，以及你要改动部分对应的[设计契约](/zh/docs/design/)。
 
 主题的样式表是纯 CSS：直接编辑 `assets/css/td/` 下的分层文件，由 Hugo 负责拼接。改完某一层就是全部改动，没有构建步骤，也没有需要提交的生成文件；`python3 bin/check-stylesheets.py` 会检查各层及其拼接结果。
 

@@ -43,7 +43,7 @@ make build
 
 把 `../my-docs` 换成你的站点路径。只有 `make deps` 会下载东西（Go 编译依赖）；CLI 本身离线运行，只有某条命令需要尚未缓存的远程输入时，才需要显式传入 `--network`。
 
-尽管 OINK 本身已使用纯 CSS 并在 Hugo `0.170+` 上测试，这个候选版的站点命令仍预期旧版 Hugo Extended。`oink init` 复制的 Starter 快照固定在 OINK v1.3.2，生成站点后请按[升级指南](/zh/docs/admin/upgrade/)升级到当前版本。
+尽管 OINK 本身已使用纯 CSS 且不声明 Hugo 最低版本，这个候选版的站点命令仍预期旧版 Hugo Extended。OINK 1.9.2 已用 Hugo 0.172.1 和 0.173.1 验证。`oink init` 复制的 Starter 快照固定在 OINK v1.3.2，生成站点后请按[升级指南](/zh/docs/admin/upgrade/)升级到当前版本。
 
 预览不会改动任何东西：`new`、`move` 与 `upgrade` 在你执行显式的应用步骤之前不会修改站点源文件（保存的计划用 `oink plans apply` 应用，升级用 `oink upgrade --write --expect-plan ID` 应用）。`dev` 与 `build` 则会照常写入 Hugo 的构建产物与缓存。
 

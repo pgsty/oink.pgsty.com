@@ -111,7 +111,7 @@ manifest records pinned third-party sources, licenses, artifacts, and checksums.
 
 > [!NOTE] Historical preview post
 > This article records OINK's original implementation preview. Current releases
-> use plain CSS and are tested on Hugo `0.170+` (no Sass compiler needed);
+> use plain CSS and follow the Hugo toolchain chosen by the site (no Sass compiler needed);
 > follow [Get started](/docs/start/) for up-to-date setup instructions.
 
 Install Git, Go, and Hugo per [Get started](/docs/start/#tools), then evaluate the

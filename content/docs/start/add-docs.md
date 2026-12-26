@@ -408,7 +408,7 @@ and configure these build settings:
 | Build command | `hugo --cleanDestinationDir --gc --minify --environment production --printPathWarnings` | Matches OINK's production build flags |
 | Build output directory | `public` | Relative to Root directory (`docs`), publishing `docs/public` |
 | Include watch paths | `docs/*` | Skips doc builds on commits that only touch application source code |
-| `HUGO_VERSION` | `0.170.1` (or current release) | Overrides Cloudflare's older default Hugo (OINK is tested on `0.170+`) |
+| `HUGO_VERSION` | `0.173.1` (or current release) | Overrides Cloudflare's older default Hugo; OINK 1.9.2 was checked with 0.172.1 and 0.173.1 |
 | `GOWORK` / `HUGO_MODULE_WORKSPACE` | `off` | Prevents workspaces from overriding `docs/go.mod` |
 {.wide .expand}
 

@@ -59,7 +59,8 @@ offline unless you pass `--network` to a command that needs remote inputs it
 has not cached.
 
 The candidate's site commands still expect an older Hugo Extended build, even
-though OINK itself uses plain CSS and is tested on Hugo `0.170+`. `oink init`
+though OINK itself uses plain CSS and declares no minimum Hugo release. OINK 1.9.2
+was checked with Hugo 0.172.1 and 0.173.1. `oink init`
 copies a Starter snapshot pinned to OINK v1.3.2, so follow the
 [upgrade guide](/docs/admin/upgrade/) to bring a generated site to the current
 release.

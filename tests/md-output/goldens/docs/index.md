@@ -14,8 +14,9 @@ Markdown, run `hugo`, and get a static site with a navigation tree, local
 full-text search, light and dark modes, and a print view. The theme ships every
 script, font and stylesheet it uses, so the build needs no Node.js, npm or CDN.
 
-This **OINK 1.9** manual uses [v1.9.1](/release/1.9.1/) as its baseline.
-Before upgrading, check [the changes to notice defaults and cards](/docs/admin/upgrade/#after-1-9).
+This **OINK 1.9** manual uses [v1.9.2](/release/1.9.2/) as its release-candidate baseline.
+The published module pin remains v1.9.1 until the v1.9.2 tag resolves. Before
+upgrading, check [the Hugo 0.173 compatibility steps](/docs/admin/upgrade/#after-1-9-2).
 Sites pinned to 1.8 can use the [archived manual](/v1.8/docs/).
 
 ## Where to start {#five-entries}

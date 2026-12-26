@@ -5,11 +5,11 @@ description: The maintainer contract for OINK authoring primitives, validation, 
 weight: 20
 icon: fa-solid fa-cubes-stacked
 search_keywords: [OINK component contract, shortcode API, Markdown components, Book, release, validation]
-contract_status: v1.9.1
+contract_status: v1.9.2
 ---
 
-> [!NOTE] OINK 1.9.1
-> This contract applies to [OINK 1.9.1](/release/1.9.1/).
+> [!NOTE] OINK 1.9.2
+> This contract applies to [OINK 1.9.2](/release/1.9.2/).
 
 The reader-facing [Components](/docs/components/) section provides tutorials and complete examples.
 This page defines the API and behavior used by those guides.

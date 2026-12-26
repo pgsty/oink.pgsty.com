@@ -176,13 +176,13 @@ player.
 ````markdown {title="Source"}
 > [!DETAILS] Full `hugo version` output
 > ```text
-> hugo v0.170.1+withdeploy darwin/arm64
+> hugo v0.173.1+withdeploy darwin/arm64
 > ```
 ````
 
 > [!DETAILS] Full `hugo version` output
 > ```text
-> hugo v0.170.1+withdeploy darwin/arm64
+> hugo v0.173.1+withdeploy darwin/arm64
 > ```
 
 ## Custom icon {#icon}

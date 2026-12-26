@@ -8,10 +8,11 @@ The bilingual maintainer contracts under `content/docs/design/` are the
 canonical prose source for OINK architecture, components, reading shells,
 Landing pages, and migration boundaries.
 
-The current manual and bilingual release notes cover OINK 1.9.1.
+The current manual and bilingual release notes prepare OINK 1.9.2.
 Use the sibling theme checkout to preview native versions, audience spaces,
-Duo View and language suggestions. Production builds resolve the published
-module in `go.mod`. The OINK CLI has its own release cycle.
+Duo View and language suggestions. The published-pin build remains on OINK
+v1.9.1 until the v1.9.2 tag resolves through the Go proxy. The OINK CLI has
+its own release cycle.
 
 ## Preview Design as a Space
 
@@ -30,10 +31,10 @@ English as its default language.
 Run `make spec-check` for the static output in `tmp/spaces/public/`, and
 `make spec-browser` for desktop and mobile interaction checks.
 
-## OINK 1.9.1
+## OINK 1.9.2
 
-Read the release notes in [English](content/release/1.9.1.md) or
-[简体中文](content/release/1.9.1.zh.md). The [upgrade guide](https://oink.pgsty.com/docs/admin/upgrade/)
+Read the release notes in [English](content/release/1.9.2.md) or
+[简体中文](content/release/1.9.2.zh.md). The [upgrade guide](https://oink.pgsty.com/docs/admin/upgrade/)
 covers site-owned templates and configuration. The release-pin check verifies
 the installation tag and Go module together.
 
@@ -56,8 +57,9 @@ private repositories. Installation is described in
 
 ## Local development
 
-Use your installed Hugo (tested on `0.170+`) and Go for both published-pin
-builds and sibling theme development. No Sass compiler is required. Do not
+Use your installed Hugo and Go for both published-pin builds and sibling
+theme development. The v1.9.2 release validation covers Hugo 0.172.1 and
+0.173.1. No Sass compiler is required. Do not
 enable `--panicOnWarning` or `HUGO_PANICONWARNING`. Keep warnings visible. See
 the [architecture contract](content/docs/design/architecture.md#hugo-toolchain).
 
@@ -109,8 +111,9 @@ commit on release day, `b1d2cb9`, which `hugo.yml` names as the edition's
 `manuscript`. `scripts/check-versions.py` runs in `make check` and fails if any
 file there changes. Fix mistakes in the current manual instead.
 
-The published v1.9.1 module renders the version menu on both manuals and the
-archive notice on v1.8 pages.
+The published v1.9.1 module currently renders the version menu on both
+manuals and the archive notice on v1.8 pages. The v1.9.2 candidate uses the
+sibling theme checkout for local validation.
 
 To archive the current manual when a release ships:
 

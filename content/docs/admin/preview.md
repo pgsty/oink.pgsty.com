@@ -118,7 +118,7 @@ toolchain, or does not want Hugo installed on every machine.
 ```dockerfile {title="Dockerfile" collapse=16}
 FROM debian:bookworm-slim
 
-ARG HUGO_VERSION=0.170.1
+ARG HUGO_VERSION=0.173.1
 ARG TARGETARCH
 
 COPY --from=golang:1 /usr/local/go /usr/local/go
@@ -152,9 +152,10 @@ docker run --rm --user "$(id -u):$(id -g)" \
   oink-hugo --gc --minify
 ```
 
-Set `HUGO_VERSION` to the release your team builds with (OINK is tested on
-`0.170+`). A site still pinned to OINK 1.5.1 or older needs a different
-package; see [Upgrade](/docs/admin/upgrade/#hugo-extended).
+Set `HUGO_VERSION` to the release your team builds with. OINK declares no
+minimum Hugo release, and v1.9.2 was checked with Hugo 0.172.1 and 0.173.1. A
+site still pinned to OINK 1.5.1 or older needs a different package; see
+[Upgrade](/docs/admin/upgrade/#hugo-extended).
 
 Go is in the image because Hugo needs it to download a theme installed as a
 Hugo Module. A site that uses a submodule, an offline archive or a plain clone

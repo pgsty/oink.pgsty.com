@@ -31,11 +31,11 @@ server:
   # archive, and current-version links (Copy version link) temporarily lead to
   # the default manual until v1.9 is archived.
   redirects:
-    - {fromRe: '^/v1[.]9(?:[.][01])?/?$', to: /, status: 302, force: true}
-    - {fromRe: '^/v1[.]9(?:[.][01])?/(index[.]md|llms[.]txt|navigation[.]json)$', to: '/$1', status: 302, force: true}
-    - {fromRe: '^/v1[.]9(?:[.][01])?/zh/?$', to: /zh/, status: 302, force: true}
-    - {fromRe: '^/v1[.]9(?:[.][01])?/zh/(index[.]md|llms[.]txt|navigation[.]json)$', to: '/zh/$1', status: 302, force: true}
-    - {fromRe: '^/v1[.]9(?:[.][01])?/((?:zh/)?(?:_print/)?docs(?:/.*)?)$', to: '/$1', status: 302, force: true}
+    - {fromRe: '^/v1[.]9(?:[.][012])?/?$', to: /, status: 302, force: true}
+    - {fromRe: '^/v1[.]9(?:[.][012])?/(index[.]md|llms[.]txt|navigation[.]json)$', to: '/$1', status: 302, force: true}
+    - {fromRe: '^/v1[.]9(?:[.][012])?/zh/?$', to: /zh/, status: 302, force: true}
+    - {fromRe: '^/v1[.]9(?:[.][012])?/zh/(index[.]md|llms[.]txt|navigation[.]json)$', to: '/zh/$1', status: 302, force: true}
+    - {fromRe: '^/v1[.]9(?:[.][012])?/((?:zh/)?(?:_print/)?docs(?:/.*)?)$', to: '/$1', status: 302, force: true}
     - {fromRe: '^/v1[.]8[.]0(?:/(.*))?$', to: '/v1.8/$1', status: 301, force: true}
     # Any redirect list replaces hugo server's default 404 page, so name it.
     - {from: '/**', to: /404.html, status: 404}

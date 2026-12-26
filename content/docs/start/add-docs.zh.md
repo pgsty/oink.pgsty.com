@@ -361,7 +361,7 @@ jobs:
 | Build command（构建命令） | `hugo --cleanDestinationDir --gc --minify --environment production --printPathWarnings` | 与 OINK 生产构建参数保持一致 |
 | Build output directory（输出目录） | `public` | 相对于根目录 `docs`，实际发布 `docs/public` |
 | Include watch paths（监听路径） | `docs/*` | 仅改动主项目代码时跳过文档构建 |
-| `HUGO_VERSION` | `0.170.1`（或当前版本） | 覆盖 Cloudflare 较旧的默认 Hugo（OINK 已在 `0.170+` 上测试） |
+| `HUGO_VERSION` | `0.173.1`（或当前版本） | 覆盖 Cloudflare 较旧的默认 Hugo；OINK 1.9.2 已用 0.172.1 和 0.173.1 验证 |
 | `GOWORK` / `HUGO_MODULE_WORKSPACE` | `off` | 防止工作区覆盖 `docs/go.mod` 中的锁定版本 |
 {.wide .expand}
 

@@ -118,7 +118,7 @@ capabilities:
     - ref: 03 / LOCAL FIRST
       title: Build with Hugo
       url: docs/about/features/
-      motto: Plain CSS, bundled assets, Hugo 0.170+
+      motto: Plain CSS, bundled assets, current Hugo
       bullets:
         - 'One [**hugo**](https://gohugo.io/) command builds everything'
         - '[No **npm install**, Sass compiler, or PostCSS.](docs/about/features/)'
@@ -324,8 +324,9 @@ faq:
         link, or offer a reader an existing translation in their language.
     - question: Do I need Node.js, npm or a bundler anywhere?
       answer: >-
-        No. Site builds use Hugo alone (tested on 0.170+) and plain CSS; no
-        Sass compiler, Node.js, npm, or bundler is required. Go resolves the
+        No. Site builds use Hugo alone and plain CSS; no Sass compiler, Node.js,
+        npm, or bundler is required. OINK declares no minimum Hugo release. The
+        1.9.2 release was checked with Hugo 0.172.1 and 0.173.1. Go resolves the
         theme as a module; an offline archive or Git submodule works without
         it. Browser scripts ship with the theme and load only where they are
         used.

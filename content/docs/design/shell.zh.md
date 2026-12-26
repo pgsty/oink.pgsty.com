@@ -5,11 +5,11 @@ description: 导航权威、沉浸式博客、搜索、操作、分类法、索�
 weight: 30
 icon: fa-solid fa-window-maximize
 search_keywords: [OINK 外壳, 导航契约, 搜索, 操作, 博客展示, 作者, 系列, 翻页]
-contract_status: v1.9.1
+contract_status: v1.9.2
 ---
 
-> [!NOTE] OINK 1.9.1
-> 本契约适用于 [OINK 1.9.1](/zh/release/1.9.1/)。
+> [!NOTE] OINK 1.9.2
+> 本契约适用于 [OINK 1.9.2](/zh/release/1.9.2/)。
 
 ## 权威来源与导航 {#authorities-and-navigation}
 

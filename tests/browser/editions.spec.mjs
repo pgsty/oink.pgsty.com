@@ -79,10 +79,15 @@ test('release-tag and current-version addresses redirect to their manuals', asyn
     ['/v1.9/docs/start/', '/docs/start/', 302],
     ['/v1.9.0/docs/start/', '/docs/start/', 302],
     ['/v1.9.1/docs/start/', '/docs/start/', 302],
+    ['/v1.9.2/docs/start/', '/docs/start/', 302],
     ['/v1.9.1/zh/docs/start/', '/zh/docs/start/', 302],
+    ['/v1.9.2/zh/docs/start/', '/zh/docs/start/', 302],
     ['/v1.9.1/index.md', '/index.md', 302],
+    ['/v1.9.2/index.md', '/index.md', 302],
     ['/v1.9.1/navigation.json', '/navigation.json', 302],
+    ['/v1.9.2/navigation.json', '/navigation.json', 302],
     ['/v1.9.1/zh/llms.txt', '/zh/llms.txt', 302],
+    ['/v1.9.2/zh/llms.txt', '/zh/llms.txt', 302],
   ]) {
     // Hugo applies file redirects to navigations. API requests omit this browser header.
     const response = await request.get(old, {

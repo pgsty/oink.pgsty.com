@@ -5,23 +5,23 @@ description: 仓库装配、配置、诊断、本地化、输出、性能、安�
 weight: 10
 icon: fa-solid fa-sitemap
 search_keywords: [OINK 架构, 仓库边界, 运行时, i18n, Docsy 语言, 输出格式, 安全, 无障碍, 性能]
-contract_status: v1.9.1
+contract_status: v1.9.2
 ---
 
-> [!NOTE] OINK 1.9.1
-> 本契约适用于 [OINK 1.9.1](/zh/release/1.9.1/)。
+> [!NOTE] OINK 1.9.2
+> 本契约适用于 [OINK 1.9.2](/zh/release/1.9.2/)。
 
 ## Hugo 工具链 {#hugo-toolchain}
 
-**OINK v1.9.1** 使用纯 CSS，已在 **Hugo 0.170+** 上测试（无需 Sass 编译器，也不区分 Extended 版）。
-CI 跟随 `latest` 构建，不测试更老版本 Hugo 的兼容性；开发和检查使用本机安装的 Hugo。
-`theme.toml` 与 `module.hugoVersion` 均不再声明最低 Hugo 版本（自 v1.8.0 起移除；v1.7.0 标签仍保留过该声明，Hugo 对此只发出告警）。
-详见[运行时依赖与 1.9.1 基线](#unreleased-dependencies)。
+**OINK v1.9.2** 使用纯 CSS，不声明 Hugo 最低版本。1.9.2 的兼容性回归覆盖
+Hugo 0.172.1 与 0.173.1；CI 跟随 `latest` 构建，开发和检查使用本机安装的 Hugo。
+`theme.toml` 与 `module.hugoVersion` 均不声明最低 Hugo 版本（自 v1.8.0 起移除；
+v1.7.0 标签仍保留过该声明，Hugo 对此只发出告警）。详见[运行时依赖与 1.9.2 基线](#unreleased-dependencies)。
 
 禁止启用 `--panicOnWarning` 或 `HUGO_PANICONWARNING`。告警保持可见并接受审阅。
 无效输入测试直接检查对应告警和安全降级产物。
 
-OINK v1.9.0 不含任何 Sass：样式表是纯 CSS，由 Hugo 拼接，见[纯 CSS 样式表的交付](#stylesheet-delivery)。
+OINK v1.9.2 不含任何 Sass：样式表是纯 CSS，由 Hugo 拼接，见[纯 CSS 样式表的交付](#stylesheet-delivery)。
 普通用户无需安装 Dart Sass、LibSass 或其他 Sass 程序，站点构建只需要 Hugo 这一个程序。
 1.5.1 及更早版本曾用 Hugo 内置 LibSass 编译主样式与 ReDoc 样式（需要 Hugo Extended 0.168.0 与 Go 1.27.3）。
 后续变更必须保持仅依赖 Hugo 的边界；要求、检查器与双语契约须同步修改，历史发布和研究记录保留当时的工具版本。
@@ -57,7 +57,7 @@ Hugo 类型 `docs`、`book`、`blog` 与 `swagger` 选择阅读外壳；
 会在 Page Store 中登记能力标志。覆盖时应选择范围最窄的 partial；若合并会改变
 Hugo 的查找优先级，即使几个基础模板看起来相似，也应保持分离。
 
-## 运行时依赖与 1.9.1 基线 {#unreleased-dependencies}
+## 运行时依赖与 1.9.2 基线 {#unreleased-dependencies}
 
 开发和 CI 均遵循 [Hugo 工具链](#hugo-toolchain)契约。
 样式表是由 Hugo 拼接的纯 CSS，消费站点的 SCSS 钩子已退役，

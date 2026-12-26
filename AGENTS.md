@@ -9,9 +9,10 @@ not a projection of a second theme-local document tree.
 
 ## Current baseline
 
-The active manual, Design contracts and bilingual release notes cover OINK
-v1.9.1. The `go.mod` pin and `tdVersion.latest` identify the published tag.
-Update them together after each release tag resolves on the Go proxy.
+The active manual, Design contracts and bilingual release notes prepare OINK
+v1.9.2. The published-pin build remains at v1.9.1 until the v1.9.2 tag
+resolves on the Go proxy. Update the pin and `tdVersion.latest` together
+with that tag.
 Validate sibling-checkout and published-pin builds separately.
 CLI documentation describes the separate local `0.1.0-dev` candidate. Recheck
 actual tags, module resolution and deployment before making release claims.
@@ -105,10 +106,10 @@ themselves; use the Make targets for local theme acceptance. The local `check`,
 do not clear inherited replacements or workspaces; use the published-pin
 commands below to establish release identity. Node >= 26.13.0 and npm >= 12.2.2
 are contributor test dependencies, not ordinary Hugo consumer requirements.
-Theme development and published-pin builds use the installed
-Hugo (tested on `0.170+`) and Go for module resolution; do not state a minimum
-Hugo version or prescribe a Go version for users, and do not test older Hugo
-releases in CI. The stylesheet is plain CSS in `assets/css/project.css` with no
+Theme development and published-pin builds use the installed Hugo and Go
+for module resolution. Do not state a minimum Hugo
+version or prescribe a Go version for users, and do not test older Hugo releases
+in CI. The v1.9.2 compatibility checks cover Hugo 0.172.1 and 0.173.1. The stylesheet is plain CSS in `assets/css/project.css` with no
 Sass compiler. Never enable `--panicOnWarning` or `HUGO_PANICONWARNING`.
 Warnings remain visible and are reviewed. CI uses Node 26.13.0, Hugo `latest`,
 and stable Go. The browser fixtures mount both versions; `test:versions` covers

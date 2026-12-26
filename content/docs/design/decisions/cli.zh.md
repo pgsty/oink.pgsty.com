@@ -603,7 +603,7 @@ Markdown 行号。
 
 CLI 不下载 Go 工具链，不安装软件包，不修改全局配置，也不启用遥测。
 
-主题使用纯 CSS 并已在 Hugo `0.170+` 上测试；早期面向 OINK 1.5.1 的 CLI 快照曾因 LibSass 要求 Hugo Extended。禁止启用 `--panicOnWarning` 或 `HUGO_PANICONWARNING`；告警保持可见。新建站点使用 CLI 独立维护的 Starter 快照，主题升级遵循[升级指南](/zh/docs/admin/upgrade/)。初始化站点保留普通 Hugo 输入，移除 CLI 后只需要站点文档要求的依赖。
+主题使用纯 CSS，不声明 Hugo 最低版本。OINK 1.9.2 的兼容性回归覆盖 Hugo 0.172.1 和 0.173.1；早期面向 OINK 1.5.1 的 CLI 快照曾因 LibSass 要求 Hugo Extended。禁止启用 `--panicOnWarning` 或 `HUGO_PANICONWARNING`；告警保持可见。新建站点使用 CLI 独立维护的 Starter 快照，主题升级遵循[升级指南](/zh/docs/admin/upgrade/)。初始化站点保留普通 Hugo 输入，移除 CLI 后只需要站点文档要求的依赖。
 
 ## 已撤下本地 Studio {#studio}
 

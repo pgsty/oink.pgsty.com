@@ -1,15 +1,15 @@
 ---
 title: OINK migration boundary
 linkTitle: Migration boundary
-description: Supported source, configuration, and validation boundaries for OINK migration, including upgrades through 1.9.1.
+description: Supported source, configuration, and validation boundaries for OINK migration, including upgrades through 1.9.2.
 weight: 50
 icon: fa-solid fa-code-compare
 search_keywords: [OINK migration contract, 0.4 migration, 0.5 migration, configuration rename, migration toolkit]
-contract_status: v1.9.1
+contract_status: v1.9.2
 ---
 
-> [!NOTE] OINK 1.9.1
-> This contract applies to [OINK 1.9.1](/release/1.9.1/).
+> [!NOTE] OINK 1.9.2
+> This contract applies to [OINK 1.9.2](/release/1.9.2/).
 
 This page defines the maintainer migration toolkit and configuration boundaries.
 See [Upgrade](/docs/admin/upgrade/) for the reader-facing upgrade guide.
@@ -52,11 +52,11 @@ After publishing a theme release, inventory maintained consumer checkouts and up
 It does not recurse into archives, generated sites, caches, or theme fixtures.
 
 OINK has included the tool since 1.2.0. Run these commands from the theme
-checkout to inventory consumers and upgrade them to 1.9.1.
+checkout to inventory consumers and upgrade them to 1.9.2.
 
 ```sh
-python3 bin/update-consumers.py v1.9.1 --roots ~/www ~/pgsty
-python3 bin/update-consumers.py v1.9.1 --roots ~/www ~/pgsty --write --check --check-appearance
+python3 bin/update-consumers.py v1.9.2 --roots ~/www ~/pgsty
+python3 bin/update-consumers.py v1.9.2 --roots ~/www ~/pgsty --write --check --check-appearance
 ```
 
 The first command only reports adoption.
@@ -163,6 +163,6 @@ They add no content type. Immersive reading remains on the ordinary blog shell.
 Enable Goldmark unsafe rendering, block attributes, and standalone block images as specified in the [component contract](/docs/design/components/).
 Enable passthrough explicitly for `\(...\)`, `\[...\]`, or `$$...$$`. Hugo does not merge theme markup configuration.
 
-Run the smallest source and output checks for the changed contract with the installed Hugo (tested on `0.170+`).
+Run the smallest source and output checks for the changed contract with the installed Hugo. The v1.9.2 checks cover Hugo 0.172.1 and 0.173.1.
 For runtime changes, also run JS tests. Run production root and subpath builds.
 For maintained sites, inspect representative EN/ZH Docs and Blog routes at desktop and narrow widths.

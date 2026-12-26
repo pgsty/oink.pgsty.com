@@ -19,10 +19,9 @@ bulk, dry run first. Do the work on a branch, so that abandoning an upgrade
 costs nothing but the branch.
 
 > [!IMPORTANT] Upgrade Hugo and OINK together
-> OINK 1.6.0 and newer use plain CSS and are tested on Hugo 0.170+, so the
-> build compiles nothing. OINK 1.5.1 and older need Hugo's Extended edition,
-> which ended with Hugo 0.169, so a site on an older release cannot follow
-> Hugo past 0.169 until it upgrades; see
+> OINK 1.6.0 and newer use plain CSS and declare no minimum Hugo release.
+> OINK 1.9.2 was regression-tested with Hugo 0.172.1 and 0.173.1. OINK 1.5.1
+> and older need Hugo's Extended edition because they compile Sass; see
 > [Staying on 1.5.1 or older](#hugo-extended).
 
 ## Read the release notes first {#release-notes}
@@ -37,6 +36,42 @@ the target:
 They tell you which content needs editing, which configuration keys are gone
 and which defaults changed, so a page that looks different after the upgrade
 comes with an explanation.
+
+## Upgrading to 1.9.2 {#after-1-9-2}
+
+[1.9.2](/release/1.9.2/) is a compatibility patch for Hugo 0.173. It keeps
+OINK's Hugo 0.172.1 routing and mount behavior. If a 1.9.1 site fails with
+`access to internal type *hugofs.FileMeta is not allowed in templates`, upgrade
+the theme before changing content or configuration.
+
+### Replace the Hugo 0.173-incompatible theme {#hugo-0173}
+
+Update the module after the v1.9.2 tag is published and resolves through the Go
+proxy:
+
+```bash {title="Terminal"}
+hugo mod get github.com/pgsty/oink@v1.9.2
+hugo mod tidy
+hugo mod graph | grep github.com/pgsty/oink
+```
+
+Most sites need no front matter or configuration migration. The fix removes
+template access to Hugo's internal file metadata and filesystems, normalizes
+alias paths before link and role checks, and reads default directories and
+mounts from the project's configuration when Hugo does not expose its merged
+settings to templates.
+
+Sites that copied or overrode theme partials should compare those files with
+v1.9.2 and remove direct access to `.File.FileInfo.Meta`, internal Hugo
+configuration, or Hugo filesystems. Rebuild with `GOWORK=off`,
+`HUGO_MODULE_WORKSPACE=off` and no `HUGO_MODULE_REPLACEMENTS` before deploying.
+Review the actual output when using nonstandard config overlays, filtered mounts,
+or sources outside the project.
+
+The release also preserves role and version prefixes in navigation, search and
+page actions, audits rendered unlisted mounted pages, keeps strict diagnostics
+collecting multiple missing links, and avoids evicting large reading-order
+caches with empty child lists. These changes require no site-side migration.
 
 ## Upgrading to 1.9.1 {#after-1-9}
 
@@ -265,7 +300,7 @@ Bootstrap's JavaScript and Lunr, which is what lets Hugo 0.170 and newer
 build the theme. Read the [1.6.0 release notes](/release/1.6.0/), then check
 each item:
 
-- **Toolchain.** Use a current Hugo release (tested on `0.170+`; no Extended edition or Sass compiler needed). Remove `extended: true` from CI workflows once every branch you build uses OINK 1.6.0 or newer.
+- **Toolchain.** Use a current Hugo release. OINK 1.6.0 and newer need no Extended edition or Sass compiler. Remove `extended: true` from CI workflows once every branch you build uses OINK 1.6.0 or newer.
 - **Stylesheets.** Convert retired `assets/scss/_*_project*.scss` files to plain CSS in `assets/css/project.css`, change hard-coded `/scss/*.css` paths to `/css/*.css`, and switch custom-shell layouts to `partial "css/bundle.html"`. See [Retired SCSS hooks](#sass-hooks).
 - **Bootstrap JavaScript.** Remove dependencies on a theme-provided `window.bootstrap` or on `data-bs-toggle` hooks, listen for `td:tab-shown` instead of `shown.bs.tab` on Landing download tabs, and change `.dropdown-menu` selectors on version lists to `.td-version-menu__list`. See [Bootstrap's JavaScript](#bootstrap-script).
 - **Local search.** Remove site-script dependencies on `window.lunr` and call `OinkSearchEngine.create(documents, maxResults)`. A `content` index over 2 MiB now moves page text into `offline-search-body.<lang>.json`. See [Local search without Lunr](#search-engine).

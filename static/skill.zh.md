@@ -5,13 +5,13 @@ description: "Oink 建站：用 OINK 主题（github.com/pgsty/oink，文档 oin
 
 # Oink 建站
 
-> OINK 建站技能的公开版：<https://oink.pgsty.com/skill.zh.md> · English：<https://oink.pgsty.com/skill.md>。保存为技能目录 `oink-site/` 下的 `SKILL.md`，或直接把地址交给任何 agent。本文更新于 2026-12-12，对应 OINK v1.9.1。
+> OINK 建站技能的公开版：<https://oink.pgsty.com/skill.zh.md> · English：<https://oink.pgsty.com/skill.md>。保存为技能目录 `oink-site/` 下的 `SKILL.md`，或直接把地址交给任何 agent。本文更新于 2026-12-26，对应 OINK 1.9.2 发布候选。
 
 这份文件是一张地图，不是说明书。它告诉你 OINK 能提供什么、哪些真实站点和你要建的站点相像、每项任务该读文档的哪一页。细节都在那些站点和文档里：需要时再去打开，其间的事情交给你自己判断。
 
 ## OINK 是什么
 
-OINK 是本地优先的 Hugo 模块主题，硬分叉自 Docsy。一个 OINK 站点就是普通的 Hugo 仓库：一份配置文件、一个固定 `github.com/pgsty/oink@<tag>` 的 `go.mod`、`content/`、`data/`，以及可选的 `assets/` 和 `layouts/`。用 Hugo 构建（已在 0.170+ 上测试），Go 负责拉取模块；不需要 Node、npm、Sass 或 CDN。
+OINK 是本地优先的 Hugo 模块主题，硬分叉自 Docsy。一个 OINK 站点就是普通的 Hugo 仓库：一份配置文件、一个固定 `github.com/pgsty/oink@<tag>` 的 `go.mod`、`content/`、`data/`，以及可选的 `assets/` 和 `layouts/`。用 Hugo 构建，Go 负责拉取模块；不需要 Node、npm、Sass 或 CDN。OINK 1.9.2 候选版已用 Hugo 0.172.1 和 0.173.1 验证。
 
 可以用上的东西：
 

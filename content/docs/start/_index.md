@@ -32,13 +32,13 @@ one prompt to an AI coding agent to build your own site.
 
 ## Prerequisites {#tools}
 
-You need Git, Go, and Hugo (tested on `0.170+`). Go is required because Hugo
-fetches the theme as a Go module; building an OINK site never needs Node.js,
-npm or a Sass compiler.
+You need Git, Go, and Hugo. Go is required because Hugo fetches the theme
+as a Go module; building an OINK site never needs Node.js, npm or a Sass
+compiler. The OINK 1.9.2 release was checked with Hugo 0.172.1 and 0.173.1.
 
 ```console
 $ hugo version
-hugo v0.170.1+withdeploy darwin/arm64
+hugo v0.173.1+withdeploy darwin/arm64
 ```
 
 On macOS, `brew install git go hugo` installs all three. On Linux and Windows,

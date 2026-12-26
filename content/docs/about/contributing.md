@@ -4,7 +4,7 @@ linkTitle: Contributing
 description: Report a problem or send a fix to the repository that owns it, with the checks a theme or documentation change needs before review.
 weight: 40
 icon: fa-solid fa-code-pull-request
-search_keywords: [contributing, contributors, pull request, bug report, translation, OINK 1.9.1]
+search_keywords: [contributing, contributors, pull request, bug report, translation, OINK 1.9.2]
 ---
 
 Bug reports, corrections, translations and focused pull requests are all
@@ -43,9 +43,9 @@ site's checks build against the sibling theme checkout:
 └── oink.pgsty.com/
 ```
 
-Use Hugo (tested on `0.170+`) and Go for Hugo Modules; the theme declares no
-minimum Hugo release, and its CI tests against `latest` without maintaining
-older-Hugo compatibility jobs. The site's
+Use the installed Hugo and Go for Hugo Modules. The theme declares no
+minimum Hugo release, its CI tests against `latest`, and the v1.9.2 release
+validation covers Hugo 0.172.1 and 0.173.1. The site's
 regression tests also need Node.js 26.13.0 and npm 12.2.2 or newer, although
 no theme or site build uses them. Before you start, read each repository's
 `AGENTS.md`, this site's `WRITING.md` and `TRANSLATION.md`, and the

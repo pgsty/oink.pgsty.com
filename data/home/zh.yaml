@@ -118,7 +118,7 @@ capabilities:
     - ref: 03 / 本地优先
       title: 使用 Hugo 构建
       url: docs/about/features/
-      motto: 纯 CSS，内置资源，Hugo 0.170+
+      motto: 纯 CSS，内置资源，使用当前 Hugo
       bullets:
         - '一条 [**hugo**](https://gohugo.io/) 命令完成全部构建'
         - '[无需 **npm install**、Sass 编译器或 PostCSS 构建](docs/about/features/)'
@@ -318,8 +318,8 @@ faq:
         读者可以并排对照同一页面的两个版本、分享指定版本的链接，也可以按提示打开已有译文。
     - question: 哪里需要 Node.js、npm 或打包器吗？
       answer: >-
-        不需要。站点只依赖 Hugo 与纯 CSS 构建（已在 0.170+ 上测试），无需 Sass 编译器、
-        Node.js、npm 或打包器。以 Hugo Module 方式引入主题时需要 Go；使用离线归档或
+        不需要。站点只依赖 Hugo 与纯 CSS 构建，不要求 Sass 编译器、Node.js、npm 或打包器。
+        OINK 不声明 Hugo 最低版本。1.9.2 已用 Hugo 0.172.1 和 0.173.1 验证。以 Hugo Module 方式引入主题时需要 Go；使用离线归档或
         Git submodule 时不需要 Go。浏览器脚本随主题分发，只在用到时加载。
       open: true
     - question: 我有一个 Docsy 站，迁移有多难？
