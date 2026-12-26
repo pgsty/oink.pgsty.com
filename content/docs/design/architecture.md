@@ -258,7 +258,11 @@ Paper reading pages request the core rules. Offering all six presets adds the pa
 
 A rooted version-menu URL that opens a section published by the current edition leaves links into that manual local. Extensionless files in static mounts count as published files. A custom head should call `partial "head-css.html" .` per page. The older site-wide cached call includes both layout styles for compatibility.
 
-Hugo template access to mounted files and build flags has fallbacks. Search uses synchronous assembly when it cannot establish that deferring is safe, including URL-rewriting builds. A weekly CI canary builds upstream Hugo and checks edition routing and search.
+Hugo 0.173 restricts access to internal file metadata and filesystems. OINK uses the page’s physical filename and `hugo.Deps` to distinguish dependency content from site-owned sources. It converts HTML aliases to paths in the publish tree before checking links and role boundaries. Hugo 0.173 includes the deployment path in `Page.Aliases` and omits the language directory of a multihost build. Hugo 0.172.1 already returns publish paths.
+
+The default site’s HTML home identifies role and version prefixes. If the home is disabled, OINK reads the default-directory settings from project configuration. The same fallback supplies `disableAliases`, `uglyURLs`, theme and content directories, and local static and content mounts. It reads conventional `hugo` or `config` files in the project root and under `config/_default` and `config/<environment>`, including split `module` files. Hugo does not expose its merged mount table to templates. For nonstandard `--config` overlays, filtered mounts or sources outside the project, verify the actual published tree with its build log. OINK also checks unlisted HTML and Markdown pages as it renders them. When a role consists entirely of unlisted pages outside the discoverable mounts, site collections can still make that role appear empty in navigation. Give the role a listed entry page and verify static directory indexes before deployment.
+
+Search uses synchronous assembly when Hugo cannot expose the flags needed for safe deferral. Strict link diagnostics continue after each missing destination and the logged errors fail the build. The weekly Hugo canary checks edition routing and search.
 
 Published v1.5.1 fails on Hugo 0.170, because Hugo then
 requires Dart Sass. The [upgrade guide](/docs/admin/upgrade/#sass-hooks)
@@ -491,7 +495,8 @@ Ordinary Hugo builds run no publication steps. PDF remains derived from Print, r
 Performance rules:
 
 - Do not walk `.Site.Pages` for every page if a site-level resource or `partialCached` result can perform the work.
-- For the stock local-search index, the ordinary HTML shell prepares records in parallel after rendering page content. One worker consumes the site’s prepared records and resolves the resources during its render. Deferred dialogs read those resources after publishing. Watched builds, HTML build statistics, and calls through an enclosing partial use synchronous resolution. Keep consumer partials composable across these rendering contexts.
+- Stop navigation traversal at regular pages. Caching an empty child list for every article in a large section can evict the reading order and search index.
+- When Hugo exposes the build settings needed for safe deferral, the HTML shell prepares stock search records in parallel as pages render. One worker assembles the index and deferred dialogs read it after publication. Hugo 0.173, watched builds, HTML build statistics, and calls through an enclosing partial use synchronous resolution. Keep consumer partials composable across these rendering contexts.
 - Render `.Content` once. Read Page Store flags only after rendering it.
 - Emit correct markup. Do not scan the DOM to repair it.
 - Group browser work by resource URL, not DOM instance.
