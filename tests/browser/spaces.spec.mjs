@@ -1,5 +1,12 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+
+// The current guide follows the site pin. The archived guide stays on v1.8.0.
+const goMod = readFileSync(new URL('../../go.mod', import.meta.url), 'utf8');
+const pin = goMod.match(/^\s*(?:require\s+)?github\.com\/pgsty\/oink\s+(\S+)/m)?.[1];
+if (!pin) throw new Error('Missing OINK module pin in go.mod');
+const currentTheme = `github.com/pgsty/oink@${pin}`;
 
 const guide = 'docs/start/from-scratch/';
 const header = '.td-nav-util-zone';
@@ -147,14 +154,14 @@ test('version Duo View sets the archived Chinese manual beside the current one a
   await expect(source.locator('.td-content').first()).toContainText('github.com/pgsty/oink@v1.8.0');
   await expect(source.locator('.td-ribbon--version')).toContainText('v1.8');
   await expect(source.locator('.td-ribbon--version')).toBeHidden();
-  await expect(target.locator('.td-content').first()).toContainText('github.com/pgsty/oink@v1.9.1');
+  await expect(target.locator('.td-content').first()).toContainText(currentTheme);
   await expect(target.locator('.td-ribbon--version')).toHaveCount(0);
   await expect(sync).toBeEnabled();
   await expect(target.locator('html')).toHaveAttribute('lang', 'zh-CN');
   await dialog.locator('[data-td-compare-language]').click();
   await dialog.getByRole('option', { name: 'English' }).click();
   await expect(target.locator('html')).toHaveAttribute('lang', 'en-US');
-  await expect(target.locator('.td-content').first()).toContainText('github.com/pgsty/oink@v1.9.1');
+  await expect(target.locator('.td-content').first()).toContainText(currentTheme);
   await expect(sync).toBeEnabled();
   const paths = page.frames().filter(frame => frame.url().includes('oink_compare_pane=1'))
     .map(frame => new URL(frame.url()).pathname);
@@ -240,7 +247,7 @@ test.describe('at 320px on a touch screen', () => {
     await expect(list).toBeHidden();
     await dialog.locator('.td-compare__tab').nth(1).tap();
     const target = page.frameLocator('[data-td-compare-frame="1"]');
-    await expect(target.locator('.td-content').first()).toContainText('github.com/pgsty/oink@v1.9.1');
+    await expect(target.locator('.td-content').first()).toContainText(currentTheme);
     await expect(target.locator('.td-ribbon--version')).toHaveCount(0);
     const body = await dialog.locator('[data-td-compare-side="1"] .td-compare__body').boundingBox();
     expect(body.height).toBeGreaterThanOrEqual(160);
