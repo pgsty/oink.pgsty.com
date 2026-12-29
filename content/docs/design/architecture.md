@@ -496,6 +496,8 @@ Performance rules:
 - Do not walk `.Site.Pages` for every page if a site-level resource or `partialCached` result can perform the work.
 - Stop navigation traversal at regular pages. Caching an empty child list for every article in a large section can evict the reading order and search index.
 - When Hugo exposes the build settings needed for safe deferral, the HTML shell prepares stock search records in parallel as pages render. One worker assembles the index and deferred dialogs read it after publication. Hugo 0.173, watched builds, HTML build statistics, and calls through an enclosing partial use synchronous resolution. Keep consumer partials composable across these rendering contexts.
+- **Unreleased.** Synchronous callers share one built-in search index per base URL, language, version and role in a build. Hugo can evict a cached partial while it is still running. A private Hugo Pipes target coordinates concurrent requests, and the site store retains the finished resources. Reuse ends when Hugo replaces the site's page collection on rebuild. `bin/check-search.py` checks assembly counts under cache pressure and verifies that watched pages follow changes to body text and keywords.
+- **Unreleased.** On Hugo 0.173 the project mount scan collects each virtual content path once, even when several source trees provide it. Only the candidate paths are shared. Each site resolves them with its own `GetPage` and checks ownership and publication, including pages with `build.list: never`.
 - Render `.Content` once. Read Page Store flags only after rendering it.
 - Emit correct markup. Do not scan the DOM to repair it.
 - Group browser work by resource URL, not DOM instance.
