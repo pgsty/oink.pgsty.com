@@ -100,8 +100,9 @@ it finds:
 {.fields}
 
 `favicon.ico`, `favicon.svg` and `apple-touch-icon.png` are enough for every
-browser. A file with a size in its name must be square (`NxN`); the theme
-ignores any other.
+browser. A file with a size in its name must be square (`NxN`), with the size
+written as a plain number from 1 to 99999, such as `16x16`. The theme ignores
+any other name without a warning, including `08x08`.
 
 Other head metadata, such as a Web App Manifest, goes in
 `layouts/_partials/hooks/head-end.html`. To look in another directory or

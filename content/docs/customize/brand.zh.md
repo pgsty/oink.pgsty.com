@@ -74,7 +74,7 @@ favicon 没有配置项。主题在站点的 `static/` 目录里查找约定的�
 | `static/apple-touch-icon-180x180.png` | `rel="apple-touch-icon"`，带 `sizes` |
 {.fields}
 
-有 `favicon.ico`、`favicon.svg` 和 `apple-touch-icon.png` 三个文件，所有浏览器就都够用了。文件名带尺寸的必须是正方形（`NxN`），否则主题会忽略它。
+有 `favicon.ico`、`favicon.svg` 和 `apple-touch-icon.png` 三个文件，所有浏览器就都够用了。文件名带尺寸的必须是正方形（`NxN`），尺寸写成 `16x16` 这样的普通数字，范围是 1 至 99999。其它写法（包括 `08x08`）主题一律忽略，也不告警。
 
 Web App Manifest 等其它 head 元数据写在 `layouts/_partials/hooks/head-end.html` 里。要换查找目录或接受其它文件名，在站点里覆盖 `layouts/_partials/favicons.html`。
 

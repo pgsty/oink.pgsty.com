@@ -211,6 +211,25 @@ test('theme ignores a non-square favicon PNG variant', () => {
   );
 });
 
+// A size written with a leading zero, a zero size or a number past 99999 is not
+// a conventional name. Reading one as a number used to stop the
+// build, or link a different file twice.
+test('theme ignores favicon sizes that are not canonical numbers', () => {
+  const huge = '9'.repeat(20);
+  for (const prefix of ['favicon', 'apple-touch-icon']) {
+    const links = buildSiteFavicons(undefined, 'http://localhost/', [
+      ...['32', '16', '8', '1', '99999', '100000', '08', '010', '0', huge].map(
+        (size) => `${prefix}-${size}x${size}.png`,
+      ),
+      `${prefix}-08x8.png`,
+    ]);
+    assert.deepEqual(
+      [...links.matchAll(/href="([^"]+)"/g)].map((m) => m[1]),
+      ['1', '8', '16', '32', '99999'].map((size) => `/${prefix}-${size}x${size}.png`),
+    );
+  }
+});
+
 // A sized apple-touch-icon variant stands on its own: it is linked with its
 // sizes even when the unsized apple-touch-icon.png is absent.
 test('theme links a sized apple-touch-icon without the unsized file', () => {

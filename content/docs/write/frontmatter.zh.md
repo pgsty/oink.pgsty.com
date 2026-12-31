@@ -47,7 +47,7 @@ cascade:
 | --- | --- | --- | --- |
 | `title` | 字符串 | — | 页面大标题、浏览器标题与搜索结果标题。每页必写 |
 | `linkTitle` | 字符串 | `title` | 侧栏、面包屑导航、翻页器与卡片里的短名 |
-| `description` | 字符串 | — | 一句话摘要，用于栏目卡片、搜索摘要与 `meta description`；博客页还会把它渲染成正文上方的导语 |
+| `description` | 字符串 | — | 一句话摘要，用于栏目卡片、搜索摘要与 `meta description`；博客页还会把它渲染成正文上方的导语。写成一段行内文字，不要分段或使用脚注。导语、栏目列表与卡片、作者资料页和 Print 中的 Markdown 链接都以本页为基准解析 |
 | `weight` | 整数 | `0` | 同级排序，建议用 10 的倍数；`0`（不写）排在所有写了 weight 的页面之后，见[组织内容](/zh/docs/write/organize/#weight) |
 | `draft` | 布尔 | `false` | 草稿不会进入构建产物，用 `hugo server -D` 预览，见[编写页面](/zh/docs/write/pages/#drafts) |
 | `date` | 日期 | — | 博客日期与发布页的排序依据。日期在未来的页面默认不构建 |
