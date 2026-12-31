@@ -78,6 +78,58 @@ test('broken Book and Case targets and fragments fail in both languages', () => 
   });
 });
 
+test('repeated targets keep every source page and their own base path', () => {
+  fixture((publicRoot) => {
+    writeHtml(publicRoot, 'one/peer/index.html', '<h2 id="present">Peer</h2>');
+    for (const source of ['one/index.html', 'two/index.html']) {
+      writeHtml(
+        publicRoot,
+        source,
+        '<a href="/gone/">Shared</a><a href="/gone/#part">Shared fragment</a>' +
+          '<a href="/one/peer/#present">Valid</a><a href="/one/peer/#absent">Fragment</a>' +
+          '<a href="peer/">Relative</a>',
+      );
+    }
+
+    const result = check(publicRoot);
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stdout, /3 pages; 10 internal links; 4 fragments/);
+    assert.deepEqual(result.stderr.trim().split('\n').sort(), [
+      'missing fragment: /one/peer/#absent (from /one/, /two/)',
+      'missing target: /gone/ (from /one/, /two/)',
+      'missing target: /gone/#part (from /one/, /two/)',
+      'missing target: /two/peer/ (from /two/)',
+    ]);
+  });
+});
+
+test('queries, encoded paths and redirects keep one diagnostic per address', () => {
+  fixture((publicRoot) => {
+    writeHtml(publicRoot, '中文/index.html', '<h2 id="部分">Encoded</h2>');
+    writeHtml(publicRoot, 'a b/index.html', '<h2 id="part">Space</h2>');
+    writeHtml(publicRoot, 'old/index.html', '<meta http-equiv="refresh" content="0; url=/a%20b/">');
+    const links =
+      '<a href="/%E4%B8%AD%E6%96%87/#%E9%83%A8%E5%88%86">Encoded</a><a href="/中文/">Literal</a>' +
+      '<a href="/a%20b/?q=1#part">Query</a><a href="/a%20b/?q=2#gone">Fragment</a>' +
+      '<a href="/old/">Redirect</a><a href="/old/#part">Redirect fragment</a>' +
+      '<a href="/%ZZ/">Invalid</a><a href="/gone/?q=1">Missing</a><a href="/gone/?q=2">Again</a>';
+    // Five pages share every address; the report names three and counts the rest.
+    const sources = ['p1', 'p2', 'p3', 'p4', 'p5'];
+    for (const source of sources) writeHtml(publicRoot, `${source}/index.html`, links);
+
+    const result = check(publicRoot);
+    assert.equal(result.status, 1, result.stdout);
+    assert.match(result.stdout, /7 pages; 45 internal links; 20 fragments/);
+    const from = '(from /p1/, /p2/, /p3/, +2 more)';
+    assert.deepEqual(result.stderr.trim().split('\n'), [
+      `missing fragment: /a%20b/#gone ${from}`,
+      `missing fragment: /old/#part ${from}`,
+      `missing target: /%ZZ/ ${from}`,
+      `missing target: /gone/ ${from}`,
+    ]);
+  });
+});
+
 test('intentional opt-outs and generated HTML sources remain excluded', () => {
   fixture((publicRoot) => {
     writeHtml(

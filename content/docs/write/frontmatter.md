@@ -65,7 +65,7 @@ Every page uses a few of these, and `title` is the one it cannot do without.
 | --- | --- | --- | --- |
 | `title` | string | — | Page heading, browser title and search result title. Required on every page |
 | `linkTitle` | string | `title` | Short name in the sidebar, breadcrumbs, pager and cards |
-| `description` | string | — | One-sentence summary for section cards, search snippets and `meta description`. Blog pages also show it as an introduction above the body |
+| `description` | string | — | One-sentence summary for section cards, search snippets and `meta description`. Blog pages also show it as an introduction above the body. Write it as one paragraph of inline text, without footnotes. Markdown links in an introduction, a section list or card, an author profile or Print resolve from this page |
 | `weight` | integer | `0` | Order among siblings; use multiples of 10. `0` (unset) sorts after every page with a weight. See [Organizing content](/docs/write/organize/#weight) |
 | `draft` | boolean | `false` | A draft never reaches the build output; preview it with `hugo server -D`. See [Writing pages](/docs/write/pages/#drafts) |
 | `date` | date | — | Blog date and release-page sort key. A future date keeps the page out of the build by default |

@@ -91,6 +91,12 @@ outputs:
   home: [HTML, markdown, LLMS]
 ```
 
+v1.9.2 之后的版本还会在每个页面的 `<head>` 中写明这个文件的地址，agent 从任意一篇文章出发，都能找到对应语言和版本的索引。Print、`404.html`、设置 `index: false` 的角色，以及没有内容的语言、版本或角色都不输出这条链接：
+
+```html
+<link rel="describedby" type="text/plain" href="https://oink.pgsty.com/zh/llms.txt">
+```
+
 多语言站点每种语言各一份：[`/llms.txt`](/llms.txt) 与 [`/zh/llms.txt`](/zh/llms.txt)，内容都由站点结构自动生成：
 
 ```text {title="/zh/llms.txt（节选）"}
@@ -339,7 +345,7 @@ curl -fsS "${BASE_URL}docs/llms-full.txt" | head -3
 
 - 主题生成四种机器可读文件：每页的 `.md`、`llms.txt`，以及需要显式打开的、每个顶层栏目一份的 `llms-full.txt` 与每种语言一份的 `navigation.json`。站点地图仍是 Hugo 自己的 `sitemap.xml`。
 - 全文包属于顶层栏目，没有整站一份的 `llms-full.txt`。想读全站的 agent，就逐个读 `llms.txt` 列出的栏目全文包。
-- `LLMS`、`LLMSFULL`、`NAVJSON` 既没有 `<head>` 里的 alternate 链接，也没有对应的页面操作；agent 通过约定的路径和 `llms.txt` 里的条目找到它们。
+- `LLMS`、`LLMSFULL`、`NAVJSON` 既没有 `rel="alternate"` 链接，也没有对应的页面操作；agent 通过约定的路径或 `rel="describedby"` 找到 `llms.txt`，再从其中的条目找到另外两种。
 - 让页面 URL 本身在客户端发送 `Accept: text/markdown` 时返回 Markdown，属于内容协商，要由 Web 服务器或托管平台来做，不在主题范围内。
 - Markdown 输出基于 **源码** 生成：只在浏览器里绘制的内容（例如运行时渲染的图表）在 `.md` 里是围栏源码，而不是图。
 

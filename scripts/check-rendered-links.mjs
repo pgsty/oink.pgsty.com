@@ -72,7 +72,16 @@ function pageUrl(file) {
   return `/${name.replace(/index\.html$/, '')}`;
 }
 
+// Every page repeats the navbar, sidebar and footer links, so most lookups ask
+// for a path already answered. The published tree does not change during a run.
+const targetFiles = new Map();
+
 function localFile(pathname) {
+  if (!targetFiles.has(pathname)) targetFiles.set(pathname, findFile(pathname));
+  return targetFiles.get(pathname);
+}
+
+function findFile(pathname) {
   let decoded;
   try {
     decoded = decodeURIComponent(pathname);

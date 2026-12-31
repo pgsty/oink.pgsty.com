@@ -120,6 +120,15 @@ outputs:
   home: [HTML, markdown, LLMS]
 ```
 
+Releases after v1.9.2 also name the file in the `<head>` of every page, so an
+agent that starts from any article can find the index for its language and
+version. Print, `404.html`, roles with `index: false`, and any language, version
+or role without content leave the link out:
+
+```html
+<link rel="describedby" type="text/plain" href="https://oink.pgsty.com/llms.txt">
+```
+
 A multilingual site gets one per language, [`/llms.txt`](/llms.txt) and
 [`/zh/llms.txt`](/zh/llms.txt), each generated from the site's structure:
 
@@ -440,7 +449,7 @@ Then check four things:
 
 - The theme produces four kinds of machine-readable file: a `.md` per page, `llms.txt`, and, when you enable them, `llms-full.txt` per top-level section and `navigation.json` per language. `sitemap.xml` remains Hugo's own.
 - Bundles belong to top-level sections, and there is no whole-site `llms-full.txt`. An agent that wants everything reads the section bundles that `llms.txt` lists.
-- `LLMS`, `LLMSFULL` and `NAVJSON` get no `<head>` alternate link and no page action. Agents find them at their conventional paths and through `llms.txt`.
+- `LLMS`, `LLMSFULL` and `NAVJSON` get no `rel="alternate"` link and no page action. Agents find `llms.txt` at its conventional path or through `rel="describedby"`, and the other two through `llms.txt`.
 - Serving Markdown from the page URL itself when a client sends `Accept: text/markdown` is content negotiation, which belongs to your web server or host, not the theme.
 - The Markdown output is built from the **source**, so anything drawn only in the browser, such as a chart rendered at runtime, appears in the `.md` as its fence source, not as a picture.
 
