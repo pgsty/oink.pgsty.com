@@ -204,12 +204,20 @@ params:
 image_zoom: false
 ```
 
-With zoom on, block images, figures and gallery images that have alt text
-become buttons that open the full image in a native `<dialog>`; <kbd>Esc</kbd>
-closes it and returns focus to the image. This page turns zoom on in its front
-matter, so you can click any image above. The button's label exists only for
-screen readers, so copying the article copies the images and captions and no
-button text.
+Open a block image, figure or gallery item with alt text to see the original
+in a dialog. Try a screenshot above. Copying the article preserves the images
+and captions without adding control labels.
+
+**Unreleased.** Use the previous and next buttons or the left and right arrow
+keys to step through the article's images, even across headings. Each
+[gallery](/docs/components/gallery/#zoom) stays in its own group. The counter
+shows your position. Navigation stops at either end and disappears for a
+single image. The arrow directions reverse in right-to-left languages.
+
+The group includes the images visible when you open it, even those further
+down the page. To include a collapsed image, expand its section first.
+Press <kbd>Esc</kbd>, click Close or click the backdrop to return focus to
+the image you opened, even after several steps.
 
 Inline images, decorative images with empty alt text, linked images and
 images marked `data-no-zoom` never zoom. The zoom script loads only on pages
@@ -281,8 +289,7 @@ itself.
 - Only resources can be processed, so move an image that needs processing from
   `static/` into the page bundle or `assets/`.
 - Remote images are never downloaded at build time.
-- Zoom has no drag, pan or previous / next control; show a set of related
-  images as a [gallery](/docs/components/gallery/).
+- For swipe navigation and panning, use an [Expo album](/docs/write/expo/).
 
 ## Related {#related}
 

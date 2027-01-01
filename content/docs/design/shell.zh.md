@@ -625,6 +625,12 @@ term 图标；可点击徽章在 hover 或 focus 时才取得当前分区的强�
 默认文章分类法徽章会排除保留的 `authors` 与 `series`，因为专属界面已经展示
 它们。显式设置 `params.taxonomy.page_header` 可以恢复任意一项。
 
+## 正文扩展点 {#content-hooks}
+
+**尚未发布。** Docs 与 Book 的默认文章和列表模板，以及 Blog 的默认文章模板，依次渲染页头、`.Render "_td-content-after-header"`、`partial "content/render.html" .`、`partial "hooks/content-end.html" .`、子页索引（如有）和 `page-end.html`。两个扩展点均接收当前页面。原有前置入口保留 Hugo 的视图查找方式和默认 Book 草稿提示。新 partial 默认留空，即使正文为空也只调用一次。覆盖时不得再次渲染正文。
+
+博客列表、Swagger、Expo、打印页、Markdown、RSS、搜索和 Agent 索引均不调用新入口。站点若覆盖了外层模板，须自行保留调用。`bin/check-shell.py` 检查顺序、上下文和输出隔离。
+
 ## 博客索引与页面组合 {#blog-indexes-and-page-composition}
 
 博客分区索引使用 `params.ui.blog_index`：默认的 `list`、`cards` 与 `gallery` 都按最新

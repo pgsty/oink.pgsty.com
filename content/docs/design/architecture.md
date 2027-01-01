@@ -451,6 +451,16 @@ Large third-party UMD files stay separate. Unused feature runtimes remain absent
 
 **Unreleased.** When a site publishes `llms.txt`, each reading page names it in `<head>` with `<link rel="describedby" type="text/plain">`, the relation that [llms.txt v2.1](https://llmstxt.org/) recommends. `seo/llms-index.html` reads the output of the home page in the same language, version and role; none stands in for another. Print, `404.html`, redirect documents, sites whose home writes no document, and roles with `index: false` carry no link. Neither does a combination of language, version and role that publishes no content, although Hugo still writes its taxonomy pages and an `llms.txt`. A default role whose home comes from Landing data alone counts as published. Page and site `noindex` addresses search engines and does not affect the link. `LLMS` stays `notAlternative` because it describes the site and not the page. `bin/check-agent-indexes.py` owns this check.
 
+A [guide at the site root](/docs/customize/layout/#docs-at-root) needs a
+rendered Home for `LLMS` and `NAVJSON`. A section writing `/` cannot provide
+those Home outputs when Home uses `build.render: link`. Mounting
+`content/docs` at `content` makes its `_index` the real Home. The documentation
+index in `layouts/index.llms.txt` looks up `params.ui.docs_section` first,
+falling back to Home only when that lookup fails and Home has type `docs`.
+`docs_sidebar_root` controls navigation independently. The root guide fixture
+in `bin/check-agent-indexes.py` checks two versions, two languages, a deployment
+subpath, title-derived URLs, HTML, Markdown, Print, search and both indexes.
+
 A top-level section enables `LLMSFULL` by listing it in its `_index` front matter `outputs`.
 The theme never adds it to site outputs. One renderer creates per-page Markdown and the bundle.
 In OINK 1.9.0 the two outputs reuse the rendered document for the same base URL, language, version, role and logical page path.

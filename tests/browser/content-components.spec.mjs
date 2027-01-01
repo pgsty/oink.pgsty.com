@@ -337,6 +337,104 @@ test.describe('Everyday content primitive guides', () => {
     await expect(trigger).toBeFocused();
   });
 
+  test('Image Zoom groups visible article images across headings and restores the entry', async ({ page }) => {
+    await page.goto('/tests/image-groups/');
+    const dialog = page.locator('[data-td-image-zoom-dialog]');
+    const image = dialog.locator('img');
+    const position = dialog.locator('[data-td-image-zoom-position]');
+    const prev = dialog.getByRole('button', { name: 'Previous image' });
+    const next = dialog.getByRole('button', { name: 'Next image' });
+    const trigger = page.locator('.td-image-zoom__trigger:has(img[alt="Middle"])');
+    await expect(page.locator('.td-image-zoom__trigger :is([alt="Ignore"],[alt="Decorative"],[alt=""],[alt="Visit"])')).toHaveCount(0);
+    await trigger.click();
+    await expect(position).toHaveText('2 / 3');
+    await prev.click();
+    await expect(prev).toHaveAttribute('aria-disabled', 'true');
+    await expect(image).toHaveAttribute('src', '/images/oink.webp');
+    await expect(dialog.getByRole('status')).toHaveText('1 / 3 · Start · First caption');
+    await page.keyboard.press('ArrowLeft');
+    await expect(position).toHaveText('1 / 3');
+    await page.keyboard.press('ArrowRight');
+    await expect(dialog.locator('figcaption')).toBeHidden();
+    await next.click();
+    await expect(next).toHaveAttribute('aria-disabled', 'true');
+    await page.keyboard.press('ArrowRight');
+    await expect(position).toHaveText('3 / 3');
+    await expect(image).toHaveAttribute('alt', 'End');
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    await page.locator('details > summary').filter({ hasText: 'Extra' }).click();
+    await trigger.click();
+    await expect(position).toHaveText('3 / 4');
+    await prev.click();
+    await expect(image).toHaveAttribute('alt', 'Extra');
+    await dialog.locator('[data-td-image-zoom-close]').click();
+    await expect(trigger).toBeFocused();
+  });
+
+  test('Image Zoom keeps each gallery separate, including singletons and RTL arrows', async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto('/tests/image-groups/');
+    const dialog = page.locator('[data-td-image-zoom-dialog]');
+    const gallery = page.locator('.td-gallery');
+    const trigger = gallery.first().locator('.td-image-zoom__trigger').first();
+    const position = dialog.locator('[data-td-image-zoom-position]');
+    await expect(gallery.first().locator('.td-image-zoom__trigger')).toHaveCount(2);
+    await trigger.click();
+    await expect(position).toHaveText('1 / 2');
+    await expect(dialog.locator('figcaption')).toHaveText('Alpha & Omega');
+    await expect(dialog.locator('[data-td-image-zoom-next]')).toHaveAttribute('aria-keyshortcuts', 'ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    await expect(dialog.locator('figcaption')).toHaveText('Bravo');
+    await expect(dialog.locator('img')).toHaveAttribute('alt', 'B');
+    await expect(position).toHaveText('2 / 2');
+    await expect.poll(() => dialog.locator('img').evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    expect(await dialog.locator('.td-image-zoom__surface').evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+    const box = await dialog.locator('.td-image-zoom__surface').boundingBox();
+    expect(Math.abs(box.x + box.width / 2 - 160)).toBeLessThan(1);
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+    // Bring lazy thumbnails into WebKit's loading range before clicking.
+    await gallery.last().scrollIntoViewIfNeeded();
+    await gallery.last().locator('.td-image-zoom__trigger').click();
+    await expect(position).toBeHidden();
+    await expect(dialog.locator('figcaption')).toBeHidden();
+    await page.keyboard.press('ArrowLeft');
+    await expect(dialog.locator('img')).toHaveAttribute('alt', 'Single');
+    await page.keyboard.press('Escape');
+    await expect(dialog).not.toBeVisible();
+    await page.evaluate(() => { document.documentElement.dir = 'rtl'; });
+    await trigger.press('Enter');
+    await expect(position).toHaveText('1 / 2');
+    await page.keyboard.press('ArrowLeft');
+    await expect(position).toHaveText('2 / 2');
+    await page.keyboard.press('ArrowRight');
+    await expect(position).toHaveText('1 / 2');
+    await page.evaluate(() => window.dispatchEvent(new Event('beforeprint')));
+    await expect(dialog).not.toBeVisible();
+  });
+
+  test('Image Zoom stays navigable when a full image fails and rapid steps change the source', async ({ page }) => {
+    await page.goto('/tests/image-groups/');
+    const trigger = page.locator('.td-image-zoom__trigger:has(img[alt="Start"])');
+    await page.route('**/unavailable.webp', route => route.abort());
+    await trigger.locator('img').evaluate(img => { img.dataset.tdImageZoom = '/unavailable.webp'; });
+    const dialog = page.locator('[data-td-image-zoom-dialog]');
+    const image = dialog.locator('img');
+    await trigger.click();
+    await expect.poll(() => image.evaluate(img => img.complete && !img.naturalWidth)).toBe(true);
+    await expect(image).toHaveAttribute('alt', 'Start');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowLeft');
+    await expect(image).toHaveAttribute('alt', 'Middle');
+    await expect.poll(() => image.evaluate(img => img.currentSrc)).toContain('/images/docsy.webp');
+    await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+    await expect(dialog.getByRole('status')).toHaveText('2 / 3 · Middle');
+    await page.keyboard.press('Escape');
+    await expect(trigger).toBeFocused();
+  });
+
   test('linked images stay links and unrelated pages omit the Zoom runtime', async ({
     page,
     request,

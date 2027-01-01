@@ -111,10 +111,14 @@ there shows up as a broken image in the browser.
 Empty alt text marks an image as decorative: it gets no title, screen readers
 skip it, and it never zooms.
 
-Image zoom is off by default and turned on with `params.ui.image_zoom` for the
-whole site or with `image_zoom` in a page's front matter; this page does the
-latter. Every image above that has alt text and no link opens at full size,
-and <kbd>Esc</kbd> closes it and returns focus to the image.
+Image zoom is off by default. Enable `params.ui.image_zoom` for the site
+or `image_zoom` on one page, as this guide does.
+
+**Unreleased.** Open the first image in [Descriptions](#description). Use the
+buttons or arrow keys to compare the three images and their descriptions.
+Each fence forms a separate group. Linked and decorative images stay out.
+In the example below only one image can open, so it has no navigation.
+Press <kbd>Esc</kbd> to return to the image you opened.
 
 ```yaml {title="this page's front matter"}
 image_zoom: true
@@ -198,8 +202,7 @@ line is dropped.
   shortcode. GitHub therefore shows the source rather than the images.
 - You cannot set the number of columns, and images keep their own proportions
   instead of being cropped to a common shape.
-- There is no slideshow, carousel or previous / next control; the zoom dialog
-  shows one image at a time.
+- Images advance only when the reader asks. For swipes, use [Expo](/docs/write/expo/).
 - Remote images are not downloaded at build time, so their size is unknown
   until the browser loads them and the layout can shift.
 - Descriptions do not render Markdown; put rich text in a paragraph below the

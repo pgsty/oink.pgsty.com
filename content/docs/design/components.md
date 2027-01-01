@@ -296,6 +296,22 @@ Allowed image attributes are `id`, `num`, `caption`, `width`, `height`, `link`, 
 Plain linked images use Markdown syntax. The `link` attribute therefore requires a caption or number.
 Linked and decorative images do not load Zoom.
 
+**Unreleased.** `image_zoom` stays off by default. The single native dialog
+takes a snapshot of eligible images on each open. Each `.td-gallery` is a
+separate sequence. Other images follow DOM order within the article, across
+headings. Hidden panels and closed disclosures stay out. Lazy images outside
+the viewport count. A singleton hides both buttons and the counter. The
+buttons remain focusable at either end and expose `aria-disabled`. Arrow keys
+follow the reading direction. The preview updates its source, alt text,
+position and plain-text figure caption or gallery description together. A
+polite status announces each change. Closing returns focus to the entry
+trigger, subject to coordinated surface changes and printing.
+
+`image-navigation.js` ships inside the existing Zoom and Expo chunks. It
+shares boundaries, controls and arrow handling. Expo keeps its own panning,
+gestures and shortcuts. Zoom adds no swipe handler or prefetch. Static
+outputs contain no viewer controls.
+
 Zoom triggers keep image alt text and the localized preview action in their ARIA accessible name.
 They insert no helper text into articles.
 Plain-text or rich-HTML copying must not add preview instructions, even if the editor removes theme styles.

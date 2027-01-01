@@ -750,6 +750,20 @@ Numbering, cross-references, and aggregate outputs remain Book features.
 Default article taxonomy chips omit reserved `authors` and `series` because dedicated features already show them.
 Explicit `params.taxonomy.page_header` restores either.
 
+## Article hooks {#content-hooks}
+
+**Unreleased.** The stock Docs and Book single and list templates and the
+Blog single template render the header, `.Render "_td-content-after-header"`,
+`partial "content/render.html" .`, `partial "hooks/content-end.html" .`,
+the child index where applicable, then `page-end.html`. Both extension
+points receive the page. Keep the existing view lookup and its default Book
+draft banner. The new partial defaults to empty and runs once, even for
+an empty body. An override must not render the body again.
+
+The new hook is absent from Blog indexes, Swagger, Expo, Print, Markdown,
+RSS, search and agent indexes. A site overriding the enclosing template
+owns that call. `bin/check-shell.py` checks order, context and isolation.
+
 ## Blog indexes and page composition {#blog-indexes-and-page-composition}
 
 Blog section indexes use `params.ui.blog_index`.

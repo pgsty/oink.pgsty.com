@@ -82,62 +82,119 @@ Any other value warns and uses `section`.
 
 ### Documentation at the site root {#docs-at-root}
 
-A site that is mostly documentation can serve it from the URL root, as
-`/install/` rather than `/docs/install/`, while the source stays in
-`content/docs/`. It takes three changes, made together.
-
-First, drop the `docs/` segment from URLs with Hugo's own `permalinks`:
-
-```yaml {title="hugo.yml"}
-permalinks:
-  page:
-    docs: /:sections[1:]/:slug/
-  section:
-    docs: /:sections[1:]
-```
-
-Second, stop each language's site root index (`content/_index.md`,
-`content/_index.zh.md`, …) from rendering, so it no longer competes with the
-docs section for the same output path while remaining a valid link target:
-
-```yaml {title="content/_index.md"}
----
-title: Product Docs
-build: { render: link }
----
-```
-
-Third, root the sidebar at the site home, so the sidebar and the
-previous/next links walk one tree:
+To publish a documentation site at `/` and `/install/`, let Hugo render the
+guide's opening page as the site home. If the files already live directly
+under `content/`, use `content/_index.md` for that page and skip the mount
+below. To keep the files in `content/docs/`, mount that folder at Hugo's
+virtual content root.
 
 ```yaml {title="hugo.yml"}
+module:
+  mounts:
+    - source: content/docs
+      target: content
 params:
   ui:
     sidebar_root_enabled: true
     docs_sidebar_root: home
+outputs:
+  home: [HTML, markdown, print, LLMS, NAVJSON]
+  section: [HTML, markdown, print]
+  page: [HTML, markdown]
 ```
 
-With `docs_sidebar_root: home`, every top-level section joins that tree. Take
-out the ones that are not part of the reading order, such as the blog, a
-community page or downloads, with `toc_root: true` in their `_index.md`; they
-then appear neither in the tree nor in the paging order:
+Keep your existing theme import and any other output formats you use, such as
+RSS. The mount replaces Hugo's default content mount. Add separate mounts for
+other folders you still publish, such as `content/blog` at `content/blog`.
+Apply the same mapping to each [version](/docs/customize/versions/).
 
-```yaml {title="content/blog/_index.md"}
+```yaml {title="content/docs/_index.md"}
 ---
-title: Blog
-toc_root: true
+title: Product guide
+type: docs
+cascade:
+  - type: docs
+    target:
+      kind: "{page,section}"
 ---
+
+Start with [installation](install.md).
 ```
 
-The documentation now shares the URL root with every other section, so build
-with `--printPathWarnings` and resolve any duplicate target before you
-publish.
+Repeat the home page for each language. The cascade gives pages and sections
+the reading shell without changing tags or categories. With other sections
+mounted, set their own type. Hugo now sees `content/docs/install.md` as
+`/install`. Change menu `pageRef` values from `/docs/install` to `/install`
+and review `ref`, `GetPage`, cascade paths, navigation data and resource paths.
+
+**Keeping existing URLs.** If your old `permalinks` rules stripped `docs/`
+with `:sections[1:]`, remove those rules. A title such as “Install software”
+in `install.md` used to produce `/install-software/` with `:slug`. A mount
+alone can change it to `/install/`. Set `slug: install-software` on that
+page or keep the old slug convention for root pages and for each top-level
+section, such as `part`.
+
+```yaml {title="hugo.yml"}
+permalinks:
+  page:
+    /: /:sections/:slug/
+    part: /:sections/:slug/
+```
+
+> [!WARNING] A link-only home drops the site indexes
+> With `build: {render: link}` on the home page, a section can publish HTML
+> at `/`, but Hugo skips the home's `llms.txt` and `navigation.json` even
+> when you enable both formats. Leave the new home renderable. Only one
+> page may write the root HTML file.
+
+**Mixed sites.** Keep `/docs/` if the site has a separate landing page and
+you want the documentation index to cover that section. `docs_sidebar_root:
+home` starts the sidebar and pager at Home. Setting `toc_root: true` on a
+section keeps it out of that tree. The documentation index in `llms.txt`
+uses `params.ui.docs_section` (default `docs`) first, then a `type: docs`
+home if that section is absent. An existing `/docs/` overview can therefore
+leave root articles out, and a Home index can include other sections.
+Check the list or override `layouts/index.llms.txt` to select the pages.
+
+Build with `hugo --printPathWarnings`. Check for collisions, compare the old
+and new HTML, Markdown and Print URLs, then follow the menu, sidebar and
+pager links. Verify both indexes under each language, version and deployment
+prefix. The built-in search indexes sections and pages, so the former
+section introduction drops out when it becomes Home.
 
 ### Landing pages {#landing}
 
 A page with `layout: landing` gets neither shell: it keeps the navbar and
 footer and fills the width between them with sections such as a hero, cards
 and pricing. See [Home and landing pages](/docs/customize/home/#landing-page).
+
+## Before and after the article {#content-hooks}
+
+To add a note above a post or a reading list below it, put a small template
+in your site's `layouts/` directory. Both templates receive the current page
+as `.`. The first one runs after the header and before the body. Keep the
+first line so Book pages can still show their draft notice.
+
+```go-html-template {title="layouts/_td-content-after-header.html"}
+{{- partial "book/draft-banner.html" . -}}
+{{ with .Params.notice }}<aside>{{ . }}</aside>{{ end }}
+```
+
+**Unreleased.** The second template runs after the body, before the child
+list and [page end](/docs/customize/repository/#page-end). For example,
+show a `reading_note` from front matter only on Blog posts.
+
+```go-html-template {title="layouts/_partials/hooks/content-end.html"}
+{{ if and .IsPage (eq .Type "blog") }}
+  {{ with .Params.reading_note }}<aside>{{ . }}</aside>{{ end }}
+{{ end }}
+```
+
+The default Docs and Book article and section templates and the Blog post
+template call both hooks. Blog lists have their own layout. The new hook
+adds HTML only. Do not render `.Content` again. If you copied an entire
+template to add a footer, move that addition into the hook before removing
+your copy.
 
 ## Sidebar {#sidebar}
 

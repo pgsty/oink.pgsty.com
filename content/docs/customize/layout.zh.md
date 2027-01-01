@@ -66,50 +66,78 @@ params:
 
 ### 文档挂在站点根 {#docs-at-root}
 
-以文档为主的站点可以把文档发布在 URL 根路径下，用 `/install/` 代替 `/docs/install/`，源文件仍留在 `content/docs/`。这需要同时做三处修改。
-
-第一，用 Hugo 原生的 `permalinks` 去掉 URL 中的 `docs/` 段：
+要让读者从 `/` 进入文档，从 `/install/` 打开安装指南，可以让 Hugo 把文档首页渲染为站点首页。如果文档已经放在 `content/` 根下，直接用 `content/_index.md` 作首页，跳过下面的挂载配置。要保留磁盘上的 `content/docs/` 目录，就把它挂到 Hugo 的内容根。
 
 ```yaml {title="hugo.yml"}
-permalinks:
-  page:
-    docs: /:sections[1:]/:slug/
-  section:
-    docs: /:sections[1:]
-```
-
-第二，让每种语言的站点根索引（`content/_index.md`、`content/_index.zh.md` 等）不再渲染页面，这样它不再与文档分区争抢同一个输出路径，同时仍可作为链接目标：
-
-```yaml {title="content/_index.zh.md"}
----
-title: 产品文档
-build: { render: link }
----
-```
-
-第三，把侧栏根设为站点首页，让侧栏与上一页 / 下一页沿着同一棵树走：
-
-```yaml {title="hugo.yml"}
+module:
+  mounts:
+    - source: content/docs
+      target: content
 params:
   ui:
     sidebar_root_enabled: true
     docs_sidebar_root: home
+outputs:
+  home: [HTML, markdown, print, LLMS, NAVJSON]
+  section: [HTML, markdown, print]
+  page: [HTML, markdown]
 ```
 
-设置 `docs_sidebar_root: home` 后，所有顶层分区都会进入这棵树。博客、社区页、下载页这类不属于阅读顺序的分区，在各自的 `_index.md` 里写 `toc_root: true` 退出，它们就既不出现在树里，也不进入翻页顺序：
+把配置合并到现有文件中，保留主题导入以及 RSS 等仍在使用的输出格式。显式挂载会取代 Hugo 默认的内容挂载。其它需要发布的目录要单独挂载，例如把 `content/blog` 挂到 `content/blog`。使用[多版本](/zh/docs/customize/versions/)时，各版本的源目录也要分别映射。
 
-```yaml {title="content/blog/_index.md"}
+```yaml {title="content/docs/_index.zh.md"}
 ---
-title: 博客
-toc_root: true
+title: 产品指南
+type: docs
+cascade:
+  - type: docs
+    target:
+      kind: "{page,section}"
 ---
+
+请先阅读[安装指南](install.md)。
 ```
 
-此时文档与其它所有分区共用 URL 根路径，所以构建时加上 `--printPathWarnings`，发布前解决所有重复的输出目标。
+每种语言都要有首页。这里的 `cascade` 只给文章和分区套用阅读外壳，避免影响标签与分类。另行挂载的分区要指定自己的类型。挂载后，Hugo 看到的 `content/docs/install.md` 路径是 `/install`。把菜单的 `pageRef` 从 `/docs/install` 改为 `/install`，同时核对 `ref`、`GetPage`、级联规则、导航数据和资源路径。
+
+**保留已有网址。** 如果原先用 `permalinks` 中的 `:sections[1:]` 去掉 `docs/`，请移除旧规则。比如 `install.md` 的标题是 “Install software”，原先的 `:slug` 会生成 `/install-software/`，仅做挂载可能把它改成 `/install/`。可以在该页写 `slug: install-software`，也可以为根下文章和每个一级分区保留原来的命名方式。下面以 `part` 分区为例。
+
+```yaml {title="hugo.yml"}
+permalinks:
+  page:
+    /: /:sections/:slug/
+    part: /:sections/:slug/
+```
+
+> [!WARNING] 仅保留首页链接会丢失站点索引
+> 首页设置 `build: {render: link}` 后，分区仍能在 `/` 输出 HTML，但即使启用了相应格式，Hugo 也会跳过首页的 `llms.txt` 和 `navigation.json`。请让新首页正常渲染，并确保只有一个页面写入根路径的 HTML。
+
+**文档和其它栏目共存时**，如果站点有独立落地页，且希望文档索引只收录文档分区，保留 `/docs/` 即可。`docs_sidebar_root: home` 让侧栏和翻页从首页开始，分区可用 `toc_root: true` 退出这棵树。`llms.txt` 的文档索引优先查找 `params.ui.docs_section` 指定的分区，默认是 `docs`，找不到时才尝试 `type: docs` 的首页。所以单独保留一个 `/docs/` 概览页可能漏掉根下文章，而以首页为根又可能收进其它栏目。请检查实际清单，需要自行选页时覆盖 `layouts/index.llms.txt`。
+
+用 `hugo --printPathWarnings` 检查输出路径冲突。对照迁移前后的 HTML、Markdown 和打印页地址，点开菜单、侧栏和翻页链接，按语言、版本和部署前缀检查两份索引。内置搜索收录文章和分区，原来的分区导言变成首页后会少一条搜索记录。
 
 ### 落地页 {#landing}
 
 `layout: landing` 的页面两种外壳都不用：保留顶栏与页脚，中间的全宽区域由 Hero、卡片、定价等分区填充。见[首页与落地页](/zh/docs/customize/home/#landing-page)。
+
+## 在正文前后插入内容 {#content-hooks}
+
+要在文章开头加提示，或在文末放推荐阅读，可以在站点的 `layouts/` 下放一个小模板。两个入口都用 `.` 表示当前页面。第一个入口在页头之后、正文之前执行。保留示例的第一行，书籍页面就能继续显示草稿提示。
+
+```go-html-template {title="layouts/_td-content-after-header.html"}
+{{- partial "book/draft-banner.html" . -}}
+{{ with .Params.notice }}<aside>{{ . }}</aside>{{ end }}
+```
+
+**尚未发布。** 第二个入口在正文之后、子页列表和[页尾](/zh/docs/customize/repository/#page-end)之前执行。例如，只在博客文章末尾显示 front matter 中的 `reading_note`。
+
+```go-html-template {title="layouts/_partials/hooks/content-end.html"}
+{{ if and .IsPage (eq .Type "blog") }}
+  {{ with .Params.reading_note }}<aside>{{ . }}</aside>{{ end }}
+{{ end }}
+```
+
+默认的 Docs 和 Book 文章页、分区页，以及 Blog 文章页都会调用这两个入口。博客列表有自己的布局。新入口只添加 HTML，请勿重复渲染 `.Content`。如果以前为了添加文末内容复制过整份模板，先把这部分逻辑移到新入口，再移除原来的副本。
 
 ## 侧栏 {#sidebar}
 

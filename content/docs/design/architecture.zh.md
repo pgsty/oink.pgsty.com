@@ -380,6 +380,8 @@ Print 保留操作层，并且只加载渲染打印功能所需的运行时。�
 
 OINK 1.9.0 中，章节 Markdown 的子页列表、`llms.txt` 和全文合集只引用实际生成的文档。遇到不生成文档的分组时，NAVJSON 将已发布的子节点提升一层，保留原顺序，显式导航树也按此处理。AGENTS 条目优先使用实际生成的 Markdown，其次使用页面地址。
 
+[把文档挂在站点根](/zh/docs/customize/layout/#docs-at-root)时，`LLMS` 和 `NAVJSON` 依赖实际渲染的首页。首页设置 `build.render: link` 时，即使分区向 `/` 写入 HTML，也无法代替首页生成这两项输出。将 `content/docs` 挂载到 `content` 会让其中的 `_index` 成为真正的首页。`layouts/index.llms.txt` 的文档索引优先查找 `params.ui.docs_section`，仅在查找失败且首页类型为 `docs` 时回退到首页。`docs_sidebar_root` 单独控制导航。`bin/check-agent-indexes.py` 的根目录夹具覆盖双版本、双语、部署子路径、由标题生成的网址、HTML、Markdown、打印、搜索及两份索引。
+
 站点在 `outputs.home` 中启用 `NAVJSON`，为每种语言在语言根下发布一份 `navigation.json`。
 它序列化侧栏与 pager 所读的同一条权威链：存在显式 `data/docs_nav.json` 树时用它，否则用
 带 weight 的内容树。数组顺序就是契约，`weight` 绝不序列化，该输出标记为 `notAlternative`。
