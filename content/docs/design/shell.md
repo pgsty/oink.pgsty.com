@@ -5,11 +5,11 @@ description: Navigation authorities, immersive blog presentation, search, action
 weight: 30
 icon: fa-solid fa-window-maximize
 search_keywords: [OINK shell, navigation contract, search, actions, blog presentation, authors, series, pager]
-contract_status: v1.9.2
+contract_status: v1.10.0
 ---
 
-> [!NOTE] OINK 1.9.2
-> This contract applies to [OINK 1.9.2](/release/1.9.2/).
+> [!NOTE] OINK 1.10.0
+> This contract covers [OINK 1.10.0](/release/1.10.0/).
 
 ## Authorities and navigation {#authorities-and-navigation}
 
@@ -319,7 +319,7 @@ The 2 MiB / 512 KiB budget applies to the index that is fetched first.
 The ordinary HTML layout calls `scripts.html` after `content/render.html`. When Hugo exposes the settings needed for safe deferral, workers building the stock index then prepare records for pages listed in their own site's `.Site.Pages`. One worker assembles the index while its site is current. The other workers can finish rendering. A keyed `templates.Defer` shares the finished dialog within a base URL, language, version, role and first section. Hugo inserts this fragment after HTML minification, so its whitespace can differ.
 A direct call to `shell/search-dialog.html` takes a Page. The Page selects the index, section and result limit, and the calling language supplies the interface translations. Cached and deferred callers can include the partial. The theme evaluates custom index assets synchronously in the caller’s site context. HTML build statistics also use this path so Hugo sees the dialog's classes and IDs.
 
-**Unreleased.** On Hugo 0.173.1, synchronous dialogs in the same site share the built-in index and any separate body file, even when Hugo evicts the cached partial. A watched rebuild refreshes the search files and their production fingerprints when the indexed text or keywords change. Overriding `assets/json/offline-search-index.json` still selects the custom template path.
+**OINK 1.10.0.** On Hugo 0.173.1, synchronous dialogs in the same site share the built-in index and any separate body file, even when Hugo evicts the cached partial. A watched rebuild refreshes the search files and their production fingerprints when the indexed text or keywords change. Overriding `assets/json/offline-search-index.json` still selects the custom template path.
 
 Hugo server and watched builds resolve records on demand, so a shortcode that reads another page can update the index when its source changes. The fallback also covers independently rendered pages and pages outside the render segment. It reuses normal HTML markup so stateful shortcodes keep their IDs. If the index worker initializes the HTML format on another page during publication, that flag belongs to the reading layout until its next output begins. When another output is active, a dedicated Hugo markup scope supplies HTML content, summary and plain text. Shortcodes and render hooks use `content/markup-format.html` to select their markup. Print and other concurrent callers keep their page format throughout extraction. The `search/sections.html` override receives `page`, `scope` and rendered `content`.
 The stock writer preserves the order of pages and JSON keys. In `content` scope, rendered text supplies `body`. In other scopes, a `body` supplied by `search/metadata.html` participates in the same byte count and split. An overridden index asset uses Hugo's `ExecuteAsTemplate` and the JSON split fallback.
@@ -752,7 +752,7 @@ Explicit `params.taxonomy.page_header` restores either.
 
 ## Article hooks {#content-hooks}
 
-**Unreleased.** The stock Docs and Book single and list templates and the
+**OINK 1.10.0.** The stock Docs and Book single and list templates and the
 Blog single template render the header, `.Render "_td-content-after-header"`,
 `partial "content/render.html" .`, `partial "hooks/content-end.html" .`,
 the child index where applicable, then `page-end.html`. Both extension

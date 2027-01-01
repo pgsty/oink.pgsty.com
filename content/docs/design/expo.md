@@ -4,11 +4,11 @@ linkTitle: Expo
 description: Define album resources, display modes, image viewing, shared appearance, and static outputs.
 weight: 45
 icon: fa-solid fa-images
-contract_status: v1.9.2
+contract_status: v1.10.0
 ---
 
-> [!NOTE] OINK 1.9.2
-> This contract applies to [OINK 1.9.2](/release/1.9.2/).
+> [!NOTE] OINK 1.10.0
+> This contract covers [OINK 1.10.0](/release/1.10.0/).
 
 This page defines required behavior. Use [Expo albums](/docs/write/expo/) to
 create content. Read the [design decision](/docs/design/decisions/expo/) for
@@ -196,7 +196,7 @@ In right-to-left languages the album order mirrors: the arrow key toward the
 start opens the previous image, swipes follow the same direction, and the
 previous and next icons mirror.
 
-**Unreleased.** Expo now leaves Shift+Arrow to the browser.
+**OINK 1.10.0.** Expo now leaves Shift+Arrow to the browser.
 
 ### Links, focus, and loading {#links-focus-and-loading}
 

@@ -9,8 +9,8 @@ not a projection of a second theme-local document tree.
 
 ## Current baseline
 
-The active manual, Design contracts and bilingual release notes document OINK
-v1.9.2. The published-pin build uses v1.9.2. Keep the module pin and
+The active manual, Design contracts and bilingual release notes cover the frozen
+OINK v1.10.0 changes. The published-pin build uses v1.9.2. Keep the module pin and
 `tdVersion.latest` aligned with the stable tag.
 Validate sibling-checkout and published-pin builds separately.
 CLI documentation describes the separate local `0.1.0-dev` candidate. Recheck
@@ -36,12 +36,11 @@ actual tags, module resolution and deployment before making release claims.
 
 ## Versions
 
-The site publishes two native versions declared in `hugo.yml`. `content/` is
-the v1.9 manual and the shared site; edit the manual in `content/docs/`.
-`content/v1.8/` and `data/home/v1.8/` are the v1.8.0 manual, home page and
-landing data, byte-for-byte as of `b1d2cb9`; `scripts/check-versions.py`
-fails on any change there, so never edit them. Blogs, cases, books, release
-notes and Design records exist only in the current site.
+The site publishes three native versions declared in `hugo.yml`. Edit the
+v1.10 manual in `content/docs/`. The frozen `content/vX.Y/` and
+`data/home/vX.Y/` snapshots match `e857482` for v1.9.2 and `b1d2cb9` for
+v1.8.0. Keep them unchanged. `scripts/check-versions.py` checks both. Blogs,
+cases, books, release notes and Design records exist only in the current site.
 
 `archive/` keeps the reviewed v0.1–v1.7 manuals and their source manifest in
 Git. Hugo does not read it; do not edit or delete it. See `archive/README.md`
@@ -84,7 +83,7 @@ Use the smallest relevant command from `package.json`. The Make targets select t
 |----------------|--------------------------------------------------------------|
 | `make check`   | Sibling `../oink`; current-site non-browser regression suite           |
 | `make browser` | Sibling `../oink`; current-site and fixture Playwright/axe suites|
-| `make dev`     | Sibling `../oink`; memory-rendered preview of both versions |
+| `make dev`     | Sibling `../oink`; memory-rendered preview of all three versions |
 | `make spec` | Sibling theme; both bilingual Docs versions and the Chinese Design Space at `/spec/` |
 | `make spec-check` / `make spec-browser` | Verify the SPEC build, legacy HTML redirects and reader interactions |
 | `make build`   | Published pin; minified Hugo build                           |
@@ -107,12 +106,12 @@ commands below to establish release identity. Node >= 26.13.0 and npm >= 12.2.2
 are contributor test dependencies, not ordinary Hugo consumer requirements.
 Theme development and published-pin builds use the installed Hugo and Go
 for module resolution. Do not state a minimum Hugo
-version or prescribe a Go version for users, and do not test older Hugo releases
-in CI. The v1.9.2 compatibility checks cover Hugo 0.172.1 and 0.173.1. The stylesheet is plain CSS in `assets/css/project.css` with no
-Sass compiler. Never enable `--panicOnWarning` or `HUGO_PANICONWARNING`.
-Warnings remain visible and are reviewed. CI uses Node 26.13.0, Hugo `latest`,
-and stable Go. The browser fixtures mount both versions; `test:versions` covers
-the real v1.8 archive and the synthetic roles matrix.
+version or prescribe a Go version for users, and do not add an older-Hugo
+test matrix to CI. The stylesheet is plain CSS in
+`assets/css/project.css` with no Sass compiler. Never enable `--panicOnWarning` or `HUGO_PANICONWARNING`.
+Warnings remain visible and are reviewed. Site CI uses Node 26.13.0, Hugo 0.172.1
+and stable Go. Theme CI tracks the latest Hugo. The browser fixtures mount
+all three versions. `test:versions` covers both archives and the synthetic roles matrix.
 
 For published-pin acceptance, disable environment replacements and both
 workspace mechanisms, verify advertised/pinned versions, and build:

@@ -830,17 +830,17 @@ test('the search and command shortcuts open their palette modes on a single-spac
 });
 
 test('V follows the version menu when the current page has no older counterpart', async ({ page }) => {
-  await page.goto('/docs/customize/roles/');
+  await page.goto('/docs/design/');
   const help = await openHelp(page);
   const label = help.locator('[data-td-shortcut="duo-version"] [data-td-shortcut-fallback]');
   await expect(label).toHaveText('Switch version');
   await expect(label).toBeVisible();
   await page.keyboard.press('Escape');
-  const destination = await page.locator('[data-td-version-menu] a[href^="/v1.8/"]').first().getAttribute('href');
+  const destination = await page.locator('[data-td-version-menu] a[href^="/v1.9/"]').first().getAttribute('href');
   const navigation = page.waitForRequest(req => req.isNavigationRequest() && new URL(req.url()).pathname === destination);
   await page.keyboard.press('v');
   await navigation;
-  await expect(page).toHaveURL(/\/v1\.8\//);
+  await expect(page).toHaveURL(/\/v1\.9\//);
 });
 
 test('closing the palette or history over the footer ? leaves its hover sheet closed', async ({

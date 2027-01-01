@@ -221,6 +221,8 @@ test.describe('WCAG AA contract', () => {
 
   // The archive points its canonical links at the current manual and is absent from the sitemap.
   for (const [path, width, colorScheme] of [
+    ['/v1.9/docs/customize/versions/', 1200, 'light'],
+    ['/v1.9/zh/docs/components/image/', 390, 'dark'],
     ['/v1.8/docs/customize/versions/', 1200, 'light'],
     ['/v1.8/zh/docs/components/image/', 390, 'dark'],
   ]) {
@@ -230,7 +232,7 @@ test.describe('WCAG AA contract', () => {
       const response = await page.goto(path);
       expect(response.ok()).toBe(true);
       await expect(page).toHaveURL(path);
-      await expect(page.getByRole('note').filter({ hasText: 'v1.8' })).toContainText('v1.9');
+      await expect(page.getByRole('note').filter({ hasText: path.split('/')[1] })).toContainText('v1.10');
       await expect(page.locator('html')).toHaveAttribute('data-bs-theme', colorScheme);
       const { violations } = await scan(page);
       expect(violations, describeViolations(path, violations)).toEqual([]);

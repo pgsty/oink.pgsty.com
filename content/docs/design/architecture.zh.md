@@ -5,23 +5,23 @@ description: 仓库装配、配置、诊断、本地化、输出、性能、安�
 weight: 10
 icon: fa-solid fa-sitemap
 search_keywords: [OINK 架构, 仓库边界, 运行时, i18n, Docsy 语言, 输出格式, 安全, 无障碍, 性能]
-contract_status: v1.9.2
+contract_status: v1.10.0
 ---
 
-> [!NOTE] OINK 1.9.2
-> 本契约适用于 [OINK 1.9.2](/zh/release/1.9.2/)。
+> [!NOTE] OINK 1.10.0
+> 本契约适用于 [OINK 1.10.0](/zh/release/1.10.0/)。
 
 ## Hugo 工具链 {#hugo-toolchain}
 
-**OINK v1.9.2** 使用纯 CSS，不声明 Hugo 最低版本。1.9.2 的兼容性回归覆盖
+**OINK v1.10.0** 使用纯 CSS，不声明 Hugo 最低版本。1.10.0 的兼容性回归覆盖
 Hugo 0.172.1 与 0.173.1；CI 跟随 `latest` 构建，开发和检查使用本机安装的 Hugo。
 `theme.toml` 与 `module.hugoVersion` 均不声明最低 Hugo 版本（自 v1.8.0 起移除；
-v1.7.0 标签仍保留过该声明，Hugo 对此只发出告警）。详见[运行时依赖与 1.9.2 基线](#unreleased-dependencies)。
+v1.7.0 标签仍保留过该声明，Hugo 对此只发出告警）。详见[运行时依赖与 1.10.0 基线](#unreleased-dependencies)。
 
 禁止启用 `--panicOnWarning` 或 `HUGO_PANICONWARNING`。告警保持可见并接受审阅。
 无效输入测试直接检查对应告警和安全降级产物。
 
-OINK v1.9.2 不含任何 Sass：样式表是纯 CSS，由 Hugo 拼接，见[纯 CSS 样式表的交付](#stylesheet-delivery)。
+OINK v1.10.0 不含任何 Sass：样式表是纯 CSS，由 Hugo 拼接，见[纯 CSS 样式表的交付](#stylesheet-delivery)。
 普通用户无需安装 Dart Sass、LibSass 或其他 Sass 程序，站点构建只需要 Hugo 这一个程序。
 1.5.1 及更早版本曾用 Hugo 内置 LibSass 编译主样式与 ReDoc 样式（需要 Hugo Extended 0.168.0 与 Go 1.27.3）。
 后续变更必须保持仅依赖 Hugo 的边界；要求、检查器与双语契约须同步修改，历史发布和研究记录保留当时的工具版本。
@@ -57,7 +57,7 @@ Hugo 类型 `docs`、`book`、`blog` 与 `swagger` 选择阅读外壳；
 会在 Page Store 中登记能力标志。覆盖时应选择范围最窄的 partial；若合并会改变
 Hugo 的查找优先级，即使几个基础模板看起来相似，也应保持分离。
 
-## 运行时依赖与 1.9.2 基线 {#unreleased-dependencies}
+## 运行时依赖与 1.10.0 基线 {#unreleased-dependencies}
 
 开发和 CI 均遵循 [Hugo 工具链](#hugo-toolchain)契约。
 样式表是由 Hugo 拼接的纯 CSS，消费站点的 SCSS 钩子已退役，
@@ -370,7 +370,7 @@ Print 页面在送往纸张之前也是可供浏览器阅读的文档。屏幕�
 Print 保留操作层，并且只加载渲染打印功能所需的运行时。大型第三方 UMD 文件保持
 独立；未使用的功能运行时不会出现。
 
-**尚未发布。** 站点发布了 `llms.txt` 时，每个阅读页都在 `<head>` 中用 `<link rel="describedby" type="text/plain">` 指向它，这是 [llms.txt v2.1](https://llmstxt.org/) 推荐的链接关系。`seo/llms-index.html` 读取同语言、同版本、同角色首页的输出，不同维度之间互不替代。Print、`404.html`、重定向文档、首页不生成文档的站点，以及设置 `index: false` 的角色都不输出这条链接。某个语言、版本与角色的组合没有发布任何内容时，Hugo 仍会生成它的分类页和 `llms.txt`，这些页面同样不输出链接。仅由 Landing 数据构建首页的默认角色视为已发布。页面级与站点级的 `noindex` 面向搜索引擎，不影响这条链接。`LLMS` 描述的是站点而不是当前页面，因此仍标记为 `notAlternative`。归属检查器是 `bin/check-agent-indexes.py`。
+**OINK 1.10.0**。站点发布了 `llms.txt` 时，每个阅读页都在 `<head>` 中用 `<link rel="describedby" type="text/plain">` 指向它，这是 [llms.txt v2.1](https://llmstxt.org/) 推荐的链接关系。`seo/llms-index.html` 读取同语言、同版本、同角色首页的输出，不同维度之间互不替代。Print、`404.html`、重定向文档、首页不生成文档的站点，以及设置 `index: false` 的角色都不输出这条链接。某个语言、版本与角色的组合没有发布任何内容时，Hugo 仍会生成它的分类页和 `llms.txt`，这些页面同样不输出链接。仅由 Landing 数据构建首页的默认角色视为已发布。页面级与站点级的 `noindex` 面向搜索引擎，不影响这条链接。`LLMS` 描述的是站点而不是当前页面，因此仍标记为 `notAlternative`。归属检查器是 `bin/check-agent-indexes.py`。
 
 顶层 section 在自己 `_index` front matter 的 `outputs` 中列出 `LLMSFULL` 才会启用它，
 主题绝不替站点把它加进输出集合。逐页 Markdown 与全文包共用一个渲染器。OINK 1.9.0 中，站点根 URL、语言、
@@ -429,8 +429,8 @@ EPUB 嵌入本地媒体时会保留文件名字面的百分号序列，因此以
   `.Site.Pages`；
 - 导航遍历到普通文章时就停止。大栏目中，若为每篇文章缓存空的子页列表，阅读顺序和搜索索引可能被挤出缓存。
 - 当 Hugo 暴露的构建设置足以确认可以安全延迟渲染时，HTML 外壳会在渲染正文后并行准备内置搜索记录，由一个工作线程汇总索引，发布后再插入引用该索引的对话框。Hugo 0.173、监听变更的构建、开启 HTML 构建统计或经过外层 partial 的调用均同步解析，消费站可在这些上下文中组合公共 partial。
-- **尚未发布。** 同一次构建中，按基址 URL、语言、版本和角色划分站点，同一站点的同步调用共享一份内置搜索索引。Hugo 可能在 partial 执行完之前将其移出缓存。主题通过不对外发布的 Hugo Pipes 目标协调并发请求，将完成的资源保存在站点存储中。重新构建时，Hugo 替换站点页面集合，旧资源随即失效。`bin/check-search.py` 会在缓存不足时核对汇总次数，并验证监听模式下各页会随正文和关键词的修改更新索引。
-- **尚未发布。** 在 Hugo 0.173 上扫描项目挂载目录时，多个源目录映射到同一个虚拟内容路径只记录一次。各站点共享候选路径，每个站点分别调用自己的 `GetPage` 判断页面归属及发布状态，包括设置了 `build.list: never` 的页面。
+- **OINK 1.10.0**。同一次构建中，按基址 URL、语言、版本和角色划分站点，同一站点的同步调用共享一份内置搜索索引。Hugo 可能在 partial 执行完之前将其移出缓存。主题通过不对外发布的 Hugo Pipes 目标协调并发请求，将完成的资源保存在站点存储中。重新构建时，Hugo 替换站点页面集合，旧资源随即失效。`bin/check-search.py` 会在缓存不足时核对汇总次数，并验证监听模式下各页会随正文和关键词的修改更新索引。
+- **OINK 1.10.0**。在 Hugo 0.173 上扫描项目挂载目录时，多个源目录映射到同一个虚拟内容路径只记录一次。各站点共享候选路径，每个站点分别调用自己的 `GetPage` 判断页面归属及发布状态，包括设置了 `build.list: never` 的页面。
 - `.Content` 只渲染一次，完成后再读取 Page Store 标志；
 - 直接输出正确标记，不要扫描 DOM 后再修复；
 - 浏览器工作按资源 URL 分组，而不是按 DOM 实例重复；
@@ -469,7 +469,7 @@ Markdown 和 LLMS 导出保留脚注正文，只解析其中的链接。
 
 解析器返回 `page`、`self`、`language`、`latest`、`version`、`role`、`resource`、`file`、`missing` 或 `external`。未解析的链接在 HTML 中带有 `data-td-link="missing"`。原生版本矩阵还会标记跨版本链接、默认版回退与跨角色链接（`data-td-link="role"`）。指向其他角色的显式 `/<role>/...` 路径按目标角色自身的可用语言和版本顺序解析，显式写明的版本与语言始终具有约束力。写明版本的链接是精确地址：与同一角色内一样，省略的语言只要目标角色有该语言的版本就保持调用方语言，只有目标角色没有该语言时才按它自己的语言顺序查找，单个页面缺译文不会切换语言。非默认角色中未命中的站点根路径按切换器使用的语言和版本顺序在默认角色内查找，支持稀疏矩阵；若默认角色本身已发布调用方所在版本，则跨版本回退同样要求目标声明 `version_shared: true`。当 `listed: true` 的角色链接到 `listed: false` 的角色时，`site-destination.html` 以纯数据返回 `leakedRole`，由 `site-link.html` 在缓存外按来源文件或配置键与所写目标 URL 的组合告警一次。带前缀角色将本地搜索索引和拆分正文发布在各自的 `<siteDir>/` 目录下，首页停用时仍使用该目录（传入 `resources.FromString` 前先剥离 `baseURL` 子路径），`index.llms.txt` 跳过跨角色菜单目标，包括同源绝对 URL，`js/chunks/google-search.js` 为纯静态资源（由 `data-td-search-page` 提供搜索页地址）。旧版页面显式写出本站域名的链接标记为 `external`，输出检查器保留作者指定的地址。缺页保留原地址，站点可以用 `params.links.missing` 选择 `warn`（默认）、`error` 或 `ignore`。Hugo 对相同的消息只记录一次。正文链接根据 Hugo 的渲染位置报告源文件，跨行引用和整书打印的正文也能定位。来自站点参数或数据的 Markdown 会渲染进每个页面，每个站点只报告一次，不带文件。站点菜单、`params.ui.command_palette.commands` 和 `params.ui.page_context_menu.links` 写明各自的配置来源，URL 模板按配置的原样报告。站点有多个版本或多种语言时，方括号里列出当前的版本和语言；角色不是默认角色时也会列出。即使所有链接都能解析，`params.links.missing` 填错也会告警。项目启用多个原生版本或角色时，配置的菜单链接和显式带版本的导出地址都按整个项目的矩阵解析，只有一个版本的角色也遵循此规则。单角色、单版本项目的菜单和组件可以链接到其他服务提供的路由，严格缺页策略下也同样有效。菜单的部署路径和语言前缀只添加一次，组件中的相对链接以读者当前页面为基准。从根路径写起的地址若位于 `params.versions` 列出的同域独立归档目录内，即使本地有同路径的源页面，也保留归档路径、查询参数和片段。正文和版本菜单都可以使用这个归档地址，两种构建模式都会先消解路径中的 `.` 和 `..`，再判断它是否属于归档。只有实际发布在版本目录下时，Hugo 隐含的单版本名称才占用对应的 URL 前缀。HTML 钩子使用 `.PageInner`。Markdown 链接支持 HTTP、HTTPS、邮件和电话协议，其他协议会告警，HTML 保留链接文字。裸 HTML 由作者维护。
 
-**尚未发布。** 页首导语、通用分区列表与卡片、作者资料页和 Print 都按 Markdown 语法解析 `description`。`content/description-html.html` 调用所属页面的 `RenderString` 生成 HTML。`#part` 和 `peer.md` 等链接以所属页面为基准，优先指向目标页的 HTML，其次是 Print，即使 `outputs` 把 Markdown 排在首位也一样。显式写出的导出地址（如 `/docs/peer/index.md`）保留指定格式。相对文件以该页面所在目录为基准，目标缺失时诊断写明该页的源文件。既不发布 HTML 也不发布 Print 的页面（例如设置 `build: {render: link}` 的占位页）没有 `#part` 可以指向的位置，这种链接按缺页策略报告，只保留链接文字。Blog 卡片、Release 索引和 Expo 相册列表等纯文本摘要沿用原有处理方式，裸 HTML 中的链接由作者维护。元数据、Markdown 和 `llms.txt` 沿用原有的描述输出规则。归属检查器是 `bin/check-version-links.py`。
+**OINK 1.10.0**。页首导语、通用分区列表与卡片、作者资料页和 Print 都按 Markdown 语法解析 `description`。`content/description-html.html` 调用所属页面的 `RenderString` 生成 HTML。`#part` 和 `peer.md` 等链接以所属页面为基准，优先指向目标页的 HTML，其次是 Print，即使 `outputs` 把 Markdown 排在首位也一样。显式写出的导出地址（如 `/docs/peer/index.md`）保留指定格式。相对文件以该页面所在目录为基准，目标缺失时诊断写明该页的源文件。既不发布 HTML 也不发布 Print 的页面（例如设置 `build: {render: link}` 的占位页）没有 `#part` 可以指向的位置，这种链接按缺页策略报告，只保留链接文字。Blog 卡片、Release 索引和 Expo 相册列表等纯文本摘要沿用原有处理方式，裸 HTML 中的链接由作者维护。元数据、Markdown 和 `llms.txt` 沿用原有的描述输出规则。归属检查器是 `bin/check-version-links.py`。
 
 语义 Markdown 使用同一个解析器。行内链接和引用定义中的裸地址支持多层配对括号，独立 Markdown 与 `llms-full.txt` 均输出目标页的实际路径。页面同时发布 HTML 时，由 HTML 渲染钩子报告缺页。只发布 Markdown 的页面也按相同策略报告正文实际使用的行内链接和引用式链接，代码示例、图片目标和未使用的引用定义不会触发诊断。导出时改写行内链接目标和引用式链接定义，保留目标地址、标题前的换行，保留围栏代码、行内代码、缩进代码、脚注和本页片段。链接文字可以包含行内代码。引号包围的链接标题或 HTML 属性中的反引号属于相应的标题或属性。围栏和缩进代码按所在的列表项或定义计算：比其内容再缩进四列才是代码，制表符前进到下一个四的倍数，缩进代码在第一个未缩进的行结束。引用式链接定义只在块的开头改写，也可以位于引用块或列表项内。转义的方括号、未配对的右方括号和图片引用保留原文。列表与引用块可以相互嵌套。方括号内已有链接时，外层未构成链接的文字保持原样。没有任何目标需要改写时，正文原样返回。
 

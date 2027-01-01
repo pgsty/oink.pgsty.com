@@ -1,15 +1,15 @@
 ---
 title: OINK migration boundary
 linkTitle: Migration boundary
-description: Supported source, configuration, and validation boundaries for OINK migration, including upgrades through 1.9.2.
+description: Supported source, configuration, and validation boundaries for OINK migration, including upgrades through 1.10.0.
 weight: 50
 icon: fa-solid fa-code-compare
 search_keywords: [OINK migration contract, 0.4 migration, 0.5 migration, configuration rename, migration toolkit]
-contract_status: v1.9.2
+contract_status: v1.10.0
 ---
 
-> [!NOTE] OINK 1.9.2
-> This contract applies to [OINK 1.9.2](/release/1.9.2/).
+> [!NOTE] OINK 1.10.0
+> This contract covers [OINK 1.10.0](/release/1.10.0/).
 
 This page defines the maintainer migration toolkit and configuration boundaries.
 See [Upgrade](/docs/admin/upgrade/) for the reader-facing upgrade guide.

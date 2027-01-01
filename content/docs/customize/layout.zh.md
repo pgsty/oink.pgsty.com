@@ -163,7 +163,7 @@ permalinks:
 {{ with .Params.notice }}<aside>{{ . }}</aside>{{ end }}
 ```
 
-**尚未发布**。第二个入口在正文之后、子页列表和[页尾](/zh/docs/customize/repository/#page-end)之前执行。例如，只在博客文章末尾显示 front matter 中的 `reading_note`。
+**OINK 1.10.0**。第二个入口在正文之后、子页列表和[页尾](/zh/docs/customize/repository/#page-end)之前执行。例如，只在博客文章末尾显示 front matter 中的 `reading_note`。
 
 ```go-html-template {title="layouts/_partials/hooks/content-end.html"}
 {{ if and .IsPage (eq .Type "blog") }}

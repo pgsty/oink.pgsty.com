@@ -114,7 +114,7 @@ skip it, and it never zooms.
 Image zoom is off by default. Enable `params.ui.image_zoom` for the site
 or `image_zoom` on one page, as this guide does.
 
-**Unreleased.** With the development theme, open the first image in
+**OINK 1.10.0.** Open the first image in
 [Descriptions](#description). Use the buttons or arrow keys to compare the
 three images and their descriptions.
 Each fence forms a separate group. Linked and decorative images stay out.

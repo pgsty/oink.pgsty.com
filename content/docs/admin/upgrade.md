@@ -37,6 +37,26 @@ They tell you which content needs editing, which configuration keys are gone
 and which defaults changed, so a page that looks different after the upgrade
 comes with an explanation.
 
+## Upgrading to 1.10.0 {#after-1-10-0}
+
+After [1.10.0](/release/1.10.0/#upgrade) is published, update your module
+and rebuild. You can keep the current configuration. Check these cases if
+your site uses them.
+
+- Open a page with a link such as `[peer](peer.md)` in its description.
+  Check the same link on a section card and in Print. Use a root path for a
+  target that lives at the site root.
+- If you maintain your own `head.html`, check for one `rel="describedby"`
+  link to the correct `llms.txt` wherever you publish that index. Remove
+  duplicate links from `hooks/head-end.html`. Rename favicon files with
+  zero-padded sizes and check any local `favicons.html` copy.
+- With `image_zoom` on, test a Gallery and an ordinary image. A custom
+  article template must call the [new hook](/docs/customize/layout/#content-hooks)
+  if you want it to show the same footer as the default templates.
+- If Home uses `build.render: link`, check that your required indexes exist.
+  Follow the [root documentation guide](/docs/customize/layout/#docs-at-root)
+  and compare existing URLs before changing mounts.
+
 ## Upgrading to 1.9.2 {#after-1-9-2}
 
 [1.9.2](/release/1.9.2/) is a compatibility patch for Hugo 0.173. It keeps

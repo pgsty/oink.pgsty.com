@@ -1,5 +1,5 @@
 # Working-language preview of the Design contracts as a SPEC space beside the
-# public manual. It layers on hugo.yml, which declares the v1.9 and v1.8
+# public manual. It layers on hugo.yml, which declares the v1.10, v1.9 and v1.8
 # versions. Hugo omits the default language, version and role from URLs.
 defaultContentLanguage: zh
 resourceDir: tmp/spaces/resources
@@ -34,20 +34,28 @@ module:
     - {source: spaces/layouts, target: layouts}
     - {source: layouts, target: layouts}
     # Untagged public manuscripts are English. Hugo assigns *.zh.md to Chinese.
-    - {source: content, target: content, files: ["! /docs/design/**", "! /v1.8/**"], sites: {matrix: {roles: [public], versions: [v1.9], languages: [en]}}}
+    - {source: content, target: content, files: ["! /docs/design/**", "! /v1.9/**", "! /v1.8/**"], sites: {matrix: {roles: [public], versions: [v1.10], languages: [en]}}}
+    - {source: content/v1.9, target: content, sites: {matrix: {roles: [public], versions: [v1.9], languages: [en]}}}
     - {source: content/v1.8, target: content, sites: {matrix: {roles: [public], versions: [v1.8], languages: [en]}}}
     - {source: content/docs/design, target: content, files: ["*.zh.md", "**/*.zh.md"], sites: &work {matrix: {roles: [spec]}}}
 
-# A cascade list replaces the one in hugo.yml, so the v1.8 entries repeat it.
+# A cascade list replaces the one in hugo.yml, so the archive entries repeat it.
 cascade:
   - target: {sites: {matrix: {roles: [spec], languages: [en]}}}
     build: {render: never, list: never}
-  - target: {sites: {matrix: {roles: [spec], versions: [v1.8]}}}
+  - target: {sites: {matrix: {roles: [spec], versions: [v1.9, v1.8]}}}
     build: {render: never, list: never}
-  - target: {kind: "{taxonomy,term}", sites: {matrix: {roles: [public], versions: [v1.9]}}}
+  - target: {kind: "{taxonomy,term}", sites: {matrix: {roles: [public], versions: [v1.10]}}}
     params: {version_shared: true}
-  - target: {kind: "{taxonomy,term}", sites: {matrix: {roles: [public], versions: [v1.8]}}}
+  - target: {kind: "{taxonomy,term}", sites: {matrix: {roles: [public], versions: [v1.9, v1.8]}}}
     build: {render: never, list: never}
+  - target: {sites: {matrix: {roles: [public], versions: [v1.9]}}}
+    params:
+      version_status: archived
+      version: v1.9
+      tdVersion: {latest: v1.9.2}
+      navbar_autohide: false
+      github_repo: ''
   - target: {sites: {matrix: {roles: [public], versions: [v1.8]}}}
     params:
       version_status: archived

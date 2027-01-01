@@ -4,11 +4,11 @@ linkTitle: Expo
 description: 规定相册资源、显示模式、图片查看、共享外观与静态输出的行为。
 weight: 45
 icon: fa-solid fa-images
-contract_status: v1.9.2
+contract_status: v1.10.0
 ---
 
-> [!NOTE] OINK 1.9.2
-> 本契约适用于 [OINK 1.9.2](/zh/release/1.9.2/)。
+> [!NOTE] OINK 1.10.0
+> 本契约适用于 [OINK 1.10.0](/zh/release/1.10.0/)。
 
 本页规定实现必须遵循的行为。创建内容请阅读 [Expo 相册](/zh/docs/write/expo/)，
 设计理由见[设计决策](/zh/docs/design/decisions/expo/)。
@@ -161,7 +161,7 @@ Ctrl／Command／Alt 组合键。对话框打开时，页面级单键导航暂�
 按钮提示显示适用的快捷键。从右到左书写的语言中相册顺序镜像：指向起始方向的方向键打开上一张，
 滑动方向与之一致，上一张／下一张图标同样镜像。
 
-**尚未发布**。按住 Shift 再按方向键时，Expo 会交由浏览器处理。
+**OINK 1.10.0**。按住 Shift 再按方向键时，Expo 会交由浏览器处理。
 
 ### 链接、焦点与加载 {#links-focus-and-loading}
 

@@ -3,7 +3,8 @@
 
 hugo.yml names each archived edition's `manuscript` commit in a cascade entry.
 content/<edition>/ must equal that commit's content/docs/ (without design/) and
-home page, and data/home/<edition>/ its data/home/, file for file. With
+home page. data/home/<edition>/ matches its own top-level landing files,
+excluding older editions already archived at the time. With
 --public, the built edition must carry the archive notice, no edit links and
 its own search index in both languages.
 """
@@ -54,18 +55,32 @@ def working(directory):
     return {p.relative_to(SITE / directory).as_posix(): blob for p, blob in zip(files, ids)}
 
 
-def check_sources(edition, commit):
+def check_sources(edition, commit, build_drafts):
     expected = {"docs/" + path: blob for path, blob in blobs(commit, "content/docs/").items()
                 if not path.startswith("design/")}
     expected.update({path: blob for path, blob in blobs(commit, "content/").items()
                      if path in ("_index.md", "_index.zh.md")})
-    for name, want in (("content/" + edition, expected), ("data/home/" + edition, blobs(commit, "data/home/"))):
+    landing = {path: blob for path, blob in blobs(commit, "data/home/").items()
+               if "/" not in path}
+    for name, want in (("content/" + edition, expected), ("data/home/" + edition, landing)):
         have = working(name)
         if have != want:
             changed = sorted(path for path in want.keys() & have.keys() if want[path] != have[path])
             fail(f"{name} differs from {commit[:7]}: changed {changed[:5]}, "
                  f"missing {sorted(want.keys() - have.keys())[:5]}, extra {sorted(have.keys() - want.keys())[:5]}")
-    pages = sum(1 for path in expected if path.startswith("docs/") and path.endswith(".md") and not path.endswith(".zh.md"))
+    # The v1.9 manuscript includes a draft CLI guide. Only -D builds
+    # publish it. Limit the check to YAML front matter, since the writing
+    # guide itself contains a draft: true example.
+    pages = dict.fromkeys(LANGUAGES, 0)
+    for path in expected:
+        if not path.startswith("docs/") or not path.endswith(".md"):
+            continue
+        text = (SITE / "content" / edition / path).read_text()
+        front = text.split("---\n", 2)
+        if not build_drafts and len(front) == 3 and not front[0] and re.search(
+                r"^draft:[ \t]+true[ \t]*$", front[1], re.M):
+            continue
+        pages["zh" if path.endswith(".zh.md") else "en"] += 1
     return pages
 
 
@@ -74,8 +89,8 @@ def check_output(public, edition, pages, default_language):
         root = public / edition if lang == default_language else public / edition / lang
         html = sorted((root / "docs").rglob("index.html"))
         manual = [p for p in html if "http-equiv" not in p.read_text()[:2000].lower()]
-        if len(manual) != pages:
-            fail(f"{root.relative_to(public)}/docs has {len(manual)} pages, expected {pages}")
+        if len(manual) != pages[lang]:
+            fail(f"{root.relative_to(public)}/docs has {len(manual)} pages, expected {pages[lang]}")
         for page in manual:
             text = page.read_text()
             where = page.relative_to(public)
@@ -159,6 +174,8 @@ def check_version_links(public, default_language):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--public", type=Path, help="also check this build output")
+    parser.add_argument("--build-drafts", action="store_true",
+                        help="the output was built with Hugo -D / --buildDrafts")
     parser.add_argument("--default-language", choices=LANGUAGES, default="en",
                         help="language published without a URL prefix")
     parser.add_argument("--no-version-links", action="store_true",
@@ -167,10 +184,10 @@ def main():
     archived = []
     for edition, commit in editions():
         archived.append(edition)
-        pages = check_sources(edition, commit)
+        pages = check_sources(edition, commit, args.build_drafts)
         if args.public:
             check_output(args.public.resolve(), edition, pages, args.default_language)
-        scope = f"; {pages} pages per language built with archive notices" if args.public else ""
+        scope = f"; {pages['en']} EN and {pages['zh']} ZH pages with archive notices" if args.public else ""
         print(f"{edition}: content/{edition} and data/home/{edition} match {commit[:7]}{scope}")
     if args.public:
         check_redirects(args.public.resolve(), archived)

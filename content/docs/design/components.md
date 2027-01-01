@@ -5,11 +5,11 @@ description: The maintainer contract for OINK authoring primitives, validation, 
 weight: 20
 icon: fa-solid fa-cubes-stacked
 search_keywords: [OINK component contract, shortcode API, Markdown components, Book, release, validation]
-contract_status: v1.9.2
+contract_status: v1.10.0
 ---
 
-> [!NOTE] OINK 1.9.2
-> This contract applies to [OINK 1.9.2](/release/1.9.2/).
+> [!NOTE] OINK 1.10.0
+> This contract covers [OINK 1.10.0](/release/1.10.0/).
 
 The reader-facing [Components](/docs/components/) section provides tutorials and complete examples.
 This page defines the API and behavior used by those guides.
@@ -296,7 +296,7 @@ Allowed image attributes are `id`, `num`, `caption`, `width`, `height`, `link`, 
 Plain linked images use Markdown syntax. The `link` attribute therefore requires a caption or number.
 Linked and decorative images do not load Zoom.
 
-**Unreleased.** `image_zoom` stays off by default. The single native dialog
+**OINK 1.10.0.** `image_zoom` stays off by default. The single native dialog
 takes a snapshot of eligible images on each open. Each `.td-gallery` is a
 separate sequence. Other images, including those in cards, follow DOM order
 within the article, across headings. Hidden panels and closed disclosures stay

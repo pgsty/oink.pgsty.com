@@ -1,15 +1,15 @@
 ---
 title: OINK 迁移边界
 linkTitle: 迁移边界
-description: OINK 迁移所支持的源码、配置与验证边界，包含截至 1.9.2 的升级说明。
+description: OINK 迁移所支持的源码、配置与验证边界，包含截至 1.10.0 的升级说明。
 weight: 50
 icon: fa-solid fa-code-compare
 search_keywords: [OINK 迁移契约, 0.4 迁移, 0.5 迁移, 配置重命名, 迁移工具]
-contract_status: v1.9.2
+contract_status: v1.10.0
 ---
 
-> [!NOTE] OINK 1.9.2
-> 本契约适用于 [OINK 1.9.2](/zh/release/1.9.2/)。
+> [!NOTE] OINK 1.10.0
+> 本契约适用于 [OINK 1.10.0](/zh/release/1.10.0/)。
 
 本页定义维护者迁移工具与配置边界；面向读者的升级步骤见
 [版本升级](/zh/docs/admin/upgrade/)。

@@ -5,11 +5,11 @@ description: 导航权威、沉浸式博客、搜索、操作、分类法、索�
 weight: 30
 icon: fa-solid fa-window-maximize
 search_keywords: [OINK 外壳, 导航契约, 搜索, 操作, 博客展示, 作者, 系列, 翻页]
-contract_status: v1.9.2
+contract_status: v1.10.0
 ---
 
-> [!NOTE] OINK 1.9.2
-> 本契约适用于 [OINK 1.9.2](/zh/release/1.9.2/)。
+> [!NOTE] OINK 1.10.0
+> 本契约适用于 [OINK 1.10.0](/zh/release/1.10.0/)。
 
 ## 权威来源与导航 {#authorities-and-navigation}
 
@@ -270,7 +270,7 @@ Hugo 按整个序列化数组的字节数判断大小，包括 JSON 转义、逗
 普通 HTML 布局先调用 `content/render.html`，再调用 `scripts.html`。Hugo 提供的设置足以确认可安全延迟渲染时，各渲染线程会为本站 `.Site.Pages` 收录的页面准备记录。其中一个线程在该站点仍是当前站点时汇总索引，其余线程可继续渲染。带键的 `templates.Defer` 按基址 URL、语言、版本、角色和顶级栏目共享组装好的对话框。Hugo 在 HTML 压缩之后插入片段，因此其中的空白可以与周围 HTML 不同。
 直接调用 `shell/search-dialog.html` 时传入 Page。索引、栏目和结果上限取自该 Page，界面翻译使用调用方语言。缓存 partial 和外层延迟块均可调用此入口。主题在调用方的站点上下文中同步执行自定义索引资产。启用 HTML 构建统计时也走同步路径，Hugo 能收集对话框的类名和 ID。
 
-**尚未发布。** 在 Hugo 0.173.1 上，同一站点同步渲染的对话框共享内置索引和按需拆分的正文文件，即使 Hugo 将 partial 移出缓存也能复用。监听模式下，索引中的正文或关键词发生变化时，重新构建会更新搜索文件及其生产环境指纹。覆写 `assets/json/offline-search-index.json` 的站点仍走自定义模板路径。
+**OINK 1.10.0**。在 Hugo 0.173.1 上，同一站点同步渲染的对话框共享内置索引和按需拆分的正文文件，即使 Hugo 将 partial 移出缓存也能复用。监听模式下，索引中的正文或关键词发生变化时，重新构建会更新搜索文件及其生产环境指纹。覆写 `assets/json/offline-search-index.json` 的站点仍走自定义模板路径。
 
 `hugo server` 和监听文件变化的构建按需提取记录。若 shortcode 引用另一页，修改被引用页也能更新索引。回退路径也覆盖自行渲染正文的布局和构建片段排除的页面。普通 HTML 复用已有渲染，让带状态的 shortcode 保持原有 ID。索引线程若在发布 HTML 时先为另一页设置了 HTML 格式，该标记由阅读布局持有，直到下一种输出开始。生成其他格式期间，索引在独立的 Hugo 标记作用域内读取 HTML 正文、摘要与纯文本。短代码和渲染钩子通过 `content/markup-format.html` 选择输出格式。打印页和其他并行渲染任务全程保留各自的页面格式。`search/sections.html` 的覆盖模板可读取 `page`、`scope` 与已渲染的 `content`。
 内置写入器保留页面顺序与 JSON 键顺序。`content` 范围使用渲染正文作为 `body`，其他范围则保留 `search/metadata.html` 提供的 `body`，按相同字节规则计数和拆分。覆写索引资产时使用 Hugo 的 `ExecuteAsTemplate` 和 JSON 拆分回退。
@@ -627,7 +627,7 @@ term 图标；可点击徽章在 hover 或 focus 时才取得当前分区的强�
 
 ## 正文扩展点 {#content-hooks}
 
-**尚未发布**。Docs 与 Book 的默认文章和列表模板，以及 Blog 的默认文章模板，依次渲染页头、`.Render "_td-content-after-header"`、`partial "content/render.html" .`、`partial "hooks/content-end.html" .`、子页索引（如有）和 `page-end.html`。两个扩展点均接收当前页面。原有前置入口保留 Hugo 的视图查找方式和默认 Book 草稿提示。新 partial 默认留空，即使正文为空也只调用一次。覆盖时不得再次渲染正文。
+**OINK 1.10.0**。Docs 与 Book 的默认文章和列表模板，以及 Blog 的默认文章模板，依次渲染页头、`.Render "_td-content-after-header"`、`partial "content/render.html" .`、`partial "hooks/content-end.html" .`、子页索引（如有）和 `page-end.html`。两个扩展点均接收当前页面。原有前置入口保留 Hugo 的视图查找方式和默认 Book 草稿提示。新 partial 默认留空，即使正文为空也只调用一次。覆盖时不得再次渲染正文。
 
 首页使用 Docs 或 Book 的列表模板时也调用这两个入口。入口位于 `.td-content` 内，不会单独触发图片缩放脚本的加载。正文加载了该脚本时，入口中的图片也可能加入浏览序列。可在图片或容器上设置 `data-no-zoom` 以排除它们。
 

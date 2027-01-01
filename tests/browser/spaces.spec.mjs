@@ -89,13 +89,13 @@ test('Space, language and version open in reading order at both ends of the page
     for (const gap of [spaceEdge, langEdge, versionEdge]) {
       expect(Math.abs(gap - (upwards ? 0 : 8))).toBeLessThanOrEqual(1);
     }
-    await expect(version.getByRole('link')).toHaveText(['v1.9', 'v1.8']);
+    await expect(version.getByRole('link')).toHaveText(['v1.10', 'v1.9', 'v1.8']);
     await page.keyboard.press('Escape');
   }
   const version = page.locator(header + ' .td-nav-version-menu');
   await version.getByRole('button').focus();
   await page.keyboard.press('ArrowDown');
-  await expect(version.getByRole('link', { name: 'v1.9' })).toBeFocused();
+  await expect(version.getByRole('link', { name: 'v1.10' })).toBeFocused();
   await page.keyboard.press('Enter');
   await expect(page).toHaveURL('/en/' + guide);
   await page.keyboard.press('x');
@@ -125,7 +125,7 @@ for (const preset of ['paper', 'slate', 'github', 'ink', 'news', 'terminal']) {
       const list = bar.getByRole('listbox');
       expect(Math.abs(await crossMenuSeam(page, version, list))).toBeLessThanOrEqual(1);
       const active = list.getByRole('option', { selected: true });
-      await expect(active).toHaveText('v1.9');
+      await expect(active).toHaveText('v1.10');
       expect(await active.evaluate(el => getComputedStyle(el, '::after').borderBottomWidth)).toBe('2px');
       const { violations } = await new AxeBuilder({ page })
         .include('.td-compare__toolbar').include('.td-compare__pane-heading')
@@ -148,7 +148,7 @@ test('version Duo View sets the archived Chinese manual beside the current one a
     .toHaveAttribute('data-td-compare-language', '');
   const version = dialog.locator('[data-td-compare-version]');
   await version.click();
-  await dialog.getByRole('option', { name: 'v1.9', exact: true }).click();
+  await dialog.getByRole('option', { name: 'v1.10', exact: true }).click();
   const source = page.frameLocator('iframe[data-td-compare-frame="0"]');
   const target = page.frameLocator('iframe[data-td-compare-frame="1"]');
   await expect(source.locator('.td-content').first()).toContainText('github.com/pgsty/oink@v1.8.0');
@@ -174,7 +174,7 @@ test('version Duo View sets the archived Chinese manual beside the current one a
     .toHaveAttribute('data-td-compare-language', '');
   const choices = compact.getByRole('listbox');
   await expect(choices).toBeInViewport({ ratio: 1 });
-  await expect(choices.getByRole('option', { selected: true })).toHaveText('v1.9');
+  await expect(choices.getByRole('option', { selected: true })).toHaveText('v1.10');
   await page.keyboard.press('Escape');
   await expect(choices).toBeHidden();
   await expect(version).toBeFocused();
@@ -216,8 +216,8 @@ test('focused choices own letter keys, and Tab crosses between dimensions in bot
   await page.keyboard.press('Tab');
   await expect(version).toBeFocused();
   await expect(version).toHaveAttribute('aria-expanded', 'true');
-  await page.keyboard.type('v1.9');
-  await expect(dialog.getByRole('option', { name: 'v1.9' })).toBeFocused();
+  await page.keyboard.type('v1.10');
+  await expect(dialog.getByRole('option', { name: 'v1.10' })).toBeFocused();
   await page.keyboard.press('Shift+Tab');
   await expect(language).toBeFocused();
   await language.press('ArrowDown');
@@ -242,8 +242,8 @@ test.describe('at 320px on a touch screen', () => {
     await expect(list).toBeInViewport({ ratio: 1 });
     const selected = list.getByRole('option', { selected: true });
     expect(await selected.evaluate(el => getComputedStyle(el, '::after').borderBottomStyle)).toBe('solid');
-    await list.getByRole('option', { name: 'v1.9' }).tap();
-    await expect(version).toHaveAccessibleName('Choose version v1.9');
+    await list.getByRole('option', { name: 'v1.10' }).tap();
+    await expect(version).toHaveAccessibleName('Choose version v1.10');
     await expect(list).toBeHidden();
     await dialog.locator('.td-compare__tab').nth(1).tap();
     const target = page.frameLocator('[data-td-compare-frame="1"]');

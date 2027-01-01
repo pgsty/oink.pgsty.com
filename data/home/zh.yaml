@@ -16,7 +16,7 @@ sections:
     key: faq
 
 hero:
-  eyebrow: OINK 1.9 · 本地优先 · Hugo 构建
+  eyebrow: OINK 1.10 · 本地优先 · Hugo 构建
   title_lines:
     - words:
         - { text: PGSTY OINK }
@@ -31,8 +31,8 @@ hero:
       url: docs/start/
       icon: fa-solid fa-rocket
       style: primary
-    - label: 1.9 发布说明
-      url: release/1.9.0/
+    - label: 1.10 发布说明
+      url: release/1.10.0/
       icon: fa-solid fa-book-open
       style: ghost
 
@@ -312,10 +312,10 @@ faq:
   eyebrow: 选型之前
   title: 值得先问的几个问题
   items:
-    - question: OINK 1.9 有哪些变化？
+    - question: OINK 1.10 有哪些变化？
       answer: >-
-        [OINK 1.9](release/1.9.0/) 支持 Hugo 原生多版本和受众空间。
-        读者可以并排对照同一页面的两个版本、分享指定版本的链接，也可以按提示打开已有译文。
+        [OINK 1.10](release/1.10.0/) 支持在预览里连续看图。站点可以用一个模板在正文末尾加注。
+        阅读页会指向对应语言、版本和受众的 llms.txt 索引。
     - question: 哪里需要 Node.js、npm 或打包器吗？
       answer: >-
         不需要。站点只依赖 Hugo 与纯 CSS 构建，不要求 Sass 编译器、Node.js、npm 或打包器。

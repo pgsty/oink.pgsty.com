@@ -228,7 +228,7 @@ first line so Book pages can still show their draft notice.
 {{ with .Params.notice }}<aside>{{ . }}</aside>{{ end }}
 ```
 
-**Unreleased.** The second template runs after the body, before the child
+**OINK 1.10.0.** The second template runs after the body, before the child
 list and [page end](/docs/customize/repository/#page-end). For example,
 show a `reading_note` from front matter only on Blog posts.
 

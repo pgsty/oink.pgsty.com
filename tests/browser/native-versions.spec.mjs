@@ -24,7 +24,7 @@ test('the version menu and palette switch versions and V opens version Duo View'
   await page.goto('/v1.8/docs/customize/versions/');
   const menu = page.locator('.td-nav-version-menu');
   await menu.getByRole('button').click();
-  await menu.getByRole('link', { name: 'v1.9', exact: true }).click();
+  await menu.getByRole('link', { name: 'v1.10', exact: true }).click();
   await expect(page).toHaveURL('/docs/customize/versions/');
   await page.locator('[data-td-shell-search-open]:visible').first().click();
   const panel = page.locator('#td-shell-search');

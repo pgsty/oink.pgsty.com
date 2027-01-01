@@ -192,7 +192,7 @@ files and custom templates also need to publish protected material there.
 
 Run `make spec` in the companion site. Read the Chinese working copy at
 `/spec/` or open its architecture contract at `/spec/architecture/`.
-The preview sets `defaultContentLanguage: zh` and `defaultContentVersion: v1.9`.
+The preview sets `defaultContentLanguage: zh` and `defaultContentVersion: v1.10`.
 Hugo omits both default prefixes. Chinese Docs therefore lives at `/docs/`
 and English Docs at `/en/docs/` in this build.
 
@@ -221,8 +221,8 @@ and fragment. Old Markdown addresses link to the current source. Existing
 print URLs and feed subscriptions still work. Unmounted English and historical
 SPEC pages return 404.
 
-Docs offers the current v1.9 manual and the archived v1.8 manual in both
-languages, the two versions the site declares in `hugo.yml`. Open
+Docs offers the current v1.10 manual and the v1.9 and v1.8 archives in
+both languages. Open
 `/en/docs/start/from-scratch/` and switch versions to read each installation
 guide. Press **V** to compare them side by side. Run `make spec-check` and
 `make spec-browser` to verify this configuration.

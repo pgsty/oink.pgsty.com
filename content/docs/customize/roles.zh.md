@@ -147,7 +147,7 @@ hugo --environment internal --destination "$output_dir" >"$build_log" 2>&1 &&
 
 ### 中文工作空间样例 {#working-language-preview}
 
-在伴生站运行 `make spec`，打开 `/spec/` 阅读中文设计稿，或直接打开 `/spec/architecture/`。样例设置了 `defaultContentLanguage: zh` 与 `defaultContentVersion: v1.9`。Hugo 省略两个默认前缀，因此普通 Docs 的中文在 `/docs/`，英文在 `/en/docs/`。
+在伴生站运行 `make spec`，打开 `/spec/` 阅读中文设计稿，或直接打开 `/spec/architecture/`。样例设置了 `defaultContentLanguage: zh` 与 `defaultContentVersion: v1.10`。Hugo 省略两个默认前缀，因此普通 Docs 的中文在 `/docs/`，英文在 `/en/docs/`。
 
 自建站点时，声明角色，再将下面的挂载加入 `module.mounts`。普通 Markdown 文件继承项目默认语言与版本。作者只需写一份 `spec/architecture.md`，页面地址就是 `/spec/architecture/`。
 
@@ -161,7 +161,7 @@ hugo --environment internal --destination "$output_dir" >"$build_log" 2>&1 &&
 
 伴生站选取 `content/docs/design/` 中的 `*.zh.md`，并关闭其他槽位。SPEC 的圆规菜单通往普通文档，搜索与打印只包含工作稿。旧 `/spec/zh/` 与 Design 书签逐页转入新地址，保留查询参数与锚点。旧 Markdown 地址给出当前原文链接，旧打印页和 RSS 订阅也保留。未启用的英文和历史 SPEC 页面返回 404。
 
-普通文档提供当前的 v1.9 手册和归档的 v1.8 手册，各有中英文，即站点在 `hugo.yml` 中声明的两个版本。打开 `/docs/start/from-scratch/`，用版本菜单阅读各版本的安装指南，按 **V** 并排对照。运行 `make spec-check` 与 `make spec-browser` 验证这个组合。
+普通文档提供 v1.10 当前手册和 v1.9、v1.8 两份归档手册，各有中英文。打开 `/docs/start/from-scratch/`，用版本菜单阅读各版本的安装指南，按 **V** 并排对照。运行 `make spec-check` 与 `make spec-browser` 验证这个组合。
 
 ## 相关 {#related}
 

@@ -8,9 +8,9 @@ The bilingual maintainer contracts under `content/docs/design/` are the
 canonical prose source for OINK architecture, components, reading shells,
 Landing pages, and migration boundaries.
 
-The current manual and bilingual release notes document OINK 1.9.2.
-Use the sibling theme checkout to preview native versions, audience spaces,
-Duo View and language suggestions. The published-pin build uses OINK v1.9.2.
+The current manual and bilingual release notes cover the frozen OINK 1.10.0
+changes. Preview them with the sibling theme checkout. The published-pin
+build and installation examples stay on v1.9.2 until publication.
 The OINK CLI has its own release cycle.
 
 ## Preview Design as a Space
@@ -22,18 +22,18 @@ the Chinese manuscripts from `content/docs/design/`; it has one language
 and one edition. Bookmarks under `/spec/zh/` and the old Design section
 forward to the corresponding Chinese page.
 
-Docs keeps the site's two bilingual versions. Open `/docs/start/from-scratch/`
+Docs keeps the site's three bilingual versions. Open `/docs/start/from-scratch/`
 or `/en/docs/start/from-scratch/`. The version menu opens the same guide in
-v1.8, and **V** compares the versions side by side. The public site keeps
+v1.9 or v1.8, and **V** compares the versions side by side. The public site keeps
 English as its default language.
 
 Run `make spec-check` for the static output in `tmp/spaces/public/`, and
 `make spec-browser` for desktop and mobile interaction checks.
 
-## OINK 1.9.2
+## OINK 1.10.0
 
-Read the release notes in [English](content/release/1.9.2.md) or
-[简体中文](content/release/1.9.2.zh.md). The [upgrade guide](https://oink.pgsty.com/docs/admin/upgrade/)
+Read the release notes in [English](content/release/1.10.0.md) or
+[简体中文](content/release/1.10.0.zh.md). The [upgrade guide](https://oink.pgsty.com/docs/admin/upgrade/)
 covers site-owned templates and configuration. The release-pin check verifies
 the installation tag and Go module together.
 
@@ -57,8 +57,8 @@ private repositories. Installation is described in
 ## Local development
 
 Use your installed Hugo and Go for both published-pin builds and sibling
-theme development. The v1.9.2 release validation covers Hugo 0.172.1 and
-0.173.1. No Sass compiler is required. Do not
+theme development. The site CI uses Hugo 0.172.1. The theme CI uses the
+latest Hugo. No Sass compiler is required. Do not
 enable `--panicOnWarning` or `HUGO_PANICONWARNING`. Keep warnings visible. See
 the [architecture contract](content/docs/design/architecture.md#hugo-toolchain).
 
@@ -76,7 +76,7 @@ Run the following targets from the site checkout:
 make build    # Build production output with the version pinned in go.mod
 make check    # Test the sibling theme with the non-browser regression suite
 make browser  # Run the browser regression suite with the sibling theme
-make dev      # Preview the site, with the v1.8 archive, using the sibling theme
+make dev      # Preview all three editions using the sibling theme
 make serve    # Preview the pinned theme in the production environment
 ```
 
@@ -94,35 +94,37 @@ for the regression tests, not to build the OINK theme or site.
 The site uses Hugo's native versions, declared in `hugo.yml`:
 
 ```text
-content/          v1.9: the current manual (docs/) and the shared site
-content/v1.8/     v1.8: the v1.8.0 manual and its home page, frozen
-data/home/v1.8/   v1.8: the home page's landing data, frozen
-archive/          v0.1–v1.7 manuals, kept in Git but not built
+content/          v1.10 current manual (docs/) and shared site
+content/v1.9/     v1.9.2 manual and home page
+data/home/v1.9/   v1.9.2 landing data
+content/v1.8/     v1.8.0 manual and home page
+data/home/v1.8/   v1.8.0 landing data
+archive/          v0.1–v1.7 manuals, kept in Git and excluded from the build
 ```
 
 Edit the current manual in `content/docs/`. It publishes at `/docs/` and
-`/zh/docs/`; the archive publishes at `/v1.8/docs/` and `/v1.8/zh/docs/` with
-an archive notice, no edit links and a search index of its own. Blog posts,
-cases, books, release notes and Design records exist once, in the current site.
+`/zh/docs/`. Prefix either path with `/v1.9` or `/v1.8` for an archive.
+Each archive has a notice, no edit links and its own search indexes.
+Blog posts, cases, books, release notes and Design records live only on
+the current site.
 
-`content/v1.8/` and `data/home/v1.8/` are byte-for-byte the last documentation
-commit on release day, `b1d2cb9`, which `hugo.yml` names as the edition's
-`manuscript`. `scripts/check-versions.py` runs in `make check` and fails if any
-file there changes. Fix mistakes in the current manual instead.
+The `manuscript` entries in `hugo.yml` identify the release-day sources,
+`e857482` for v1.9 and `b1d2cb9` for v1.8. In `make check`,
+`scripts/check-versions.py` verifies every archived file against its Git
+blob. Fix mistakes in the current manual and keep both snapshots intact.
 
-The published v1.9.2 module renders the version menu on both manuals and the
-archive notice on v1.8 pages. The sibling theme checkout remains available for
-local theme validation.
+To freeze a manual when the next minor series starts:
 
-To archive the current manual when a release ships:
-
-1. Copy `content/docs/` without `design/`, and `content/_index{,.zh}.md`, to
-   `content/vX.Y/`; copy `data/home/{en,zh}.yaml` to `data/home/vX.Y/`.
+1. From the last release-day commit of the outgoing series, copy
+   `content/docs/` without `design/` and `content/_index{,.zh}.md` to
+   `content/vX.Y/`. Copy just `data/home/{en,zh}.yaml` to `data/home/vX.Y/`.
 2. In `hugo.yml`, add the version, exclude `vX.Y/**` from the `content` mount,
    mount `content/vX.Y` for it, and give it a cascade entry with its
    `manuscript` commit. Move `defaultContentVersion` and `params.version` on.
-3. Repeat the two content mounts in `spaces/hugo.yml` and the
-   `tests/fixtures/*.yml` overlays, which replace the mount list.
+3. Update the mounts in `spaces/hugo.yml` and the `tests/fixtures/*.yml` overlays.
+4. Keep `static/_redirects` and Hugo's server redirects in sync. Point old
+   patch URLs at the archive (301) and current manual aliases at the root
+   (302). Run `make check`, `make spec-check` and `make browser`.
 
 `archive/` holds the reviewed v0.1–v1.7 bilingual manuals as they were
 published until this layout replaced them, with their source manifest; see

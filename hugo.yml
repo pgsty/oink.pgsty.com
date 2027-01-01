@@ -9,12 +9,13 @@ defaultContentLanguage: en
 # Keep Hugo's image and asset cache with the other generated files in tmp/.
 resourceDir: tmp/resources
 
-# Native versions. `content/` is the v1.9 manual and the shared site; each
+# Native versions. `content/` is the v1.10 manual and the shared site; each
 # frozen release lives in `content/vX.Y/` and is mounted at the end of this file.
-defaultContentVersion: v1.9
+defaultContentVersion: v1.10
 versions:
-  v1.9: {weight: 1}
-  v1.8: {weight: 2}
+  v1.10: {weight: 1}
+  v1.9: {weight: 2}
+  v1.8: {weight: 3}
 
 ignoreLogs:
   # Project-documentation pages intentionally override theme parameters.
@@ -27,15 +28,16 @@ server:
     - for: /**
       values:
         Access-Control-Allow-Origin: '*'
-  # Mirror static/_redirects for the local server: the v1.8.0 tag opens its
+  # Mirror static/_redirects for the local server: old patch tags open their
   # archive, and current-version links (Copy version link) temporarily lead to
-  # the default manual until v1.9 is archived.
+  # the default manual until v1.10 is archived.
   redirects:
-    - {fromRe: '^/v1[.]9(?:[.][012])?/?$', to: /, status: 302, force: true}
-    - {fromRe: '^/v1[.]9(?:[.][012])?/(index[.]md|llms[.]txt|navigation[.]json)$', to: '/$1', status: 302, force: true}
-    - {fromRe: '^/v1[.]9(?:[.][012])?/zh/?$', to: /zh/, status: 302, force: true}
-    - {fromRe: '^/v1[.]9(?:[.][012])?/zh/(index[.]md|llms[.]txt|navigation[.]json)$', to: '/zh/$1', status: 302, force: true}
-    - {fromRe: '^/v1[.]9(?:[.][012])?/((?:zh/)?(?:_print/)?docs(?:/.*)?)$', to: '/$1', status: 302, force: true}
+    - {fromRe: '^/v1[.]10(?:[.]0)?/?$', to: /, status: 302, force: true}
+    - {fromRe: '^/v1[.]10(?:[.]0)?/(index[.]md|llms[.]txt|navigation[.]json)$', to: '/$1', status: 302, force: true}
+    - {fromRe: '^/v1[.]10(?:[.]0)?/zh/?$', to: /zh/, status: 302, force: true}
+    - {fromRe: '^/v1[.]10(?:[.]0)?/zh/(index[.]md|llms[.]txt|navigation[.]json)$', to: '/zh/$1', status: 302, force: true}
+    - {fromRe: '^/v1[.]10(?:[.]0)?/((?:zh/)?(?:_print/)?docs(?:/.*)?)$', to: '/$1', status: 302, force: true}
+    - {fromRe: '^/v1[.]9[.][012](?:/(.*))?$', to: '/v1.9/$1', status: 301, force: true}
     - {fromRe: '^/v1[.]8[.]0(?:/(.*))?$', to: '/v1.8/$1', status: 301, force: true}
     # Any redirect list replaces hugo server's default 404 page, so name it.
     - {from: '/**', to: /404.html, status: 404}
@@ -301,9 +303,9 @@ languages:
 
 params:
   # `version` is the manual's label for `{{< param version >}}`; `tdVersion.latest`
-  # is the published release that install commands pin. The v1.8 cascade at the
-  # end of this file overrides both for the archived manual.
-  version: v1.9
+  # is the published release that install commands pin. The archive cascades at the
+  # end of this file override both for each frozen manual.
+  version: v1.10
   tdVersion:
     latest: v1.9.2
 
@@ -347,7 +349,7 @@ params:
     # Offer translations on the home page and identify retired editions.
     language_suggest: home
     version_banner: archived
-    # Copy version link on versioned manual pages (/v1.9/docs/...).
+    # Copy version link on versioned manual pages (/v1.10/docs/...).
     version_link: true
     # Keep the slim footline across Docs, Book, Blog, Case and Release; only the
     # home page opts into the multi-column fat footer in its front matter.
@@ -437,11 +439,15 @@ module:
   imports:
     - path: github.com/pgsty/oink
   mounts:
-    # The v1.9 manual and the shared site (blog, book, cases, releases). English
+    # The v1.10 manual and the shared site (blog, book, cases, releases). English
     # sources carry colocated .zh.md translations.
     - source: content
       target: content
-      files: ['! v1.8/**']
+      files: ['! v1.9/**', '! v1.8/**']
+      sites: {matrix: {versions: [v1.10]}}
+    # Last v1.9 release-day manual and home, including the v1.9.2 installation pin.
+    - source: content/v1.9
+      target: content
       sites: {matrix: {versions: [v1.9]}}
     # The v1.8.0 manual and home exactly as of b1d2cb9, the last documentation
     # commit on release day; its landing data is data/home/v1.8/. Frozen: edit
@@ -451,8 +457,16 @@ module:
       sites: {matrix: {versions: [v1.8]}}
 
 cascade:
-  - target: {kind: '{taxonomy,term}', sites: {matrix: {versions: [v1.9]}}}
+  - target: {kind: '{taxonomy,term}', sites: {matrix: {versions: [v1.10]}}}
     params: {version_shared: true}
+  - target: {sites: {matrix: {versions: [v1.9]}}}
+    params:
+      version_status: archived
+      version: v1.9
+      tdVersion: {latest: v1.9.2}
+      manuscript: e85748223a290e5398d47e3c8d6fadd21db8d1bf
+      navbar_autohide: false
+      github_repo: ''
   - target: {sites: {matrix: {versions: [v1.8]}}}
     params:
       version_status: archived
@@ -463,5 +477,5 @@ cascade:
       # Keep the version menu in view, and leave the frozen pages without edit links.
       navbar_autohide: false
       github_repo: ''
-  - target: {kind: '{taxonomy,term}', sites: {matrix: {versions: [v1.8]}}}
+  - target: {kind: '{taxonomy,term}', sites: {matrix: {versions: [v1.9, v1.8]}}}
     build: {render: never, list: never}
