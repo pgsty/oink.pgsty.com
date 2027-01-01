@@ -53,6 +53,17 @@ your site uses them.
 - With `image_zoom` on, test a Gallery and an ordinary image. A custom
   article template must call the [new hook](/docs/customize/layout/#content-hooks)
   if you want it to show the same footer as the default templates.
+- If you override `layouts/_partials/scripts.html`, add
+  `js/image-navigation.js` before `js/image-zoom.js` in the Image Zoom chunk
+  and before `js/expo.js` in the Expo chunk. Without it, neither viewer opens.
+  The build still passes without a warning, and only the browser console shows
+  the error.
+- If a build on Hugo 0.173.1 stalls for minutes or stops with
+  `all goroutines are asleep - deadlock!`, switch to Hugo 0.174.0, which fixes
+  the cache bug behind it. The bug appears when memory runs short. It affects
+  OINK 1.9.2 as well, and 1.10.0 can trigger it more often. Until you can
+  change Hugo, raise `HUGO_MEMORYLIMIT`. It is a number of gigabytes and
+  defaults to a quarter of the machine's memory.
 - If Home uses `build.render: link`, check that your required indexes exist.
   Follow the [root documentation guide](/docs/customize/layout/#docs-at-root)
   and compare existing URLs before changing mounts.

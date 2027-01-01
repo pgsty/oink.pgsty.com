@@ -317,7 +317,9 @@ below the controls and returns to the top on each step.
 `image-navigation.js` ships inside the existing Zoom and Expo chunks. It
 shares boundaries, controls and unmodified arrow keys. Expo keeps its own panning,
 gestures and shortcuts. Zoom adds no swipe handler or prefetch. Static
-outputs contain no viewer controls.
+outputs contain no viewer controls. A consumer's own `scripts.html` must list
+it before `image-zoom.js` and `expo.js`, because neither viewer starts
+without it.
 
 Zoom triggers keep image alt text and the localized preview action in their ARIA accessible name.
 They insert no helper text into articles.

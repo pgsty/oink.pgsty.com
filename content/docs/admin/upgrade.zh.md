@@ -32,6 +32,8 @@ aliases:
 - 打开描述中含有 `[peer](peer.md)` 这类链接的页面，在分区卡片和打印页里也点一次。目标位于站点根目录时，使用从根目录起算的路径。
 - 如果自行维护 `head.html`，请核对发布了索引的阅读页，确保只有一个 `rel="describedby"` 链接指向对应的 `llms.txt`。移除 `hooks/head-end.html` 中重复的链接。把文件名中尺寸带前导零的站点图标改名，并检查站点覆盖的 `favicons.html`。
 - 开启了 `image_zoom` 时，分别试用画廊和普通图片。自定义文章模板若要和默认模板显示相同的正文后附注，需调用[新钩子](/zh/docs/customize/layout/#content-hooks)。
+- 如果站点覆盖了 `layouts/_partials/scripts.html`，请在图片放大的脚本包中把 `js/image-navigation.js` 加到 `js/image-zoom.js` 之前，在 Expo 的脚本包中加到 `js/expo.js` 之前。缺少它时，两种图片预览都打不开，而且错误只出现在浏览器控制台，构建时没有警告。
+- 如果使用 Hugo 0.173.1 构建时卡住数分钟，或报 `all goroutines are asleep - deadlock!` 退出，请换用 Hugo 0.174.0，它修复了背后的缓存缺陷。这个缺陷在内存不足时出现，OINK 1.9.2 同样受影响，1.10.0 可能更容易触发。暂时不能更换 Hugo 时，可以调高 `HUGO_MEMORYLIMIT`（单位为 GB），它的默认值是机器内存的四分之一。
 - 如果首页使用 `build.render: link`，请检查所需索引是否已生成。参照[根路径文档指南](/zh/docs/customize/layout/#docs-at-root)调整挂载前，先记录现有网址，便于逐一核对。
 
 ## 升级到 1.9.2 {#after-1-9-2}
