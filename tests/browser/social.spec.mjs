@@ -102,10 +102,20 @@ for (const language of ['', '/zh']) {
     expect(check.overflowX).toBe(false);
 
     // Attached image opts into OINK's shared Image Zoom dialog.
-    const zoomImg = page.locator('.td-content figure.td-social img[data-td-image-zoom]').first();
+    const zoomImg = page.locator('.td-content figure.td-social img.td-image[data-td-image-zoom]').first();
+    // This static image has no intrinsic dimensions until lazy loading starts.
+    await zoomImg.scrollIntoViewIfNeeded();
     await expect(zoomImg).toBeVisible();
     await zoomImg.click();
-    await expect(page.locator('dialog.td-image-zoom[open]')).toBeVisible();
+    const dialog = page.locator('dialog.td-image-zoom[open]');
+    await expect(dialog).toBeVisible();
+    // The enclosing figure's caption names the author, not this attachment.
+    await expect(dialog.locator('figcaption')).toBeHidden();
+    const position = await dialog.locator('[data-td-image-zoom-position]').innerText();
+    const alt = await zoomImg.getAttribute('alt');
+    await expect(dialog.getByRole('status')).toHaveText(
+      await dialog.locator('[data-td-image-zoom-nav]').isVisible() ? `${position} · ${alt}` : alt,
+    );
     await page.keyboard.press('Escape');
     await expect(page.locator('dialog.td-image-zoom[open]')).toHaveCount(0);
 

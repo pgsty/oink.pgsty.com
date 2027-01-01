@@ -298,17 +298,24 @@ Linked and decorative images do not load Zoom.
 
 **Unreleased.** `image_zoom` stays off by default. The single native dialog
 takes a snapshot of eligible images on each open. Each `.td-gallery` is a
-separate sequence. Other images follow DOM order within the article, across
-headings. Hidden panels and closed disclosures stay out. Lazy images outside
-the viewport count. A singleton hides both buttons and the counter. The
-buttons remain focusable at either end and expose `aria-disabled`. Arrow keys
+separate sequence. Other images, including those in cards, follow DOM order
+within the article, across headings. Hidden panels and closed disclosures stay
+out. Lazy images outside the viewport count. A singleton hides both buttons and
+the counter, and its frame fits the image. A group keeps one frame size, so the
+buttons stay under the pointer whatever the next image measures. The buttons
+remain focusable at either end and expose `aria-disabled`. Arrow keys
 follow the reading direction. The preview updates its source, alt text,
 position and plain-text figure caption or gallery description together. A
 polite status announces each change. Closing returns focus to the entry
 trigger, subject to coordinated surface changes and printing.
 
+Use the image's own figure caption, including a space before the photo
+credit. An enclosing post, table or example owns its own caption. Keep that
+text out of the preview and its status. The figure scrolls independently
+below the controls and returns to the top on each step.
+
 `image-navigation.js` ships inside the existing Zoom and Expo chunks. It
-shares boundaries, controls and arrow handling. Expo keeps its own panning,
+shares boundaries, controls and unmodified arrow keys. Expo keeps its own panning,
 gestures and shortcuts. Zoom adds no swipe handler or prefetch. Static
 outputs contain no viewer controls.
 

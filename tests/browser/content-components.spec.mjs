@@ -414,6 +414,76 @@ test.describe('Everyday content primitive guides', () => {
     await expect(dialog).not.toBeVisible();
   });
 
+  for (const viewport of [{ width: 1280, height: 800 }, { width: 390, height: 844 }, { width: 844, height: 390 }]) {
+    test(`Image Zoom steps through cards without moving its controls at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto('/tests/image-steps/');
+      const dialog = page.locator('[data-td-image-zoom-dialog]');
+      const image = dialog.locator('img');
+      const position = dialog.locator('[data-td-image-zoom-position]');
+      await page.locator('.td-image-zoom__trigger').first().click();
+      await expect(position).toHaveText('1 / 4');
+      // A locator would follow a moving button. A reader's pointer does not.
+      const box = await dialog.locator('[data-td-image-zoom-next]').boundingBox();
+      const next = [box.x + box.width / 2, box.y + box.height / 2];
+      for (const alt of ['Small', 'Quoted', 'Last']) {
+        await page.mouse.click(...next);
+        await expect(image).toHaveAttribute('alt', alt);
+        await expect.poll(() => image.evaluate(img => img.naturalWidth)).toBeGreaterThan(0);
+      }
+      await page.mouse.click(...next);
+      await expect(dialog).toBeVisible();
+      await expect(position).toHaveText('4 / 4');
+      expect(await dialog.locator('.td-image-zoom__surface').evaluate(
+        el => Math.max(el.scrollWidth - el.clientWidth, el.scrollHeight - el.clientHeight))).toBeLessThanOrEqual(1);
+    });
+  }
+
+  test('Image Zoom recomputes the active tab and includes a distant lazy photo', async ({ page }) => {
+    await page.goto('/tests/image-tabs/');
+    const dialog = page.locator('[data-td-image-zoom-dialog]');
+    const distant = page.locator('.td-image-zoom__trigger img[alt="Distant photo"]');
+    await expect(distant).toBeAttached();
+    expect(await distant.evaluate(img => img.getBoundingClientRect().top > innerHeight && !img.naturalWidth)).toBe(true);
+    for (const panel of ['First', 'Second']) {
+      await page.getByRole('tab', { name: `${panel} panel` }).click();
+      await page.locator(`.td-image-zoom__trigger img[alt="${panel} photo"]`).click();
+      await expect(dialog.locator('img')).toHaveAttribute('alt', `${panel} photo`);
+      await expect(dialog.locator('[data-td-image-zoom-position]')).toHaveText('1 / 2');
+      await page.keyboard.press('ArrowRight');
+      await expect(dialog.locator('img')).toHaveAttribute('alt', 'Distant photo');
+      await page.keyboard.press('Escape');
+      await expect(dialog).not.toBeVisible();
+    }
+  });
+
+  for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }]) {
+    test(`Image Zoom keeps controls visible and resets long captions at ${viewport.width}x${viewport.height}`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      await page.goto('/tests/image-groups/');
+      const gallery = page.locator('.td-gallery').first();
+      await gallery.locator('.td-gallery__description').evaluateAll(nodes => {
+        for (const node of nodes) node.textContent = 'Long caption. '.repeat(100);
+      });
+      await gallery.locator('.td-image-zoom__trigger').first().click();
+      const dialog = page.locator('[data-td-image-zoom-dialog]');
+      const figure = dialog.locator('figure');
+      const next = dialog.locator('[data-td-image-zoom-next]');
+      await dialog.locator('img').evaluate(img => img.decode());
+      await figure.focus();
+      await figure.evaluate(el => { el.scrollTop = el.scrollHeight; });
+      expect(await figure.evaluate(el => el.scrollTop)).toBeGreaterThan(0);
+      await expect(next).toBeInViewport({ ratio: 1 });
+      await expect(dialog.locator('[data-td-image-zoom-close]')).toBeInViewport({ ratio: 1 });
+      await page.keyboard.press('ArrowRight');
+      await expect(dialog.locator('img')).toHaveAttribute('alt', 'B');
+      await dialog.locator('img').evaluate(img => img.decode());
+      await expect(dialog.locator('img')).toBeInViewport();
+      await expect(figure).toHaveJSProperty('scrollTop', 0);
+      expect(await figure.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+    });
+  }
+
   test('Image Zoom stays navigable when a full image fails and rapid steps change the source', async ({ page }) => {
     await page.goto('/tests/image-groups/');
     const trigger = page.locator('.td-image-zoom__trigger:has(img[alt="Start"])');

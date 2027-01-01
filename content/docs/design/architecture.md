@@ -457,7 +457,12 @@ those Home outputs when Home uses `build.render: link`. Mounting
 `content/docs` at `content` makes its `_index` the real Home. The documentation
 index in `layouts/index.llms.txt` looks up `params.ui.docs_section` first,
 falling back to Home only when that lookup fails and Home has type `docs`.
-`docs_sidebar_root` controls navigation independently. The root guide fixture
+`docs_section: /` selects Home explicitly and includes other branches such
+as Blog. `docs_sidebar_root` and `toc_root` control navigation independently.
+The default HTML child list honors `hide_summary` and the print walk honors
+`no_print`. Neither switch filters the Markdown child list or the LLMS
+documentation index. An `_index` mounted as Home loses eligibility for
+`LLMSFULL` and warns if the format is still enabled. The root guide fixture
 in `bin/check-agent-indexes.py` checks two versions, two languages, a deployment
 subpath, title-derived URLs, HTML, Markdown, Print, search and both indexes.
 

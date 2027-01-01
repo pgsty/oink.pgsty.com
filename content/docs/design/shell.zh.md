@@ -627,7 +627,9 @@ term 图标；可点击徽章在 hover 或 focus 时才取得当前分区的强�
 
 ## 正文扩展点 {#content-hooks}
 
-**尚未发布。** Docs 与 Book 的默认文章和列表模板，以及 Blog 的默认文章模板，依次渲染页头、`.Render "_td-content-after-header"`、`partial "content/render.html" .`、`partial "hooks/content-end.html" .`、子页索引（如有）和 `page-end.html`。两个扩展点均接收当前页面。原有前置入口保留 Hugo 的视图查找方式和默认 Book 草稿提示。新 partial 默认留空，即使正文为空也只调用一次。覆盖时不得再次渲染正文。
+**尚未发布**。Docs 与 Book 的默认文章和列表模板，以及 Blog 的默认文章模板，依次渲染页头、`.Render "_td-content-after-header"`、`partial "content/render.html" .`、`partial "hooks/content-end.html" .`、子页索引（如有）和 `page-end.html`。两个扩展点均接收当前页面。原有前置入口保留 Hugo 的视图查找方式和默认 Book 草稿提示。新 partial 默认留空，即使正文为空也只调用一次。覆盖时不得再次渲染正文。
+
+首页使用 Docs 或 Book 的列表模板时也调用这两个入口。入口位于 `.td-content` 内，不会单独触发图片缩放脚本的加载。正文加载了该脚本时，入口中的图片也可能加入浏览序列。可在图片或容器上设置 `data-no-zoom` 以排除它们。
 
 博客列表、Swagger、Expo、打印页、Markdown、RSS、搜索和 Agent 索引均不调用新入口。站点若覆盖了外层模板，须自行保留调用。`bin/check-shell.py` 检查顺序、上下文和输出隔离。
 

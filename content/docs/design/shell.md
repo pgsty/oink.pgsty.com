@@ -760,6 +760,11 @@ points receive the page. Keep the existing view lookup and its default Book
 draft banner. The new partial defaults to empty and runs once, even for
 an empty body. An override must not render the body again.
 
+Home also runs both hooks when it uses the Docs or Book list template.
+Hook content sits inside `.td-content`. It does not request Image Zoom on
+its own, but its images can join a sequence if the body loads Zoom. Mark
+images or containers with `data-no-zoom` to exclude them.
+
 The new hook is absent from Blog indexes, Swagger, Expo, Print, Markdown,
 RSS, search and agent indexes. A site overriding the enclosing template
 owns that call. `bin/check-shell.py` checks order, context and isolation.

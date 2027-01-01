@@ -108,6 +108,25 @@ RSS. The mount replaces Hugo's default content mount. Add separate mounts for
 other folders you still publish, such as `content/blog` at `content/blog`.
 Apply the same mapping to each [version](/docs/customize/versions/).
 
+If each language has its own directory and you publish only the guides,
+point each language's `contentDir` at its guide, such as `content/en/docs`,
+and skip the content mounts. If you need explicit mounts, replace the
+single guide mount above with one per language. Specify the language so the
+two directories don't compete for the same paths.
+
+```yaml {title="hugo.yml"}
+module:
+  mounts:
+    - source: content/en/docs
+      target: content
+      sites: {matrix: {languages: [en]}}
+    - source: content/zh/docs
+      target: content
+      sites: {matrix: {languages: [zh]}}
+```
+
+Make the guide's opening page the home page.
+
 ```yaml {title="content/docs/_index.md"}
 ---
 title: Product guide
@@ -122,10 +141,40 @@ Start with [installation](install.md).
 ```
 
 Repeat the home page for each language. The cascade gives pages and sections
-the reading shell without changing tags or categories. With other sections
-mounted, set their own type. Hugo now sees `content/docs/install.md` as
-`/install`. Change menu `pageRef` values from `/docs/install` to `/install`
-and review `ref`, `GetPage`, cascade paths, navigation data and resource paths.
+the reading shell without changing tags or categories.
+
+That cascade also reaches every other section you mount, so give each one its
+own. With only `type: blog` on the section, its list page looks right but the
+posts below it open in the documentation shell. To keep posts out of the
+guide's navigation, child list and print edition, use these settings.
+
+```yaml {title="content/blog/_index.md"}
+---
+title: Blog
+toc_root: true
+hide_summary: true
+no_print: true
+cascade:
+  - type: blog
+---
+```
+
+`toc_root` separates the blog from the home sidebar, pager and
+`navigation.json`. `hide_summary` hides it from the default HTML child list.
+`no_print` omits the whole branch from the home print edition. The Markdown
+child list still links to Blog. The documentation index in `llms.txt`
+selects its own root.
+
+Hugo now sees `content/docs/install.md` as `/install`. Change menu `pageRef`
+values from `/docs/install` to `/install`. Update links in the body too,
+for example `[Install](/docs/install.md)` to `[Install](/install.md)`.
+Review `ref`, `GetPage`, cascade paths, navigation data and resource paths.
+
+Check the old `_index.md` in each language. Its front matter `outputs` list
+overrides `outputs.home`. Remove that list to inherit the home formats, or
+include `LLMS` and `NAVJSON` in it to keep both indexes. Leave `LLMSFULL`
+off Home. Hugo warns and skips `llms-full.txt` there. You can still enable a
+separate full-text bundle for each top-level section.
 
 **Keeping existing URLs.** If your old `permalinks` rules stripped `docs/`
 with `:sections[1:]`, remove those rules. A title such as “Install software”
@@ -148,13 +197,12 @@ permalinks:
 > page may write the root HTML file.
 
 **Mixed sites.** Keep `/docs/` if the site has a separate landing page and
-you want the documentation index to cover that section. `docs_sidebar_root:
-home` starts the sidebar and pager at Home. Setting `toc_root: true` on a
-section keeps it out of that tree. The documentation index in `llms.txt`
+you want the documentation index to cover that section. The index in `llms.txt`
 uses `params.ui.docs_section` (default `docs`) first, then a `type: docs`
 home if that section is absent. An existing `/docs/` overview can therefore
-leave root articles out, and a Home index can include other sections.
-Check the list or override `layouts/index.llms.txt` to select the pages.
+leave root articles out. Set `params.ui.docs_section` to `/` to include all
+branches under Home, including the blog. To select a subset, override
+`layouts/index.llms.txt`.
 
 Build with `hugo --printPathWarnings`. Check for collisions, compare the old
 and new HTML, Markdown and Print URLs, then follow the menu, sidebar and
@@ -190,11 +238,15 @@ show a `reading_note` from front matter only on Blog posts.
 {{ end }}
 ```
 
-The default Docs and Book article and section templates and the Blog post
-template call both hooks. Blog lists have their own layout. The new hook
-adds HTML only. Do not render `.Content` again. If you copied an entire
+Both hooks run on Docs and Book articles, sections and home pages using
+the default templates, and on Blog posts. Blog lists have their own layout.
+The new hook adds HTML only. Do not render `.Content` again. If you copied an entire
 template to add a footer, move that addition into the hook before removing
 your copy.
+
+Both hooks run inside `.td-content`. When the article loads Image Zoom,
+images in the hooks can join the sequence. Put `data-no-zoom` on an image
+or its container to exclude it while keeping its alt text.
 
 ## Sidebar {#sidebar}
 

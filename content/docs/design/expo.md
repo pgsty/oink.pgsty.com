@@ -196,6 +196,8 @@ In right-to-left languages the album order mirrors: the arrow key toward the
 start opens the previous image, swipes follow the same direction, and the
 previous and next icons mirror.
 
+**Unreleased.** Expo now leaves Shift+Arrow to the browser.
+
 ### Links, focus, and loading {#links-focus-and-loading}
 
 Open original links to the original file in a new tab. Locate in album closes

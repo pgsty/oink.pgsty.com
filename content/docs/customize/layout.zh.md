@@ -85,6 +85,21 @@ outputs:
 
 把配置合并到现有文件中，保留主题导入以及 RSS 等仍在使用的输出格式。显式挂载会取代 Hugo 默认的内容挂载。其它需要发布的目录要单独挂载，例如把 `content/blog` 挂到 `content/blog`。使用[多版本](/zh/docs/customize/versions/)时，各版本的源目录也要分别映射。
 
+如果按语言分目录，且只发布文档，直接把各语言的 `contentDir` 指向对应的文档目录（如 `content/zh/docs`），就可以省去内容挂载。如果要显式挂载，请把上面的单条文档挂载换成下面的写法，为每个目录指定语言，避免同名文件互相遮盖。
+
+```yaml {title="hugo.yml"}
+module:
+  mounts:
+    - source: content/en/docs
+      target: content
+      sites: {matrix: {languages: [en]}}
+    - source: content/zh/docs
+      target: content
+      sites: {matrix: {languages: [zh]}}
+```
+
+接下来，把文档的起始页设为站点首页。
+
 ```yaml {title="content/docs/_index.zh.md"}
 ---
 title: 产品指南
@@ -98,9 +113,28 @@ cascade:
 请先阅读[安装指南](install.md)。
 ```
 
-每种语言都要有首页。这里的 `cascade` 只给文章和分区套用阅读外壳，避免影响标签与分类。另行挂载的分区要指定自己的类型。挂载后，Hugo 看到的 `content/docs/install.md` 路径是 `/install`。把菜单的 `pageRef` 从 `/docs/install` 改为 `/install`，同时核对 `ref`、`GetPage`、级联规则、导航数据和资源路径。
+每种语言都要有首页。这里的 `cascade` 只给文章和分区套用阅读外壳，避免影响标签与分类。
 
-**保留已有网址。** 如果原先用 `permalinks` 中的 `:sections[1:]` 去掉 `docs/`，请移除旧规则。比如 `install.md` 的标题是 “Install software”，原先的 `:slug` 会生成 `/install-software/`，仅做挂载可能把它改成 `/install/`。可以在该页写 `slug: install-software`，也可以为根下文章和每个一级分区保留原来的命名方式。下面以 `part` 分区为例。
+另行挂载的分区也会受这条 `cascade` 影响，所以每个分区都要写自己的 `cascade`。如果只在博客分区写 `type: blog`，列表页正常，下面的文章却会套用文档外壳。要让博客退出文档导航、首页子页列表和打印合集，可以这样配置。
+
+```yaml {title="content/blog/_index.zh.md"}
+---
+title: 博客
+toc_root: true
+hide_summary: true
+no_print: true
+cascade:
+  - type: blog
+---
+```
+
+`toc_root` 让博客退出以首页为根的侧栏、翻页和 `navigation.json`。`hide_summary` 从首页默认的 HTML 子页列表中隐藏博客。`no_print` 从首页打印合集中排除整个博客分区。首页的 Markdown 子页列表仍会链接到博客，`llms.txt` 的文档索引则单独选取根目录。
+
+挂载后，Hugo 看到的 `content/docs/install.md` 路径是 `/install`。把菜单的 `pageRef` 从 `/docs/install` 改为 `/install`，正文里的 `[安装](/docs/install.md)` 也要改成 `[安装](/install.md)`。同时核对 `ref`、`GetPage`、级联规则、导航数据和资源路径。
+
+逐一检查各语言原来的 `_index` 文件。页头的 `outputs` 列表会覆盖 `outputs.home`。要保留两份索引，可以删掉页头的列表，继承站点的首页配置，也可以在列表中加入 `LLMS` 和 `NAVJSON`。请从首页移除 `LLMSFULL`，否则构建时会收到告警，也不会生成 `llms-full.txt`。各顶层分区仍可分别启用全文包。
+
+**保留已有网址**。如果原先用 `permalinks` 中的 `:sections[1:]` 去掉 `docs/`，请移除旧规则。比如 `install.md` 的标题是 “Install software”，原先的 `:slug` 会生成 `/install-software/`，仅做挂载可能把它改成 `/install/`。可以在该页写 `slug: install-software`，也可以为根下文章和每个一级分区保留原来的命名方式。下面以 `part` 分区为例。
 
 ```yaml {title="hugo.yml"}
 permalinks:
@@ -112,7 +146,7 @@ permalinks:
 > [!WARNING] 仅保留首页链接会丢失站点索引
 > 首页设置 `build: {render: link}` 后，分区仍能在 `/` 输出 HTML，但即使启用了相应格式，Hugo 也会跳过首页的 `llms.txt` 和 `navigation.json`。请让新首页正常渲染，并确保只有一个页面写入根路径的 HTML。
 
-**文档和其它栏目共存时**，如果站点有独立落地页，且希望文档索引只收录文档分区，保留 `/docs/` 即可。`docs_sidebar_root: home` 让侧栏和翻页从首页开始，分区可用 `toc_root: true` 退出这棵树。`llms.txt` 的文档索引优先查找 `params.ui.docs_section` 指定的分区，默认是 `docs`，找不到时才尝试 `type: docs` 的首页。所以单独保留一个 `/docs/` 概览页可能漏掉根下文章，而以首页为根又可能收进其它栏目。请检查实际清单，需要自行选页时覆盖 `layouts/index.llms.txt`。
+**文档和其它栏目共存时**，如果站点有独立落地页，且希望文档索引只收录文档分区，保留 `/docs/` 即可。`llms.txt` 的文档索引优先查找 `params.ui.docs_section` 指定的分区，默认是 `docs`，找不到时才尝试 `type: docs` 的首页。单独保留一个 `/docs/` 概览页可能漏掉根下文章。把 `params.ui.docs_section` 设为 `/` 可以收录首页下的所有分区，包括博客。需要自行选页时，覆盖 `layouts/index.llms.txt`。
 
 用 `hugo --printPathWarnings` 检查输出路径冲突。对照迁移前后的 HTML、Markdown 和打印页地址，点开菜单、侧栏和翻页链接，按语言、版本和部署前缀检查两份索引。内置搜索收录文章和分区，原来的分区导言变成首页后会少一条搜索记录。
 
@@ -129,7 +163,7 @@ permalinks:
 {{ with .Params.notice }}<aside>{{ . }}</aside>{{ end }}
 ```
 
-**尚未发布。** 第二个入口在正文之后、子页列表和[页尾](/zh/docs/customize/repository/#page-end)之前执行。例如，只在博客文章末尾显示 front matter 中的 `reading_note`。
+**尚未发布**。第二个入口在正文之后、子页列表和[页尾](/zh/docs/customize/repository/#page-end)之前执行。例如，只在博客文章末尾显示 front matter 中的 `reading_note`。
 
 ```go-html-template {title="layouts/_partials/hooks/content-end.html"}
 {{ if and .IsPage (eq .Type "blog") }}
@@ -137,7 +171,9 @@ permalinks:
 {{ end }}
 ```
 
-默认的 Docs 和 Book 文章页、分区页，以及 Blog 文章页都会调用这两个入口。博客列表有自己的布局。新入口只添加 HTML，请勿重复渲染 `.Content`。如果以前为了添加文末内容复制过整份模板，先把这部分逻辑移到新入口，再移除原来的副本。
+使用默认模板的 Docs 和 Book 文章页、分区页、首页，以及 Blog 文章页都会调用这两个入口。博客列表有自己的布局。新入口只添加 HTML，请勿重复渲染 `.Content`。如果以前为了添加文末内容复制过整份模板，先把这部分逻辑移到新入口，再移除原来的副本。
+
+两个入口都在 `.td-content` 内。正文加载图片缩放脚本时，入口里的图片也可能加入浏览序列。要排除某张图片并保留它的替代文字，给图片或其容器加上 `data-no-zoom`。
 
 ## 侧栏 {#sidebar}
 

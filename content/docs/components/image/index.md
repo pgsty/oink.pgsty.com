@@ -208,11 +208,12 @@ Open a block image, figure or gallery item with alt text to see the original
 in a dialog. Try a screenshot above. Copying the article preserves the images
 and captions without adding control labels.
 
-**Unreleased.** Use the previous and next buttons or the left and right arrow
-keys to step through the article's images, even across headings. Each
+**Unreleased.** With the development theme, use the previous and next buttons
+or the arrow keys to step through the article's images, even across headings. Each
 [gallery](/docs/components/gallery/#zoom) stays in its own group. The counter
 shows your position. Navigation stops at either end and disappears for a
-single image. The arrow directions reverse in right-to-left languages.
+single image. Long captions scroll below the controls. Each new image starts
+at the top. The arrow directions reverse in right-to-left languages.
 
 The group includes the images visible when you open it, even those further
 down the page. To include a collapsed image, expand its section first.
