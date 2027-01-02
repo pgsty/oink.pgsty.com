@@ -181,8 +181,8 @@ for Starter sites.
 
 Cloudflare's Git integration also works, with Cloudflare running the build:
 set the build command to `hugo --gc --minify --printPathWarnings`, the output
-directory to `public`, and `HUGO_VERSION` to a current release such as
-`0.173.1` is one validated choice. OINK 1.9.2 was checked with Hugo 0.172.1
+directory to `public`, and `HUGO_VERSION` to a version you have tested.
+`0.173.1` is one validated choice. OINK 1.10.0 was checked with Hugo 0.172.1
 and 0.173.1, while Cloudflare's default image ships an older Hugo. Choose one mode per project, Git integration **or** the
 Direct Upload workflow, and build preview deployments with their own URL and a
 [non-production environment](#preview-builds).

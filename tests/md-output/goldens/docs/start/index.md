@@ -17,7 +17,7 @@ one prompt to an AI coding agent to build your own site.
 
 You need Git, Go, and Hugo. Go is required because Hugo fetches the theme
 as a Go module; building an OINK site never needs Node.js, npm or a Sass
-compiler. The OINK 1.9.2 release was checked with Hugo 0.172.1 and 0.173.1.
+compiler. The OINK 1.10.0 release was checked with Hugo 0.172.1 and 0.173.1.
 
 ```console
 $ hugo version

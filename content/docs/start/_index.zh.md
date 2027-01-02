@@ -29,7 +29,7 @@ aliases:
 
 ## 准备工具 {#tools}
 
-需要 Git、Go 与 Hugo。需要 Go，是因为 Hugo 以 Go 模块的方式拉取主题；整个构建过程不需要 Node.js、npm 或 Sass 编译器。OINK 1.9.2 已用 Hugo 0.172.1 和 0.173.1 验证。
+需要 Git、Go 与 Hugo。需要 Go，是因为 Hugo 以 Go 模块的方式拉取主题；整个构建过程不需要 Node.js、npm 或 Sass 编译器。OINK 1.10.0 已用 Hugo 0.172.1 和 0.173.1 验证。
 
 ```console
 $ hugo version

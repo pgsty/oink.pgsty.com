@@ -54,11 +54,11 @@ pg-internal profile；它不是通用解析器。
 主题的 `bin/update-consumers.py` 扫描指定根目录下的直属项目及其 `site/` 目录，
 不递归进入归档、生成站点、缓存或主题测试夹具。
 
-OINK 从 1.2.0 起提供此工具。在主题仓库中运行以下命令，清点消费站点，再升级到 1.9.2。
+OINK 从 1.2.0 起提供此工具。在主题仓库中运行以下命令，清点消费站点，再升级到 1.10.0。
 
 ```sh
-python3 bin/update-consumers.py v1.9.2
-python3 bin/update-consumers.py v1.9.2 --roots ~/www ~/pgsty --write --check --check-appearance
+python3 bin/update-consumers.py v1.10.0
+python3 bin/update-consumers.py v1.10.0 --roots ~/www ~/pgsty --write --check --check-appearance
 ```
 
 第一条命令只报告版本采用情况。默认扫描 `~/www`、`~/pgsty` 和本机存在的 `~/pub` 及其
@@ -178,6 +178,6 @@ front matter `ui` map 会连同替代项一起报告。
 独立块图片。要使用 `\(...\)`、`\[...\]` 或 `$$...$$`，需要显式启用 passthrough；
 Hugo 不会合并主题的 markup 配置。
 
-针对改动的契约，使用本机安装的 Hugo 运行范围最小的源码与输出检查；1.9.2 的兼容性回归覆盖
+针对改动的契约，使用本机安装的 Hugo 运行范围最小的源码与输出检查；1.10.0 的兼容性回归覆盖
 Hugo 0.172.1 和 0.173.1；运行时变化时执行 JavaScript 测试，并生产构建根路径与子路径。对于维护范围
 内的站点，在桌面与窄视口检查有代表性的 EN/ZH Docs 与 Blog 路由。

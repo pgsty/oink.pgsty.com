@@ -20,7 +20,7 @@ costs nothing but the branch.
 
 > [!IMPORTANT] Upgrade Hugo and OINK together
 > OINK 1.6.0 and newer use plain CSS and declare no minimum Hugo release.
-> OINK 1.9.2 was regression-tested with Hugo 0.172.1 and 0.173.1. OINK 1.5.1
+> OINK 1.10.0 was regression-tested with Hugo 0.172.1 and 0.173.1. OINK 1.5.1
 > and older need Hugo's Extended edition because they compile Sass; see
 > [Staying on 1.5.1 or older](#hugo-extended).
 
@@ -39,7 +39,7 @@ comes with an explanation.
 
 ## Upgrading to 1.10.0 {#after-1-10-0}
 
-After [1.10.0](/release/1.10.0/#upgrade) is published, update your module
+[Update your module to 1.10.0](/release/1.10.0/#upgrade)
 and rebuild. You can keep the current configuration. Check these cases if
 your site uses them.
 

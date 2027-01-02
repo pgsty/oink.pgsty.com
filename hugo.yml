@@ -307,7 +307,7 @@ params:
   # end of this file override both for each frozen manual.
   version: v1.10
   tdVersion:
-    latest: v1.9.2
+    latest: v1.10.0
 
   productionURL: &productionURL https://oink.pgsty.com
   copyright:

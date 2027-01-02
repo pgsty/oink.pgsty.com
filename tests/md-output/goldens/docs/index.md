@@ -16,8 +16,7 @@ script, font and stylesheet it uses, so the build needs no Node.js, npm or CDN.
 
 This manual covers [OINK 1.10.0](/release/1.10.0/). Check the
 [upgrade steps](/docs/admin/upgrade/#after-1-10-0) before switching.
-Installations still use v1.9.2 until the new tag is available. Earlier
-manuals are available for [1.9](/v1.9/docs/) and [1.8](/v1.8/docs/).
+Earlier manuals are available for [1.9](/v1.9/docs/) and [1.8](/v1.8/docs/).
 
 ## Where to start {#five-entries}
 

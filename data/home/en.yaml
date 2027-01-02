@@ -326,7 +326,7 @@ faq:
       answer: >-
         No. Site builds use Hugo alone and plain CSS; no Sass compiler, Node.js,
         npm, or bundler is required. OINK declares no minimum Hugo release. The
-        1.9.2 release was checked with Hugo 0.172.1 and 0.173.1. Go resolves the
+        1.10.0 release was checked with Hugo 0.172.1 and 0.173.1. Go resolves the
         theme as a module; an offline archive or Git submodule works without
         it. Browser scripts ship with the theme and load only where they are
         used.

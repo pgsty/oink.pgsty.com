@@ -9,9 +9,9 @@ not a projection of a second theme-local document tree.
 
 ## Current baseline
 
-The active manual, Design contracts and bilingual release notes cover the frozen
-OINK v1.10.0 changes. The published-pin build uses v1.9.2. Keep the module pin and
-`tdVersion.latest` aligned with the stable tag.
+The active manual, Design contracts, bilingual release notes and published-pin
+build use OINK v1.10.0. Keep the module pin and `tdVersion.latest` aligned with
+the stable tag.
 Validate sibling-checkout and published-pin builds separately.
 CLI documentation describes the separate local `0.1.0-dev` candidate. Recheck
 actual tags, module resolution and deployment before making release claims.

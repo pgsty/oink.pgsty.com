@@ -789,7 +789,7 @@ or that operation must explicitly enable network access.
 The CLI does not download a Go toolchain, install packages, alter global
 configuration, or enable telemetry.
 
-The theme uses plain CSS and declares no minimum Hugo release. The OINK 1.9.2
+The theme uses plain CSS and declares no minimum Hugo release. The OINK 1.10.0
 release validation covers Hugo 0.172.1 and 0.173.1. Earlier CLI snapshots
 targeting OINK 1.5.1 required Hugo Extended for LibSass. Do not enable
 `--panicOnWarning` or `HUGO_PANICONWARNING`;

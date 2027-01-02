@@ -14,7 +14,7 @@ aliases:
 升级 OINK，就是换掉站点固定的版本，再核对新版本渲染出来有哪些不同。大部分内容不需要改动。某个版本退役了某种写法或接口时，下文对应的小节会说明影响谁、要改什么；旧 shortcode 则有迁移工具批量改写，默认先干跑。请在单独的分支上升级，放弃升级时丢掉这个分支就行。
 
 > [!IMPORTANT] Hugo 与 OINK 要一起升级
-> OINK 1.6.0 及更新版本使用纯 CSS，不声明 Hugo 最低版本。OINK 1.9.2 已用 Hugo 0.172.1 和 0.173.1 完成回归验证。OINK 1.5.1 及更早版本需要 Hugo 的 Extended 版，因为它们还会编译 Sass；详见[暂时停留在 1.5.1 或更早版本](#hugo-extended)。
+> OINK 1.6.0 及更新版本使用纯 CSS，不声明 Hugo 最低版本。OINK 1.10.0 已用 Hugo 0.172.1 和 0.173.1 完成回归验证。OINK 1.5.1 及更早版本需要 Hugo 的 Extended 版，因为它们还会编译 Sass；详见[暂时停留在 1.5.1 或更早版本](#hugo-extended)。
 
 ## 先看发布说明 {#release-notes}
 
@@ -27,7 +27,7 @@ aliases:
 
 ## 升级到 1.10.0 {#after-1-10-0}
 
-[1.10.0 发布后](/zh/release/1.10.0/#upgrade)，升级模块并重新构建。现有配置可以保留。站点用到以下功能时，请逐项核对。
+[将模块升级到 1.10.0](/zh/release/1.10.0/#upgrade) 并重新构建。现有配置可以保留。站点用到以下功能时，请逐项核对。
 
 - 打开描述中含有 `[peer](peer.md)` 这类链接的页面，在分区卡片和打印页里也点一次。目标位于站点根目录时，使用从根目录起算的路径。相对图片路径现在可以找到所属页面包内的图片。自定义模板中若用 `.Description | markdownify`，改用 `partial "content/description-html.html" .`，传入拥有这段描述的页面。
 - 启用 `params.links.missing: error` 后，列表渲染 `description: '[jump](#part)'` 时，如果描述来自 `build.render: link` 占位页或既无 HTML 也无打印输出的页面，构建会失败。请改为指向已发布页面。严格模式只检查目标文档是否存在，普通 HTML 页是否有 `id="part"` 仍需检查渲染结果。

@@ -8,9 +8,9 @@ The bilingual maintainer contracts under `content/docs/design/` are the
 canonical prose source for OINK architecture, components, reading shells,
 Landing pages, and migration boundaries.
 
-The current manual and bilingual release notes cover the frozen OINK 1.10.0
-changes. Preview them with the sibling theme checkout. The published-pin
-build and installation examples stay on v1.9.2 until publication.
+The current manual, bilingual release notes, installation examples and
+production build use OINK v1.10.0. Use the sibling theme checkout to
+preview local changes.
 The OINK CLI has its own release cycle.
 
 ## Preview Design as a Space

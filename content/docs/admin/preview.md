@@ -153,7 +153,7 @@ docker run --rm --user "$(id -u):$(id -g)" \
 ```
 
 Set `HUGO_VERSION` to the release your team builds with. OINK declares no
-minimum Hugo release, and v1.9.2 was checked with Hugo 0.172.1 and 0.173.1. A
+minimum Hugo release, and v1.10.0 was checked with Hugo 0.172.1 and 0.173.1. A
 site still pinned to OINK 1.5.1 or older needs a different package; see
 [Upgrade](/docs/admin/upgrade/#hugo-extended).
 

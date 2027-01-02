@@ -52,11 +52,11 @@ After publishing a theme release, inventory maintained consumer checkouts and up
 It does not recurse into archives, generated sites, caches, or theme fixtures.
 
 OINK has included the tool since 1.2.0. Run these commands from the theme
-checkout to inventory consumers and upgrade them to 1.9.2.
+checkout to inventory consumers and upgrade them to 1.10.0.
 
 ```sh
-python3 bin/update-consumers.py v1.9.2
-python3 bin/update-consumers.py v1.9.2 --roots ~/www ~/pgsty --write --check --check-appearance
+python3 bin/update-consumers.py v1.10.0
+python3 bin/update-consumers.py v1.10.0 --roots ~/www ~/pgsty --write --check --check-appearance
 ```
 
 The first command only reports adoption. It scans `~/www`, `~/pgsty`, and, where
@@ -167,6 +167,6 @@ They add no content type. Immersive reading remains on the ordinary blog shell.
 Enable Goldmark unsafe rendering, block attributes, and standalone block images as specified in the [component contract](/docs/design/components/).
 Enable passthrough explicitly for `\(...\)`, `\[...\]`, or `$$...$$`. Hugo does not merge theme markup configuration.
 
-Run the smallest source and output checks for the changed contract with the installed Hugo. The v1.9.2 checks cover Hugo 0.172.1 and 0.173.1.
+Run the smallest source and output checks for the changed contract with the installed Hugo. The v1.10.0 checks cover Hugo 0.172.1 and 0.173.1.
 For runtime changes, also run JS tests. Run production root and subpath builds.
 For maintained sites, inspect representative EN/ZH Docs and Blog routes at desktop and narrow widths.
