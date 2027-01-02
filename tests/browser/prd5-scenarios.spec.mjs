@@ -61,6 +61,17 @@ test('Release asset controls copy exact sha256sum lines', async ({
   await expect(copyAll).toHaveAttribute('data-td-state', 'success');
 });
 
+test('Landing actions reach the numbered figure and download examples', async ({ page }) => {
+  await page.goto(landingPath);
+  for (const href of ['/docs/components/image/#numbered', '/docs/write/releases/#download-shortcode']) {
+    const link = page.locator(`a[href="${href}"]`).first();
+    await expect(link).toBeVisible();
+    const response = await page.request.get(href);
+    expect(response.ok()).toBeTruthy();
+    expect(await response.text()).toContain(`id="${href.split('#')[1]}"`);
+  }
+});
+
 test('CSS marquee pauses by focus or choice and isolates its duplicate track', async ({
   page,
 }) => {

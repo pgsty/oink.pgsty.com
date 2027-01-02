@@ -8,7 +8,7 @@ sections:
         registry, and footer.
       actions:
         - label: Inspect the figure
-          url: /tests/prd5/fig/
+          url: /docs/components/image/#numbered
           style: primary
   - type: logo-wall
     key: scenario-marquee
@@ -34,4 +34,4 @@ sections:
         - title: Download
           desc: Shared version facts
           icon: fa-solid fa-download
-          url: /tests/prd5/download/
+          url: /docs/write/releases/#download-shortcode

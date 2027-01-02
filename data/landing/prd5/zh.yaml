@@ -6,7 +6,7 @@ sections:
       lead: 此非首页页面复用共享导航栏、命令面板、Landing 注册表与页脚。
       actions:
         - label: 查看编号图片
-          url: /zh/tests/prd5/fig/
+          url: /zh/docs/components/image/#numbered
           style: primary
   - type: logo-wall
     key: scenario-marquee
@@ -30,4 +30,4 @@ sections:
         - title: 下载
           desc: 共享版本事实
           icon: fa-solid fa-download
-          url: /zh/tests/prd5/download/
+          url: /zh/docs/write/releases/#download-shortcode

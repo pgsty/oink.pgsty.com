@@ -141,10 +141,10 @@ title: OINK
 defaultContentLanguage: en
 languages:
   en:
-    languageName: English
+    label: English
     weight: 1
   zh:
-    languageName: 简体中文
+    label: 简体中文
     weight: 2
 params:
   offline_search: true
@@ -159,10 +159,10 @@ title: OINK
 defaultContentLanguage: en
 languages:
   en:
-    languageName: English
+    label: English
     weight: 1
   zh:
-    languageName: 简体中文
+    label: 简体中文
     weight: 2
 params:
   offline_search: true
