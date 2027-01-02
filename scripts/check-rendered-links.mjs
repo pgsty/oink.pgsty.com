@@ -31,7 +31,7 @@ function relative(file) {
 // the document tree, so it is not walked.
 function summaryFor(file) {
   if (!summaries.has(file)) {
-    const summary = { redirect: false, hrefs: [], ids: new Set(), names: new Set() };
+    const summary = { redirect: false, hrefs: [], indexes: [], ids: new Set(), names: new Set() };
     // jsdom parsed with scripting off, so <noscript> content is markup here too.
     const stack = [{ node: parse(readFileSync(file, 'utf8'), { scriptingEnabled: false }), ignored: false }];
     while (stack.length) {
@@ -39,12 +39,18 @@ function summaryFor(file) {
       let skip = ignored;
       let href;
       let httpEquiv;
+      let rel;
       for (const { name, value } of node.attrs ?? []) {
         if (name === 'id') summary.ids.add(value);
         else if (name === 'name') summary.names.add(value);
         else if (name === 'href') href = value;
+        else if (name === 'rel') rel = value.toLowerCase().split(/\s+/);
         else if (name === 'http-equiv') httpEquiv = value;
         else if (name === 'data-proofer-ignore') skip = true;
+      }
+      if (node.tagName === 'link' && node.parentNode?.tagName === 'head') {
+        if (rel?.includes('describedby')) summary.indexes.push(href ?? '');
+        if (rel?.includes('canonical')) summary.canonical = href;
       }
       if (node.tagName === 'meta' && httpEquiv?.toLowerCase() === 'refresh') summary.redirect = true;
       if (node.tagName === 'a' && href !== undefined && !skip) summary.hrefs.push(href);
@@ -114,11 +120,35 @@ if (!existsSync(publicRoot)) {
 const pages = walk(publicRoot)
   .filter((file) => file.endsWith('.html') && inScope(file))
   .sort();
+// The manual and the SPEC preview use Hugo's role/version/language order.
+// Derive the expected path from the source, not the nearest existing index:
+// a missing translation must never silently fall back to the root index.
+const home = path.join(publicRoot, 'index.html');
+const base = process.argv[3] || (existsSync(home) && summaryFor(home).canonical) || localOrigin;
+const origin = new URL(base, localOrigin).origin;
+let indexes = 0;
+
+function checkIndex(source, hrefs) {
+  if (hrefs.length > 1) record('duplicate llms.txt link', hrefs.join(', '), source);
+  const prefix = source.match(/^\/(?:spec\/)?(?:v\d+\.\d+\/)?(?:(?:en|zh)\/)?/)[0];
+  const expected = prefix + 'llms.txt';
+  for (const href of hrefs) {
+    indexes += 1;
+    const url = URL.parse(href, origin + source);
+    if (url?.origin !== origin || url.pathname !== expected || url.hash || url.search) {
+      record('wrong llms.txt link', `${href} (expected ${origin}${expected})`, source);
+    } else if (localFile(expected) !== path.join(publicRoot, expected)) {
+      record('missing llms.txt', expected, source);
+    }
+  }
+}
+
 let links = 0;
 let fragments = 0;
 
 for (const sourceFile of pages) {
   const source = pageUrl(sourceFile);
+  checkIndex(source, summaryFor(sourceFile).indexes);
 
   for (const rawHref of summaryFor(sourceFile).hrefs) {
     const href = rawHref?.trim();
@@ -162,7 +192,7 @@ for (const sourceFile of pages) {
 }
 
 console.log(
-  `Rendered link check: ${pages.length} pages; ${links} internal links; ${fragments} fragments.`,
+  `Rendered link check: ${pages.length} pages; ${links} internal links; ${fragments} fragments; ${indexes} llms.txt links.`,
 );
 
 for (const { kind, target, sources } of failures.values()) {

@@ -176,3 +176,46 @@ test('named anchors, self-ignored links and template content match the DOM rules
     assert.match(result.stderr, /missing fragment: \/target\/#inert/);
   });
 });
+
+function writeDiscovery(root, route, ...hrefs) {
+  const file = path.join(root, route, 'index.html');
+  mkdirSync(path.dirname(file), { recursive: true });
+  const links = hrefs.map(href => `<link rel="describedby" type="text/plain" href="${href}">`).join('');
+  writeFileSync(file, `<!doctype html><head>${links}</head><body></body>`);
+}
+
+test('check discovery after assembling segments, including the home LLMS output', () => {
+  fixture(root => {
+    writeDiscovery(root, '', 'llms.txt');
+    writeDiscovery(root, 'docs/page', '/llms.txt');
+    const partial = check(root);
+    assert.equal(partial.status, 1);
+    assert.match(partial.stderr, /missing llms.txt: \/llms.txt/);
+    writeFileSync(path.join(root, 'llms.txt'), '# Manual');
+    const assembled = check(root);
+    assert.equal(assembled.status, 0, assembled.stderr);
+    assert.match(assembled.stdout, /2 llms.txt links/);
+  });
+});
+
+test('discovery stays on this origin and in its role, version and language', () => {
+  for (const origin of ['http://localhost:1313', 'https://oink.pgsty.com']) {
+    fixture(root => {
+      writeFileSync(path.join(root, 'index.html'), `<head><link rel="canonical" href="${origin}/"></head>`);
+      writeFileSync(path.join(root, 'llms.txt'), '# Default');
+      const prefix = 'spec/v1.9/en';
+      const route = prefix + '/docs';
+      const target = `${origin}/${prefix}/llms.txt`;
+      writeDiscovery(root, route, target);
+      writeFileSync(path.join(root, prefix, 'llms.txt'), '# Local');
+      const valid = check(root);
+      assert.equal(valid.status, 0, valid.stderr);
+      writeDiscovery(root, route, target, target, '/llms.txt', 'https://other.example/spec/v1.9/en/llms.txt');
+      const wrong = check(root);
+      assert.equal(wrong.status, 1);
+      assert.match(wrong.stderr, /duplicate llms.txt link/);
+      assert.match(wrong.stderr, /wrong llms.txt link: \/llms.txt/);
+      assert.match(wrong.stderr, /wrong llms.txt link: https:\/\/other.example/);
+    });
+  }
+});
