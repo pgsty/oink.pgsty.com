@@ -483,7 +483,8 @@ test('Mermaid keeps one mode palette across all presets with readable dark label
   await expect(page.locator('[data-td-diagram-stage] svg').first()).toBeVisible();
   for (const preset of presets) {
     await page.evaluate(preset => window.OinkAppearance.applyPreset(preset, true), preset);
-    expect(await page.evaluate(() => window.mermaid.mermaidAPI.getConfig().themeVariables.edgeLabelBackground)).toBe('#404040');
+    const label = page.locator('[data-td-diagram-stage] svg .edgeLabel rect').first();
+    await expect(label).toHaveCSS('fill', 'rgb(64, 64, 64)');
     const result = await new AxeBuilder({ page }).include('[data-td-diagram]').withTags(['wcag2a', 'wcag2aa']).analyze();
     expect(result.violations).toEqual([]);
   }

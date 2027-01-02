@@ -161,13 +161,20 @@ test('a synchronous player failure keeps its link and lets charts mount', async 
   await expect(page.locator('[data-td-echarts-canvas] canvas')).toBeVisible();
 });
 
-test('Mermaid 12 supports an explicit ELK layout with entirely local assets', async ({ page }) => {
+test('Mermaid 13 renders ELK and math with entirely local assets', async ({ page }) => {
   const external = await offline(page);
   await page.goto('/tests/dependencies/');
   const diagram = page.locator('.td-diagram--mermaid');
   await diagram.scrollIntoViewIfNeeded();
   await expect(diagram).toHaveAttribute('data-td-diagram-state', 'rendered');
   await expect(diagram.locator('svg')).toContainText('ELK');
+  await expect(diagram.locator('[data-td-diagram-stage] > svg')).toHaveAccessibleName('Local layout');
+  const formula = await page.evaluate(async () => {
+    const { svg } = await window.mermaid.render('local-math', 'flowchart LR\n  A["$$x^2$$"] --> B');
+    const result = new DOMParser().parseFromString(svg, 'image/svg+xml');
+    return result.querySelector('[role="math"]')?.getAttribute('aria-label');
+  });
+  expect(formula).toBe('x^2');
   expect(external).toEqual([]);
 });
 

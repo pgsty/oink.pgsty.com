@@ -38,9 +38,9 @@ outputs: [HTML, print, markdown, RSS]
 ---
 config:
   layout: elk
-  look: neo
   theme: redux-color
 ---
 flowchart LR
+  accTitle: Local layout
   source[ELK] --> result[Local render]
 ```

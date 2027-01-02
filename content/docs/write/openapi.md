@@ -77,11 +77,12 @@ shortcode turns it into an absolute URL based on `baseURL`: with
 `https://example.com/preview/openapi/docs-demo.yaml`. An `http` or `https` URL
 is used as given.
 
-Each `redoc` shortcode runs ReDoc 3.2.0 from the theme's local files in a frame
+Each `redoc` shortcode runs ReDoc 3.5.0 from the theme's local files in a frame
 of its own. The frame keeps its navigation in its own URL fragment, so it never
-disturbs the article's anchors or another reader on the same page. It uses
-ReDoc's light palette, scrolls independently, and has a plain link to the
-specification below it. Telemetry is off and ReDoc's two brand images are
+disturbs the article's anchors or another reader on the same page. It scrolls
+independently and has a plain link to the specification below it. ReDoc
+chooses its palette when the reader opens. Changing the article's color
+scheme leaves an open reader in its current palette. Telemetry is off and ReDoc's two brand images are
 inlined, so the reader requests nothing from a CDN; a remote specification,
 and images the specification itself references, are still fetched from their
 hosts. Opened directly, the frame accepts only same-origin specifications. If

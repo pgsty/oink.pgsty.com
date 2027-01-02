@@ -18,6 +18,26 @@ async function enlarge(page, block) {
   await expect(page.locator(`${dialog} img`)).toBeVisible();
 }
 
+test('Gantt uses Mermaid layout and respects an explicit diagram width', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/tests/diagram-layout/');
+  const dense = page.getByTestId('gantt-dense');
+  await ready(dense);
+  const [actual, native] = await dense.evaluate(async block => {
+    const source = JSON.parse(block.querySelector('[data-td-diagram-source]').textContent);
+    const { svg } = await window.mermaid.render('reference-gantt', source);
+    return [block.querySelector('.td-diagram__stage > svg').getAttribute('viewBox'),
+      new DOMParser().parseFromString(svg, 'image/svg+xml').documentElement.getAttribute('viewBox')];
+  });
+  expect(actual).toBe(native);
+  const pinned = page.getByTestId('gantt-pinned');
+  await ready(pinned);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await ready(pinned);
+  expect(await pinned.locator('.td-diagram__stage > svg').evaluate(el => el.viewBox.baseVal.width)).toBe(840);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
+});
+
 test('both engines wait for the viewport, share downloads, and retain errors without stopping later diagrams', async ({ page }) => {
   const requests = [];
   page.on('request', req => { if (assets(req.url())) requests.push(req.url()); });
@@ -26,6 +46,7 @@ test('both engines wait for the viewport, share downloads, and retain errors wit
   await expect(page.locator('.td-diagram[data-td-diagram-state="pending"]')).toHaveCount(0);
   expect(requests).toEqual([]);
   await ready(figure(page, 'mermaid'));
+  await expect(figure(page, 'mermaid').locator('[data-td-diagram-stage] > svg')).toHaveAccessibleName('Diagram 1');
   expect(requests.filter(url => url.includes('/mermaid/'))).toHaveLength(1);
   expect(requests.filter(url => url.includes('/plantuml/'))).toHaveLength(0);
   await ready(figure(page, 'plantuml'));
@@ -45,6 +66,8 @@ test('both engines wait for the viewport, share downloads, and retain errors wit
 
 for (const fallback of [false, true]) {
   test(`hidden tabs, disclosures and zero width recover (${fallback ? 'observer fallback' : 'observers'})`, async ({ page }) => {
+    const errors = [];
+    page.on('pageerror', error => errors.push(error.message));
     if (fallback) await page.addInitScript(() => { window.IntersectionObserver = undefined; window.ResizeObserver = undefined; });
     await page.goto(path);
     const tab = page.getByRole('tab', { name: 'Hidden diagrams', exact: true });
@@ -59,6 +82,7 @@ for (const fallback of [false, true]) {
     for (const kind of kinds) await expect(figure(page, kind, 4)).toHaveAttribute('data-td-diagram-state', 'idle');
     await zero.evaluate(el => { el.style.width = '100%'; });
     for (const kind of kinds) await ready(figure(page, kind, 4));
+    expect(errors).toEqual([]);
   });
 }
 
@@ -767,16 +791,23 @@ test(`browser print keeps a readable picture or source including hidden content:
 }
 
 test('a stalled engine load times out and the other engine can still render', async ({ page }) => {
+  await page.clock.install();
   let release;
   const gate = new Promise(resolve => { release = resolve; });
   await page.route('**/third_party/mermaid/**', async route => { await gate; await route.abort(); });
   try {
     await page.goto(path);
     const mermaid = figure(page, 'mermaid');
+    const requested = page.waitForRequest('**/third_party/mermaid/**');
     await mermaid.scrollIntoViewIfNeeded();
+    await requested;
     await expect(mermaid).toHaveAttribute('data-td-diagram-state', 'pending');
     await figure(page, 'plantuml').scrollIntoViewIfNeeded();
-    await expect(mermaid).toHaveAttribute('data-td-diagram-state', 'error', { timeout: 20_000 });
+    // The local v13 bundle needs over 17 s at 1 Mbps even with gzip.
+    await page.clock.fastForward(18_000);
+    await expect(mermaid).toHaveAttribute('data-td-diagram-state', 'pending', { timeout: 1000 });
+    await page.clock.fastForward(2_100);
+    await expect(mermaid).toHaveAttribute('data-td-diagram-state', 'error', { timeout: 1000 });
     await ready(figure(page, 'plantuml'));
     await expect(mermaid.locator('pre')).toBeVisible();
   } finally { release(); }

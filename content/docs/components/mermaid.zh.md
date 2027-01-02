@@ -12,6 +12,8 @@ aliases:
 
 ## 最简例子 {#minimal}
 
+在 `flowchart LR` 下一行写 `accTitle: 数据库连接路径`，屏幕阅读器就能读出这张图的名称。没有标题时，查看器按页面顺序为图表编号。
+
 ````markdown {title="源码"}
 ```mermaid
 flowchart LR
@@ -74,6 +76,11 @@ sequenceDiagram
 
 ````markdown {title="源码"}
 ```mermaid
+---
+config:
+  gantt:
+    useWidth: 420
+---
 gantt
   title PostgreSQL 大版本的五年社区支持期
   dateFormat YYYY-MM-DD
@@ -90,6 +97,11 @@ gantt
 ````
 
 ```mermaid
+---
+config:
+  gantt:
+    useWidth: 420
+---
 gantt
   title PostgreSQL 大版本的五年社区支持期
   dateFormat YYYY-MM-DD
@@ -103,6 +115,10 @@ gantt
   section PG 18
   发布于 2025-09-25 :active, 2025-09-25, 1825d
 ```
+
+这张图的时间轴只标年份，`config.gantt.useWidth` 设为 420，方便在手机上阅读。
+如果要显示完整日期，给图表留出更多宽度，或让 Mermaid 自动排版。站点默认值写在
+`params.mermaid.gantt.usewidth` 下。
 
 ## 类图与 ER 图 {#class-and-er}
 
@@ -254,7 +270,9 @@ flowchart TD
 
 ## 深浅色 {#dark-mode}
 
-图跟随读者的配色模式：深色模式用 Mermaid 的 `dark` 主题，浅色模式用站点配置的主题。读者切换配色时，图就地重绘，页面不重新加载；重绘期间每张图保持原有高度，周围的文字不会跳动。
+浅色模式默认使用 Mermaid 的 `classic`，深色模式使用 `classic-dark`。若站点指定其他浅色主题，深色模式使用 `dark`。读者切换配色时，图表就地重绘。
+
+Mermaid 13 忽略 `look: classic` 和 `look: neo`。要用 Neo 风格，写 `theme: neo`。手绘风格用 `handDrawn: true`。原先用 `themeCSS` 配色的地方改用 `themeVariables`。
 
 站点级默认值写在 `params.mermaid` 下，键名一律小写，主题会把它们匹配回 Mermaid 的大小写。
 
@@ -322,7 +340,7 @@ flowchart LR
 
 图进入视口、或距离视口不超过 320px 时才渲染，长页面不会为读者没看到的图付出代价。同页的图共用一个引擎，逐张渲染。隐藏标签页、未展开的折叠块和宽度为零的容器里的图，等到显示出来再渲染；没有 IntersectionObserver 的浏览器改用滚动与尺寸检查。没有图的页面既不加载引擎，也不加载查看器。
 
-关闭 JavaScript、引擎被拦截或图的语法有错时，读者看到的是源码。从浏览器打印页面时，已经画好的浅色图按纸张宽度缩放；深色模式下的图和尚未渲染的图，打印成白底黑字的源码。想让打印稿里全是图，先切到浅色模式，把需要的图逐一滚动到、所在的标签页和折叠块也打开，再打印。打印不会改变读者的外观设置。站点的打印视图、Markdown 输出和 RSS 始终输出源码。
+引擎加载超过 20 秒时，页面会显示源码，其他绘图引擎可以继续渲染。关闭 JavaScript、引擎被拦截或图的语法有错时，同样显示源码。从浏览器打印页面时，已经画好的浅色图按纸张宽度缩放；深色模式下的图和尚未渲染的图，打印成白底黑字的源码。想让打印稿里全是图，先切到浅色模式，把需要的图逐一滚动到、所在的标签页和折叠块也打开，再打印。打印不会改变读者的外观设置。站点的打印视图、Markdown 输出和 RSS 始终输出源码。
 
 ## 参数参考 {#reference}
 
@@ -330,8 +348,8 @@ flowchart LR
 
 | 参数 | 类型 | 默认 | 说明 |
 | --- | --- | --- | --- |
-| `params.mermaid` | map | 未设置 | 整个映射传给 Mermaid 的 `initialize()`；键名写小写，主题按 Mermaid 的大小写匹配回去；Mermaid 默认配置中没有的键会被静默丢弃 |
-| `params.mermaid.theme` | string | `default` | 浅色模式下的主题；深色模式始终使用 `dark`。未设置时还固定使用 `layout: dagre` 与 `look: classic` |
+| `params.mermaid` | map | 未设置 | 键名写小写。OINK 会还原 Mermaid 13 配置键和共用主题变量的大小写，再调用 `initialize()`。未知或已删除的键会被忽略 |
+| `params.mermaid.theme` | string | `classic` | 浅色模式的主题。深色模式下，`classic` 对应 `classic-dark`，其余主题对应 `dark`。默认布局为 `dagre` |
 {.fields meta="type default"}
 
 单张图的配置（`title`、`config`）写在围栏正文开头的 YAML 头里，它们是 Mermaid 的键，不是主题参数。

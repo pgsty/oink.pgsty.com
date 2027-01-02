@@ -19,7 +19,7 @@ the authoritative file in the repository, and
 | OINK theme source (layouts, partials, shortcodes, CSS, JS, i18n)          | Apache License 2.0                             | Theme [`LICENSE`](https://github.com/pgsty/oink/blob/main/LICENSE), [`NOTICE`](https://github.com/pgsty/oink/blob/main/NOTICE)                    |
 | This site's own code, build scripts and material derived from Docsy       | Apache License 2.0                             | Site [`LICENSE`](https://github.com/pgsty/oink.pgsty.com/blob/main/LICENSE), [`NOTICE`](https://github.com/pgsty/oink.pgsty.com/blob/main/NOTICE) |
 | This site's original documentation content, except where stated otherwise | Creative Commons Attribution 4.0 International | Site [`LICENSE-CC-BY-4.0`](https://github.com/pgsty/oink.pgsty.com/blob/main/LICENSE-CC-BY-4.0)                                                   |
-| Browser libraries, fonts and icons shipped with the theme                 | Each component's own licence                   | Theme [`VENDOR.json`](https://github.com/pgsty/oink/blob/v1.9.2/VENDOR.json) and the licence files beside each asset                                |
+| Browser libraries, fonts and icons shipped with the theme                 | Each component's own licence                   | Theme [`VENDOR.json`](https://github.com/pgsty/oink/blob/main/VENDOR.json) and the licence files beside each asset                                |
 
 CC BY 4.0 covers only the original documentation content, not theme code,
 trademarks, screenshots or third-party assets. Likewise, the theme's
@@ -69,25 +69,27 @@ file path and the SHA-256 of every selected artifact, and the manifest adds an
 aggregate checksum for each of the two asset trees.
 
 The table matches the
-[1.9.2 release manifest](https://github.com/pgsty/oink/blob/v1.9.2/VENDOR.json)
-(`VENDOR.json` generated 2026-11-28, schema 1, 26 entries). Versions change
+[theme manifest](https://github.com/pgsty/oink/blob/main/VENDOR.json)
+(`VENDOR.json` generated 2027-01-02, schema 1, 28 entries). Versions change
 with each theme release, so **use the manifest from your pinned theme version**.
 Every source is the npm registry (`https://registry.npmjs.org/…`).
 
 | Package                            | Version  | Licence                       | What it does in the theme                 |
 |------------------------------------|----------|-------------------------------|-------------------------------------------|
-| bootstrap                          | 5.3.8    | MIT                           | Grid, component styles, and RTL bundle    |
+| bootstrap                          | 5.3.9    | MIT                           | Grid, component styles, and RTL bundle    |
 | @fortawesome/fontawesome-free      | 7.3.1    | CC-BY-4.0 AND OFL-1.1 AND MIT | Icons throughout the site                 |
-| @fontsource-variable/inter         | 5.3.0    | OFL-1.1                       | Interface and body font                   |
-| @fontsource-variable/ibm-plex-sans | 5.3.0    | OFL-1.1                       | Body font for Paper; print font for Terminal |
-| @fontsource/chakra-petch           | 5.3.0    | OFL-1.1                       | Brand display font                        |
-| @fontsource/ibm-plex-mono          | 5.3.0    | OFL-1.1                       | Code font (and screen text for Terminal)  |
-| @docsearch/js                      | 5.2.0    | MIT                           | The optional Algolia DocSearch front end  |
-| @docsearch/css                     | 5.2.0    | MIT                           | Its stylesheet                            |
-| mermaid                            | 12.4.0   | MIT                           | Mermaid diagrams                          |
-| katex                              | 0.19.1   | MIT                           | Mathematics styles and fonts              |
+| @fontsource-variable/inter         | 6.0.3    | OFL-1.1                       | Interface and body font                   |
+| @fontsource-variable/ibm-plex-sans | 6.0.3    | OFL-1.1                       | Body font for Paper; print font for Terminal |
+| @fontsource/chakra-petch           | 6.0.3    | OFL-1.1                       | Brand display font                        |
+| @fontsource/ibm-plex-mono          | 6.0.2    | OFL-1.1                       | Code font (and screen text for Terminal)  |
+| @docsearch/js                      | 5.3.0    | MIT                           | The optional Algolia DocSearch front end  |
+| @docsearch/css                     | 5.3.0    | MIT                           | Its stylesheet                            |
+| mermaid                            | 13.0.0   | MIT                           | Mermaid diagrams                          |
+| @mermaid-js/core                   | 13.0.0   | MIT                           | Diagram settings and theme variables      |
+| @mermaid-js/mermaid-max            | 13.0.0   | MIT                           | Local layouts and diagram plugins         |
+| katex                              | 0.19.8   | MIT                           | Mathematics styles and fonts              |
 | swagger-ui-dist                    | 5.36.0   | Apache-2.0                    | OpenAPI reference pages                   |
-| redoc                              | 3.2.0    | MIT                           | OpenAPI reference pages                   |
+| redoc                              | 3.5.0    | MIT                           | OpenAPI reference pages                   |
 | asciinema-player                   | 3.19.0   | Apache-2.0                    | Terminal recording playback               |
 | echarts                            | 6.1.0    | Apache-2.0                    | Charts                                    |
 | @antv/infographic                  | 0.2.20   | MIT                           | Infographics                              |
@@ -96,21 +98,23 @@ Every source is the npm registry (`https://registry.npmjs.org/…`).
 | external-svg-loader                | 1.7.1    | MIT                           | Inlining external SVG                     |
 | idb-keyval                         | 6.3.0    | Apache-2.0                    | Browser-side caching                      |
 | @plantuml/core                     | 1.2026.10 | MIT                           | Local PlantUML diagram engine             |
-| @viz-js/viz                        | 3.31.0   | MIT AND EPL-2.0               | Graphviz layout for local PlantUML        |
-| @markmap/core                      | 1.1.1    | MIT                           | Mind maps (core model)                    |
-| @markmap/parse                     | 1.1.1    | MIT                           | Mind maps (Markdown parser)               |
-| @markmap/render                    | 1.1.1    | MIT                           | Mind maps (SVG renderer)                  |
-| @markmap/view                      | 1.1.1    | MIT                           | Mind maps (interactive view)              |
-| @markmap/plugin-math               | 1.1.1    | MIT                           | Mind map formula rendering (MathJax)      |
+| @viz-js/viz                        | 3.32.0   | MIT AND EPL-2.0               | Graphviz layout for local PlantUML        |
+| @markmap/core                      | 1.3.0    | MIT                           | Mind maps (core model)                    |
+| @markmap/parse                     | 1.3.0    | MIT                           | Mind maps (Markdown parser)               |
+| @markmap/render                    | 1.3.0    | MIT                           | Mind maps (SVG renderer)                  |
+| @markmap/view                      | 1.3.0    | MIT                           | Mind maps (interactive view)              |
+| @markmap/plugin-math               | 1.3.0    | MIT                           | Mind map formula rendering (MathJax)      |
 {.wide .expand}
 
 Each license text sits beside its asset under `assets/third_party/`, for
 example `assets/third_party/bootstrap/LICENSE` and
-`assets/third_party/katex/LICENSE`, and Mermaid ships its upstream `THIRD_PARTY_NOTICES`. Swagger UI, ReDoc and ECharts keep
-their own `NOTICE` or bundled-declaration files. `@viz-js/viz` 3.31.0 embeds
-Graphviz 16.1.0 (**EPL-2.0**, replacing EPL-1.0) and Expat 2.8.5 (MIT); their
+`assets/third_party/katex/LICENSE`, and Mermaid ships its upstream `THIRD_PARTY_NOTICES`.
+See `assets/third_party/mermaid/PACKAGES.json` and `LICENSES.txt` for the
+bundled renderer, plugins, layout engines and their licenses. Swagger UI, ReDoc and ECharts keep
+their own `NOTICE` or bundled-declaration files. `@viz-js/viz` 3.32.0 embeds
+Graphviz 16.1.3 (**EPL-2.0**, replacing EPL-1.0) and Expat 2.11.0 (MIT); their
 notices and upstream source links sit beside the scripts in
-`assets/third_party/plantuml/`. The scoped Markmap 1.1.1 packages list every
+`assets/third_party/plantuml/`. The scoped Markmap 1.3.0 packages list every
 sub-package they bundle, MathJax and D3 primitives included, in
 `assets/third_party/markmap/PACKAGES.json` and `LICENSES.txt`. Packages that
 1.5.1 and earlier shipped are no longer distributed: Bootstrap's JavaScript
@@ -125,8 +129,8 @@ and checksum in the same change.
 ## Fonts and icons {#fonts-and-icons}
 
 Inter, IBM Plex Sans, Chakra Petch and IBM Plex Mono use the SIL Open Font
-License 1.1. Version 1.9.2 contains 33 files under `static/webfonts/`: fourteen
-Inter subsets, twelve IBM Plex Sans subsets, four brand-font files and three
+License 1.1. The theme ships 37 files under `static/webfonts/`, including sixteen
+Inter subsets, fourteen IBM Plex Sans subsets, four brand-font files and three
 Font Awesome files. Font Awesome Free 7.3.1 has a composite license: CC BY 4.0
 for the icon artwork, SIL OFL 1.1 for the font files and MIT for the code, with
 the text in `assets/third_party/Font-Awesome/LICENSE.txt`.

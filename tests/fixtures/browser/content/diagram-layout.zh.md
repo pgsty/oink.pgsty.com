@@ -99,3 +99,21 @@ data
     - label Alpha
     - label Beta
 ```
+
+```mermaid {data-testid="gantt-dense"}
+gantt
+  dateFormat YYYY-MM-DD
+  任务 :2026-01-01, 10d
+```
+
+```mermaid {data-testid="gantt-pinned"}
+---
+config:
+  gantt:
+    useWidth: 840
+---
+gantt
+  dateFormat YYYY-MM-DD
+  axisFormat %Y
+  任务 :2026-01-01, 1825d
+```

@@ -70,11 +70,11 @@ Hugo 的 `plainify` 改进了 HTML 块之间的空白，摘要与字数统计遵
 搜索关闭按钮的本地化无障碍名称包含可见的 `Esc` 标签，并通过
 `aria-keyshortcuts="Escape"` 声明快捷键，支持语音与键盘操作。
 
-更新后的运行时集合（`VENDOR.json` 共收录 26 项内置依赖）包括 DocSearch 5.2.0、Mermaid 12.4.0、KaTeX 0.19.1、
-Markmap 1.1.1、Swagger UI 5.36.0、ReDoc 3.2.0、Asciinema 3.19.0、
-Infographic 0.2.20、Pako 3.0.3、idb-keyval 6.3.0、PlantUML core 1.2026.10、Viz.js 3.31.0
-（Graphviz 16.1.0、Expat 2.8.5）以及 Leaflet 1.9.4（BSD-2-Clause）。Font Awesome 7.3.1、Bootstrap 5.3.8、
-ECharts 6.1.0 与字体包维持当前稳定版。
+更新后的运行时集合（`VENDOR.json` 共收录 28 项内置依赖）包括 DocSearch 5.3.0、Mermaid 13.0.0、KaTeX 0.19.8、
+Markmap 1.3.0、Swagger UI 5.36.0、ReDoc 3.5.0、Asciinema 3.19.0、
+Infographic 0.2.20、Pako 3.0.3、idb-keyval 6.3.0、PlantUML core 1.2026.10、Viz.js 3.32.0
+（Graphviz 16.1.3、Expat 2.11.0）以及 Leaflet 1.9.4（BSD-2-Clause）。Font Awesome 7.3.1、Bootstrap 5.3.9、
+ECharts 6.1.0 与四个 Fontsource 6 字体包分别提供图标、样式、图表和字体。
 精确清单仍以 `VENDOR.json` 为准。
 
 `main` 样式表保留 Bootstrap 的组件样式，包括模态框、侧滑面板和轮播图，供站点自己的模板使用。
@@ -83,16 +83,18 @@ ECharts 6.1.0 与字体包维持当前稳定版。
 两份样式表都包含它的样式。`landing.js` 为服务端渲染的下载渠道添加标签切换行为。
 站点自有的事件监听和 CSS 选择器如何迁移，见[升级指南](/zh/docs/admin/upgrade/#bootstrap-script)。
 
-Mermaid 显式保留 `layout: dagre`、`theme: default`、`look: classic`，不会因为
-上游改用 ELK、neo 与新颜色主题而默默改变已有图表。Mermaid 12 要求浏览器支持
-ES2024（Safari 至少 17.4）；加载或渲染失败时保留源码。KaTeX 0.19.1 的样式与
+OINK 默认使用 Mermaid 13 的 `dagre` 布局和 `classic`、`classic-dark` 两套主题。
+原有的 `look: classic` 配置已不生效。
+维护者将 `@mermaid-js/mermaid-max` 与 `@mermaid-js/core` 提供的配置键和主题变量名打包，
+适配层据此还原 Hugo 参数的大小写。图表接近视口时才加载一份带指纹的本地脚本，
+其中已包含 ELK 和公式插件。脚本加载最多等待 20 秒。超时后队列继续处理其他引擎的图表。加载或渲染失败时保留源码。KaTeX 0.19.8 的样式与
 字体保留对 Hugo 内置公式渲染器的类名归一化。含公式的页面只发布 KaTeX 的
 二十个 woff2 字体，以及只引用它们的样式表；woff 与 ttf 副本留在模块里，不发布。
 DocSearch 使用关键词搜索包，
 把现有 `indexName` 设置转换为上游的 `indices` API，不启用 Ask AI。
 
 Markmap 的本地 ESM 资源由 `@markmap/core`、`parse`、`render`、`view` 与
-`plugin-math` 1.1.1 构建，内置所需 D3 模块、高亮与按需加载的 MathJax。旧的全局
+`plugin-math` 1.3.0 构建，内置所需 D3 模块、高亮与按需加载的 MathJax。旧的全局
 自动加载器、独立 D3 包与 WebFontLoader 已退役。所有相对路径 chunk 一同发布。
 更新内容前请阅读 [Markmap 迁移说明](/zh/docs/components/markmap/#migration)。
 适配层从 Markdown 链接文字生成 SVG 链接的无障碍名称，并在动画折叠与重绘期间保留名称与可见键盘焦点。
@@ -106,7 +108,8 @@ Markmap 的本地 ESM 资源由 `@markmap/core`、`parse`、`render`、`view` �
 焦点；若浮层已关闭，则恢复到注释标记。
 
 每个 ReDoc 阅读器使用独立的本地 HTML 文档、ES 模块与 hash 路由，多个阅读器不会
-接管文章锚点或彼此的导航。遥测明确关闭，两张上游品牌图片改为内嵌，消除默认 CDN
+接管文章锚点或彼此的导航。ReDoc 初始化时自行选择配色。切换外层页面的深浅色时，
+保留阅读器及其导航位置。遥测明确关闭，两张上游品牌图片改为内嵌，消除默认 CDN
 请求。规范地址仍由作者显式提供，在同源 `.td-redoc__frame` 中且与页面嵌入地址一致时支持远程 URL；直接访问本地阅读器文档只接受同源规范。框架外始终保留规范链接。
 框架允许读者主动下载文件或通过链接打开新标签页。静态输出只保留该链接，
 参见 [API 写作说明](/zh/docs/write/openapi/#redoc)。Asciinema
@@ -122,7 +125,7 @@ lockfile 固定传递依赖，也覆盖 SVG loader 内嵌的 idb-keyval。普通
 ### 纯 CSS 样式表的交付 {#stylesheet-delivery}
 
 主题不含任何 Sass，样式表也不经过任何编译。源码是 `assets/css/td/` 下的纯 CSS
-分层文件。`assets/css/td/bootstrap/` 存放为主题构建的 Bootstrap 5.3.8，按
+分层文件。`assets/css/td/bootstrap/` 存放为主题构建的 Bootstrap 5.3.9，按
 Bootstrap 组件拆分：其中带有主题的调色板，与某条 Bootstrap 规则共用的主题
 选择器也直接写进该规则。字体声明层是
 `assets/third_party/inter/{normal,italic}.css` 与
@@ -227,7 +230,7 @@ Draw.io 只在渲染内容含 PNG 或 SVG 候选图片时加载，并且每个�
 
 > [!NOTE] 自包含 PlantUML（自 OINK 1.4.0 起）
 > `plantuml: true` 或未配置端点的 `plantuml.enable: true` 选择浏览器渲染。固定的两份本地
-> 资源（`@plantuml/core` 1.2026.10 与 Viz.js 3.31.0）仅在包含 PlantUML 围栏的 HTML 页面
+> 资源（`@plantuml/core` 1.2026.10 与 Viz.js 3.32.0）仅在包含 PlantUML 围栏的 HTML 页面
 > 加载。普通构建和读者无需安装 Java、Graphviz 可执行程序或 npm 包，也不依赖 CDN 或
 > 渲染服务。非空端点继续选择服务端模式，保留地址校验与 `svg` 行为；非法端点不回退到
 > 本地模式。本地渲染不会下载可选库、主题、include 文件或外部资源。生成的 SVG 以 Blob
@@ -370,7 +373,9 @@ Print 页面在送往纸张之前也是可供浏览器阅读的文档。屏幕�
 Print 保留操作层，并且只加载渲染打印功能所需的运行时。大型第三方 UMD 文件保持
 独立；未使用的功能运行时不会出现。
 
-**OINK 1.10.0**。站点发布了 `llms.txt` 时，每个阅读页都在 `<head>` 中用 `<link rel="describedby" type="text/plain">` 指向它，这是 [llms.txt v2.1](https://llmstxt.org/) 推荐的链接关系。`seo/llms-index.html` 读取同语言、同版本、同角色首页的输出，不同维度之间互不替代。Print、`404.html`、重定向文档、首页不生成文档的站点，以及设置 `index: false` 的角色都不输出这条链接。某个语言、版本与角色的组合没有发布任何内容时，Hugo 仍会生成它的分类页和 `llms.txt`，这些页面同样不输出链接。仅由 Landing 数据构建首页的默认角色视为已发布。页面级与站点级的 `noindex` 面向搜索引擎，不影响这条链接。`LLMS` 描述的是站点而不是当前页面，因此仍标记为 `notAlternative`。归属检查器是 `bin/check-agent-indexes.py`。
+**OINK 1.10.0**。站点发布了 `llms.txt` 时，每个阅读页都在 `<head>` 中用 `<link rel="describedby" type="text/plain">` 指向它，这是 [llms.txt v2.1](https://llmstxt.org/) 推荐的链接关系。`seo/llms-index.html` 读取同语言、同版本、同角色首页的输出，不同维度之间互不替代。Print、`404.html`、重定向文档、首页不生成文档的站点，以及设置 `index: false` 的角色都不输出这条链接。某个语言、版本与角色的组合没有发布任何内容时，Hugo 仍会生成它的分类页和 `llms.txt`，这些页面同样不输出链接。只有自动生成的空首页时不算已发布。默认角色只要有 Landing 分区数据或已发布的页面（含 `build.list: never`）就算有内容。页面级与站点级的 `noindex` 面向搜索引擎，不影响这条链接。`LLMS` 描述的是站点而不是当前页面，因此仍标记为 `notAlternative`。归属检查器是 `bin/check-agent-indexes.py`。
+
+分段构建跳过首页或 LLMS 时，`Home.OutputFormats` 仍会列出配置中的格式。独立预览应同时包含首页和 LLMS。分段合并后，在文档站对最终目录运行 `node scripts/check-rendered-links.mjs public`，核对每条索引链接的来源站点、角色、版本、语言、唯一性和目标文件。
 
 顶层 section 在自己 `_index` front matter 的 `outputs` 中列出 `LLMSFULL` 才会启用它，
 主题绝不替站点把它加进输出集合。逐页 Markdown 与全文包共用一个渲染器。OINK 1.9.0 中，站点根 URL、语言、
@@ -429,7 +434,7 @@ EPUB 嵌入本地媒体时会保留文件名字面的百分号序列，因此以
   `.Site.Pages`；
 - 导航遍历到普通文章时就停止。大栏目中，若为每篇文章缓存空的子页列表，阅读顺序和搜索索引可能被挤出缓存。
 - 当 Hugo 暴露的构建设置足以确认可以安全延迟渲染时，HTML 外壳会在渲染正文后并行准备内置搜索记录，由一个工作线程汇总索引，发布后再插入引用该索引的对话框。Hugo 0.173、监听变更的构建、开启 HTML 构建统计或经过外层 partial 的调用均同步解析，消费站可在这些上下文中组合公共 partial。
-- **OINK 1.10.0**。同一次构建中，按基址 URL、语言、版本和角色划分站点，同一站点的同步调用共享一份内置搜索索引。Hugo 可能在 partial 执行完之前将其移出缓存。主题通过不对外发布的 Hugo Pipes 目标协调并发请求，将完成的资源保存在站点存储中。重新构建时，Hugo 替换站点页面集合，旧资源随即失效。这项改动避免重复汇总，不能避免 Hugo 自身的缓存死锁。Hugo 0.173.1 淘汰缓存条目时会持有分区锁，同时等待一个也需要这把锁的条目，因此内存不足的构建可能卡住，或报 `all goroutines are asleep - deadlock!` 退出。把 `HUGO_MEMORYLIMIT` 设为 0.02 到 0.25，800 页的合成站点用 v1.9.2 构建 50 次失败 2 次，用 1.10.0 构建 50 次失败 24 次。设为 0.5 时，本文档站用两个版本各构建 3 次，全部失败；设为 0.75 时各构建 5 次，全部成功。Hugo 0.174.0 已包含修复，合成站点在 0.05 和 0.1 下构建 24 次、本文档站在 0.5 下构建 4 次，全部成功。`bin/check-search.py` 会在缓存不足时核对汇总次数，并验证监听模式下各页会随正文和关键词的修改更新索引。
+- **OINK 1.10.0**。同一次构建中，按基址 URL、语言、版本和角色划分站点，同一站点的同步调用可以复用内置搜索索引。Hugo 可能在 partial 执行完之前将其移出缓存。主题通过不对外发布的 Hugo Pipes 目标协调并发请求，将完成的资源保存在站点存储中。重新构建时，Hugo 替换站点页面集合，旧资源随即失效。这项改动减少重复汇总，内存紧张时仍可能重建索引。Hugo 0.173.1 淘汰缓存条目时会持有分区锁，同时等待一个也需要这把锁的条目，因此内存不足的构建可能卡住，或报 `all goroutines are asleep - deadlock!` 退出。把 `HUGO_MEMORYLIMIT` 设为 0.02 到 0.25，800 页的合成站点用 v1.9.2 构建 50 次失败 2 次，用 1.10.0 构建 50 次失败 24 次。设为 0.5 时，本文档站用两个版本各构建 3 次，全部失败；设为 0.75 时各构建 5 次，全部成功。Hugo 0.174.0 已包含修复，合成站点在 0.05 和 0.1 下构建 24 次、本文档站在 0.5 下构建 4 次，全部成功。`bin/check-search.py` 会在缓存不足时核对汇总次数，并验证监听模式下各页会随正文和关键词的修改更新索引。
 - **OINK 1.10.0**。在 Hugo 0.173 上扫描项目挂载目录时，多个源目录映射到同一个虚拟内容路径只记录一次。各站点共享候选路径，每个站点分别调用自己的 `GetPage` 判断页面归属及发布状态，包括设置了 `build.list: never` 的页面。
 - `.Content` 只渲染一次，完成后再读取 Page Store 标志；
 - 直接输出正确标记，不要扫描 DOM 后再修复；

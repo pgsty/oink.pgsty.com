@@ -298,8 +298,9 @@ Linked and decorative images do not load Zoom.
 
 **OINK 1.10.0.** `image_zoom` stays off by default. The single native dialog
 takes a snapshot of eligible images on each open. Each `.td-gallery` is a
-separate sequence. Other images, including those in cards, follow DOM order
-within the article, across headings. Hidden panels and closed disclosures stay
+separate sequence. Other eligible images follow DOM order within the article,
+across headings. This includes Markdown images in card bodies. The `image`
+parameter of `card` sets a cover and does not add a zoom target. Hidden panels and closed disclosures stay
 out. Lazy images outside the viewport count. A singleton hides both buttons and
 the counter, and its frame fits the image. A group keeps one frame size, so the
 buttons stay under the pointer whatever the next image measures. The buttons
@@ -347,6 +348,13 @@ figures and trees.
 All code highlighting uses Chroma.
 Common fence attributes include `title`, `copy`, `wrap`, `collapse`, `label`, `id`, line options, tabs, and Book `num`/`caption`.
 Copy returns authored source.
+Mermaid 13 defaults in OINK are `layout: dagre`, `classic` in light mode and
+`classic-dark` in dark mode. A different site theme uses `dark` in dark mode.
+Mermaid lays out the authored source with its site and diagram settings.
+The reading column scales the resulting SVG without rerunning the renderer
+on resize. The adapter preserves authored accessible names.
+Untitled SVGs receive a localized label
+and a page ordinal that stays stable across color changes.
 Mermaid palettes follow light/dark mode, independently of visual preset. The default dark edge-label background is `#404040` for AA contrast with its label text; explicit `params.mermaid.themeVariables` values retain priority.
 
 ECharts uses declarative JSON/YAML. Callbacks use `$fn:<name>` from `window.OinkEchartsFunctions`. Embedded scripts are never executed.

@@ -19,6 +19,9 @@ pixel-level control, draw it as SVG and add it as an
 
 ## Shortest form {#minimal}
 
+For a useful screen reader label, put `accTitle: Database connections` just
+after `flowchart LR`. Without a title, the viewer numbers diagrams in page order.
+
 ````markdown {title="Source"}
 ```mermaid
 flowchart LR
@@ -86,8 +89,13 @@ date; `1825d` is five years.
 
 ````markdown {title="Source"}
 ```mermaid
+---
+config:
+  gantt:
+    useWidth: 420
+---
 gantt
-  title Five-year community support per PostgreSQL major version
+  title PostgreSQL support by major version
   dateFormat YYYY-MM-DD
   axisFormat %Y
   section PG 15
@@ -102,8 +110,13 @@ gantt
 ````
 
 ```mermaid
+---
+config:
+  gantt:
+    useWidth: 420
+---
 gantt
-  title Five-year community support per PostgreSQL major version
+  title PostgreSQL support by major version
   dateFormat YYYY-MM-DD
   axisFormat %Y
   section PG 15
@@ -115,6 +128,11 @@ gantt
   section PG 18
   released 2025-09-25 :active, 2025-09-25, 1825d
 ```
+
+This chart labels only the years. Setting `config.gantt.useWidth` to 420
+keeps them readable on phones. For full dates, choose a wider chart or
+let Mermaid choose the width. Set a site default with
+`params.mermaid.gantt.usewidth`.
 
 ## Class and ER diagrams {#class-and-er}
 
@@ -272,10 +290,13 @@ flowchart TD
 
 ## Light and dark {#dark-mode}
 
-Diagrams follow the reader's color scheme: dark mode draws them with Mermaid's
-`dark` theme, light mode with the theme your site configures. Switching
-redraws them in place without a reload, and each diagram keeps its height
-while it redraws, so the text around it does not jump.
+OINK uses Mermaid's `classic` theme in light mode and `classic-dark` in dark
+mode. If you choose a different light theme for the site, dark mode uses
+`dark`. Diagrams redraw in place when the reader switches modes.
+
+Mermaid 13 ignores `look: classic` and `look: neo`. Use `theme: neo` for Neo
+or `handDrawn: true` for a hand-drawn diagram. For colors, use
+`themeVariables` in place of `themeCSS`.
 
 Set site-wide defaults under `params.mermaid` in lowercase; the theme matches
 each key back to Mermaid's own casing.
@@ -368,8 +389,9 @@ disclosure or a zero-width container waits until it is shown, and browsers
 without IntersectionObserver fall back to scroll and resize checks. Pages
 without diagrams load neither the engine nor the viewer.
 
-When JavaScript is off, the engine is blocked or the diagram has a syntax
-error, the reader sees the source instead. Printing a page from the browser
+If the engine takes longer than 20 seconds to load, the page shows the source
+and lets other diagram engines continue. The source also stays visible when
+JavaScript is off, the engine is blocked or the diagram has a syntax error. Printing a page from the browser
 scales finished light-mode diagrams to the paper; dark-mode and not yet
 rendered diagrams print as black-on-white source. To print pictures
 throughout, switch to light mode and scroll through the diagrams you need,
@@ -383,8 +405,8 @@ Site parameters (`hugo.yml`):
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| `params.mermaid` | map | unset | The whole map is passed to Mermaid's `initialize()`; write keys in lowercase and the theme matches them back to Mermaid's casing; keys absent from Mermaid's default config are dropped silently |
-| `params.mermaid.theme` | string | `default` | The light-mode theme; dark mode always uses `dark`. Unless set, `layout: dagre` and `look: classic` are pinned as well |
+| `params.mermaid` | map | unset | Use lowercase keys. OINK restores the casing of Mermaid 13 configuration keys and shared theme variables before calling `initialize()`. Unknown and removed keys are ignored |
+| `params.mermaid.theme` | string | `classic` | The light-mode theme. Dark mode pairs `classic` with `classic-dark` and other themes with `dark`. The default layout is `dagre` |
 {.fields meta="type default"}
 
 Settings for one diagram (`title`, `config`) go in the YAML header at the

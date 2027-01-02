@@ -51,6 +51,40 @@ test('DocSearch uses the configured index, displays results and follows a result
   expect(errors).toEqual([]);
 });
 
+test('DocSearch opens above the phone drawer and returns focus one layer at a time', async ({ page, baseURL }) => {
+  const unexpected = await isolate(page, baseURL);
+  for (const [prefix, label, width, colorScheme] of [['/zh', '搜索…', 390, 'dark'], ['', 'Search…', 320, 'light']]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.goto(`${prefix}/tests/dependency-notes/`);
+    const opener = page.locator('[data-td-shell-drawer-open]:visible').first();
+    await opener.click();
+    const button = page.locator('#td-docsearch button');
+    const close = page.locator('button[data-td-shell-drawer-close]');
+    const box = await button.boundingBox();
+    expect(box.x + box.width).toBeLessThanOrEqual((await close.boundingBox()).x);
+    await expect(button.locator('.DocSearch-Button-Placeholder')).toHaveText(label);
+    await expect(button.locator('.DocSearch-Button-Placeholder')).toBeVisible();
+    await button.click();
+    const input = page.locator('.DocSearch-Input');
+    await expect(input).toHaveAttribute('placeholder', label);
+    await input.click({ timeout: 3000 });
+    for (const key of ['Tab', 'Tab', 'Tab', 'Shift+Tab', 'Shift+Tab', 'Shift+Tab']) {
+      await page.keyboard.press(key);
+      await expect(page.locator('.DocSearch-Container :focus')).toHaveCount(1);
+    }
+    await expect(input).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(page.locator('.DocSearch-Modal')).toHaveCount(0);
+    await expect(button).toBeFocused();
+    await expect(opener).toHaveAttribute('aria-expanded', 'true');
+    await page.keyboard.press('Escape');
+    await expect(opener).toBeFocused();
+    await expect(opener).toHaveAttribute('aria-expanded', 'false');
+  }
+  expect(unexpected).toEqual([]);
+});
+
 test('DocSearch stays usable after a service error and retries a new query', async ({ page, baseURL }) => {
   const unexpected = await isolate(page, baseURL);
   let unavailable = true;
@@ -67,7 +101,7 @@ test('DocSearch stays usable after a service error and retries a new query', asy
   await page.goto('/zh/tests/dependency-notes/');
   await page.locator('#td-docsearch button').click();
   await page.locator('.DocSearch-Input').fill('unavailable');
-  // DocSearch 5.2 treats exhausted transport retries as an empty result set.
+  // DocSearch treats exhausted transport retries as an empty result set.
   // Verify the real vendor behavior and recovery rather than assuming its
   // unused ErrorScreen component is part of this path.
   await expect(page.locator('.DocSearch-NoResults')).toContainText('unavailable');
