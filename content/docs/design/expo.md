@@ -214,8 +214,8 @@ a failed original keeps that preview. After an image loads, the viewer requests
 one neighbouring image on each side.
 
 Expo loads its viewer and layout runtime only on HTML albums with images.
-Ordinary Image Zoom retains its single-image behavior and does not wrap Expo
-links again. Without JavaScript or dialog support, those links open the originals.
+Image Zoom groups eligible article images in reading order and keeps each
+Gallery separate. It skips Expo links, which belong to the album viewer. Without JavaScript or dialog support, those links open the originals.
 
 When changing images, clear the previous decoded image while the next original
 loads, and show the new grid preview at the final size. A failed original keeps

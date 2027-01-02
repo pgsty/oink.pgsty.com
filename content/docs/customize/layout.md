@@ -200,8 +200,9 @@ permalinks:
 you want the documentation index to cover that section. The index in `llms.txt`
 uses `params.ui.docs_section` (default `docs`) first, then a `type: docs`
 home if that section is absent. An existing `/docs/` overview can therefore
-leave root articles out. Set `params.ui.docs_section` to `/` to include all
-branches under Home, including the blog. To select a subset, override
+leave root articles out. When the index falls back to Home, it includes
+all branches under Home, including the blog. Setting `params.ui.docs_section`
+to `/` selects the same scope even when `/docs/` exists. To select a subset, override
 `layouts/index.llms.txt`.
 
 Build with `hugo --printPathWarnings`. Check for collisions, compare the old

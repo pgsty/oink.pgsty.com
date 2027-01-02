@@ -45,14 +45,33 @@ your site uses them.
 
 - Open a page with a link such as `[peer](peer.md)` in its description.
   Check the same link on a section card and in Print. Use a root path for a
-  target that lives at the site root.
+  target that lives at the site root. A relative image can now resolve in
+  the page's own bundle. In custom templates, replace `.Description | markdownify`
+  with `partial "content/description-html.html" .` using the page that owns it.
+- With `params.links.missing: error`, a list can fail the build if it shows
+  `description: '[jump](#part)'` from a placeholder with `build.render: link`
+  or a page with neither HTML nor Print. Link to a published page instead.
+  For a page with HTML, check the rendered file for `id="part"` separately.
+  Strict link resolution only checks that the document exists.
 - If you maintain your own `head.html`, check for one `rel="describedby"`
   link to the correct `llms.txt` wherever you publish that index. Remove
   duplicate links from `hooks/head-end.html`. Rename favicon files with
   zero-padded sizes and check any local `favicons.html` copy.
-- With `image_zoom` on, test a Gallery and an ordinary image. A custom
+- If you preview with `hugo server --renderSegments dev`, include Home and
+  its LLMS output. For example, change the segment's `output` filter from
+  `'{html,markdown}'` to `'{html,markdown,llms}'`. Hugo still lists configured
+  formats when the segment skips them, so the link can return 404. If you
+  publish several segments together, check the links in the combined output.
+- With `image_zoom` on, test a Gallery and an ordinary image. Review custom
+  dialog CSS against the new controls and scrolling caption. A custom
   article template must call the [new hook](/docs/customize/layout/#content-hooks)
   if you want it to show the same footer as the default templates.
+- Check diagrams that use custom CSS against Mermaid 13's SVG. For colors,
+  use `themeVariables` in place of the removed `themeCSS` setting. Drop
+  `look: classic`, change `look: neo` to `theme: neo` and use `handDrawn: true`
+  for hand-drawn diagrams. ELK and math still load locally with the renderer.
+- If you use Algolia, open search from the mobile drawer. Confirm that the
+  input gets focus and that Escape returns to the search button.
 - If you override `layouts/_partials/scripts.html`, add
   `js/image-navigation.js` before `js/image-zoom.js` in the Image Zoom chunk
   and before `js/expo.js` in the Expo chunk. Without it, neither viewer opens.

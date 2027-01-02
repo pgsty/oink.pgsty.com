@@ -29,9 +29,13 @@ aliases:
 
 [1.10.0 发布后](/zh/release/1.10.0/#upgrade)，升级模块并重新构建。现有配置可以保留。站点用到以下功能时，请逐项核对。
 
-- 打开描述中含有 `[peer](peer.md)` 这类链接的页面，在分区卡片和打印页里也点一次。目标位于站点根目录时，使用从根目录起算的路径。
+- 打开描述中含有 `[peer](peer.md)` 这类链接的页面，在分区卡片和打印页里也点一次。目标位于站点根目录时，使用从根目录起算的路径。相对图片路径现在可以找到所属页面包内的图片。自定义模板中若用 `.Description | markdownify`，改用 `partial "content/description-html.html" .`，传入拥有这段描述的页面。
+- 启用 `params.links.missing: error` 后，列表渲染 `description: '[jump](#part)'` 时，如果描述来自 `build.render: link` 占位页或既无 HTML 也无打印输出的页面，构建会失败。请改为指向已发布页面。严格模式只检查目标文档是否存在，普通 HTML 页是否有 `id="part"` 仍需检查渲染结果。
 - 如果自行维护 `head.html`，请核对发布了索引的阅读页，确保只有一个 `rel="describedby"` 链接指向对应的 `llms.txt`。移除 `hooks/head-end.html` 中重复的链接。把文件名中尺寸带前导零的站点图标改名，并检查站点覆盖的 `favicons.html`。
-- 开启了 `image_zoom` 时，分别试用画廊和普通图片。自定义文章模板若要和默认模板显示相同的正文后附注，需调用[新钩子](/zh/docs/customize/layout/#content-hooks)。
+- 用 `hugo server --renderSegments dev` 分段预览时，记得包含首页及其 LLMS 输出。例如，把该分段的 `output` 过滤条件从 `'{html,markdown}'` 改为 `'{html,markdown,llms}'`。Hugo 仍会列出本次跳过的输出格式，导致索引链接返回 404。多个分段合并发布时，请在合并后的目录检查链接。
+- 开启了 `image_zoom` 时，分别试用画廊和普通图片。自定义对话框样式需要核对新增的切换按钮和可滚动图注。自定义文章模板若要和默认模板显示相同的正文后附注，需调用[新钩子](/zh/docs/customize/layout/#content-hooks)。
+- 若用自定义 CSS 设置图表样式，请核对 Mermaid 13 生成的 SVG。原先用 `themeCSS` 配色的地方改用 `themeVariables`。删除 `look: classic`，将 `look: neo` 改为 `theme: neo`，手绘风格使用 `handDrawn: true`。ELK 和公式插件仍随渲染器从本地加载。
+- 使用 Algolia 的站点请从移动端抽屉打开搜索，确认焦点落在输入框，按 Escape 后焦点回到搜索按钮。
 - 如果站点覆盖了 `layouts/_partials/scripts.html`，请在图片放大的脚本包中把 `js/image-navigation.js` 加到 `js/image-zoom.js` 之前，在 Expo 的脚本包中加到 `js/expo.js` 之前。缺少它时，两种图片预览都打不开，而且错误只出现在浏览器控制台，构建时没有警告。
 - 如果使用 Hugo 0.173.1 构建时卡住数分钟，或报 `all goroutines are asleep - deadlock!` 退出，请换用 Hugo 0.174.0，它修复了背后的缓存缺陷。这个缺陷在内存不足时出现，OINK 1.9.2 同样受影响，1.10.0 可能更容易触发。暂时不能更换 Hugo 时，可以调高 `HUGO_MEMORYLIMIT`（单位为 GB），它的默认值是机器内存的四分之一。
 - 如果首页使用 `build.render: link`，请检查所需索引是否已生成。参照[根路径文档指南](/zh/docs/customize/layout/#docs-at-root)调整挂载前，先记录现有网址，便于逐一核对。

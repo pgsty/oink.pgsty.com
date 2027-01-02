@@ -146,7 +146,7 @@ permalinks:
 > [!WARNING] 仅保留首页链接会丢失站点索引
 > 首页设置 `build: {render: link}` 后，分区仍能在 `/` 输出 HTML，但即使启用了相应格式，Hugo 也会跳过首页的 `llms.txt` 和 `navigation.json`。请让新首页正常渲染，并确保只有一个页面写入根路径的 HTML。
 
-**文档和其它栏目共存时**，如果站点有独立落地页，且希望文档索引只收录文档分区，保留 `/docs/` 即可。`llms.txt` 的文档索引优先查找 `params.ui.docs_section` 指定的分区，默认是 `docs`，找不到时才尝试 `type: docs` 的首页。单独保留一个 `/docs/` 概览页可能漏掉根下文章。把 `params.ui.docs_section` 设为 `/` 可以收录首页下的所有分区，包括博客。需要自行选页时，覆盖 `layouts/index.llms.txt`。
+**文档和其它栏目共存时**，如果站点有独立落地页，且希望文档索引只收录文档分区，保留 `/docs/` 即可。`llms.txt` 的文档索引优先查找 `params.ui.docs_section` 指定的分区，默认是 `docs`，找不到时才尝试 `type: docs` 的首页。单独保留一个 `/docs/` 概览页可能漏掉根下文章。回退到首页时，索引会收录首页下的所有分区，包括博客。显式设置 `params.ui.docs_section` 为 `/` 后，即使存在 `/docs/` 也会收录这些分区。需要自行选页时，覆盖 `layouts/index.llms.txt`。
 
 用 `hugo --printPathWarnings` 检查输出路径冲突。对照迁移前后的 HTML、Markdown 和打印页地址，点开菜单、侧栏和翻页链接，按语言、版本和部署前缀检查两份索引。内置搜索收录文章和分区，原来的分区导言变成首页后会少一条搜索记录。
 

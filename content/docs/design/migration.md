@@ -55,11 +55,15 @@ OINK has included the tool since 1.2.0. Run these commands from the theme
 checkout to inventory consumers and upgrade them to 1.9.2.
 
 ```sh
-python3 bin/update-consumers.py v1.9.2 --roots ~/www ~/pgsty
+python3 bin/update-consumers.py v1.9.2
 python3 bin/update-consumers.py v1.9.2 --roots ~/www ~/pgsty --write --check --check-appearance
 ```
 
-The first command only reports adoption.
+The first command only reports adoption. It scans `~/www`, `~/pgsty`, and, where
+present, `~/pub` and its `pgsql`, `vonng`, `pgsty` and `misc` groups. Review
+migration copies before selecting sites. The defaults for `--write` and
+`--check` remain `~/www` and `~/pgsty`. Pass explicit `--roots` for other
+groups, or `--roots --sites <path>...` to select only named checkouts.
 The second updates `go.mod` (including any required minimum Go directive bump) and OINK's `go.sum` entries, verifies the exact module graph, and builds selected sites with warnings visible.
 It disables `GOWORK`, Hugo's module workspace, and environment module replacements.
 Logs and original module files go to a temporary report directory or the explicit `--report-dir`.

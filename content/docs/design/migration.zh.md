@@ -57,11 +57,16 @@ pg-internal profile；它不是通用解析器。
 OINK 从 1.2.0 起提供此工具。在主题仓库中运行以下命令，清点消费站点，再升级到 1.9.2。
 
 ```sh
-python3 bin/update-consumers.py v1.9.2 --roots ~/www ~/pgsty
+python3 bin/update-consumers.py v1.9.2
 python3 bin/update-consumers.py v1.9.2 --roots ~/www ~/pgsty --write --check --check-appearance
 ```
 
-第一条命令只报告版本采用情况。第二条更新 `go.mod`（含新版本所需的最低 Go 版本指令同步）和 `go.sum` 中的 OINK
+第一条命令只报告版本采用情况。默认扫描 `~/www`、`~/pgsty` 和本机存在的 `~/pub` 及其
+`pgsql`、`vonng`、`pgsty`、`misc` 分组。先辨认旧迁移副本，再选定要更新的站点。
+`--write` 和 `--check` 仍默认扫描 `~/www` 与 `~/pgsty`。用 `--roots` 指定其他分组，
+或用 `--roots --sites <path>...` 只选择列出的站点。
+
+第二条更新 `go.mod`（含新版本所需的最低 Go 版本指令同步）和 `go.sum` 中的 OINK
 条目，核对精确的模块解析图，并对每个选中站点运行保留告警的生产构建。
 执行时禁用 `GOWORK`、Hugo 模块 workspace 和环境变量中的模块替换。日志与
 原始模块文件保存在临时报告目录，也可通过 `--report-dir` 指定目录。

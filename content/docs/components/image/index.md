@@ -205,7 +205,9 @@ image_zoom: false
 ```
 
 Open a block image, figure or gallery item with alt text to see the original
-in a dialog. Try a screenshot above. Copying the article preserves the images
+in a dialog. This includes eligible Markdown images in a card body. The
+cover set by the card's `image` parameter stays outside the sequence.
+Try a screenshot above. Copying the article preserves the images
 and captions without adding control labels.
 
 **OINK 1.10.0.** Use the previous and next buttons
