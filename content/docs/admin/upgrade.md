@@ -70,6 +70,12 @@ your site uses them.
   use `themeVariables` in place of the removed `themeCSS` setting. Drop
   `look: classic`, change `look: neo` to `theme: neo` and use `handDrawn: true`
   for hand-drawn diagrams. ELK and math still load locally with the renderer.
+- Search your configuration and diagrams for an explicit Mermaid
+  `theme: default`. In Mermaid 13 it selects a new palette with thicker,
+  shadowed outlines. Change it to `theme: classic` to keep the previous look.
+- Check Mermaid labels that contain HTML or `fa:` icons. The icons and tags
+  such as `<span>`, `<img>` and `<ul>` now appear as literal text, so rewrite
+  those labels as plain text. `<b>`, `<i>` and `<br>` still work.
 - If you use Algolia, open search from the mobile drawer. Confirm that the
   input gets focus and that Escape returns to the search button.
 - If you override `layouts/_partials/scripts.html`, add

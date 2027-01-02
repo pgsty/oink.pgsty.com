@@ -35,6 +35,8 @@ aliases:
 - 用 `hugo server --renderSegments dev` 分段预览时，记得包含首页及其 LLMS 输出。例如，把该分段的 `output` 过滤条件从 `'{html,markdown}'` 改为 `'{html,markdown,llms}'`。Hugo 仍会列出本次跳过的输出格式，导致索引链接返回 404。多个分段合并发布时，请在合并后的目录检查链接。
 - 开启了 `image_zoom` 时，分别试用画廊和普通图片。自定义对话框样式需要核对新增的切换按钮和可滚动图注。自定义文章模板若要和默认模板显示相同的正文后附注，需调用[新钩子](/zh/docs/customize/layout/#content-hooks)。
 - 若用自定义 CSS 设置图表样式，请核对 Mermaid 13 生成的 SVG。原先用 `themeCSS` 配色的地方改用 `themeVariables`。删除 `look: classic`，将 `look: neo` 改为 `theme: neo`，手绘风格使用 `handDrawn: true`。ELK 和公式插件仍随渲染器从本地加载。
+- 在站点配置和图表源码中搜索显式写出的 Mermaid `theme: default`。在 Mermaid 13 中，它对应一套新配色，边框更粗并带阴影。要保持原来的外观，改为 `theme: classic`。
+- 检查含有 HTML 或 `fa:` 图标的 Mermaid 标签。图标以及 `<span>`、`<img>`、`<ul>` 等标签现在会原样显示为文字，请改写成纯文本。`<b>`、`<i>` 和 `<br>` 仍然有效。
 - 使用 Algolia 的站点请从移动端抽屉打开搜索，确认焦点落在输入框，按 Escape 后焦点回到搜索按钮。
 - 如果站点覆盖了 `layouts/_partials/scripts.html`，请在图片放大的脚本包中把 `js/image-navigation.js` 加到 `js/image-zoom.js` 之前，在 Expo 的脚本包中加到 `js/expo.js` 之前。缺少它时，两种图片预览都打不开，而且错误只出现在浏览器控制台，构建时没有警告。
 - 如果使用 Hugo 0.173.1 构建时卡住数分钟，或报 `all goroutines are asleep - deadlock!` 退出，请换用 Hugo 0.174.0，它修复了背后的缓存缺陷。这个缺陷在内存不足时出现，OINK 1.9.2 同样受影响，1.10.0 可能更容易触发。暂时不能更换 Hugo 时，可以调高 `HUGO_MEMORYLIMIT`（单位为 GB），它的默认值是机器内存的四分之一。
